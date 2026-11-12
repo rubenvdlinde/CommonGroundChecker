@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { putRepositoryFollow } from "@/lib/apiClient";
+import { formatDateTime } from "@/lib/dates";
 
 export const CHECK_INTERVAL_OPTIONS = [
   { hours: 24, label: "Daily" },
@@ -19,7 +20,7 @@ interface FollowControlProps {
 }
 
 export function formatNextCheck(nextCheckAt: string | null): string {
-  return nextCheckAt ? new Date(nextCheckAt).toLocaleString("nl-NL") : "not scheduled";
+  return nextCheckAt ? formatDateTime(nextCheckAt) : "not scheduled";
 }
 
 export default function FollowControl({

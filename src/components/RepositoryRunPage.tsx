@@ -8,6 +8,7 @@ import RatingSummary from "@/components/RatingSummary";
 import RepoMeta from "@/components/RepoMeta";
 import RunList from "@/components/RunList";
 import { repositoryRunHref, type RepositoryRunResult } from "@/lib/repositoryRun";
+import { formatDateTime } from "@/lib/dates";
 
 interface RepositoryRunPageProps {
   owner: string;
@@ -65,7 +66,7 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
 
       {isOlder && (
         <p className="text-sm text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3">
-          This is an older run, from {new Date(selected.checkedAt).toLocaleString("nl-NL")}.{" "}
+          This is an older run, from {formatDateTime(selected.checkedAt)}.{" "}
           <Link href={latestHref} className="font-semibold underline hover:text-cg-blue">
             See the latest run
           </Link>
@@ -82,7 +83,7 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
             {isOlder ? "Older run" : "Latest run"}
           </h3>
           <p className="text-xs text-gray-500">
-            Checked at {new Date(selected.checkedAt).toLocaleString("nl-NL")}
+            Checked at {formatDateTime(selected.checkedAt)}
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <RatingSummary rating={selected.rating} endorsement={selected.endorsement} score={selected.score} />

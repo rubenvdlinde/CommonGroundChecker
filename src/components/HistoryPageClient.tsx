@@ -239,7 +239,7 @@ export default function HistoryPageClient({
                       )}
                       {repository.followed && repository.nextCheckAt && (
                         <p>
-                          Next check: {new Date(repository.nextCheckAt).toLocaleString("nl-NL")}
+                          Next check: {formatDateTime(repository.nextCheckAt)}
                         </p>
                       )}
                     </div>

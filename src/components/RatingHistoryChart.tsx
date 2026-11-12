@@ -1,5 +1,6 @@
 import { STAR_BOUNDARIES } from "@/lib/componentRating";
 import { MAX_RATING, MIN_RATING, PASSING_RATING } from "@/lib/ratings";
+import { formatDate, formatDateTime } from "@/lib/dates";
 
 export interface RatingHistoryRun {
   id: string;
@@ -96,14 +97,6 @@ function passText(passed: boolean): string {
   return passed ? "Passes" : "Does not pass";
 }
 
-function formatDate(checkedAt: string): string {
-  return new Date(checkedAt).toLocaleString("nl-NL");
-}
-
-function formatDay(checkedAt: string): string {
-  return new Date(checkedAt).toLocaleDateString("nl-NL");
-}
-
 export default function RatingHistoryChart({ runs, selectedId = null, analysisHref }: RatingHistoryChartProps) {
   const points = buildChartPoints(runs);
 
@@ -122,10 +115,10 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
   const ratings = points.map((point) => point.rating);
   const selected = points.find((point) => point.id === selectedId);
   const description =
-    `Overall rating of ${points.length} runs from ${formatDay(first.checkedAt)} to ${formatDay(last.checkedAt)}, ` +
+    `Overall rating of ${points.length} runs from ${formatDate(first.checkedAt)} to ${formatDate(last.checkedAt)}, ` +
     `on a scale from ${MIN_RATING} to ${MAX_RATING} where ${PASSING_RATING} or more passes. ` +
     `Lowest ${Math.min(...ratings).toFixed(1)}, highest ${Math.max(...ratings).toFixed(1)}, latest ${last.rating.toFixed(1)}.` +
-    (selected ? ` Shown run: ${formatDate(selected.checkedAt)}, rating ${selected.rating.toFixed(1)}.` : "");
+    (selected ? ` Shown run: ${formatDateTime(selected.checkedAt)}, rating ${selected.rating.toFixed(1)}.` : "");
   const linePath = points
     .map((point, index) => `${index === 0 ? "M" : "L"}${point.x.toFixed(1)},${point.y.toFixed(1)}`)
     .join(" ");
@@ -192,10 +185,10 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
             Pass {PASSING_RATING.toFixed(1)}
           </text>
           <text x={PLOT_LEFT} y={CHART_HEIGHT - 8} className="fill-gray-500 text-[10px]">
-            {formatDay(first.checkedAt)}
+            {formatDate(first.checkedAt)}
           </text>
           <text x={PLOT_RIGHT} y={CHART_HEIGHT - 8} textAnchor="end" className="fill-gray-500 text-[10px]">
-            {formatDay(last.checkedAt)}
+            {formatDate(last.checkedAt)}
           </text>
           {selected && (
             <line
@@ -214,7 +207,7 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
         {points.map((point) => {
           const tooltip = tooltipPosition(point);
           const isSelected = point.id === selected?.id;
-          const label = `${formatDate(point.checkedAt)}, rating ${point.rating.toFixed(1)}, ${passText(
+          const label = `${formatDateTime(point.checkedAt)}, rating ${point.rating.toFixed(1)}, ${passText(
             point.passed
           ).toLowerCase()}`;
           return (
@@ -299,7 +292,7 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
         <tbody>
           {points.map((point) => (
             <tr key={point.id} aria-current={point.id === selected?.id ? "true" : undefined}>
-              <td>{formatDate(point.checkedAt)}</td>
+              <td>{formatDateTime(point.checkedAt)}</td>
               <td>{point.rating.toFixed(1)}</td>
               <td>{passText(point.passed)}</td>
             </tr>

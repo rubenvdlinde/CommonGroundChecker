@@ -2,6 +2,7 @@ import Link from "next/link";
 import EndorsementChip from "@/components/EndorsementChip";
 import RatingBadge from "@/components/RatingBadge";
 import type { RunSummary } from "@/lib/repositoryRun";
+import { formatDateTime } from "@/lib/dates";
 
 interface RunListProps {
   /** Runs, newest first */
@@ -60,7 +61,7 @@ export default function RunList({ runs, selectedId, analysisHref }: RunListProps
                     aria-current={isSelected ? "page" : undefined}
                     className={`${LINK_CLASS} ${isSelected ? "font-semibold text-cg-blue" : ""}`}
                   >
-                    {new Date(run.checkedAt).toLocaleString("nl-NL")}
+                    {formatDateTime(run.checkedAt)}
                   </Link>
                   {index === 0 && (
                     <span className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full border border-gray-300 text-gray-700 bg-white">

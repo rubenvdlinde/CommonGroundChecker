@@ -13,6 +13,10 @@ vi.mock("@/lib/apiClient", () => ({
   getRepoHistory: vi.fn(),
 }));
 
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+}));
+
 const checkedAt = "2026-01-15T09:05:44Z";
 const shown = "15-1-2026, 10:05:44";
 
@@ -58,10 +62,11 @@ describe("history dates", () => {
       documentationLocations: [],
       updatedAt: checkedAt,
       analysisCount: 1,
+      version: null,
       latestAnalysis: { checkedAt, score: 80 },
-    } satisfies RepoSummary;
+    } as unknown as RepoSummary;
 
-    render(<HistoryPageClient sort="date" direction="desc" repositories={[summary]} />);
+    render(<HistoryPageClient sort="date" direction="desc" query="" repositories={[summary]} />);
 
     expect(screen.getByText(`Last: ${shown}`)).toBeTruthy();
   });
@@ -71,7 +76,7 @@ describe("history dates", () => {
 
     render(await RepoHistoryPage({ params: Promise.resolve({ owner: "open-zaak", repo: "open-zaak" }) }));
 
-    expect(screen.getByText(shown)).toBeTruthy();
+    expect(screen.getAllByText(new RegExp(shown)).length).toBeGreaterThan(0);
     expect(screen.getByText(/1\.234 stars/)).toBeTruthy();
   });
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { DISPLAY_TIME_ZONE, formatDateTime } from "@/lib/dates";
+import { DISPLAY_TIME_ZONE, formatDate, formatDateTime } from "@/lib/dates";
 
 const originalTz = process.env.TZ;
 
@@ -37,5 +37,10 @@ describe("formatDateTime", () => {
     process.env.TZ = DISPLAY_TIME_ZONE;
     const instant = "2026-11-12T10:05:44Z";
     expect(formatDateTime(instant)).toBe(new Date(instant).toLocaleString("nl-NL"));
+  });
+
+  it("gives the Amsterdam date without the time", () => {
+    process.env.TZ = "UTC";
+    expect(formatDate("2026-03-05T23:30:00Z")).toBe("6-3-2026");
   });
 });

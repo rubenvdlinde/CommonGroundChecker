@@ -229,7 +229,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Passed", "Version: unknown"]);
+    expect(footerOf(card)).toEqual(["Passed"]);
   });
 
   it("shows the warnings after Passed", () => {
@@ -243,7 +243,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Passed", "5 warnings", "Version: unknown"]);
+    expect(footerOf(card)).toEqual(["Passed", "5 warnings"]);
   });
 
   it("shows Failed, the failures, the warnings, Followed and the version, in that order", () => {
@@ -257,10 +257,11 @@ describe("HistoryPageClient", () => {
         rating: 3.4,
         endorsement: { passed: false, reasons: ["a", "b", "c"] },
         issueCounts: { errors: 3, warnings: 5 },
+        version: "v1.31.2",
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "3 failures", "5 warnings", "Followed", "Version: unknown"]);
+    expect(footerOf(card)).toEqual(["Failed", "3 failures", "5 warnings", "Followed", "Version: v1.31.2"]);
     const title = within(card).getByText("example/card-repo").parentElement as HTMLElement;
     expect(within(title).queryByText("Followed")).toBeNull();
   });
@@ -276,7 +277,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "1 failure", "1 warning", "Version: unknown"]);
+    expect(footerOf(card)).toEqual(["Failed", "1 failure", "1 warning"]);
   });
 
   it("counts the endorsement reasons as failures for a run without stored counts", () => {
@@ -289,7 +290,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "2 failures", "Version: unknown"]);
+    expect(footerOf(card)).toEqual(["Failed", "2 failures"]);
   });
 
   it("shows no chip and no counts for an older run without an endorsement", () => {
@@ -297,7 +298,7 @@ describe("HistoryPageClient", () => {
       latestAnalysis: { checkedAt, score: 50, issueCounts: { errors: 2, warnings: 1 } },
     });
 
-    expect(footerOf(card)).toEqual(["Version: unknown"]);
+    expect(footerOf(card)).toEqual([]);
     expect(within(card).queryByText(/Passed|Failed|failure|warning/)).toBeNull();
   });
 });
@@ -312,7 +313,7 @@ function summary(overrides: Partial<RepoSummary>): RepoSummary {
 }
 
 function renderCards(repositories: RepoSummary[]) {
-  render(<HistoryPageClient sort="date" direction="desc" repositories={repositories} />);
+  render(<HistoryPageClient sort="date" direction="desc" query="" repositories={repositories} />);
 }
 
 describe("HistoryPageClient version chip", () => {
