@@ -412,11 +412,15 @@ export async function runChecks(
     requirementLevel:
       scoringConfig.criterionConfigByCheckId[result.id]?.requirementLevel ??
       "recommended",
-    starRating: derivedStarRating(result),
     evidence: capEvidence(result.evidence),
   }));
+  // Rated before the status stars are filled in, so a criterion without a scale is rated from its status.
   const { rating, categoryRatings, aspectRatings } = computeRatings(resultsWithRequirementLevels, scoringConfig);
   const endorsement = computeEndorsement(resultsWithRequirementLevels, rating, scoringConfig);
+  const resultsWithStars = resultsWithRequirementLevels.map((result) => ({
+    ...result,
+    starRating: derivedStarRating(result),
+  }));
 
   return {
     repoUrl,
@@ -430,7 +434,7 @@ export async function runChecks(
     aspectRatings,
     endorsement,
     notMeasured,
-    results: resultsWithRequirementLevels,
+    results: resultsWithStars,
     repoMeta: {
       description: meta.description ?? null,
       language: meta.language ?? null,
