@@ -46,6 +46,10 @@ const baseSummary: RepoSummary = {
   maintenanceType: null,
   maintainers: [],
   updatedAt: "2026-11-11T00:00:00Z",
+  followed: false,
+  checkIntervalHours: null,
+  lastCheckedAt: null,
+  nextCheckAt: null,
   analysisCount: 1,
   latestAnalysis: null,
 };
