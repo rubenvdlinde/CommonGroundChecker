@@ -1,7 +1,11 @@
 /* @vitest-environment jsdom */
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+}));
 
 import RepoMeta from "@/components/RepoMeta";
 import HistoryPageClient from "@/components/HistoryPageClient";
@@ -93,6 +97,7 @@ describe("HistoryPageClient", () => {
       <HistoryPageClient
         sort="date"
         direction="desc"
+        query=""
         repositories={[
           {
             ...baseSummary,
