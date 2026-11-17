@@ -12,6 +12,7 @@ import { checkHelmChart } from "./helmchart";
 import { checkSbom } from "./sbom";
 import { checkDocumentation } from "./documentation";
 import { checkChangelog } from "./changelog";
+import { checkMaintenance } from "./maintenance";
 import { checkContributing } from "./contributing";
 import { checkCodeOfConduct } from "./codeofconduct";
 import { checkSecurity } from "./security";
@@ -185,6 +186,7 @@ export async function runChecksOnContext(
     checkLicense(context, meta, tree),
     checkCopyrightOwner(context, meta, tree),
     analysePublicCode(context, tree),
+    checkMaintenance(context, tree),
     checkFiveLayer(context, tree, meta),
     checkHelmChart(context, tree, options?.helmChartLocations ?? []),
     checkLicenceConsistency(context, tree),
@@ -243,7 +245,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, fivelayer, helmchart, licenceconsistency, openssfscorecard], complexity, maintainability, opensourcehealth, testcoderatio, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard], complexity, maintainability, opensourcehealth, testcoderatio, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -296,6 +298,7 @@ export async function runChecksOnContext(
     copyrightowner,
     spdxheaders,
     publiccode,
+    maintenance,
     docker,
     dockerimage,
     cicd,
@@ -400,6 +403,7 @@ export async function runChecksOnContext(
     copyrightowner,
     spdxheaders,
     publiccode,
+    maintenance,
     docker,
     dockerimage,
     cicd,

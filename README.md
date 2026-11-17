@@ -26,6 +26,7 @@ The rating guide at `/docs` ("Rating guide" in the site navigation) explains per
 | 3 | **Copyright / IP owner disclosure** — probable owner inferred from legal files and metadata | Mandatory | [opensource.guide/legal](https://opensource.guide/legal/) |
 | 29 | **SPDX licence headers** — share of source files with an SPDX-License-Identifier header or REUSE coverage, rated in stars (our own bands; REUSE asks for every file) | Recommended | [REUSE specification](https://reuse.software/spec/) |
 | 4 | **publiccode.yml** — government metadata file in the repository root | Mandatory | [Standard for Public Code](https://standard.publiccode.net) |
+| 4a | **Maintained** — a valid maintenance contract in publiccode.yml: a contractor with a name and an end date that has not passed | Recommended | [publiccode.yml maintenance](https://publiccodeyml.github.io/v0/schema.core.html#section-maintenance) |
 | 5 | **Contributing guide** — CONTRIBUTING file explaining how to contribute | Mandatory | [GitHub docs](https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors) |
 | 6 | **Code of Conduct** — CODE_OF_CONDUCT file present | Mandatory | [opensource.guide](https://opensource.guide/code-of-conduct/) |
 | 7 | **Documentation** — README, docs folder, or external docs URL | Mandatory | [irealisatie.nl](https://www.irealisatie.nl/kennis/common-ground) |

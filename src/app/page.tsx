@@ -80,8 +80,8 @@ async function exportAnalysisReportAsPdf(report: CheckReport): Promise<void> {
   if (report.endorsement) {
     addBlock(
       report.endorsement.passed
-        ? "Passes"
-        : `Does not pass: ${report.endorsement.reasons.join("; ")}`,
+        ? "Suitable for Common Ground"
+        : `Not yet suitable for Common Ground: ${report.endorsement.reasons.join("; ")}`,
       { size: 10, indent: 10, gapAfter: 4 }
     );
   }
@@ -164,6 +164,7 @@ const DEFAULT_REQUIREMENT_LEVEL_BY_CHECK_ID: Record<string, RequirementLevelLabe
   copyrightowner: "mandatory",
   spdxheaders: "recommended",
   publiccode: "mandatory",
+  maintenance: "recommended",
   docker: "mandatory",
   dockerimage: "mandatory",
   openapi: "mandatory",
@@ -197,6 +198,7 @@ const CHECK_ID_BY_CRITERION_LABEL: Record<string, string> = {
   "Copyright / IP owner": "copyrightowner",
   "SPDX licence headers": "spdxheaders",
   "publiccode.yml": "publiccode",
+  Maintained: "maintenance",
   "Docker support": "docker",
   "Available Docker image": "dockerimage",
   "OpenAPI / API-first": "openapi",
@@ -303,6 +305,14 @@ const CRITERIA_OVERVIEW = [
     desc: "Government reuse metadata file",
     tooltip:
       "A publiccode.yml file in the root of the repository provides standardised metadata (name, description, category, maintenance) used by government software catalogues across Europe.",
+  },
+  {
+    icon: "🛠️",
+    label: "Maintained",
+    category: "Governance" as CriteriaCategory,
+    desc: "A valid maintenance contract",
+    tooltip:
+      "Reads maintenance from publiccode.yml. Passes only on maintenance under contract with at least one valid contractor: a name, a valid end date (until) that has not passed, and a valid email address if one is given. Any other declaration fails and says what is missing or invalid.",
   },
   {
     icon: "🐳",

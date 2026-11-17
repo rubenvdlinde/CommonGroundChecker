@@ -150,6 +150,10 @@ const SOURCES = {
     url: "https://standard.publiccode.net/criteria/use-continuous-integration.html",
   },
   publiccodeYml: { title: "publiccode.yml specification", url: "https://yml.publiccode.tools/" },
+  publiccodeMaintenance: {
+    title: "publiccode.yml specification: maintenance",
+    url: "https://publiccodeyml.github.io/v0/schema.core.html#section-maintenance",
+  },
   legalGuide: { title: "Open Source Guides: the legal side of open source", url: "https://opensource.guide/legal/" },
   contributingGuide: {
     title: "GitHub Docs: setting guidelines for repository contributors",
@@ -534,6 +538,22 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
         rating: [STATUS_RATING],
         counted: true,
         sources: [SOURCES.legalGuide, SOURCES.publiccodeYml, SOURCES.publicCodeFindable],
+      },
+      {
+        id: "maintenance",
+        title: "Maintenance",
+        meaning:
+          "Whether the component has a valid maintenance contract: a buyer needs to know who fixes bugs and security issues, and until when. publiccode.yml declares the contractors and the end date of their contract.",
+        criteria: [
+          {
+            checkId: "maintenance",
+            name: "Maintained",
+            tool: "the maintenance section of publiccode.yml: passes only on a contract with a named contractor whose end date has not passed, and says what is missing or invalid otherwise",
+          },
+        ],
+        rating: [STATUS_RATING],
+        counted: true,
+        sources: [SOURCES.publiccodeMaintenance],
       },
       {
         id: "community-documents",

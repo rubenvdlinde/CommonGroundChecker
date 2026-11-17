@@ -10,6 +10,7 @@ const ids = [
   "copyrightowner",
   "spdxheaders",
   "publiccode",
+  "maintenance",
   "docker",
   "dockerimage",
   "cicd",
@@ -45,6 +46,7 @@ const mocks = vi.hoisted(() => ({
   checkOpenApi: vi.fn(),
   checkLicense: vi.fn(),
   analysePublicCode: vi.fn(),
+  checkMaintenance: vi.fn(),
   checkCopyrightOwner: vi.fn(),
   checkDocker: vi.fn(),
   checkDockerImage: vi.fn(),
@@ -121,6 +123,7 @@ vi.mock("@/lib/checkers/openapi", () => ({ checkOpenApi: mocks.checkOpenApi }));
 vi.mock("@/lib/checkers/license", () => ({ checkLicense: mocks.checkLicense }));
 vi.mock("@/lib/checkers/copyrightOwner", () => ({ checkCopyrightOwner: mocks.checkCopyrightOwner }));
 vi.mock("@/lib/checkers/publiccode", () => ({ analysePublicCode: mocks.analysePublicCode }));
+vi.mock("@/lib/checkers/maintenance", () => ({ checkMaintenance: mocks.checkMaintenance }));
 vi.mock("@/lib/checkers/docker", () => ({ checkDocker: mocks.checkDocker }));
 vi.mock("@/lib/checkers/dockerImage", () => ({
   checkDockerImage: mocks.checkDockerImage,
@@ -262,6 +265,7 @@ describe("runChecks", () => {
         maintainers: ["Test Team"],
       },
     });
+    mocks.checkMaintenance.mockResolvedValue(resultFor("maintenance", "pass"));
     mocks.checkDocker.mockReturnValue(resultFor("docker", "pass"));
     mocks.checkDockerImage.mockReturnValue(resultFor("dockerimage", "pass"));
     mocks.checkCiConfig.mockReturnValue(resultFor("cicd", "pass"));
