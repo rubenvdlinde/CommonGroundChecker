@@ -3,6 +3,7 @@ import CategoryRatings from "@/components/CategoryRatings";
 import CriteriaResults from "@/components/CriteriaResults";
 import FollowControl from "@/components/FollowControl";
 import IssueBlocks from "@/components/IssueBlocks";
+import PublicCodeSection from "@/components/PublicCodeSection";
 import RatingHistoryChart from "@/components/RatingHistoryChart";
 import RatingSummary from "@/components/RatingSummary";
 import RepoMeta from "@/components/RepoMeta";
@@ -92,6 +93,10 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
             </span>
           </div>
         </section>
+      )}
+
+      {selected?.results.find((result) => result.id === "publiccode")?.publiccode && (
+        <PublicCodeSection data={selected.results.find((result) => result.id === "publiccode")!.publiccode!} />
       )}
 
       {selected && selected.results.length > 0 && (
