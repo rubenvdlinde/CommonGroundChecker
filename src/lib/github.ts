@@ -31,7 +31,7 @@ export interface RepoVersionResult {
   };
 }
 
-export function githubHeaders() {
+export function githubHeaders(): Record<string, string> {
   const h: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",

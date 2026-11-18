@@ -10,7 +10,7 @@ export type AspectSource =
   | { type: "check-aspect"; checkId: string; key: string }
   /** Not rated: the size a check measures, shown as lines of code and effort */
   | { type: "size"; checkId: string }
-  /** The informative metrics of a check, shown without a rating */
+  /** Shown from the check's own data (metrics, or usage sources), never rated */
   | { type: "informative"; checkId: string };
 
 export interface AspectDefinition {
@@ -71,6 +71,12 @@ export const ASPECT_MODEL: CategoryAspects[] = [
         id: "project-health",
         title: "Project health",
         source: { type: "informative", checkId: "projecthealth" },
+        weight: 0,
+      },
+      {
+        id: "usage-and-ecosystem",
+        title: "Usage and ecosystem",
+        source: { type: "informative", checkId: "usage" },
         weight: 0,
       },
     ],

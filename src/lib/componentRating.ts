@@ -3,7 +3,8 @@ import { RESULT_CATEGORY_BY_ID, type CriteriaCategory } from "./criteria";
 import { measurementsForAspect } from "./measurements";
 import { RATING_DOCS } from "./ratingDocs";
 import { MAX_RATING, MIN_RATING, criterionRating } from "./ratings";
-import type { AspectRating, CheckResult, CheckStatus, InformativeMetric, MeasurementGroup, SizeMeasurement } from "./types";
+import type { AspectRating, CheckResult, CheckStatus, InformativeMetric, MeasurementGroup, SizeMeasurement, UsageSource } from "./types";
+import { USAGE_CHECK_ID, shownUsageSources } from "./usage";
 
 /** The ratings where the rounded stars change: 1.5, 2.5, 3.5 and 4.5. */
 export const STAR_BOUNDARIES = [1.5, 2.5, 3.5, 4.5] as const;
@@ -61,7 +62,8 @@ export type AspectComposition =
   | { type: "metrics"; metrics: InformativeMetric[] }
   | { type: "documents"; criteria: AspectCriterion[] }
   | { type: "criteria"; criteria: AspectCriterion[] }
-  | { type: "size"; size: SizeMeasurement | null; message: string | null };
+  | { type: "size"; size: SizeMeasurement | null; message: string | null }
+  | { type: "usage"; sources: UsageSource[] };
 
 function aspectCriterion(result: CheckResult): AspectCriterion {
   return {
@@ -76,6 +78,7 @@ function aspectCriterion(result: CheckResult): AspectCriterion {
 /**
  * The inputs of an aspect in the report. An aspect a check rates itself shows
  * the check's measurements for it, or the check as a criterion when it has none.
+ * An informative aspect shows the sources its check measured.
  */
 export function aspectComposition(aspect: AspectDefinition, results: CheckResult[]): AspectComposition {
   const resultsById = new Map(results.map((result) => [result.id, result]));
@@ -84,6 +87,9 @@ export function aspectComposition(aspect: AspectDefinition, results: CheckResult
   if (source.type === "size") {
     const result = resultsById.get(source.checkId);
     return { type: "size", size: result?.size ?? null, message: result?.message ?? null };
+  }
+  if (source.type === "informative" && source.checkId === USAGE_CHECK_ID) {
+    return { type: "usage", sources: shownUsageSources(resultsById.get(source.checkId)?.usage) };
   }
   if (source.type === "informative") {
     return { type: "metrics", metrics: resultsById.get(source.checkId)?.metrics ?? [] };

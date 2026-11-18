@@ -38,6 +38,7 @@ import { checkSpdxHeaders } from "./spdxHeaders";
 import { checkSecretScanning } from "./secretScanning";
 import { checkOpenSsfScorecard } from "./openssfScorecard";
 import { checkProjectHealth } from "./projectHealth";
+import { checkUsage } from "./usage";
 import {
   getActiveScoringConfig,
   type ActiveScoringConfig,
@@ -198,6 +199,11 @@ export async function runChecksOnContext(
     checkOpenSsfScorecard(context),
     checkProjectHealth(context, meta),
   ]);
+  const usagePromise = networkChecksPromise.then(([, , , publiccodeAnalysis]) =>
+    checkUsage(context, meta, tree, publiccodeAnalysis.result.publiccode, {
+      dockerLocations: options?.dockerLocations,
+    })
+  );
   const complexityPromise = checkComplexity(
     owner,
     repo,
@@ -255,7 +261,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -270,6 +276,7 @@ export async function runChecksOnContext(
     secretScanningPromise,
     adrValidatorPromise,
     spdxHeadersPromise,
+    usagePromise,
   ]);
   const publiccode = publiccodeAnalysis.result;
 
@@ -341,6 +348,7 @@ export async function runChecksOnContext(
     fivelayer,
     helmchart,
     projecthealth,
+    usage,
   ];
 
   const categoryAggregates = results.reduce(
@@ -451,6 +459,7 @@ export async function runChecksOnContext(
     fivelayer,
     helmchart,
     projecthealth,
+    usage,
   ].map((result) => ({
     ...result,
     requirementLevel:

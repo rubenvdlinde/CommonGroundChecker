@@ -82,6 +82,7 @@ describe("categoryDocSlug", () => {
       "maintenance",
       "community-documents",
       "project-health",
+      "usage-and-ecosystem",
     ]);
   });
 });
@@ -133,6 +134,20 @@ describe("aspectComposition", () => {
       metrics: [metric],
     });
     expect(aspectComposition(aspect("project-health"), [])).toEqual({ type: "metrics", metrics: [] });
+  });
+
+  it("shows the usage sources of an informative aspect, in the order of their kind", () => {
+    const declared = {
+      id: "publiccode-usedby", kind: "declared" as const, source: "publiccode.yml usedBy", subject: null, url: null,
+      measuredAt: "2026-11-18", caveat: "Self-declared.", figures: [{ label: "organisations named", value: 2 }],
+    };
+    const pulls = { ...declared, id: "dockerhub:a/b", kind: "containers" as const, source: "Docker Hub" };
+    const composition = aspectComposition(aspect("usage-and-ecosystem"), [
+      result("usage", "info", { usage: { sources: [pulls, declared] } }),
+    ]);
+
+    expect(composition).toEqual({ type: "usage", sources: [declared, pulls] });
+    expect(aspectComposition(aspect("usage-and-ecosystem"), [])).toEqual({ type: "usage", sources: [] });
   });
 
   it("lists the documents of a document-count aspect", () => {

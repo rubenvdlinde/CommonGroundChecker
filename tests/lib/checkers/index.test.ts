@@ -73,6 +73,7 @@ const mocks = vi.hoisted(() => ({
   checkSemver: vi.fn(),
   checkFiveLayer: vi.fn(),
   checkHelmChart: vi.fn(),
+  checkUsage: vi.fn(),
   checkCodeMetrics: vi.fn(),
   checkOwaspSecureCoding: vi.fn(),
   checkEuplLicense: vi.fn(),
@@ -169,6 +170,7 @@ vi.mock("@/lib/checkers/semver", () => ({ checkSemver: mocks.checkSemver }));
 vi.mock("@/lib/checkers/fiveLayer", () => ({ checkFiveLayer: mocks.checkFiveLayer }));
 vi.mock("@/lib/checkers/helmchart", () => ({ checkHelmChart: mocks.checkHelmChart }));
 vi.mock("@/lib/checkers/projectHealth", () => ({ checkProjectHealth: mocks.checkProjectHealth }));
+vi.mock("@/lib/checkers/usage", () => ({ checkUsage: mocks.checkUsage }));
 vi.mock("@/lib/checkers/config", () => ({ getActiveScoringConfig: mocks.getActiveScoringConfig }));
 
 import { MAX_EVIDENCE_LINES, runChecks } from "@/lib/checkers/index";
@@ -308,6 +310,7 @@ describe("runChecks", () => {
     mocks.checkLicenceConsistency.mockResolvedValue(resultFor("licenceconsistency", "pass"));
     mocks.checkSpdxHeaders.mockResolvedValue({ ...resultFor("spdxheaders", "pass"), starRating: 4 });
     mocks.checkProjectHealth.mockResolvedValue(resultFor("projecthealth", "info"));
+    mocks.checkUsage.mockResolvedValue({ ...resultFor("usage", "info"), usage: { sources: [] } });
   });
 
   it("gives a result that was not measured no stars unless the check rated it", async () => {
@@ -359,7 +362,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(35);
+    expect(report.results).toHaveLength(36);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -673,6 +676,28 @@ describe("runChecks", () => {
     });
 
     expect(report.score).toBe(50);
+  });
+
+  it("passes the publiccode.yml data to the usage check and gives its result no stars", async () => {
+    const publiccode = { usedBy: ["Gemeente Utrecht"] };
+    mocks.analysePublicCode.mockResolvedValue({
+      result: { ...resultFor("publiccode", "pass"), publiccode },
+      details: {},
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { dockerLocations: ["org/image"] });
+
+    expect(mocks.checkUsage).toHaveBeenCalledWith(
+      expect.objectContaining({ owner: "org", repo: "repo" }),
+      expect.anything(),
+      expect.any(Array),
+      publiccode,
+      { dockerLocations: ["org/image"] }
+    );
+    const usage = report.results.find((result) => result.id === "usage");
+    expect(usage?.status).toBe("info");
+    expect(usage?.starRating).toBeUndefined();
+    expect(report.aspectRatings["usage-and-ecosystem"]).toEqual({ rating: null });
   });
 
   it("adds the publiccode.yml details to the report's repoMeta", async () => {

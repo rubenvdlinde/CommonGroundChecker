@@ -19,6 +19,7 @@ import type { CriteriaCategory } from "@/lib/criteria";
 import { CATEGORY_ORDER, RESULT_CATEGORY_BY_ID, RESULT_ORDER_BY_ID } from "@/lib/criteria";
 import { getAdminScoring, streamCheck } from "@/lib/apiClient";
 import { formatDateTime } from "@/lib/dates";
+import { USAGE_CHECK_ID } from "@/lib/usage";
 import { AlertCircle, ClipboardList } from "lucide-react";
 
 function sanitizePdfFileName(value: string): string {
@@ -93,7 +94,7 @@ async function exportAnalysisReportAsPdf(report: CheckReport): Promise<void> {
       indent: 10,
       gapAfter: 1,
     });
-    for (const aspect of aspectsOfCategory(category)) {
+    for (const aspect of aspectsOfCategory(category).filter((entry) => !(entry.source.type === "informative" && entry.source.checkId === USAGE_CHECK_ID))) {
       const aspectRating = report.aspectRatings?.[aspect.id];
       const count = documentCountText(aspectRating);
       const rating = aspectRating?.rating ?? null;
