@@ -10,6 +10,7 @@ vi.mock("@/lib/checkers", () => ({ runChecks: mocks.runChecks }));
 vi.mock("@/lib/apiClient", () => ({
   postRepository: mocks.postRepository,
   postRepositoryAnalysis: mocks.postRepositoryAnalysis,
+  toPubliccodeRepositoryMetadata: () => ({}),
 }));
 
 import { POST } from "@/app/api/check/route";

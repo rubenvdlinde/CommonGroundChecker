@@ -328,7 +328,7 @@ export async function analysePublicCode(
     };
   }
 
-  const branch = context.defaultBranch ?? "main";
+  const branch = context.ref ?? context.defaultBranch ?? "main";
   const details = extractPublicCodeDetails(parsed, context, branch);
   const publiccode = readPublicCodeData(parsed, (value) => resolveLogoUrl(value, context, branch)) ?? undefined;
   const missingRequired = REQUIRED_FIELDS.filter((f) => !(f in parsed));

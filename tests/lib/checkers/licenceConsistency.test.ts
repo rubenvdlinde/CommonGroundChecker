@@ -33,6 +33,9 @@ function contextWithFiles(files: Record<string, string>): RepoContext {
       getRepoVersion: async () => ({ version: null, evidence: { source: "none", detail: "" } }),
       getCloneUrl: () => "",
       getRawFileUrl: () => "",
+      getCommitSha: async () => null,
+      listReleases: async () => [],
+      listTags: async () => [],
     },
   };
 }

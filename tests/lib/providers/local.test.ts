@@ -10,6 +10,7 @@ import {
   resolveInside,
   resolveLocalCheckout,
 } from "@/lib/providers/local";
+import { resolveScanRef } from "@/lib/scanRef";
 
 let dir: string;
 
@@ -104,5 +105,29 @@ describe("createLocalContext", () => {
     git("tag", "v1.10.0");
     git("tag", "v2.0.0-beta.1");
     expect(await context.provider.getRepoVersion(context)).toMatchObject({ version: "v1.10.0", evidence: { source: "tag" } });
+  });
+
+  it("resolves a branch or tag to its commit, lists the tags and has no releases", async () => {
+    const context = createLocalContext(await resolveLocalCheckout(dir));
+    const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: dir }).toString().trim();
+    git("tag", "v1.0.0");
+
+    expect(await context.provider.getCommitSha(context, "development")).toBe(head);
+    expect(await context.provider.getCommitSha(context, "v1.0.0")).toBe(head);
+    expect(await context.provider.getCommitSha(context, "no-such-ref")).toBeNull();
+    expect(await context.provider.listTags(context)).toEqual(["v1.0.0"]);
+    expect(await context.provider.listReleases(context)).toEqual([]);
+  });
+
+  it("scans the checked-out branch when a local scan asks for the default branch", async () => {
+    const context = createLocalContext(await resolveLocalCheckout(dir));
+    const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: dir }).toString().trim();
+    git("tag", "v9.9.9");
+
+    await expect(resolveScanRef(context, "development", "default-branch")).resolves.toMatchObject({
+      ref: "development",
+      kind: "default-branch",
+      commit: head,
+    });
   });
 });

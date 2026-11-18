@@ -93,6 +93,17 @@ describe("extractPublicCodeDetails", () => {
     });
   });
 
+  it("links a relative logo at the scanned commit, not the default branch", async () => {
+    const sha = "0123456789abcdef0123456789abcdef01234567";
+    const context = {
+      ...contextFor(GitHubRepositoryProvider, "ConductionNL/opencatalogi", "publiccodeYmlVersion: '0.4'\nname: OpenCatalogi\nlogo: ./docs/logo.png\n"),
+      ref: sha,
+    };
+    const { details } = await analysePublicCode(context, ["docs/logo.png", "publiccode.yml"]);
+
+    expect(details.logoUrl).toBe(`https://raw.githubusercontent.com/ConductionNL/opencatalogi/${sha}/docs/logo.png`);
+  });
+
   it("uses the English short description when there is no Dutch one", () => {
     const details = extractPublicCodeDetails(
       { name: "Signalen", description: { en: { shortDescription: "Public space reports" } } },

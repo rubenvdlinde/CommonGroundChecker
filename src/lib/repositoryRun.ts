@@ -33,6 +33,10 @@ export interface SelectedRun extends RunSummary {
   categoryRatings: Ratings["categoryRatings"];
   aspectRatings: Ratings["aspectRatings"];
   endorsement: Endorsement;
+  /** The branch or tag that was scanned, why it was chosen and its commit; null for older runs */
+  scannedRef: string | null;
+  scannedRefKind: string | null;
+  scannedCommit: string | null;
 }
 
 export interface RepositoryRun {
@@ -42,6 +46,7 @@ export interface RepositoryRun {
     name: string;
     followed: boolean;
     checkIntervalHours: number | null;
+    scanRef: string | null;
     nextCheckAt: string | null;
   };
   repoMeta: CheckReport["repoMeta"];
@@ -213,6 +218,9 @@ export async function loadRepositoryRun(
           categoryRatings: ratings[selectedIndex].categoryRatings,
           aspectRatings: ratings[selectedIndex].aspectRatings,
           endorsement: ratings[selectedIndex].endorsement,
+          scannedRef: analyses[selectedIndex].scannedRef ?? null,
+          scannedRefKind: analyses[selectedIndex].scannedRefKind ?? null,
+          scannedCommit: analyses[selectedIndex].scannedCommit ?? null,
         };
 
   return {
@@ -224,6 +232,7 @@ export async function loadRepositoryRun(
         name: repository.name ?? repo,
         followed: repository.followed ?? false,
         checkIntervalHours: repository.checkIntervalHours ?? null,
+        scanRef: repository.scanRef ?? null,
         nextCheckAt: repository.nextCheckAt ?? null,
       },
       repoMeta: normalizeRepoMeta(repository.metadata),

@@ -139,6 +139,7 @@ async function main(argv: string[]): Promise<number> {
     scoringConfig,
     isRegister: args.register,
     apiSpecificationLocations: args.apiSpecs,
+    ref: "default-branch",
   });
 
   const criteria: Record<string, { status: string; title: string; requirementLevel?: string; message: string }> = {};

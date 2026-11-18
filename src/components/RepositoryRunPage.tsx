@@ -2,6 +2,7 @@ import Link from "next/link";
 import CategoryRatings from "@/components/CategoryRatings";
 import CriteriaResults from "@/components/CriteriaResults";
 import FollowControl from "@/components/FollowControl";
+import ScannedRef from "@/components/ScannedRef";
 import IssueBlocks from "@/components/IssueBlocks";
 import PublicCodeSection from "@/components/PublicCodeSection";
 import RatingHistoryChart from "@/components/RatingHistoryChart";
@@ -85,6 +86,8 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
           </h3>
           <p className="text-xs text-gray-500">
             Checked at {formatDateTime(selected.checkedAt)}
+            {selected.scannedRef ? " — " : null}
+            <ScannedRef scannedRef={selected.scannedRef} kind={selected.scannedRefKind} commit={selected.scannedCommit} />
           </p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <RatingSummary rating={selected.rating} endorsement={selected.endorsement} score={selected.score} />
@@ -134,6 +137,7 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
         repoId={repository.id}
         initialFollowed={repository.followed}
         initialCheckIntervalHours={repository.checkIntervalHours}
+        initialScanRef={repository.scanRef}
         initialNextCheckAt={repository.nextCheckAt}
       />
 

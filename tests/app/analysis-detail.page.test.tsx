@@ -147,6 +147,29 @@ describe("AnalysisDetailPage", () => {
     expect(getAdminScoring).not.toHaveBeenCalled();
   });
 
+  it("says which ref and commit a stored run scanned", async () => {
+    getAdminScoring.mockRejectedValue(new Error("offline"));
+    getRepoHistory.mockResolvedValue({
+      repository: { metadata: { repoUrl: "https://github.com/org/repo", topics: [] } },
+      analyses: [
+        {
+          id: "analysis-1",
+          checkedAt: "2026-11-11T15:39:33Z",
+          score: 71,
+          version: "1.0.0",
+          scannedRef: "v1.0.0",
+          scannedRefKind: "release",
+          scannedCommit: "0123456789abcdef0123456789abcdef01234567",
+          results: [result("license", "pass")],
+        },
+      ],
+    });
+
+    render(await AnalysisDetailPage({ params: Promise.resolve({ owner: "org", repo: "repo", analysisId: "analysis-1" }) }));
+
+    expect(summary().getByText("Scanned: latest release v1.0.0 @ 0123456")).toBeTruthy();
+  });
+
   it("rates an older analysis from its stored results", async () => {
     getAdminScoring.mockRejectedValue(new Error("offline"));
     getRepoHistory.mockResolvedValue({

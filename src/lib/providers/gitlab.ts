@@ -227,7 +227,7 @@ export const GitLabRepositoryProvider: RepositoryProvider = {
     const project = encodeProjectPath(context.projectPath);
     const res = await fetch(
       `${BASE}/projects/${project}/repository/commits/${encodeURIComponent(ref)}`,
-      { headers: headers() }
+      { headers: gitlabHeaders() }
     );
     if (res.status === 404) return null;
     if (!res.ok) {

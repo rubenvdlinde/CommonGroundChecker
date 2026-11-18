@@ -18,6 +18,7 @@ import type {
   RepoIdentifier,
   RepositoryMeta,
   RepositoryProvider,
+  RepositoryRelease,
   RepoVersionResult,
 } from "./types";
 
@@ -169,6 +170,19 @@ async function localVersion(dir: string): Promise<RepoVersionResult> {
   };
 }
 
+/** Commit SHA a branch, tag or SHA points at in the checkout, or null when git does not know it. */
+async function localCommitSha(dir: string, ref: string): Promise<string | null> {
+  const out = await git(dir, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`]);
+  const sha = out?.trim() ?? "";
+  return /^[0-9a-f]{40}$/i.test(sha) ? sha : null;
+}
+
+/** Tag names in the checkout. */
+async function localTags(dir: string): Promise<string[]> {
+  const out = await git(dir, ["tag", "--list"]);
+  return out ? out.split(/\r?\n/).map((tag) => tag.trim()).filter(Boolean) : [];
+}
+
 /** A provider that reads a local checkout instead of a hosting API. */
 export function createLocalProvider(checkout: LocalCheckout): RepositoryProvider {
   return {
@@ -179,6 +193,10 @@ export function createLocalProvider(checkout: LocalCheckout): RepositoryProvider
     getRepoTree: async () => listCheckoutTree(checkout.dir),
     getFileContent: async (_context: RepoContext, filePath: string) => readCheckoutFile(checkout.dir, filePath),
     getRepoVersion: async () => localVersion(checkout.dir),
+    getCommitSha: async (_context: RepoContext, ref: string) => localCommitSha(checkout.dir, ref),
+    // A checkout has no hosting API, so it has no releases; tags stand in for them.
+    listReleases: async (): Promise<RepositoryRelease[]> => [],
+    listTags: async () => localTags(checkout.dir),
     getCloneUrl: () => checkout.dir,
     getRawFileUrl: (_context: RepoContext, _branch: string, filePath: string) => path.join(checkout.dir, filePath),
   };

@@ -198,7 +198,7 @@ export async function getCommitSha(
 ): Promise<string | null> {
   const res = await fetch(
     `${BASE}/repos/${owner}/${repo}/commits/${encodeURIComponent(ref)}`,
-    { headers: { ...headers(), Accept: "application/vnd.github.sha" }, cache: "no-store" }
+    { headers: { ...githubHeaders(), Accept: "application/vnd.github.sha" }, cache: "no-store" }
   );
   if (res.status === 404 || res.status === 422) return null;
   if (!res.ok) {
