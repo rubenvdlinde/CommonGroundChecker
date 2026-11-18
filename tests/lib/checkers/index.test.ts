@@ -20,6 +20,7 @@ const ids = [
   "tests",
   "complexity",
   "maintainability",
+  "coupling",
   "opensourcehealth",
   "testcoderatio",
   "size",
@@ -62,6 +63,7 @@ const mocks = vi.hoisted(() => ({
   checkTests: vi.fn(),
   checkComplexity: vi.fn(),
   checkMaintainability: vi.fn(),
+  checkCoupling: vi.fn(),
   checkOpenSourceHealth: vi.fn(),
   checkTestCodeRatio: vi.fn(),
   checkSize: vi.fn(),
@@ -146,6 +148,7 @@ vi.mock("@/lib/checkers/security", () => ({ checkSecurity: mocks.checkSecurity }
 vi.mock("@/lib/checkers/tests", () => ({ checkTests: mocks.checkTests }));
 vi.mock("@/lib/checkers/complexity", () => ({ checkComplexity: mocks.checkComplexity }));
 vi.mock("@/lib/checkers/maintainability", () => ({ checkMaintainability: mocks.checkMaintainability }));
+vi.mock("@/lib/checkers/coupling", () => ({ checkCoupling: mocks.checkCoupling }));
 vi.mock("@/lib/checkers/openSourceHealth", () => ({ checkOpenSourceHealth: mocks.checkOpenSourceHealth }));
 vi.mock("@/lib/checkers/testCodeRatio", () => ({ checkTestCodeRatio: mocks.checkTestCodeRatio }));
 vi.mock("@/lib/checkers/size", () => ({ checkSize: mocks.checkSize }));
@@ -285,6 +288,7 @@ describe("runChecks", () => {
     mocks.checkTests.mockReturnValue(resultFor("tests", "pass"));
     mocks.checkComplexity.mockResolvedValue(resultFor("complexity", "pass"));
     mocks.checkMaintainability.mockResolvedValue({ ...resultFor("maintainability", "warn"), starRating: 3 });
+    mocks.checkCoupling.mockResolvedValue(resultFor("coupling", "info"));
     mocks.checkOpenSourceHealth.mockResolvedValue({ ...resultFor("opensourcehealth", "pass"), starRating: 4 });
     mocks.checkTestCodeRatio.mockResolvedValue(resultFor("testcoderatio", "pass"));
     mocks.checkSize.mockResolvedValue({ ...resultFor("size", "info"), requirementLevel: "informative" });
@@ -355,7 +359,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(34);
+    expect(report.results).toHaveLength(35);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -510,6 +514,28 @@ describe("runChecks", () => {
     expect(sonarqube?.requirementLevel).toBe("informative");
     expect(withComparison.score).toBe(without.score);
     expect(without.results.some((result) => result.id === "sonarqube")).toBe(false);
+  });
+
+  it("passes the open-track coupling values through without stars", async () => {
+    const coupling = { version: 1, languages: { php: { measured: false as const, reason: "pdepend 3.0.0 is not installed", files: 3 } } };
+    mocks.checkCoupling.mockResolvedValue({ ...resultFor("coupling", "info"), openTrack: { coupling } });
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-1",
+      config: {
+        criterionConfigByCheckId: criterionConfig(1),
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { isRegister: false });
+    const result = report.results.find((entry) => entry.id === "coupling");
+
+    expect(mocks.checkCoupling).toHaveBeenCalledOnce();
+    expect(result?.openTrack?.coupling).toEqual(coupling);
+    expect(result?.starRating).toBeUndefined();
   });
 
   it("applies fixed category weights when aggregating mandatory criteria", async () => {

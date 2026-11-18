@@ -221,6 +221,13 @@ const CRITERION_CATEGORIES: CriterionCategory[] = [
         requirementLevel: "informative",
       },
       {
+        id: "coupling",
+        label: "Coupling (open track)",
+        explanation:
+          "Builds the module dependency graph with pdepend (PHP), grimp (Python) and dependency-cruiser (JavaScript, TypeScript, Vue) and shows module coupling, component independence, component entanglement and dependency cycles per language. This criterion is informative and is not rated yet.",
+        requirementLevel: "informative",
+      },
+      {
         id: "codemetrics",
         label: "Code metrics",
         explanation:

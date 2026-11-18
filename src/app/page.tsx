@@ -188,6 +188,7 @@ const DEFAULT_REQUIREMENT_LEVEL_BY_CHECK_ID: Record<string, RequirementLevelLabe
   size: "informative",
   duplication: "informative",
   sonarqube: "informative",
+  coupling: "informative",
   codemetrics: "informative",
   projecthealth: "informative",
   changelog: "recommended",
@@ -226,6 +227,7 @@ const CHECK_ID_BY_CRITERION_LABEL: Record<string, string> = {
   "Open Source Health": "opensourcehealth",
   "Test code ratio": "testcoderatio",
   "Duplication (open track)": "duplication",
+  "Coupling (open track)": "coupling",
   "Code Metrics": "codemetrics",
   "OWASP Secure Coding": "owaspsecurecoding",
   "Contributing guide": "contributing",
@@ -455,6 +457,14 @@ const CRITERIA_OVERVIEW = [
     desc: "jscpd duplicated lines, informative",
     tooltip:
       "Runs jscpd on the production code per language and shows the share of duplicated lines and the largest clones. Informative: it gets no stars until open thresholds are calibrated.",
+  },
+  {
+    icon: "🔗",
+    label: "Coupling (open track)",
+    category: "Maintainability" as CriteriaCategory,
+    desc: "Module and component structure",
+    tooltip:
+      "Builds the module dependency graph with pdepend (PHP), grimp (Python) and dependency-cruiser (JavaScript, TypeScript, Vue) and shows module coupling, component independence, entanglement and cycles. Informative, not rated yet.",
   },
   {
     icon: "🛡️",
