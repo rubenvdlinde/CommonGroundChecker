@@ -1,5 +1,5 @@
+import { EventEmitter } from "node:events";
 import { describe, expect, it, vi } from "vitest";
-import * as pythonScript from "@/lib/checkers/pythonScript";
 import {
   SUBCHARACTERISTIC_PROPERTIES,
   checkMaintainability,
@@ -10,6 +10,12 @@ import {
 import { RATING_DOCS } from "@/lib/ratingDocs";
 import fixture from "../../fixtures/maintainability-report.json";
 import openZaakFixture from "../../fixtures/maintainability-report-open-zaak.json";
+
+const spawn = vi.hoisted(() => vi.fn());
+vi.mock("node:child_process", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("node:child_process")>()),
+  spawn,
+}));
 
 const report = fixture as unknown as MaintainabilityReport;
 const openZaak = openZaakFixture as unknown as MaintainabilityReport;
@@ -210,14 +216,17 @@ describe("checkMaintainability", () => {
   });
 
   it("runs estimate_report.py with the repository as its first argument", async () => {
-    const run = vi.spyOn(pythonScript, "runPythonScript").mockResolvedValue({ code: 2, stderr: "usage" });
+    spawn.mockImplementation(() => {
+      const child = Object.assign(new EventEmitter(), { stderr: new EventEmitter(), kill: vi.fn() });
+      setImmediate(() => child.emit("close", 2, null));
+      return child;
+    });
 
     await checkMaintainability("/tmp/repo");
 
-    const [script, args] = run.mock.calls[0];
-    expect(script).toMatch(/estimate_report\.py$/);
-    expect(args[0]).toBe("/tmp/repo");
-    expect(args.slice(1, 2)).toEqual(["--json"]);
-    run.mockRestore();
+    const [command, args] = spawn.mock.calls[0];
+    expect(command).toBe("python3");
+    expect(args[0]).toMatch(/estimate_report\.py$/);
+    expect(args.slice(1, 3)).toEqual(["/tmp/repo", "--json"]);
   });
 });
