@@ -26,7 +26,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "supply-chain",
   ],
   maintainability: ["analysability", "modifiability", "testability", "modularity", "reusability", "testing", "size"],
-  governance: ["licensing", "ownership", "maintenance", "community-documents"],
+  governance: ["licensing", "ownership", "maintenance", "community-documents", "project-health"],
   "deployment-operations": ["containerisation", "release-management"],
   architecture: ["api", "layering"],
 };
@@ -69,9 +69,9 @@ describe("rating docs data", () => {
     }
   });
 
-  it("only leaves size and layering out of the rating", () => {
+  it("only leaves size, project health and layering out of the rating", () => {
     const uncounted = RATING_DOCS.flatMap((category) => category.aspects.filter((a) => !a.counted).map((a) => a.id));
-    expect(uncounted).toEqual(["size", "layering"]);
+    expect(uncounted).toEqual(["size", "project-health", "layering"]);
   });
 
   it("rates status criteria and complete documents at the ends of the scale", () => {

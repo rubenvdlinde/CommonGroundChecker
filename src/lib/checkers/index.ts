@@ -34,6 +34,7 @@ import { checkLicenceConsistency } from "./licenceConsistency";
 import { checkSpdxHeaders } from "./spdxHeaders";
 import { checkSecretScanning } from "./secretScanning";
 import { checkOpenSsfScorecard } from "./openssfScorecard";
+import { checkProjectHealth } from "./projectHealth";
 import {
   getActiveScoringConfig,
   type ActiveScoringConfig,
@@ -192,6 +193,7 @@ export async function runChecksOnContext(
     checkHelmChart(context, tree, options?.helmChartLocations ?? []),
     checkLicenceConsistency(context, tree),
     checkOpenSsfScorecard(context),
+    checkProjectHealth(context, meta),
   ]);
   const complexityPromise = checkComplexity(
     owner,
@@ -247,7 +249,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard], complexity, maintainability, opensourcehealth, testcoderatio, size, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -326,6 +328,7 @@ export async function runChecksOnContext(
     semver,
     fivelayer,
     helmchart,
+    projecthealth,
   ];
 
   const categoryAggregates = results.reduce(
@@ -432,6 +435,7 @@ export async function runChecksOnContext(
     semver,
     fivelayer,
     helmchart,
+    projecthealth,
   ].map((result) => ({
     ...result,
     requirementLevel:

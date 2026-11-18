@@ -34,10 +34,12 @@ export interface CheckResult {
   aspectRatings?: Record<string, number | null>;
   /** The measured values behind the check's rating, with the thresholds per star level */
   measurements?: MeasurementGroup[];
-  /** For the publiccode criterion: every field the repository's publiccode.yml declares */
   /** Lines of code per language on the production scope, for a check that measures size */
   size?: SizeMeasurement;
+  /** For the publiccode criterion: every field the repository's publiccode.yml declares */
   publiccode?: PublicCodeData;
+  /** Informative metrics the check reports without rating them */
+  metrics?: InformativeMetric[];
 }
 
 /** A named party in publiccode.yml, such as `organisation` or an entry of `fundedBy` */
@@ -131,6 +133,20 @@ export interface PublicCodeData {
   };
   organisation: PublicCodeParty | null;
   fundedBy: PublicCodeParty[];
+}
+
+/** A measured value that is shown with its explanation but earns no stars. */
+export interface InformativeMetric {
+  /** Stable kebab-case id, for example "contributor-absence-factor" */
+  id: string;
+  /** Name of the metric in its source model, for example "Contributor Absence Factor" */
+  name: string;
+  /** Definition of the metric */
+  referenceUrl: string;
+  /** The value as shown, or null when it was not measured */
+  value: string | null;
+  /** What the value means, or why it was not measured */
+  explanation: string;
 }
 
 /** A star level that has a threshold of its own; below 2 stars is 1 star. */

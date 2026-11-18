@@ -9,7 +9,9 @@ export type AspectSource =
   /** A rating the check reports for this aspect in its `aspectRatings` */
   | { type: "check-aspect"; checkId: string; key: string }
   /** Not rated: the size a check measures, shown as lines of code and effort */
-  | { type: "size"; checkId: string };
+  | { type: "size"; checkId: string }
+  /** The informative metrics of a check, shown without a rating */
+  | { type: "informative"; checkId: string };
 
 export interface AspectDefinition {
   /** Stable kebab-case id, also the anchor in /docs/<category-slug>#<aspect-id> */
@@ -64,6 +66,12 @@ export const ASPECT_MODEL: CategoryAspects[] = [
           type: "document-count",
           checkIds: ["documentation", "contributing", "codeofconduct", "security", "changelog"],
         },
+      },
+      {
+        id: "project-health",
+        title: "Project health",
+        source: { type: "informative", checkId: "projecthealth" },
+        weight: 0,
       },
     ],
   },

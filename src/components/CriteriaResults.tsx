@@ -71,6 +71,7 @@ export default function CriteriaResults({ results, categoryRatings }: CriteriaRe
                       evidence={result.evidence}
                       referenceUrl={result.referenceUrl}
                       starRating={derivedStarRating(result)}
+                      metrics={result.metrics}
                     />
                   ))}
                 </div>

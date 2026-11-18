@@ -1,5 +1,5 @@
 import { getRepoHistory } from "@/lib/apiClient";
-import { parseMeasurements } from "@/lib/measurements";
+import { parseMeasurements, parseMetrics } from "@/lib/measurements";
 import { parseSize } from "@/lib/size";
 import { readPublicCodeData } from "@/lib/checkers/publiccode";
 import { countIssues } from "@/lib/issues";
@@ -101,6 +101,7 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         rating: isRating(item.rating) ? item.rating : undefined,
         measurements: parseMeasurements(item.measurements),
         size: parseSize(item.size),
+        metrics: parseMetrics(item.metrics),
         publiccode: (item.id === "publiccode" && readPublicCodeData(item.publiccode)) || undefined,
       } satisfies CheckResult;
     });

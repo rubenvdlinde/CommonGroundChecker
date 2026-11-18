@@ -86,6 +86,13 @@ const CRITERION_CATEGORIES: CriterionCategory[] = [
         explanation:
           "Checks whether a changelog or release notes file exists, so users and integrators can track changes between releases.",
       },
+      {
+        id: "projecthealth",
+        label: "Project health (CHAOSS)",
+        explanation:
+          "Shows six CHAOSS metrics from the GitHub or GitLab API: contributor absence factor, organisational diversity, change request closure ratio, time to first response, issue response time and release frequency. This criterion is informative and does not contribute to the score.",
+        requirementLevel: "informative",
+      },
     ],
   },
   {

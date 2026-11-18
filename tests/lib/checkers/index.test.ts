@@ -34,6 +34,7 @@ const ids = [
   "semver",
   "fivelayer",
   "helmchart",
+  "projecthealth",
 ] as const;
 
 const mocks = vi.hoisted(() => ({
@@ -75,6 +76,7 @@ const mocks = vi.hoisted(() => ({
   checkAdrValidator: vi.fn(),
   checkLicenceConsistency: vi.fn(),
   checkSpdxHeaders: vi.fn(),
+  checkProjectHealth: vi.fn(),
   getActiveScoringConfig: vi.fn(),
 }));
 
@@ -158,6 +160,7 @@ vi.mock("@/lib/checkers/sourcecode", () => ({ checkSourceCode: mocks.checkSource
 vi.mock("@/lib/checkers/semver", () => ({ checkSemver: mocks.checkSemver }));
 vi.mock("@/lib/checkers/fiveLayer", () => ({ checkFiveLayer: mocks.checkFiveLayer }));
 vi.mock("@/lib/checkers/helmchart", () => ({ checkHelmChart: mocks.checkHelmChart }));
+vi.mock("@/lib/checkers/projectHealth", () => ({ checkProjectHealth: mocks.checkProjectHealth }));
 vi.mock("@/lib/checkers/config", () => ({ getActiveScoringConfig: mocks.getActiveScoringConfig }));
 
 import { MAX_EVIDENCE_LINES, runChecks } from "@/lib/checkers/index";
@@ -293,6 +296,7 @@ describe("runChecks", () => {
     mocks.checkHelmChart.mockResolvedValue(resultFor("helmchart", "pass"));
     mocks.checkLicenceConsistency.mockResolvedValue(resultFor("licenceconsistency", "pass"));
     mocks.checkSpdxHeaders.mockResolvedValue({ ...resultFor("spdxheaders", "pass"), starRating: 4 });
+    mocks.checkProjectHealth.mockResolvedValue(resultFor("projecthealth", "info"));
   });
 
   it("gives a result that was not measured no stars unless the check rated it", async () => {
@@ -344,7 +348,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(32);
+    expect(report.results).toHaveLength(33);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -356,6 +360,35 @@ describe("runChecks", () => {
     const openApiResult = report.results.find((result) => result.id === "openapi");
     expect(openApiResult?.status).toBe("pass");
     expect(openApiResult?.message).toContain("not marked as a register");
+  });
+
+  it("shows an informative criterion without stars and leaves it out of the ratings", async () => {
+    const configById = criterionConfig(1, "mandatory");
+    configById.projecthealth = { weight: 0, requirementLevel: "informative" };
+    mocks.checkProjectHealth.mockResolvedValue({
+      ...resultFor("projecthealth", "info"),
+      metrics: [{ id: "release-frequency", name: "Release Frequency", referenceUrl: "https://chaoss.community/", value: "3 in 12 months", explanation: "x" }],
+    });
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-1",
+      config: {
+        criterionConfigByCheckId: configById,
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { isRegister: false });
+    const health = report.results.find((result) => result.id === "projecthealth");
+
+    expect(mocks.checkProjectHealth).toHaveBeenCalledTimes(1);
+    expect(health?.requirementLevel).toBe("informative");
+    expect(health?.starRating).toBeUndefined();
+    expect(health?.metrics?.[0]?.value).toBe("3 in 12 months");
+    expect(report.aspectRatings["project-health"]).toEqual({ rating: null });
+    expect(report.results.find((result) => result.id === "license")?.starRating).toBe(5);
   });
 
   it("rates the aspects, the categories and the component, and judges the endorsement", async () => {
