@@ -249,4 +249,11 @@ describe("CategoryRatings", () => {
     expect(screen.queryByRole("group", { name: /Usage and ecosystem/ })).toBeNull();
     expect(screen.getByRole("group", { name: "Licensing" })).toBeTruthy();
   });
+
+  it("marks a rated aspect with weight 0 as not counted", () => {
+    renderRatings();
+
+    expect(screen.getByRole("heading", { name: /^Layering\s*\(not counted\)$/ })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "API" })).toBeTruthy();
+  });
 });

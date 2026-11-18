@@ -7,6 +7,7 @@ import UsageTable from "@/components/UsageTable";
 import type { AspectDefinition } from "@/lib/aspects";
 import {
   aspectComposition,
+  aspectNote,
   aspectsOfCategory,
   categoryDocSlug,
   documentCountText,
@@ -154,6 +155,7 @@ function AspectRow({
   docSlug?: string;
 }) {
   const headingId = `aspect-rating-${aspect.id}`;
+  const note = aspectNote(aspect);
   return (
     <div role="group" aria-labelledby={headingId} className="space-y-2">
       <div className="grid gap-2 sm:grid-cols-[12rem_1fr_11rem] sm:items-center">
@@ -161,7 +163,7 @@ function AspectRow({
           aspect={aspect}
           docSlug={docSlug}
           headingId={headingId}
-          note={aspect.weight === 0 ? "not counted" : null}
+          note={note}
         />
         {aspect.source.type === "size" ? (
           <SizeValue aspect={aspect} results={results} />
