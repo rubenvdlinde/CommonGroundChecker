@@ -94,7 +94,7 @@ export function tooltipPosition(point: Pick<ChartPoint, "x" | "y">): { x: number
 }
 
 function passText(passed: boolean): string {
-  return passed ? "Passes" : "Does not pass";
+  return passed ? "Suitable for Common Ground" : "Not yet suitable";
 }
 
 export default function RatingHistoryChart({ runs, selectedId = null, analysisHref }: RatingHistoryChartProps) {
@@ -207,9 +207,7 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
         {points.map((point) => {
           const tooltip = tooltipPosition(point);
           const isSelected = point.id === selected?.id;
-          const label = `${formatDateTime(point.checkedAt)}, rating ${point.rating.toFixed(1)}, ${passText(
-            point.passed
-          ).toLowerCase()}`;
+          const label = `${formatDateTime(point.checkedAt)}, rating ${point.rating.toFixed(1)}, ${passText(point.passed)}`;
           return (
             <a
               key={point.id}
@@ -265,10 +263,10 @@ export default function RatingHistoryChart({ runs, selectedId = null, analysisHr
 
       <p className="flex flex-wrap gap-4 text-xs text-gray-600" aria-hidden="true">
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-600" /> Passes
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-green-600" /> Suitable for Common Ground
         </span>
         <span className="inline-flex items-center gap-1">
-          <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" /> Does not pass
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" /> Not yet suitable
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="inline-block h-0.5 w-4 bg-red-600" /> Pass line at {PASSING_RATING.toFixed(1)}

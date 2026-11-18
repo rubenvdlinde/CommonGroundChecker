@@ -137,8 +137,8 @@ describe("RatingHistoryChart rendering", () => {
       "/history/owner/repo/b",
       "/history/owner/repo/c",
     ]);
-    expect(links[0].getAttribute("aria-label")).toContain("rating 1.9, does not pass");
-    expect(links[2].getAttribute("aria-label")).toContain("rating 4.2, passes");
+    expect(links[0].getAttribute("aria-label")).toContain("rating 1.9, Not yet suitable");
+    expect(links[2].getAttribute("aria-label")).toContain("rating 4.2, Suitable for Common Ground");
     expect(links.some((link) => link.hasAttribute("aria-current"))).toBe(false);
   });
 
@@ -167,9 +167,9 @@ describe("RatingHistoryChart rendering", () => {
     expect(headers).toEqual(["Date", "Rating", "Result"]);
     const rows = within(table).getAllByRole("row").slice(1);
     expect(rows.map((row) => within(row).getAllByRole("cell").slice(1).map((cell) => cell.textContent))).toEqual([
-      ["1.9", "Does not pass"],
-      ["3.0", "Passes"],
-      ["4.2", "Passes"],
+      ["1.9", "Not yet suitable"],
+      ["3.0", "Suitable for Common Ground"],
+      ["4.2", "Suitable for Common Ground"],
     ]);
     expect(within(rows[0]).getAllByRole("cell")[0].textContent).toBe("1-1-2026, 13:00:00");
     expect(rows[2].getAttribute("aria-current")).toBe("true");

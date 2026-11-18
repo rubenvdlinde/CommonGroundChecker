@@ -113,8 +113,8 @@ describe("RepoHistoryPage", () => {
       .slice(1)
       .map((row) => within(row).getAllByRole("cell").slice(1).map((cell) => cell.textContent));
     expect(cells).toEqual([
-      ["0.5", "Does not pass"],
-      ["3.4", "Passes"],
+      ["0.5", "Not yet suitable"],
+      ["3.4", "Suitable for Common Ground"],
     ]);
   });
 
