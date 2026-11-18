@@ -6,7 +6,7 @@ import { readPublicCodeData } from "@/lib/checkers/publiccode";
 import { countIssues } from "@/lib/issues";
 import { isRating, type Ratings } from "@/lib/ratings";
 import { loadStoredRatings } from "@/lib/storedRatings";
-import type { CheckReport, CheckResult, Endorsement, StarRating } from "@/lib/types";
+import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";
 import type { RepoMeta } from "@/generated/openapi-client";
 
 /** How many stored runs a repository page loads. */
@@ -70,7 +70,7 @@ export function normalizeResults(raw: unknown): CheckResult[] {
           ? item.requirementLevel
           : undefined;
 
-      return {
+      const result = {
         id: typeof item.id === "string" ? item.id : "unknown",
         title: typeof item.title === "string" ? item.title : "Unknown check",
         description: typeof item.description === "string" ? item.description : "",
@@ -106,6 +106,12 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         publiccode: (item.id === "publiccode" && readPublicCodeData(item.publiccode)) || undefined,
         usage: item.id === USAGE_CHECK_ID ? readUsageData(item.usage) : undefined,
       } satisfies CheckResult;
+
+      // The open-track measures of duplication and coupling, read by shape as openTrackExtras reads them.
+      const openTrack = item.openTrack;
+      return openTrack && typeof openTrack === "object" && !Array.isArray(openTrack)
+        ? { ...result, openTrack: openTrack as OpenTrackMeasures }
+        : result;
     });
 }
 
