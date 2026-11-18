@@ -64,6 +64,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   maintainability: { weight: 1, requirementLevel: "recommended" },
   opensourcehealth: { weight: 1, requirementLevel: "recommended" },
   testcoderatio: { weight: 1, requirementLevel: "recommended" },
+  duplication: { weight: 0, requirementLevel: "informative" },
   codemetrics: { weight: 0, requirementLevel: "informative" },
   size: { weight: 0, requirementLevel: "informative" },
   projecthealth: { weight: 0, requirementLevel: "informative" },

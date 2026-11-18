@@ -22,6 +22,7 @@ import { checkMaintainability } from "./maintainability";
 import { checkOpenSourceHealth } from "./openSourceHealth";
 import { checkTestCodeRatio } from "./testCodeRatio";
 import { checkSize } from "./size";
+import { checkDuplication } from "./duplication";
 import { checkCodeMetrics } from "./codeMetrics";
 import { checkCoverage } from "./coverage";
 import { checkAdrValidator } from "./adrValidator";
@@ -207,6 +208,7 @@ export async function runChecksOnContext(
   const openSourceHealthPromise = checkOpenSourceHealth(localRepoPath);
   const testCodeRatioPromise = checkTestCodeRatio(localRepoPath);
   const sizePromise = checkSize(localRepoPath);
+  const duplicationPromise = checkDuplication(localRepoPath);
   const codeMetricsPromise = checkCodeMetrics(owner, repo, localRepoPath, cloneUrl);
   const owaspSecureCodingPromise = checkOwaspSecureCoding(context, tree, localRepoPath);
   const spdxHeadersPromise = checkSpdxHeaders(localRepoPath);
@@ -249,13 +251,14 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
     openSourceHealthPromise,
     testCodeRatioPromise,
     sizePromise,
+    duplicationPromise,
     codeMetricsPromise,
     owaspSecureCodingPromise,
     secretScanningPromise,
@@ -317,6 +320,7 @@ export async function runChecksOnContext(
     opensourcehealth,
     testcoderatio,
     size,
+    duplication,
     // codemetrics is now merged into sourcecode, so do not include separately
     owaspsecurecoding,
     adrvalidator,
@@ -424,6 +428,7 @@ export async function runChecksOnContext(
     opensourcehealth,
     testcoderatio,
     size,
+    duplication,
     // codemetrics is now merged into sourcecode, so do not include separately
     owaspsecurecoding,
     adrvalidator,

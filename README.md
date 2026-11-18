@@ -70,6 +70,7 @@ supports:
 | 25 | **Maintainability (ISO 25010)** — unit size, unit complexity, unit interfacing, duplication, module coupling and component structure, each rated from 1 to 5 stars, with an estimated overall maintainability rating | Recommended | [Maintainability model](https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md) |
 | 27 | **Test code ratio** — test code lines as a percentage of production code lines, rated from 1 to 5 stars (120/100/75/25% bands; 100% test code is roughly 80% coverage) | Recommended | [ISO 25010](https://iso25000.com/index.php/en/iso-25000-standards/iso-25010) |
 | 32 | **Size** — lines of production code per language, the rebuild effort by backfiring, and SIG-style person-years as context; shown, not rated | Informative | [scc](https://github.com/boyter/scc) |
+| 33 | **Duplication (open track)** — duplicated lines per language and overall as jscpd reports them, with the largest clones; shown for information, no stars until open thresholds are calibrated | Informative | [jscpd](https://github.com/kucherenko/jscpd) |
 
 ### Deployment & Operations
 
@@ -90,6 +91,8 @@ The maintainability analysis runs `scripts/maintainability/check_maintainability
 The levels above are the defaults in `src/lib/checkers/config.ts`; the category weights are in `src/lib/criteria.ts`. When the scoring API answers, its active configuration is used instead, and an administrator can change levels and weights there. The backend's built-in criterion levels are the same as above, but its default category weights (`DEFAULT_CATEGORY_WEIGHTS` in `src/lib/scoring.ts` of CommonGroundCheckerBackend) set Security to 0, so unless the stored configuration sets a Security weight, the Security category does not count towards the score when the backend answers.
 
 The size check lists the production files with `scripts/size/scope.py`, which applies the maintainability script's excludes, and counts them with scc 4.1.0, which the Docker image installs. `SIZE_TIMEOUT_SECONDS` (default 300) caps each step. The formulas and factors are on the Maintainability page of the rating guide.
+
+The open-track duplication runs `scripts/maintainability/open_duplication.py`, which is the checker's own and reads the estimate's scope from the vendored script. It runs jscpd 5.4.2 once per language (`--min-lines 6 --min-tokens 30 --mode weak`) and puts the raw percentages in the result's `openTrack.duplication` field. A language whose jscpd run grows beyond `OPEN_DUPLICATION_MAX_MEMORY_MB` (default 2560) is reported as not measured. `DUPLICATION_TIMEOUT_SECONDS` (default 600) caps the run.
 
 ## Getting started
 

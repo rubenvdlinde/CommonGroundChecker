@@ -23,6 +23,7 @@ const ids = [
   "opensourcehealth",
   "testcoderatio",
   "size",
+  "duplication",
   "codemetrics",
   "owaspsecurecoding",
   "adrvalidator",
@@ -64,6 +65,7 @@ const mocks = vi.hoisted(() => ({
   checkOpenSourceHealth: vi.fn(),
   checkTestCodeRatio: vi.fn(),
   checkSize: vi.fn(),
+  checkDuplication: vi.fn(),
   checkSourceCode: vi.fn(),
   checkSemver: vi.fn(),
   checkFiveLayer: vi.fn(),
@@ -146,6 +148,7 @@ vi.mock("@/lib/checkers/maintainability", () => ({ checkMaintainability: mocks.c
 vi.mock("@/lib/checkers/openSourceHealth", () => ({ checkOpenSourceHealth: mocks.checkOpenSourceHealth }));
 vi.mock("@/lib/checkers/testCodeRatio", () => ({ checkTestCodeRatio: mocks.checkTestCodeRatio }));
 vi.mock("@/lib/checkers/size", () => ({ checkSize: mocks.checkSize }));
+vi.mock("@/lib/checkers/duplication", () => ({ checkDuplication: mocks.checkDuplication }));
 vi.mock("@/lib/checkers/codeMetrics", () => ({ checkCodeMetrics: mocks.checkCodeMetrics }));
 vi.mock("@/lib/checkers/owaspSecureCoding", () => ({ checkOwaspSecureCoding: mocks.checkOwaspSecureCoding }));
 vi.mock("@/lib/checkers/eupl", () => ({
@@ -283,6 +286,7 @@ describe("runChecks", () => {
     mocks.checkOpenSourceHealth.mockResolvedValue({ ...resultFor("opensourcehealth", "pass"), starRating: 4 });
     mocks.checkTestCodeRatio.mockResolvedValue(resultFor("testcoderatio", "pass"));
     mocks.checkSize.mockResolvedValue({ ...resultFor("size", "info"), requirementLevel: "informative" });
+    mocks.checkDuplication.mockResolvedValue(resultFor("duplication", "info"));
     mocks.checkCodeMetrics.mockResolvedValue(resultFor("codemetrics", "info"));
     mocks.checkOwaspSecureCoding.mockResolvedValue(resultFor("owaspsecurecoding", "pass"));
     mocks.checkAdrValidator.mockResolvedValue(resultFor("adrvalidator", "pass"));
@@ -348,7 +352,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(33);
+    expect(report.results).toHaveLength(34);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);

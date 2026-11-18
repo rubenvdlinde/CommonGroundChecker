@@ -186,6 +186,7 @@ const DEFAULT_REQUIREMENT_LEVEL_BY_CHECK_ID: Record<string, RequirementLevelLabe
   opensourcehealth: "recommended",
   testcoderatio: "recommended",
   size: "informative",
+  duplication: "informative",
   codemetrics: "informative",
   projecthealth: "informative",
   changelog: "recommended",
@@ -223,6 +224,7 @@ const CHECK_ID_BY_CRITERION_LABEL: Record<string, string> = {
   "Maintainability (ISO 25010)": "maintainability",
   "Open Source Health": "opensourcehealth",
   "Test code ratio": "testcoderatio",
+  "Duplication (open track)": "duplication",
   "Code Metrics": "codemetrics",
   "OWASP Secure Coding": "owaspsecurecoding",
   "Contributing guide": "contributing",
@@ -444,6 +446,14 @@ const CRITERIA_OVERVIEW = [
     desc: "Test code vs production code, 1 to 5 stars",
     tooltip:
       "Counts code lines in test files and in production files of the cloned repository and rates the ratio: 120% or more is 5 stars, 100% is 4, 75% is 3, 25% is 2, lower is 1. A 100% test code ratio corresponds roughly to 80% coverage.",
+    },
+    {
+    icon: "📑",
+    label: "Duplication (open track)",
+    category: "Maintainability" as CriteriaCategory,
+    desc: "jscpd duplicated lines, informative",
+    tooltip:
+      "Runs jscpd on the production code per language and shows the share of duplicated lines and the largest clones. Informative: it gets no stars until open thresholds are calibrated.",
   },
   {
     icon: "🛡️",
