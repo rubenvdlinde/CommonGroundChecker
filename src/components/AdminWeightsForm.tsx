@@ -214,6 +214,13 @@ const CRITERION_CATEGORIES: CriterionCategory[] = [
         requirementLevel: "informative",
       },
       {
+        id: "sonarqube",
+        label: "External comparison: SonarQube",
+        explanation:
+          "Only shown when SONARQUBE_URL and SONARQUBE_TOKEN are set and that SonarQube already analyses the component. Reads the technical debt ratio and the open issues of four SIG-like rules through the Web API. Information only: never stars, never part of the score.",
+        requirementLevel: "informative",
+      },
+      {
         id: "codemetrics",
         label: "Code metrics",
         explanation:

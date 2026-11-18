@@ -187,6 +187,7 @@ const DEFAULT_REQUIREMENT_LEVEL_BY_CHECK_ID: Record<string, RequirementLevelLabe
   testcoderatio: "recommended",
   size: "informative",
   duplication: "informative",
+  sonarqube: "informative",
   codemetrics: "informative",
   projecthealth: "informative",
   changelog: "recommended",

@@ -23,6 +23,7 @@ import { checkOpenSourceHealth } from "./openSourceHealth";
 import { checkTestCodeRatio } from "./testCodeRatio";
 import { checkSize } from "./size";
 import { checkDuplication } from "./duplication";
+import { checkSonarQube } from "./sonarqube";
 import { checkCodeMetrics } from "./codeMetrics";
 import { checkCoverage } from "./coverage";
 import { checkAdrValidator } from "./adrValidator";
@@ -209,6 +210,7 @@ export async function runChecksOnContext(
   const testCodeRatioPromise = checkTestCodeRatio(localRepoPath);
   const sizePromise = checkSize(localRepoPath);
   const duplicationPromise = checkDuplication(localRepoPath);
+  const sonarQubePromise = checkSonarQube(context, tree);
   const codeMetricsPromise = checkCodeMetrics(owner, repo, localRepoPath, cloneUrl);
   const owaspSecureCodingPromise = checkOwaspSecureCoding(context, tree, localRepoPath);
   const spdxHeadersPromise = checkSpdxHeaders(localRepoPath);
@@ -251,7 +253,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, sonarqube, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -259,6 +261,7 @@ export async function runChecksOnContext(
     testCodeRatioPromise,
     sizePromise,
     duplicationPromise,
+    sonarQubePromise,
     codeMetricsPromise,
     owaspSecureCodingPromise,
     secretScanningPromise,
@@ -317,6 +320,7 @@ export async function runChecksOnContext(
     coverage,
     complexity,
     maintainability,
+    ...(sonarqube ? [sonarqube] : []),
     opensourcehealth,
     testcoderatio,
     size,
@@ -425,6 +429,7 @@ export async function runChecksOnContext(
     coverage,
     complexity,
     maintainability,
+    ...(sonarqube ? [sonarqube] : []),
     opensourcehealth,
     testcoderatio,
     size,
