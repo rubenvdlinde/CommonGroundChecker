@@ -21,6 +21,7 @@ import { checkComplexity } from "./complexity";
 import { checkMaintainability } from "./maintainability";
 import { checkOpenSourceHealth } from "./openSourceHealth";
 import { checkTestCodeRatio } from "./testCodeRatio";
+import { checkSize } from "./size";
 import { checkCodeMetrics } from "./codeMetrics";
 import { checkCoverage } from "./coverage";
 import { checkAdrValidator } from "./adrValidator";
@@ -203,6 +204,7 @@ export async function runChecksOnContext(
   const maintainabilityPromise = checkMaintainability(localRepoPath);
   const openSourceHealthPromise = checkOpenSourceHealth(localRepoPath);
   const testCodeRatioPromise = checkTestCodeRatio(localRepoPath);
+  const sizePromise = checkSize(localRepoPath);
   const codeMetricsPromise = checkCodeMetrics(owner, repo, localRepoPath, cloneUrl);
   const owaspSecureCodingPromise = checkOwaspSecureCoding(context, tree, localRepoPath);
   const spdxHeadersPromise = checkSpdxHeaders(localRepoPath);
@@ -245,12 +247,13 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard], complexity, maintainability, opensourcehealth, testcoderatio, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard], complexity, maintainability, opensourcehealth, testcoderatio, size, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
     openSourceHealthPromise,
     testCodeRatioPromise,
+    sizePromise,
     codeMetricsPromise,
     owaspSecureCodingPromise,
     secretScanningPromise,
@@ -311,6 +314,7 @@ export async function runChecksOnContext(
     maintainability,
     opensourcehealth,
     testcoderatio,
+    size,
     // codemetrics is now merged into sourcecode, so do not include separately
     owaspsecurecoding,
     adrvalidator,
@@ -416,6 +420,7 @@ export async function runChecksOnContext(
     maintainability,
     opensourcehealth,
     testcoderatio,
+    size,
     // codemetrics is now merged into sourcecode, so do not include separately
     owaspsecurecoding,
     adrvalidator,
@@ -437,6 +442,7 @@ export async function runChecksOnContext(
   // Rated before the status stars are filled in, so a criterion without a scale is rated from its status.
   const { rating, categoryRatings, aspectRatings } = computeRatings(resultsWithRequirementLevels, scoringConfig);
   const endorsement = computeEndorsement(resultsWithRequirementLevels, rating, scoringConfig);
+  // An informative criterion is not rated, so it gets no stars from its status.
   const resultsWithStars = resultsWithRequirementLevels.map((result) => ({
     ...result,
     starRating: derivedStarRating(result),

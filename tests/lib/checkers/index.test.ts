@@ -22,6 +22,7 @@ const ids = [
   "maintainability",
   "opensourcehealth",
   "testcoderatio",
+  "size",
   "codemetrics",
   "owaspsecurecoding",
   "adrvalidator",
@@ -61,6 +62,7 @@ const mocks = vi.hoisted(() => ({
   checkMaintainability: vi.fn(),
   checkOpenSourceHealth: vi.fn(),
   checkTestCodeRatio: vi.fn(),
+  checkSize: vi.fn(),
   checkSourceCode: vi.fn(),
   checkSemver: vi.fn(),
   checkFiveLayer: vi.fn(),
@@ -141,6 +143,7 @@ vi.mock("@/lib/checkers/complexity", () => ({ checkComplexity: mocks.checkComple
 vi.mock("@/lib/checkers/maintainability", () => ({ checkMaintainability: mocks.checkMaintainability }));
 vi.mock("@/lib/checkers/openSourceHealth", () => ({ checkOpenSourceHealth: mocks.checkOpenSourceHealth }));
 vi.mock("@/lib/checkers/testCodeRatio", () => ({ checkTestCodeRatio: mocks.checkTestCodeRatio }));
+vi.mock("@/lib/checkers/size", () => ({ checkSize: mocks.checkSize }));
 vi.mock("@/lib/checkers/codeMetrics", () => ({ checkCodeMetrics: mocks.checkCodeMetrics }));
 vi.mock("@/lib/checkers/owaspSecureCoding", () => ({ checkOwaspSecureCoding: mocks.checkOwaspSecureCoding }));
 vi.mock("@/lib/checkers/eupl", () => ({
@@ -276,6 +279,7 @@ describe("runChecks", () => {
     mocks.checkMaintainability.mockResolvedValue({ ...resultFor("maintainability", "warn"), starRating: 3 });
     mocks.checkOpenSourceHealth.mockResolvedValue({ ...resultFor("opensourcehealth", "pass"), starRating: 4 });
     mocks.checkTestCodeRatio.mockResolvedValue(resultFor("testcoderatio", "pass"));
+    mocks.checkSize.mockResolvedValue({ ...resultFor("size", "info"), requirementLevel: "informative" });
     mocks.checkCodeMetrics.mockResolvedValue(resultFor("codemetrics", "info"));
     mocks.checkOwaspSecureCoding.mockResolvedValue(resultFor("owaspsecurecoding", "pass"));
     mocks.checkAdrValidator.mockResolvedValue(resultFor("adrvalidator", "pass"));
@@ -315,6 +319,7 @@ describe("runChecks", () => {
     const configById = criterionConfig(0);
     configById.tests = { weight: 1, requirementLevel: "mandatory" };
     configById.semver = { weight: 1, requirementLevel: "mandatory" };
+    configById.size = { weight: 0, requirementLevel: "informative" };
 
     mocks.checkTests.mockReturnValue(resultFor("tests", "warn"));
     mocks.checkSemver.mockReturnValue(resultFor("semver", "fail"));
@@ -339,13 +344,14 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(31);
+    expect(report.results).toHaveLength(32);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "maintainability")?.starRating).toBe(3);
     expect(report.results.find((result) => result.id === "semver")?.starRating).toBe(1);
     expect(report.results.find((result) => result.id === "tests")?.starRating).toBe(3);
+    expect(report.results.find((result) => result.id === "size")?.starRating).toBeUndefined();
 
     const openApiResult = report.results.find((result) => result.id === "openapi");
     expect(openApiResult?.status).toBe("pass");

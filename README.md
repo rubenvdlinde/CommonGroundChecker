@@ -69,6 +69,7 @@ supports:
 | 19 | **Code metrics** — repository metrics such as lines of code and function count are collected as informative context | Informative | [commonground.nl](https://www.commonground.nl) |
 | 25 | **Maintainability (ISO 25010)** — unit size, unit complexity, unit interfacing, duplication, module coupling and component structure, each rated from 1 to 5 stars, with an estimated overall maintainability rating | Recommended | [Maintainability model](https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md) |
 | 27 | **Test code ratio** — test code lines as a percentage of production code lines, rated from 1 to 5 stars (120/100/75/25% bands; 100% test code is roughly 80% coverage) | Recommended | [ISO 25010](https://iso25000.com/index.php/en/iso-25000-standards/iso-25010) |
+| 32 | **Size** — lines of production code per language, the rebuild effort by backfiring, and SIG-style person-years as context; shown, not rated | Informative | [scc](https://github.com/boyter/scc) |
 
 ### Deployment & Operations
 
@@ -87,6 +88,8 @@ The maintainability analysis runs `scripts/maintainability/check_maintainability
 **Note:** Only mandatory criteria are included in the overall score. Recommended and informative criteria are shown in the report but do not contribute to the score. Each category is scored as the weighted average of its mandatory criteria (pass = 1, warn or info = 0.5, fail = 0), and the overall score is the weighted average of those category scores, using the default category weights Governance 20%, Security 25%, Architecture 20%, Maintainability 15% and Deployment & Operations 20%.
 
 The levels above are the defaults in `src/lib/checkers/config.ts`; the category weights are in `src/lib/criteria.ts`. When the scoring API answers, its active configuration is used instead, and an administrator can change levels and weights there. The backend's built-in criterion levels are the same as above, but its default category weights (`DEFAULT_CATEGORY_WEIGHTS` in `src/lib/scoring.ts` of CommonGroundCheckerBackend) set Security to 0, so unless the stored configuration sets a Security weight, the Security category does not count towards the score when the backend answers.
+
+The size check lists the production files with `scripts/size/scope.py`, which applies the maintainability script's excludes, and counts them with scc 4.1.0, which the Docker image installs. `SIZE_TIMEOUT_SECONDS` (default 300) caps each step. The formulas and factors are on the Maintainability page of the rating guide.
 
 ## Getting started
 
@@ -363,7 +366,7 @@ Each category consists of aspects, defined in `src/lib/aspects.ts`:
 | Governance | licensing, ownership, community documents |
 | Security | vulnerabilities, dependency freshness, activity, licences and management, secrets, secure coding, supply chain |
 | Architecture | API, layering (shown, not counted) |
-| Maintainability | analysability, modifiability, testability, modularity, reusability, testing |
+| Maintainability | analysability, modifiability, testability, modularity, reusability, testing, size (shown, not counted) |
 | Deployment & Operations | containerisation, release management |
 
 - **Criterion rating:** the criterion's continuous rating when it has one, otherwise its stars, otherwise its status: pass = 5.5, warn = 3, fail = 0.5, the ends and the middle of the scale. Mandatory and recommended criteria count with their criterion weight; informative criteria, criteria with weight 0 and results that were not measured (`info`) are left out.
@@ -377,6 +380,7 @@ The live report and the stored analysis page show the rating of one component fr
 
 - **Measured aspects** (the maintainability sub-characteristics): the measured share per property, language and bound, against the thresholds for 5, 4, 3 and 2 stars, and the stars it earns. A check provides these in the `measurements` field of its result; for maintainability they come from the analysis script's report, including its `bands`.
 - **Document aspects:** one row per document, found or missing.
+- **Size:** no bar; the lines of code per language, the rebuild effort and the SIG-style person-years, from the `size` field of the size check's result.
 - **Other aspects:** one row per criterion with its status and stars, linking to its result card.
 
 The PDF export lists every aspect with its rating.
