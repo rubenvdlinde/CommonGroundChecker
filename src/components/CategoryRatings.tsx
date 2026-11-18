@@ -218,12 +218,19 @@ function InformativeAspectRow({
   const headingId = `aspect-rating-${aspect.id}`;
   return (
     <div role="group" aria-labelledby={headingId} className="space-y-2">
-      <AspectHeading aspect={aspect} docSlug={docSlug} headingId={headingId} note="informative, not rated" />
+      <AspectHeading aspect={aspect} docSlug={docSlug} headingId={headingId} note={aspectNote(aspect)} />
       <p className="text-xs text-gray-600">
         Each source is shown on its own, with its date and caveat. The figures are not added up, rated or compared
         with other components.
       </p>
-      <UsageTable caption={`What the sources say about ${aspect.title}`} sources={sources} />
+      <details className="mt-1">
+        <summary className="cursor-pointer text-xs text-cg-lightblue focus-visible:outline focus-visible:outline-2 focus-visible:outline-cg-lightblue">
+          Show what {aspect.title} is made of
+        </summary>
+        <div className="mt-2">
+          <UsageTable caption={`What the sources say about ${aspect.title}`} sources={sources} />
+        </div>
+      </details>
     </div>
   );
 }
