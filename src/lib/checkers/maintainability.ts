@@ -373,7 +373,7 @@ export async function checkMaintainability(localRepoPath?: string): Promise<Chec
   const tempRoot = await mkdtemp(path.join(os.tmpdir(), "cgchecker-maintainability-"));
   try {
     const jsonPath = path.join(tempRoot, "report.json");
-    const run = await runPythonScript(SCRIPT_PATH, ["report", localRepoPath, "--json", jsonPath], TIMEOUT_MS);
+    const run = await runPythonScript(SCRIPT_PATH, [localRepoPath, "--json", jsonPath], TIMEOUT_MS);
     if (run.code === TIMED_OUT) {
       return warn(`Maintainability analysis did not finish within ${TIMEOUT_MS / 1000} seconds.`);
     }

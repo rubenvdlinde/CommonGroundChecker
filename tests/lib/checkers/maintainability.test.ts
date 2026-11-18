@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as pythonScript from "@/lib/checkers/pythonScript";
 import {
   SUBCHARACTERISTIC_PROPERTIES,
   checkMaintainability,
@@ -206,5 +207,17 @@ describe("checkMaintainability", () => {
 
     expect(result.status).toBe("warn");
     expect(result.message).toContain("could not be cloned");
+  });
+
+  it("runs estimate_report.py with the repository as its first argument", async () => {
+    const run = vi.spyOn(pythonScript, "runPythonScript").mockResolvedValue({ code: 2, stderr: "usage" });
+
+    await checkMaintainability("/tmp/repo");
+
+    const [script, args] = run.mock.calls[0];
+    expect(script).toMatch(/estimate_report\.py$/);
+    expect(args[0]).toBe("/tmp/repo");
+    expect(args.slice(1, 2)).toEqual(["--json"]);
+    run.mockRestore();
   });
 });

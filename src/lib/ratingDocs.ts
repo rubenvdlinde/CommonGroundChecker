@@ -309,7 +309,7 @@ export const CODE_PROPERTIES: CodePropertyDoc[] = [
 const MAINTAINABILITY_CRITERION: MeasuredCriterion = {
   checkId: "maintainability",
   name: "Maintainability (ISO 25010)",
-  tool: "lizard 1.24.3 and jscpd 4.0.5, through a vendored analysis script",
+  tool: "lizard 1.24.3 through a vendored analysis script, with Simian 4.2.1 as the duplication cross-check",
 };
 
 const SUBCHARACTERISTIC_RATING = [
