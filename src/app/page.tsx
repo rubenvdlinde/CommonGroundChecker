@@ -15,6 +15,7 @@ import { MAX_RATING } from "@/lib/ratings";
 import RepoMeta from "@/components/RepoMeta";
 import PublicCodeSection from "@/components/PublicCodeSection";
 import type { CheckReport } from "@/lib/types";
+import ScannedRef from "@/components/ScannedRef";
 import type { CriteriaCategory } from "@/lib/criteria";
 import { CATEGORY_ORDER, RESULT_CATEGORY_BY_ID, RESULT_ORDER_BY_ID } from "@/lib/criteria";
 import { getAdminScoring, streamCheck } from "@/lib/apiClient";
@@ -623,7 +624,8 @@ export default function HomePage() {
     documentationLocations: string[],
     dockerLocations: string[],
     apiSpecificationLocations: string[],
-    isRegister: boolean
+    isRegister: boolean,
+    ref: string
   ) {
     console.log("HomePage handleCheck", {
       url,
@@ -647,6 +649,7 @@ export default function HomePage() {
           dockerLocations,
           apiSpecificationLocations,
           isRegister,
+          ...(ref ? { ref } : {}),
         },
         (step, pct) => {
           setProgress({ step, pct });
@@ -835,8 +838,13 @@ export default function HomePage() {
                   </div>
                   <p className="text-xs text-gray-400">
                     Checked at{" "}
-                    {formatDateTime(report.checkedAt)} —
-                    Branch: {report.repoMeta.defaultBranch}
+                    {formatDateTime(report.checkedAt)} —{" "}
+                    <ScannedRef
+                      scannedRef={report.scannedRef ?? report.repoMeta.defaultBranch}
+                      kind={report.scannedRefKind}
+                      commit={report.scannedCommit}
+                      warning={report.scanRefWarning}
+                    />
                   </p>
                   <div className="flex items-center gap-4 text-xs">
                     <Link

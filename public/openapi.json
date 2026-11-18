@@ -483,6 +483,13 @@
               null
             ],
             "description": "24 (daily), 168 (weekly) or 720 (monthly). Defaults to the stored interval, or 168 when following for the first time"
+          },
+          "scanRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch or tag scheduled scans use: null for the released version (the tag of the publiccode.yml softwareVersion, else the latest release), \"default-branch\", \"latest-release\", or a branch or tag name"
           }
         },
         "required": [
@@ -506,6 +513,13 @@
             ],
             "description": "Hours between scheduled checks: 24 (daily), 168 (weekly) or 720 (monthly)"
           },
+          "scanRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch or tag scheduled scans use: null for the released version (the tag of the publiccode.yml softwareVersion, else the latest release), \"default-branch\", \"latest-release\", or a branch or tag name"
+          },
           "lastCheckedAt": {
             "type": [
               "string",
@@ -527,6 +541,7 @@
           "id",
           "followed",
           "checkIntervalHours",
+          "scanRef",
           "lastCheckedAt",
           "nextCheckAt"
         ]
@@ -634,6 +649,13 @@
             ],
             "description": "Hours between scheduled checks: 24 (daily), 168 (weekly) or 720 (monthly)"
           },
+          "scanRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch or tag scheduled scans use: null for the released version (the tag of the publiccode.yml softwareVersion, else the latest release), \"default-branch\", \"latest-release\", or a branch or tag name"
+          },
           "lastCheckedAt": {
             "type": [
               "string",
@@ -707,6 +729,7 @@
           "updatedAt",
           "followed",
           "checkIntervalHours",
+          "scanRef",
           "lastCheckedAt",
           "nextCheckAt",
           "analysisCount",
@@ -840,6 +863,10 @@
           },
           "isRegister": {
             "type": "boolean"
+          },
+          "ref": {
+            "type": "string",
+            "description": "The branch or tag to scan. Empty scans the released version: the tag of the publiccode.yml softwareVersion, else the newest stable release or semver tag, else the default branch with a warning. \"default-branch\" scans the default branch, \"latest-release\" the newest stable release"
           }
         },
         "required": [
@@ -959,6 +986,27 @@
               "null"
             ]
           },
+          "scannedRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch or tag name that was scanned, for example development or v1.2.0"
+          },
+          "scannedRefKind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the scanned ref was chosen: declared-version (the tag of the publiccode.yml softwareVersion), release (the newest stable release), tag (the newest stable semver tag), branch (named in the request), default-branch (asked for), or default-branch-fallback (no release found)"
+          },
+          "scannedCommit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The commit SHA that was scanned"
+          },
           "score": {
             "type": "integer"
           },
@@ -1014,6 +1062,27 @@
               "string",
               "null"
             ]
+          },
+          "scannedRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The branch or tag name that was scanned, for example development or v1.2.0"
+          },
+          "scannedRefKind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the scanned ref was chosen: declared-version (the tag of the publiccode.yml softwareVersion), release (the newest stable release), tag (the newest stable semver tag), branch (named in the request), default-branch (asked for), or default-branch-fallback (no release found)"
+          },
+          "scannedCommit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The commit SHA that was scanned"
           },
           "score": {
             "type": "integer"
@@ -1085,6 +1154,13 @@
                 ],
                 "description": "Hours between scheduled checks: 24 (daily), 168 (weekly) or 720 (monthly)"
               },
+              "scanRef": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The branch or tag scheduled scans use: null for the released version (the tag of the publiccode.yml softwareVersion, else the latest release), \"default-branch\", \"latest-release\", or a branch or tag name"
+              },
               "lastCheckedAt": {
                 "type": [
                   "string",
@@ -1118,6 +1194,7 @@
               "metadata",
               "followed",
               "checkIntervalHours",
+              "scanRef",
               "lastCheckedAt",
               "nextCheckAt",
               "createdAt",
@@ -1467,6 +1544,25 @@
               "$ref": "#/components/schemas/CheckResult"
             }
           },
+          "scannedRef": {
+            "type": "string",
+            "description": "The branch or tag name that was scanned"
+          },
+          "scannedRefKind": {
+            "type": "string",
+            "description": "Why the scanned ref was chosen: declared-version (the tag of the publiccode.yml softwareVersion), release (the newest stable release), tag (the newest stable semver tag), branch (named in the request), default-branch (asked for), or default-branch-fallback (no release found)"
+          },
+          "scannedCommit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The commit SHA that was scanned"
+          },
+          "scanRefWarning": {
+            "type": "string",
+            "description": "Set when no released version was found and the default branch was scanned instead"
+          },
           "repoMeta": {
             "$ref": "#/components/schemas/RepoMeta"
           }
@@ -1478,7 +1574,10 @@
           "checkedAt",
           "score",
           "results",
-          "repoMeta"
+          "repoMeta",
+          "scannedRef",
+          "scannedRefKind",
+          "scannedCommit"
         ]
       }
     }
