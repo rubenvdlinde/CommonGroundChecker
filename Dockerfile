@@ -79,6 +79,7 @@ COPY --from=builder /app/scripts/maintainability ./scripts/maintainability
 COPY --from=builder /app/scripts/open-source-health ./scripts/open-source-health
 COPY --from=builder /app/scripts/size ./scripts/size
 COPY --from=builder /app/scripts/coupling ./scripts/coupling
+COPY --from=builder /app/scripts/open-track ./scripts/open-track
 COPY --from=scc /usr/local/bin/scc /usr/local/bin/scc
 
 EXPOSE 3000

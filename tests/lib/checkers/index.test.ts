@@ -20,6 +20,7 @@ const ids = [
   "tests",
   "complexity",
   "maintainability",
+  "opentrack",
   "coupling",
   "opensourcehealth",
   "testcoderatio",
@@ -63,6 +64,7 @@ const mocks = vi.hoisted(() => ({
   checkTests: vi.fn(),
   checkComplexity: vi.fn(),
   checkMaintainability: vi.fn(),
+  measureOpenTrack: vi.fn(),
   checkCoupling: vi.fn(),
   checkOpenSourceHealth: vi.fn(),
   checkTestCodeRatio: vi.fn(),
@@ -149,6 +151,10 @@ vi.mock("@/lib/checkers/security", () => ({ checkSecurity: mocks.checkSecurity }
 vi.mock("@/lib/checkers/tests", () => ({ checkTests: mocks.checkTests }));
 vi.mock("@/lib/checkers/complexity", () => ({ checkComplexity: mocks.checkComplexity }));
 vi.mock("@/lib/checkers/maintainability", () => ({ checkMaintainability: mocks.checkMaintainability }));
+vi.mock("@/lib/checkers/openTrack", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/checkers/openTrack")>()),
+  measureOpenTrack: mocks.measureOpenTrack,
+}));
 vi.mock("@/lib/checkers/coupling", () => ({ checkCoupling: mocks.checkCoupling }));
 vi.mock("@/lib/checkers/openSourceHealth", () => ({ checkOpenSourceHealth: mocks.checkOpenSourceHealth }));
 vi.mock("@/lib/checkers/testCodeRatio", () => ({ checkTestCodeRatio: mocks.checkTestCodeRatio }));
@@ -290,6 +296,7 @@ describe("runChecks", () => {
     mocks.checkTests.mockReturnValue(resultFor("tests", "pass"));
     mocks.checkComplexity.mockResolvedValue(resultFor("complexity", "pass"));
     mocks.checkMaintainability.mockResolvedValue({ ...resultFor("maintainability", "warn"), starRating: 3 });
+    mocks.measureOpenTrack.mockResolvedValue({ failure: { ...resultFor("opentrack", "info"), starRating: 4, rating: 4.25 } });
     mocks.checkCoupling.mockResolvedValue(resultFor("coupling", "info"));
     mocks.checkOpenSourceHealth.mockResolvedValue({ ...resultFor("opensourcehealth", "pass"), starRating: 4 });
     mocks.checkTestCodeRatio.mockResolvedValue(resultFor("testcoderatio", "pass"));
@@ -362,7 +369,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(36);
+    expect(report.results).toHaveLength(37);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -403,6 +410,60 @@ describe("runChecks", () => {
     expect(health?.metrics?.[0]?.value).toBe("3 in 12 months");
     expect(report.aspectRatings["project-health"]).toEqual({ rating: null });
     expect(report.results.find((result) => result.id === "license")?.starRating).toBe(5);
+  });
+
+  it("shows the open-track rating next to the estimate without counting it", async () => {
+    const configById = criterionConfig(1, "mandatory");
+    configById.opentrack = { weight: 0, requirementLevel: "informative" };
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-open-track",
+      config: {
+        criterionConfigByCheckId: configById,
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+
+    const high = await runChecks("https://github.com/org/repo", { isRegister: false });
+    mocks.measureOpenTrack.mockResolvedValue({ failure: { ...resultFor("opentrack", "info"), starRating: 1, rating: 1 } });
+    const low = await runChecks("https://github.com/org/repo", { isRegister: false });
+
+    const order = high.results.map((result) => result.id);
+    expect(order.indexOf("opentrack")).toBe(order.indexOf("maintainability") + 1);
+    expect(high.results.find((result) => result.id === "opentrack")).toMatchObject({
+      starRating: 4,
+      requirementLevel: "informative",
+    });
+    expect(low.results.find((result) => result.id === "opentrack")?.starRating).toBe(1);
+    expect(low.score).toBe(high.score);
+    expect(low.rating).toBe(high.rating);
+    expect(low.categoryRatings).toEqual(high.categoryRatings);
+  });
+
+  it("rates the open track with the duplication another check reports", async () => {
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-open-track-duplication",
+      config: {
+        criterionConfigByCheckId: criterionConfig(1),
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+    mocks.measureOpenTrack.mockResolvedValue({ input: { histograms: { unit_size: { "3": 100 } } }, skippedFiles: 0 });
+    mocks.checkComplexity.mockResolvedValue({
+      ...resultFor("complexity", "pass"),
+      openTrack: { duplication: { tool: "jscpd 5.4.2", percentage: 2, languages: { php: 2 }, largestClones: [] } },
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { isRegister: false });
+
+    expect(report.results.find((result) => result.id === "opentrack")?.evidence).toContain(
+      "Duplication: ★★★★☆ 2.0% duplicated lines"
+    );
   });
 
   it("rates the aspects, the categories and the component, and judges the endorsement", async () => {

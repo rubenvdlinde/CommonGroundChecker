@@ -62,6 +62,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   cicd: { weight: 1, requirementLevel: "mandatory" },
   complexity: { weight: 0, requirementLevel: "informative" },
   maintainability: { weight: 1, requirementLevel: "recommended" },
+  opentrack: { weight: 0, requirementLevel: "informative" },
   opensourcehealth: { weight: 1, requirementLevel: "recommended" },
   testcoderatio: { weight: 1, requirementLevel: "recommended" },
   duplication: { weight: 0, requirementLevel: "informative" },

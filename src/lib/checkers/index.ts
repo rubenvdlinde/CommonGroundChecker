@@ -25,6 +25,7 @@ import { checkSize } from "./size";
 import { checkDuplication } from "./duplication";
 import { checkSonarQube } from "./sonarqube";
 import { checkCoupling } from "./coupling";
+import { measureOpenTrack, rateOpenTrack, withOpenTrackExtras } from "./openTrack";
 import { checkCodeMetrics } from "./codeMetrics";
 import { checkCoverage } from "./coverage";
 import { checkAdrValidator } from "./adrValidator";
@@ -219,6 +220,7 @@ export async function runChecksOnContext(
   const sizePromise = checkSize(localRepoPath);
   const duplicationPromise = checkDuplication(localRepoPath);
   const sonarQubePromise = checkSonarQube(context, tree);
+  const openTrackPromise = measureOpenTrack(localRepoPath);
   const codeMetricsPromise = checkCodeMetrics(owner, repo, localRepoPath, cloneUrl);
   const owaspSecureCodingPromise = checkOwaspSecureCoding(context, tree, localRepoPath);
   const spdxHeadersPromise = checkSpdxHeaders(localRepoPath);
@@ -261,10 +263,11 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, openTrackMeasurement, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
+    openTrackPromise,
     openSourceHealthPromise,
     testCodeRatioPromise,
     sizePromise,
@@ -310,7 +313,9 @@ export async function runChecksOnContext(
 
   onProgress?.("Calculating compliance score...", 90);
 
-  const results = [
+  const opentrack = rateOpenTrack(openTrackMeasurement);
+  // The open track is rated again with the measures other checks report, such as duplication.
+  const results = withOpenTrackExtras([
     sourcecode,
     openapi,
     license,
@@ -331,6 +336,7 @@ export async function runChecksOnContext(
     complexity,
     maintainability,
     ...(sonarqube ? [sonarqube] : []),
+    opentrack,
     coupling,
     opensourcehealth,
     testcoderatio,
@@ -349,7 +355,7 @@ export async function runChecksOnContext(
     helmchart,
     projecthealth,
     usage,
-  ];
+  ], openTrackMeasurement);
 
   const categoryAggregates = results.reduce(
     (acc, result) => {
@@ -421,46 +427,7 @@ export async function runChecksOnContext(
     )
     .map((result) => result.title);
 
-  const resultsWithRequirementLevels = [
-    sourcecode,
-    openapi,
-    license,
-    eupllicense,
-    licenceconsistency,
-    copyrightowner,
-    spdxheaders,
-    publiccode,
-    maintenance,
-    docker,
-    dockerimage,
-    cicd,
-    sbom,
-    documentation,
-    changelog,
-    tests,
-    coverage,
-    complexity,
-    maintainability,
-    ...(sonarqube ? [sonarqube] : []),
-    coupling,
-    opensourcehealth,
-    testcoderatio,
-    size,
-    duplication,
-    // codemetrics is now merged into sourcecode, so do not include separately
-    owaspsecurecoding,
-    adrvalidator,
-    contributing,
-    codeofconduct,
-    security,
-    secretscanning,
-    openssfscorecard,
-    semver,
-    fivelayer,
-    helmchart,
-    projecthealth,
-    usage,
-  ].map((result) => ({
+  const resultsWithRequirementLevels = results.map((result) => ({
     ...result,
     requirementLevel:
       scoringConfig.criterionConfigByCheckId[result.id]?.requirementLevel ??
