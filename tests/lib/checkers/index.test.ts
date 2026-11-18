@@ -339,7 +339,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(30);
+    expect(report.results).toHaveLength(31);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);

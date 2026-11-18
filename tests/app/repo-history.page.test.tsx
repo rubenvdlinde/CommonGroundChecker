@@ -65,7 +65,7 @@ describe("RepoHistoryPage", () => {
 
     const summary = screen.getByRole("region", { name: "Latest run" });
     expect(within(summary).getByRole("img", { name: "Overall rating 3.4 of 5.5, 3 stars" })).toBeTruthy();
-    expect(within(summary).getByText("Passes")).toBeTruthy();
+    expect(within(summary).getByText("Suitable for Common Ground")).toBeTruthy();
     expect(within(summary).getByText("71")).toBeTruthy();
     expect(within(summary).getByText("Version: 2.0.0")).toBeTruthy();
     expect(screen.queryByRole("link", { name: "See the latest run" })).toBeNull();
@@ -105,7 +105,7 @@ describe("RepoHistoryPage", () => {
     const runs = screen.getByRole("region", { name: "All runs" });
     const oldRow = within(runs).getAllByRole("row")[2];
     expect(within(oldRow).getByRole("img", { name: "Overall rating 0.5 of 5.5, 1 star" })).toBeTruthy();
-    expect(within(oldRow).getByText("Does not pass")).toBeTruthy();
+    expect(within(oldRow).getByText("Not yet suitable for Common Ground")).toBeTruthy();
 
     const table = screen.getByRole("table", { name: /Overall rating per run/ });
     const cells = within(table)

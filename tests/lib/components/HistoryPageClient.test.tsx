@@ -229,7 +229,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Passed"]);
+    expect(footerOf(card)).toEqual(["Suitable"]);
   });
 
   it("shows the warnings after Passed", () => {
@@ -243,7 +243,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Passed", "5 warnings"]);
+    expect(footerOf(card)).toEqual(["Suitable", "5 warnings"]);
   });
 
   it("shows Failed, the failures, the warnings, Followed and the version, in that order", () => {
@@ -261,7 +261,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "3 failures", "5 warnings", "Followed", "Version: v1.31.2"]);
+    expect(footerOf(card)).toEqual(["Not yet suitable", "3 failures", "5 warnings", "Followed", "Version: v1.31.2"]);
     const title = within(card).getByText("example/card-repo").parentElement as HTMLElement;
     expect(within(title).queryByText("Followed")).toBeNull();
   });
@@ -277,7 +277,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "1 failure", "1 warning"]);
+    expect(footerOf(card)).toEqual(["Not yet suitable", "1 failure", "1 warning"]);
   });
 
   it("counts the endorsement reasons as failures for a run without stored counts", () => {
@@ -290,7 +290,7 @@ describe("HistoryPageClient", () => {
       },
     });
 
-    expect(footerOf(card)).toEqual(["Failed", "2 failures"]);
+    expect(footerOf(card)).toEqual(["Not yet suitable", "2 failures"]);
   });
 
   it("shows no chip and no counts for an older run without an endorsement", () => {

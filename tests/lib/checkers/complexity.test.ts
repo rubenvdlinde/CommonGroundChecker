@@ -24,7 +24,7 @@ vi.mock("node:child_process", () => ({
   }),
 }));
 
-import { checkComplexity, EXCLUDED_DIRECTORIES, lizardExcludeArgs } from "@/lib/checkers/complexity";
+import { checkComplexity, EXCLUDED_DIRECTORIES, lizardExcludeArgs, TEST_CODE_PATTERNS } from "@/lib/checkers/complexity";
 
 describe("lizardExcludeArgs", () => {
   it("excludes dependency, build and generated output", () => {

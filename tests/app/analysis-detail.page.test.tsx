@@ -90,7 +90,7 @@ describe("AnalysisDetailPage", () => {
     expect(screen.getAllByRole("img", { name: `${MAINTAINABILITY} rating 2.1 of 5.5, 2 stars` }).length).toBeGreaterThan(0);
     expect(summary().getByText("Compliance score")).toBeTruthy();
     expect(summary().getByText("71")).toBeTruthy();
-    expect(summary().getByText("Passes")).toBeTruthy();
+    expect(summary().getByText("Suitable for Common Ground")).toBeTruthy();
     expect(getAdminScoring).not.toHaveBeenCalled();
   });
 
@@ -117,8 +117,8 @@ describe("AnalysisDetailPage", () => {
     // Ownership: copyright owner passes (5), publiccode.yml fails (1)
     expect(summary().getByRole("img", { name: "Overall rating 3.0 of 5.5, 3 stars" })).toBeTruthy();
     expect(screen.getAllByRole("img", { name: `${GOVERNANCE} rating 3.0 of 5.5, 3 stars` }).length).toBeGreaterThan(0);
-    expect(summary().getByText("Does not pass")).toBeTruthy();
-    expect(screen.getByRole("list", { name: "Why it does not pass" }).textContent).toContain(
+    expect(summary().getByText("Not yet suitable for Common Ground")).toBeTruthy();
+    expect(screen.getByRole("list", { name: "Why it is not yet suitable" }).textContent).toContain(
       "Mandatory criterion fails: publiccode"
     );
   });

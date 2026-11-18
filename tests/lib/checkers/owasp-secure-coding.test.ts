@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import * as github from "@/lib/github";
-import { checkOwaspSecureCoding, getFailThreshold } from "@/lib/checkers/owaspSecureCoding";
+import { checkOwaspSecureCoding, getFailThreshold, isPascalCaseName, isSecretLookAlike } from "@/lib/checkers/owaspSecureCoding";
 
 const RISKY = "const hash = crypto.createHash('md5');";
 const SAFE = "export const add = (a, b) => a + b;";
