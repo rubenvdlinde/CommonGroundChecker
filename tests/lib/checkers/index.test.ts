@@ -38,6 +38,7 @@ const ids = [
   "fivelayer",
   "helmchart",
   "projecthealth",
+  "artifacthub",
 ] as const;
 
 const mocks = vi.hoisted(() => ({
@@ -76,6 +77,7 @@ const mocks = vi.hoisted(() => ({
   checkFiveLayer: vi.fn(),
   checkHelmChart: vi.fn(),
   checkUsage: vi.fn(),
+  checkArtifactHub: vi.fn(),
   checkCodeMetrics: vi.fn(),
   checkOwaspSecureCoding: vi.fn(),
   checkEuplLicense: vi.fn(),
@@ -177,6 +179,7 @@ vi.mock("@/lib/checkers/fiveLayer", () => ({ checkFiveLayer: mocks.checkFiveLaye
 vi.mock("@/lib/checkers/helmchart", () => ({ checkHelmChart: mocks.checkHelmChart }));
 vi.mock("@/lib/checkers/projectHealth", () => ({ checkProjectHealth: mocks.checkProjectHealth }));
 vi.mock("@/lib/checkers/usage", () => ({ checkUsage: mocks.checkUsage }));
+vi.mock("@/lib/checkers/artifactHub", () => ({ checkArtifactHub: mocks.checkArtifactHub }));
 vi.mock("@/lib/checkers/config", () => ({ getActiveScoringConfig: mocks.getActiveScoringConfig }));
 
 import { MAX_EVIDENCE_LINES, runChecks } from "@/lib/checkers/index";
@@ -318,6 +321,7 @@ describe("runChecks", () => {
     mocks.checkSpdxHeaders.mockResolvedValue({ ...resultFor("spdxheaders", "pass"), starRating: 4 });
     mocks.checkProjectHealth.mockResolvedValue(resultFor("projecthealth", "info"));
     mocks.checkUsage.mockResolvedValue({ ...resultFor("usage", "info"), usage: { sources: [] } });
+    mocks.checkArtifactHub.mockResolvedValue(resultFor("artifacthub", "pass"));
   });
 
   it("gives a result that was not measured no stars unless the check rated it", async () => {
@@ -495,7 +499,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(37);
+    expect(report.results).toHaveLength(38);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -806,6 +810,66 @@ describe("runChecks", () => {
       expect(report.endorsement.reasons).toContain("Mandatory criterion fails: Open source licence");
     });
   });
+
+  it("passes the tree, the locations and the clock to the Artifact Hub check, which warns until 19 May 2027", async () => {
+    const configById = criterionConfig(1, "recommended");
+    configById.artifacthub = { weight: 1, requirementLevel: "mandatory" };
+    mocks.checkArtifactHub.mockResolvedValue({ ...resultFor("artifacthub", "fail"), title: "Helm chart on Artifact Hub, images scanned" });
+    mocks.checkMaintainability.mockResolvedValue({ ...resultFor("maintainability", "pass"), starRating: 4, rating: 4.4 });
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-artifacthub",
+      config: {
+        criterionConfigByCheckId: configById,
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+    const options = { dockerLocations: ["ghcr.io/org/repo"], helmChartLocations: ["charts/repo"] };
+
+    const before = await runChecks("https://github.com/org/repo", { ...options, now: new Date("2027-05-18T23:59:59Z") });
+    const after = await runChecks("https://github.com/org/repo", { ...options, now: new Date("2027-05-19T00:00:00Z") });
+
+    expect(mocks.checkArtifactHub).toHaveBeenCalledWith(expect.objectContaining({ repo: "repo" }), ["src/main.ts", "README.md"], {
+      dockerImage: resultFor("dockerimage", "pass"),
+      helmChart: resultFor("helmchart", "pass"),
+      helmChartLocations: ["charts/repo"],
+      now: new Date("2027-05-18T23:59:59Z"),
+    });
+    expect(before.results.find((result) => result.id === "artifacthub")?.mandatoryFrom).toBe("2027-05-19");
+    expect(before.endorsement.reasons).not.toContain("Mandatory criterion fails: Helm chart on Artifact Hub, images scanned");
+    expect(after.results.find((result) => result.id === "artifacthub")).not.toHaveProperty("mandatoryFrom");
+    expect(after.endorsement.reasons).toContain("Mandatory criterion fails: Helm chart on Artifact Hub, images scanned");
+  });
+
+  it.each(["2027-05-18T00:00:00Z", "2027-05-19T00:00:00Z"])(
+    "leaves a criterion that does not apply out of the score and the ratings, on %s",
+    async (now) => {
+      const configById = criterionConfig(0, "recommended");
+      configById.sourcecode = { weight: 1, requirementLevel: "mandatory" };
+      configById.artifacthub = { weight: 1, requirementLevel: "mandatory" };
+      mocks.checkArtifactHub.mockResolvedValue({ ...resultFor("artifacthub", "info"), notApplicable: true });
+      mocks.getActiveScoringConfig.mockResolvedValue({
+        id: "cfg-not-applicable",
+        config: {
+          criterionConfigByCheckId: configById,
+          statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+          complexityThreshold: 12,
+          complexityMaxCcnThreshold: 20,
+          spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+        },
+      });
+
+      const report = await runChecks("https://github.com/org/repo", { now: new Date(now) });
+
+      // Only sourcecode counts. Counted as an info result, it would make the score 69 from 19 May 2027.
+      expect(report.score).toBe(100);
+      expect(report.aspectRatings["container-images"]).toEqual({ rating: null });
+      expect(report.categoryRatings[resolveCategory("Security")!]).toBeNull();
+      expect(report.results.find((result) => result.id === "artifacthub")?.notApplicable).toBe(true);
+    }
+  );
 
   it("applies fixed category weights when aggregating mandatory criteria", async () => {
     const configById = criterionConfig(0, "recommended");

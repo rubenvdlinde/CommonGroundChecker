@@ -51,6 +51,8 @@ export interface CheckResult {
    * the date (YYYY-MM-DD) it becomes mandatory. Until then a fail is a warning.
    */
   mandatoryFrom?: string;
+  /** True when the criterion does not apply to this component; it then counts in no score, rating or verdict */
+  notApplicable?: boolean;
 }
 
 /** One clone pair as the open-track duplication tool reported it. */

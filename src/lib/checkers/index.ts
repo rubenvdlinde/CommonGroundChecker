@@ -11,6 +11,7 @@ import { checkCiConfig } from "./ciConfig";
 import { checkFiveLayer } from "./fiveLayer";
 import { checkHelmChart } from "./helmchart";
 import { checkSbom } from "./sbom";
+import { checkArtifactHub } from "./artifactHub";
 import { checkDocumentation } from "./documentation";
 import { checkChangelog } from "./changelog";
 import { checkMaintenance } from "./maintenance";
@@ -204,6 +205,8 @@ export async function runChecksOnContext(
         referenceUrl: "https://commonground.nl/cms/view/54476259/api-designrules",
       });
 
+  const helmChartPromise = checkHelmChart(context, tree, options?.helmChartLocations ?? []);
+
   // Kick off network-dependent and slow checks immediately so they run concurrently
   const networkChecksPromise = Promise.all([
     openApiCheckPromise,
@@ -212,7 +215,7 @@ export async function runChecksOnContext(
     analysePublicCode(context, tree),
     checkMaintenance(context, tree),
     checkFiveLayer(context, tree, meta),
-    checkHelmChart(context, tree, options?.helmChartLocations ?? []),
+    helmChartPromise,
     checkLicenceConsistency(context, tree),
     checkOpenSsfScorecard(context),
     checkProjectHealth(context, meta),
@@ -275,6 +278,14 @@ export async function runChecksOnContext(
     findDeclaredImages(declarationFiles, owner, repo),
     await confirmImageCandidates(findImageCandidates(imageTexts, owner, repo))
   );
+  const artifactHubPromise = helmChartPromise.then((helmChart) =>
+    checkArtifactHub(context, tree, {
+      dockerImage: dockerimage,
+      helmChart,
+      helmChartLocations: options?.helmChartLocations ?? [],
+      now: checkedAt,
+    })
+  );
   const cicd = checkCiConfig(tree);
   const sbom = await checkSbom(context, tree);
   const documentation = checkDocumentation(tree, options?.documentationLocations ?? []);
@@ -288,7 +299,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, openTrackMeasurement, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, openTrackMeasurement, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage, artifacthub] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -305,6 +316,7 @@ export async function runChecksOnContext(
     adrValidatorPromise,
     spdxHeadersPromise,
     usagePromise,
+    artifactHubPromise,
   ]);
   const publiccode = publiccodeAnalysis.result;
 
@@ -354,6 +366,7 @@ export async function runChecksOnContext(
     dockerimage,
     cicd,
     sbom,
+    artifacthub,
     documentation,
     changelog,
     tests,
@@ -391,6 +404,7 @@ export async function runChecksOnContext(
       if (
         requirementLevel !== "mandatory" ||
         result.status === "info" ||
+        result.notApplicable ||
         upcomingMandatoryFrom({ id: result.id, requirementLevel }, checkedAt) !== null
       ) {
         return acc;

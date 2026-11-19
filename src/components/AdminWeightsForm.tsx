@@ -117,6 +117,12 @@ const CRITERION_CATEGORIES: CriterionCategory[] = [
           "A Software Bill of Materials (SBOM) lists every dependency and its version. Common formats are SPDX (.spdx.json) and CycloneDX (.cdx.json / bom.xml). Currently a recommended — not mandatory — check.",
       },
       {
+        id: "artifacthub",
+        label: "Helm chart on Artifact Hub, images scanned",
+        explanation:
+          "For container components only. The Helm chart is registered on Artifact Hub, and the Trivy report of its latest version has no critical vulnerabilities. Counted in Security. Mandatory from 19 May 2027; until then a fail is a warning.",
+      },
+      {
         id: "opensourcehealth",
         label: "Open Source Health",
         explanation:

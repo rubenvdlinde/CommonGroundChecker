@@ -82,6 +82,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   openssfscorecard: { weight: 1, requirementLevel: "recommended" },
   semver: { weight: 1, requirementLevel: "mandatory" },
   sbom: { weight: 1, requirementLevel: "mandatory" },
+  artifacthub: { weight: 1, requirementLevel: "mandatory" },
   coverage: { weight: 1, requirementLevel: "mandatory" },
   fivelayer: { weight: 1, requirementLevel: "mandatory" },
 };
