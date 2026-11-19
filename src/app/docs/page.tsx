@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { minUsers } from "@/lib/approval";
 import { CHECKLIST_CHANGE_PROPOSAL_URL, CHECKLIST_VERSION } from "@/lib/criteria";
 import { RATING_DOCS, RATING_SCALE } from "@/lib/ratingDocs";
 import { PATH_DOC_HREF } from "@/lib/pathDocs";
@@ -105,6 +106,14 @@ export default function RatingGuidePage() {
             maintainability rating, for example because no source code in a supported language was found, is not
             yet suitable. The maintainability rating is an estimate that is not calibrated against real audits. The
             verdict is advice for a buyer: a component that is not yet suitable is still listed.
+          </li>
+          <li>
+            <strong>A component is approved</strong>, the level above suitable, when it is suitable for Common
+            Ground, its publiccode.yml declares the development status stable and at least{" "}
+            {minUsers()} organisations under usedBy, and an SLA is valid. The usedBy list is self-declared by the
+            maintainers and not verified. An SLA is valid up to and including its end date. The minimum is a
+            proposal: a component with one user is not yet a shared component. The checker counts usage only here:
+            it never gives stars and never counts in a rating.
           </li>
         </ul>
         <p className="text-gray-700">

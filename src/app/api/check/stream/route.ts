@@ -1,4 +1,5 @@
 ﻿import { runChecks } from "@/lib/checkers";
+import { declaredUsersOf } from "@/lib/approval";
 import { countIssues } from "@/lib/issues";
 import { normalizeRequestedRef } from "@/lib/scanRef";
 import { getSupportedProviders, resolveRepositoryContext } from "@/lib/providers";
@@ -167,6 +168,7 @@ export async function POST(request: Request) {
             endorsement: report.endorsement,
             checklistVersion: report.checklistVersion,
             issueCounts: countIssues(report.results, report.rating, report.endorsement),
+            declaredUsers: declaredUsersOf(report.results),
             results: report.results.map(toApiCheckResult),
           };
 

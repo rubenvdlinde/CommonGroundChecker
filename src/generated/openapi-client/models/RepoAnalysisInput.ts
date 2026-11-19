@@ -25,6 +25,10 @@ export type RepoAnalysisInput = {
      * The commit SHA that was scanned
      */
     scannedCommit?: string | null;
+    /**
+     * The organisations under usedBy in publiccode.yml. Leave out when the scan did not read them
+     */
+    declaredUsers?: Array<string>;
     score: number;
     rating?: Rating;
     categoryRatings?: CategoryRatings;

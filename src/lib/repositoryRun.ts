@@ -6,6 +6,7 @@ import { readPublicCodeData } from "@/lib/checkers/publiccode";
 import { countIssues } from "@/lib/issues";
 import { isRating, type Ratings } from "@/lib/ratings";
 import { isMandatoryFromDate } from "@/lib/criteria";
+import { developmentStatusOf } from "@/lib/approval";
 import { loadStoredRatings } from "@/lib/storedRatings";
 import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";
 import type { RepoMeta } from "@/generated/openapi-client";
@@ -26,6 +27,8 @@ export interface RunSummary {
   errors: number | null;
   /** Number of entries in the run's warnings block; null when no results are stored */
   warnings: number | null;
+  /** Organisations under usedBy at this run; null when the run did not record them */
+  declaredUserCount?: number | null;
 }
 
 /** The run a repository page shows in full. */
@@ -58,6 +61,8 @@ export interface RepositoryRun {
   /** The requested run, or the latest one; null when no run is stored */
   selected: SelectedRun | null;
   latestId: string | null;
+  /** The latest run's endorsement and publiccode.yml development status, for the Approved level */
+  latest: { endorsement: Endorsement; developmentStatus: string | null };
 }
 
 export type RepositoryRunResult =
@@ -206,6 +211,7 @@ export async function loadRepositoryRun(
       passed: ratings[index].endorsement.passed,
       errors: results[index].length > 0 ? issues.errors : null,
       warnings: results[index].length > 0 ? issues.warnings : null,
+      declaredUserCount: typeof analysis.declaredUserCount === "number" ? analysis.declaredUserCount : null,
     };
   });
 
@@ -244,6 +250,10 @@ export async function loadRepositoryRun(
       runs,
       selected,
       latestId: runs[0]?.id ?? null,
+      latest: {
+        endorsement: ratings[0]?.endorsement ?? { passed: false, reasons: ["Not scanned yet"] },
+        developmentStatus: developmentStatusOf(analyses[0]?.results ?? []),
+      },
     },
   };
 }

@@ -32,6 +32,12 @@ export const $RepoAnalysisInput = {
             description: `The commit SHA that was scanned`,
             isNullable: true,
         },
+        declaredUsers: {
+            type: 'array',
+            contains: {
+                type: 'string',
+            },
+        },
         score: {
             type: 'number',
             isRequired: true,

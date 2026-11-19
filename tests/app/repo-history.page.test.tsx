@@ -6,7 +6,8 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 const getRepoHistory = vi.hoisted(() => vi.fn());
 const getAdminScoring = vi.hoisted(() => vi.fn());
 const putRepositoryFollow = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/apiClient", () => ({ getRepoHistory, getAdminScoring, putRepositoryFollow }));
+const getRepositoryUsage = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/apiClient", () => ({ getRepoHistory, getAdminScoring, putRepositoryFollow, getRepositoryUsage }));
 
 import RepoHistoryPage from "@/app/history/[owner]/[repo]/page";
 
@@ -51,7 +52,10 @@ const older = {
 };
 
 describe("RepoHistoryPage", () => {
-  afterEach(() => cleanup());
+  afterEach(() => {
+    cleanup();
+    delete process.env.MIN_USERS;
+  });
 
   it("shows the latest run in full with the repository details, the graph and every run", async () => {
     getAdminScoring.mockRejectedValue(new Error("offline"));
@@ -124,5 +128,47 @@ describe("RepoHistoryPage", () => {
     render(await RepoHistoryPage({ params: Promise.resolve({ owner: "org", repo: "missing" }) }));
 
     expect(screen.getByText("No saved analyses found for org/missing.")).toBeTruthy();
+  });
+
+  it("shows Approved above Suitable with the reasons, and the users over time", async () => {
+    process.env.MIN_USERS = "3";
+    getAdminScoring.mockRejectedValue(new Error("offline"));
+    getRepoHistory.mockResolvedValue({
+      repository: { id: "repo-id", owner: "org", name: "repo", metadata: { topics: [], stars: 0, forks: 0 } },
+      analyses: [
+        { id: "b", checkedAt: "2026-11-11T10:00:00Z", score: 71, rating: 3.4, endorsement: { passed: true, reasons: [] }, results: [{ id: "publiccode", status: "pass", requirementLevel: "mandatory", publiccode: { developmentStatus: "beta" } }], declaredUserCount: 1 },
+        { id: "a", checkedAt: "2026-11-01T10:00:00Z", score: 70, rating: 3.4, endorsement: { passed: true, reasons: [] }, results: [], declaredUserCount: 0 },
+      ],
+    });
+    getRepositoryUsage.mockResolvedValue({
+      declaredUsers: ["A"],
+      declaredUserCount: 1,
+      slas: [],
+    });
+
+    render(await RepoHistoryPage({ params: Promise.resolve({ owner: "org", repo: "repo" }) }));
+
+    expect(getRepositoryUsage).toHaveBeenCalledWith("repo-id");
+    const levels = screen.getByRole("list", { name: "Levels" });
+    expect(levels.textContent?.indexOf("Approved")).toBeLessThan(levels.textContent?.indexOf("Suitable for Common Ground") ?? 0);
+    const reasons = screen.getByRole("list", { name: "Why it is not approved" });
+    expect(reasons.textContent).toContain("1 of 3 users declared in publiccode.yml");
+    expect(reasons.textContent).toContain("No SLA");
+    expect(reasons.textContent).toContain("development status is beta, only stable components can be approved");
+    expect(screen.getByText("Users declared in publiccode.yml over time")).toBeTruthy();
+  });
+
+  it("still renders when the usage cannot be loaded", async () => {
+    getAdminScoring.mockRejectedValue(new Error("offline"));
+    getRepoHistory.mockResolvedValue({
+      repository: { id: "repo-id", owner: "org", name: "repo", metadata: { topics: [], stars: 0, forks: 0 } },
+      analyses: [],
+    });
+    getRepositoryUsage.mockRejectedValue(new Error("offline"));
+
+    render(await RepoHistoryPage({ params: Promise.resolve({ owner: "org", repo: "repo" }) }));
+
+    expect(screen.getByText("Usage could not be loaded from the backend.")).toBeTruthy();
+    expect(screen.getByRole("list", { name: "Why it is not approved" }).textContent).toContain("Not yet suitable");
   });
 });

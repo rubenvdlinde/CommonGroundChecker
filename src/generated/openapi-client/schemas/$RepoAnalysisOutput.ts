@@ -40,6 +40,16 @@ export const $RepoAnalysisOutput = {
             description: `The commit SHA that was scanned`,
             isNullable: true,
         },
+        declaredUsers: {
+            type: 'array',
+            contains: {
+                type: 'string',
+            },
+        },
+        declaredUserCount: {
+            type: 'number',
+            description: `Organisations under usedBy at this analysis, or null when it did not record them`,
+        },
         score: {
             type: 'number',
             isRequired: true,

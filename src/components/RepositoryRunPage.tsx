@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ApprovalSection from "@/components/ApprovalSection";
 import CategoryRatings from "@/components/CategoryRatings";
 import CriteriaResults from "@/components/CriteriaResults";
 import FollowControl from "@/components/FollowControl";
@@ -9,14 +10,25 @@ import RatingHistoryChart from "@/components/RatingHistoryChart";
 import RatingSummary from "@/components/RatingSummary";
 import RepoMeta from "@/components/RepoMeta";
 import RunList from "@/components/RunList";
+import UsageHistoryChart from "@/components/UsageHistoryChart";
 import { repositoryRunHref, type RepositoryRunResult } from "@/lib/repositoryRun";
 import { formatDateTime } from "@/lib/dates";
 import { checklistVersionLabel } from "@/lib/criteria";
+import type { UsageStatus } from "@/generated/openapi-client";
 
 interface RepositoryRunPageProps {
   owner: string;
   repo: string;
   result: RepositoryRunResult;
+  /** Shown on the repository page: the stored usage and SLAs behind the Approved level */
+  approval?: RepositoryApproval;
+}
+
+export interface RepositoryApproval {
+  usage: UsageStatus | null;
+  minUsers: number;
+  /** Today as YYYY-MM-DD, the day an SLA must still be valid on */
+  today: string;
 }
 
 const SECTION_CLASS = "bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-6 space-y-4";
@@ -26,7 +38,7 @@ const SECTION_CLASS = "bg-white rounded-2xl border border-gray-200 shadow-sm p-4
  * latest run, a run page the requested one. Both list every run and graph
  * the overall rating over time.
  */
-export default function RepositoryRunPage({ owner, repo, result }: RepositoryRunPageProps) {
+export default function RepositoryRunPage({ owner, repo, result, approval }: RepositoryRunPageProps) {
   if (result.kind !== "found") {
     return (
       <div className="max-w-4xl mx-auto px-6 py-10 space-y-4">
@@ -46,7 +58,7 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
     );
   }
 
-  const { repository, repoMeta, runs, selected, latestId } = result.run;
+  const { repository, repoMeta, runs, selected, latestId, latest } = result.run;
   const analysisHref = (analysisId: string) => repositoryRunHref(repository.owner, repository.name, analysisId);
   const latestHref = repositoryRunHref(repository.owner, repository.name);
   const isOlder = selected !== null && selected.id !== latestId;
@@ -66,6 +78,23 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
       </div>
 
       <RepoMeta owner={repository.owner} repo={repository.name} repoMeta={repoMeta} followed={repository.followed} />
+
+      {approval && (
+        <>
+          <ApprovalSection
+            repoId={repository.id}
+            endorsement={latest.endorsement}
+            developmentStatus={latest.developmentStatus}
+            initialUsage={approval.usage}
+            minUsers={approval.minUsers}
+            today={approval.today}
+          />
+          <section className={SECTION_CLASS}>
+            <h3 className="text-lg font-semibold text-gray-800">Users over time</h3>
+            <UsageHistoryChart analyses={runs} minUsers={approval.minUsers} />
+          </section>
+        </>
+      )}
 
       {isOlder && (
         <p className="text-sm text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3">
