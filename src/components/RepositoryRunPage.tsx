@@ -30,6 +30,8 @@ export interface RepositoryApproval {
   minUsers: number;
   /** Today as YYYY-MM-DD, the day an SLA must still be valid on */
   today: string;
+  /** Slugs of the organisation pages by organisation key */
+  organisationSlugs?: Record<string, string>;
 }
 
 const SECTION_CLASS = "bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-6 space-y-4";
@@ -89,6 +91,7 @@ export default function RepositoryRunPage({ owner, repo, result, approval }: Rep
             initialUsage={approval.usage}
             minUsers={approval.minUsers}
             today={approval.today}
+            organisationSlugs={approval.organisationSlugs}
           />
           <section className={SECTION_CLASS}>
             <h3 className="text-lg font-semibold text-gray-800">Users over time</h3>

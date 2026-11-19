@@ -3,14 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ResponsiveNav from "@/components/ResponsiveNav";
-
-const NAV_ITEMS = [
-  { href: "/", label: "Checker" },
-  { href: "/history", label: "History" },
-  { href: "/docs", label: "Rating guide" },
-  { href: "/admin", label: "Admin" },
-  { href: "/about", label: "About" },
-];
+import { NAV_LINKS } from "@/lib/navigation";
 
 /** True when the path is the link's page or one of its sub-pages. */
 export function isActivePath(pathname: string, href: string): boolean {
@@ -23,14 +16,14 @@ export default function SiteNav() {
 
   return (
     <ResponsiveNav>
-      {NAV_ITEMS.map(({ href, label }) => {
+      {NAV_LINKS.map(({ href, label }) => {
         const active = isActivePath(pathname, href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`tap-target inline-flex items-center px-2 sm:py-2 text-white ${
+            className={`tap-target inline-flex min-w-[44px] items-center justify-center px-2 sm:py-2 text-white ${
               active ? "font-semibold underline underline-offset-4" : "hover:text-cg-lightblue transition-colors"
             }`}
           >

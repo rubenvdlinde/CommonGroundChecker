@@ -20,6 +20,20 @@ describe("SiteNav", () => {
     expect(screen.getByRole("link", { name: "Checker" }).getAttribute("aria-current")).toBeNull();
   });
 
+  it("lists the navigation links in order, Organisations after History", () => {
+    usePathname.mockReturnValue("/");
+    render(<SiteNav />);
+
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Checker",
+      "History",
+      "Organisations",
+      "Rating guide",
+      "Admin",
+      "About",
+    ]);
+  });
+
   it("marks the checker only on the home page", () => {
     expect(isActivePath("/", "/")).toBe(true);
     expect(isActivePath("/history", "/")).toBe(false);

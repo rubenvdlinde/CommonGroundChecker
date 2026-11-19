@@ -1,6 +1,7 @@
 import RepositoryRunPage, { type RepositoryApproval } from "@/components/RepositoryRunPage";
-import { getRepositoryUsage } from "@/lib/apiClient";
+import { getOrganisations, getRepositoryUsage } from "@/lib/apiClient";
 import { minUsers } from "@/lib/approval";
+import { organisationSlugsByKey } from "@/lib/organisations";
 import { loadRepositoryRun } from "@/lib/repositoryRun";
 
 interface HistoryPageProps {
@@ -24,7 +25,13 @@ export default async function RepoHistoryPage({ params }: HistoryPageProps) {
     } catch {
       usage = null;
     }
-    approval = { usage, minUsers: minUsers(), today: new Date().toISOString().slice(0, 10) };
+    let organisationSlugs: Record<string, string> = {};
+    try {
+      organisationSlugs = Object.fromEntries(organisationSlugsByKey((await getOrganisations()).organisations ?? []));
+    } catch {
+      organisationSlugs = {};
+    }
+    approval = { usage, minUsers: minUsers(), today: new Date().toISOString().slice(0, 10), organisationSlugs };
   }
 
   return <RepositoryRunPage owner={owner} repo={repo} result={result} approval={approval} />;
