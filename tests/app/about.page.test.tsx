@@ -5,13 +5,22 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 
 import AboutPage from "@/app/about/page";
 import { NARROW_LAYOUT, WIDE_LAYOUT, nameLines, transitionKey } from "@/components/LifecycleDiagram";
+import { NARROW_ADOPTION_LAYOUT, WIDE_ADOPTION_LAYOUT, adoptionEdgeKey } from "@/components/AdoptionDiagram";
 import { CHECKLIST_NODE, NARROW_SOURCES_LAYOUT, WIDE_SOURCES_LAYOUT, sourcesNodes } from "@/components/ChecklistSourcesDiagram";
 import {
+  ADOPTION_EDGES,
+  ADOPTION_NODES,
+  ADOPTION_NOTES,
+  ADOPTION_STATUS,
+  ADOPTION_STEPS,
+  ALV_EXPLANATION_URL,
   CG_STATES,
   CG_TRANSITIONS,
   COMPONENT_STATES,
   LEAVING_STABLE,
   LIFECYCLE_RELATION,
+  ALV_AGENDA_URL,
+  ALV_STANDARD_URL,
   CHECKLIST_OUTCOMES,
   CHECKLIST_SOURCES,
   INFORMATION_ONLY,
@@ -35,6 +44,9 @@ function allText(): string[] {
     NO_CONDITIONS_OF_OUR_OWN,
     ...INFORMATION_ONLY,
     ...CG_STATES.flatMap((state) => [state.name, state.text]),
+    ...ADOPTION_NODES.flatMap((node) => node.lines),
+    ...ADOPTION_STEPS,
+    ...ADOPTION_NOTES,
     ...CG_TRANSITIONS.flatMap((transition) => [transition.label, transition.text]),
     ...COMPONENT_STATES.flatMap((state) => [state.name, state.text]),
     ...LIFECYCLE_RELATION.map((row) => row.effect),
@@ -42,14 +54,12 @@ function allText(): string[] {
 }
 
 describe("about docs data", () => {
-  it("names the seven Common Ground states in order", () => {
+  it("names the five Common Ground states in order", () => {
     expect(CG_STATES.map((state) => state.name)).toEqual([
       "Listed",
       "Measured",
       "Suitable for Common Ground",
-      "Approved",
-      "In remedy",
-      "Out of support",
+      "Maintained",
       "Retired",
     ]);
   });
@@ -59,12 +69,9 @@ describe("about docs data", () => {
       "listed>measured",
       "measured>suitable",
       "suitable>measured",
-      "suitable>approved",
-      "approved>in-remedy",
-      "in-remedy>approved",
-      "in-remedy>out-of-support",
-      "approved>out-of-support",
-      "out-of-support>approved",
+      "suitable>maintained",
+      "maintained>suitable",
+      "maintained>measured",
       "any>retired",
     ]);
     const ids = new Set(CG_STATES.map((state) => state.id));
@@ -79,21 +86,26 @@ describe("about docs data", () => {
     expect(status.listed).toBeUndefined();
     expect(status.measured).toBeUndefined();
     expect(status.suitable).toEqual(PATH_SECTIONS.find((section) => section.id === "verdict")!.status);
-    expect(status.approved).toEqual({ kind: "in-development" });
-    expect(status["in-remedy"]).toEqual({ kind: "in-development" });
-    expect(status["out-of-support"]).toEqual({ kind: "proposed" });
+    expect(status.maintained).toEqual({ kind: "in-development" });
     expect(status.retired).toEqual({ kind: "proposed" });
   });
 
-  it("states the suitable verdict and the approval conditions", () => {
+  it("states the suitable verdict and the Maintained conditions", () => {
     const text = (id: string) => CG_STATES.find((state) => state.id === id)!.text;
     expect(text("suitable")).toMatch(/no mandatory criterion fails.*at least 2\.5.*valid maintenance contract.*at least 4 stars/);
-    expect(text("approved")).toMatch(/developmentStatus stable, at least two users listed under usedBy in publiccode\.yml, and an SLA from VNG/);
-    expect(text("out-of-support")).toMatch(/fewer users than required/);
-    expect(text("out-of-support")).toMatch(/no longer stable/);
-    expect(text("in-remedy")).toMatch(/stays approved during the term/);
-    expect(text("out-of-support")).toMatch(/can come back/);
+    expect(text("maintained")).toMatch(
+      /developmentStatus stable, at least one user listed under usedBy in publiccode\.yml, and a valid SLA with a maintainer, on the VNG model contract/
+    );
+    expect(text("maintained")).toMatch(/stays Maintained during the term/);
     expect(text("retired")).toMatch(/history stays visible/);
+  });
+
+  it("keeps a fix term a note on Maintained, not a state", () => {
+    expect(CG_STATES.find((state) => state.id === "maintained")!.note!.join(" ")).toBe(
+      "A drop starts a fix term: the maintainer must fix it in time."
+    );
+    for (const state of CG_STATES) expect(state.name, state.name).not.toMatch(/remedy|out of support/i);
+    for (const text of allText()) expect(text, text).not.toMatch(/in remedy|out of support|\bapprov/i);
   });
 
   it("lists developmentStatus from concept to obsolete and covers each in the relation", () => {
@@ -102,20 +114,20 @@ describe("about docs data", () => {
     expect(LIFECYCLE_RELATION.flatMap((row) => row.statuses)).toEqual(names);
   });
 
-  it("lets only a stable component be approved", () => {
+  it("lets only a stable component be Maintained", () => {
     const transition = (key: string) => CG_TRANSITIONS.find((candidate) => transitionKey(candidate) === key)!;
-    expect(transition("suitable>approved").text).toMatch(/^The software is stable/);
-    expect(transition("out-of-support>approved").text).toMatch(/suitable and stable again/);
-    expect(transition("approved>out-of-support").text).toMatch(/from stable to beta, development or concept/);
+    expect(transition("suitable>maintained").text).toMatch(/^The software is stable/);
+    expect(transition("maintained>suitable").text).toMatch(/SLA ended.*fewer organisations.*from stable to beta, development or concept.*fix term passed/);
+    expect(transition("maintained>measured").text).toMatch(/verdict no longer holds/);
     expect(transition("any>retired").text).toMatch(/developmentStatus becomes obsolete/);
     const effect = (status: string) => LIFECYCLE_RELATION.find((row) => row.statuses.includes(status))!.effect;
-    for (const status of ["concept", "development", "beta"]) expect(effect(status), status).toMatch(/Cannot be approved/);
-    expect(effect("stable")).toMatch(/Only a stable component can be approved/);
+    for (const status of ["concept", "development", "beta"]) expect(effect(status), status).toMatch(/Cannot be Maintained/);
+    expect(effect("stable")).toMatch(/Only a stable component can be Maintained/);
   });
 
-  it("moves an approved component that leaves stable to out of support, or to retired when obsolete", () => {
+  it("moves a Maintained component that leaves stable back to suitable, or to retired when obsolete", () => {
     expect(LEAVING_STABLE).toEqual([
-      { to: ["beta", "development", "concept"], state: "out-of-support" },
+      { to: ["beta", "development", "concept"], state: "suitable" },
       { to: ["obsolete"], state: "retired" },
     ]);
     const others = COMPONENT_STATES.map((state) => state.id).filter((id) => id !== "stable");
@@ -124,8 +136,8 @@ describe("about docs data", () => {
 
   it("names each state, and any state", () => {
     expect(stateName("any")).toBe("Any state");
-    expect(stateName("in-remedy")).toBe("In remedy");
-    expect(() => stateName("nope")).toThrow();
+    expect(stateName("maintained")).toBe("Maintained");
+    expect(() => stateName("in-remedy")).toThrow();
   });
 
   it("links the setup points to the path page sections that exist", () => {
@@ -179,11 +191,27 @@ describe("about docs data", () => {
     const source = (id: string) => CHECKLIST_SOURCES.find((candidate) => candidate.id === id)!;
     expect(source("component-checker").title).toMatch(/Hugo ter Doest's proposal for the original Component Checker/);
     expect(source("component-checker").text).toMatch(/what a repository contains/);
-    expect(source("sig").text).toMatch(/certifiable by SIG and TÜViT.*at least 4 stars for maintainability/);
+    expect(source("sig").text).toMatch(/ready for certification by SIG and TÜViT.*at least 4 stars for maintainability/);
+    expect(source("sig").text).toMatch(/Ready is not certified: certification is a manual assessment by SIG and TÜViT/);
+    expect(source("sig").text).toMatch(/The ALV papers do not ask for one\./);
+    expect(source("sig").title).toBe("The SIG ratings, as the Common Ground programme currently uses them");
     expect(source("alv").status).toEqual({ kind: "proposed" });
-    expect(source("alv").text).toMatch(/^Proposed to the ALV of 11 December 2026.*Its content follows/);
+    expect(source("alv").title).toBe("The Common Ground standard v1.0, put to the VNG autumn ALV of 11 December 2026");
+    expect(source("alv").text).toMatch(/proven in practice by one or more municipalities/);
+    expect(source("alv").text).toMatch(/Haven or Haven\+/);
+    expect(source("alv").text).toMatch(/The checker is such a validation service/);
+    expect(source("alv").links!.map((link) => link.href)).toEqual([ALV_STANDARD_URL, ALV_AGENDA_URL]);
     expect(source("sig").status).toBeUndefined();
-    expect(CHECKLIST_OUTCOMES.map((outcome) => outcome.name)).toEqual(["Suitable for Common Ground", "Approved"]);
+    expect(CHECKLIST_OUTCOMES.map((outcome) => outcome.name)).toEqual(["Suitable for Common Ground", "Maintained"]);
+  });
+
+  it("follows the ALV change process for the checklist", () => {
+    const text = SETUP_POINTS.find((point) => point.id === "checklist")!.paragraphs.join(" ");
+    expect(text).toMatch(/Anyone proposes a change through the issue form/);
+    expect(text).toMatch(/decides within the mandate of the ALV/);
+    expect(text).toMatch(/Commissie Informatiesamenleving/);
+    expect(text).toMatch(/College voor Dienstverleningszaken/);
+    for (const all of allText()) expect(all, all).not.toMatch(/Forum Standaardisatie|management organisation/);
   });
 
   it("adds no conditions of its own and lists what is information only", () => {
@@ -234,6 +262,35 @@ describe("ChecklistSourcesDiagram layouts", () => {
   });
 });
 
+describe("AdoptionDiagram layouts", () => {
+  for (const layout of [WIDE_ADOPTION_LAYOUT, NARROW_ADOPTION_LAYOUT]) {
+    it(`places every node and edge inside the ${layout.id} layout`, () => {
+      expect(Object.keys(layout.boxes).sort()).toEqual(ADOPTION_NODES.map((node) => node.id).sort());
+      expect(Object.keys(layout.edges).sort()).toEqual(ADOPTION_EDGES.map(adoptionEdgeKey).sort());
+      for (const box of Object.values(layout.boxes)) {
+        expect(box.x + box.width).toBeLessThanOrEqual(layout.width);
+        expect(box.y + box.height).toBeLessThanOrEqual(layout.height);
+      }
+    });
+
+    it(`fits each line in its box in the ${layout.id} layout at about 0.6em per character`, () => {
+      for (const node of ADOPTION_NODES) {
+        const box = layout.boxes[node.id];
+        expect(node.lines.length * layout.lineHeight + 12, node.id).toBeLessThanOrEqual(box.height);
+        for (const line of node.lines) {
+          expect(line.length * layout.fontSize * 0.6, `${layout.id} ${line}`).toBeLessThanOrEqual(box.width - 12);
+        }
+      }
+    });
+  }
+
+  it("draws its text at 12px or more where each layout is shown", () => {
+    // The narrow layout is about 296px wide on a 360px phone; the wide one about 928px from 1024px up.
+    expect(NARROW_ADOPTION_LAYOUT.fontSize * (296 / NARROW_ADOPTION_LAYOUT.width)).toBeGreaterThanOrEqual(12);
+    expect(WIDE_ADOPTION_LAYOUT.fontSize * (928 / WIDE_ADOPTION_LAYOUT.width)).toBeGreaterThanOrEqual(12);
+  });
+});
+
 describe("LifecycleDiagram layouts", () => {
   for (const layout of [WIDE_LAYOUT, NARROW_LAYOUT]) {
     it(`places every state and transition in the ${layout.id} layout`, () => {
@@ -257,7 +314,7 @@ describe("LifecycleDiagram layouts", () => {
   });
 
   it("splits only long names over two lines", () => {
-    expect(nameLines("Out of support")).toEqual(["Out of support"]);
+    expect(nameLines("Maintained")).toEqual(["Maintained"]);
     expect(nameLines("Suitable for Common Ground")).toEqual(["Suitable for", "Common Ground"]);
   });
 });
@@ -274,6 +331,7 @@ describe("AboutPage", () => {
     expect(Array.from(container.querySelectorAll("section[id]"), (section) => section.id)).toEqual([
       "setup",
       "checklist-sources",
+      "adoption",
       "common-ground-lifecycle",
       "component-lifecycle",
       "lifecycles-relation",
@@ -321,7 +379,7 @@ describe("AboutPage", () => {
     for (const image of images) {
       expect(image.querySelectorAll("[data-node]")).toHaveLength(6);
       expect(image.querySelectorAll("[data-edge]")).toHaveLength(5);
-      expect(image.querySelector('[data-node="alv"]')!.textContent).toBe("Proposal to the VNG ALVof 11 December 2026Proposed");
+      expect(image.querySelector('[data-node="alv"]')!.textContent).toBe("Common Ground standard v1.0VNG ALV, 11 December 2026Proposed");
     }
     const sources = within(section).getByRole("list", { name: "The three sources" });
     expect(within(sources).getAllByRole("listitem")).toHaveLength(3);
@@ -340,7 +398,10 @@ describe("AboutPage", () => {
     for (const image of images) {
       expect(image.querySelectorAll("[data-state]")).toHaveLength(CG_STATES.length);
       expect(image.querySelectorAll("[data-transition]")).toHaveLength(CG_TRANSITIONS.length);
-      expect(image.querySelector('[data-state="approved"]')!.textContent).toBe("ApprovedIn development");
+      expect(image.querySelector('[data-state="maintained"]')!.textContent).toBe(
+        "MaintainedA drop starts a fix term:the maintainer must fixit in time.In development"
+      );
+      expect(image.querySelectorAll("[data-note]")).toHaveLength(3);
     }
   });
 
@@ -365,14 +426,40 @@ describe("AboutPage", () => {
     expect(within(flow).getAllByRole("listitem")).toHaveLength(COMPONENT_STATES.length);
 
     const relation = document.getElementById("lifecycles-relation")!;
-    expect(within(relation).getByText(/A stable component can still be out of support\. An obsolete component leads to retired\./)).toBeTruthy();
-    expect(within(relation).getByText(/only a stable component can be approved/)).toBeTruthy();
+    expect(within(relation).getByText(/A stable component can still be only suitable, for example without a valid SLA\. An obsolete component leads to retired\./)).toBeTruthy();
+    expect(within(relation).getByText(/only a stable component can be Maintained/)).toBeTruthy();
     expect(within(relation).queryByText(/open question/)).toBeNull();
-    const leaving = within(relation).getByRole("table", { name: "When an approved component leaves stable" });
+    const leaving = within(relation).getByRole("table", { name: "When a Maintained component leaves stable" });
     expect(within(leaving).getAllByRole("row").slice(1).map((row) => row.textContent)).toEqual([
-      "beta, development, conceptOut of support",
+      "beta, development, conceptSuitable for Common Ground",
       "obsoleteRetired",
     ]);
     expect(within(relation).getAllByRole("row")).toHaveLength(LIFECYCLE_RELATION.length + 1 + LEAVING_STABLE.length + 1);
+  });
+
+  it("shows how a component enters the standard, as a diagram and as text", () => {
+    render(<AboutPage />);
+
+    expect(ADOPTION_STATUS).toEqual({ kind: "proposed", until: "ALV 11 Dec 2026" });
+    const section = document.getElementById("adoption")!;
+    expect(
+      within(section).getByRole("heading", { level: 2, name: "How a component enters the standard (ALV papers) Proposed (ALV 11 Dec 2026)" })
+    ).toBeTruthy();
+    const images = within(section).getAllByRole("img", { name: /How a component enters the Common Ground standard/ });
+    expect(images.map((image) => image.getAttribute("data-layout"))).toEqual(["wide", "narrow"]);
+    for (const image of images) {
+      expect(image.querySelectorAll("[data-node]")).toHaveLength(ADOPTION_NODES.length);
+      expect(image.querySelectorAll("[data-edge]")).toHaveLength(ADOPTION_EDGES.length);
+      expect(image.querySelector('[data-edge="checker>regie"] path')!.getAttribute("stroke-dasharray")).toBe("5 4");
+      expect(image.querySelector('[data-edge="proposal>regie"] path')!.getAttribute("stroke-dasharray")).toBeNull();
+    }
+    expect(within(section).getByRole("list", { name: "The steps" }).children).toHaveLength(ADOPTION_STEPS.length);
+    expect(within(section).getByRole("list", { name: "What the ALV papers say about the regie" }).textContent).toBe(
+      ADOPTION_NOTES.join("")
+    );
+    expect(within(section).getByRole("link", { name: "The Common Ground standard v1.0 (PDF)" }).getAttribute("href")).toBe(ALV_STANDARD_URL);
+    expect(within(section).getByRole("link", { name: "The explanation of the Common Ground proposal (PDF)" }).getAttribute("href")).toBe(
+      ALV_EXPLANATION_URL
+    );
   });
 });
