@@ -5,6 +5,7 @@ import { CHECKLIST_CHANGE_PROPOSAL_URL, CHECKLIST_VERSION } from "@/lib/criteria
 import { RATING_DOCS, RATING_SCALE } from "@/lib/ratingDocs";
 import { PATH_DOC_HREF } from "@/lib/pathDocs";
 import { TOOLS_DOC_HREF } from "@/lib/toolsDocs";
+import { PUBLICCODE_PROFILE_PATH } from "@/lib/publiccodeProfile";
 
 export const metadata: Metadata = {
   title: "Rating guide | Common Ground Component Checker",
@@ -68,6 +69,19 @@ export default function RatingGuidePage() {
           </Link>{" "}
           explains which version the checker measures, when a component is suitable or Maintained, how maintenance
           is measured and who decides what is in the checklist.
+        </p>
+      </section>
+
+      <section aria-labelledby="for-maintainers" className="space-y-3">
+        <h2 id="for-maintainers" className="text-2xl font-bold text-cg-blue">
+          For maintainers
+        </h2>
+        <p className="text-gray-700">
+          <Link href={PUBLICCODE_PROFILE_PATH} className="font-semibold text-cg-lightblue hover:underline">
+            The Common Ground profile for publiccode.yml
+          </Link>{" "}
+          explains how to fill publiccode.yml so the checker can read it: the release, the maintenance contract, the
+          users, the Common Ground layer and the standards and versions the component supports.
         </p>
       </section>
 

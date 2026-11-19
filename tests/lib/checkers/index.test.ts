@@ -87,6 +87,7 @@ const mocks = vi.hoisted(() => ({
   checkLicenceConsistency: vi.fn(),
   checkSpdxHeaders: vi.fn(),
   checkProjectHealth: vi.fn(),
+  checkStandards: vi.fn(),
   getActiveScoringConfig: vi.fn(),
 }));
 
@@ -180,6 +181,7 @@ vi.mock("@/lib/checkers/helmchart", () => ({ checkHelmChart: mocks.checkHelmChar
 vi.mock("@/lib/checkers/projectHealth", () => ({ checkProjectHealth: mocks.checkProjectHealth }));
 vi.mock("@/lib/checkers/usage", () => ({ checkUsage: mocks.checkUsage }));
 vi.mock("@/lib/checkers/artifactHub", () => ({ checkArtifactHub: mocks.checkArtifactHub }));
+vi.mock("@/lib/checkers/standards", () => ({ checkStandards: mocks.checkStandards }));
 vi.mock("@/lib/checkers/config", () => ({ getActiveScoringConfig: mocks.getActiveScoringConfig }));
 
 import { MAX_EVIDENCE_LINES, runChecks } from "@/lib/checkers/index";
@@ -275,6 +277,7 @@ describe("runChecks", () => {
     });
 
     mocks.checkSourceCode.mockReturnValue(resultFor("sourcecode", "pass"));
+    mocks.checkStandards.mockResolvedValue(resultFor("standards", "info"));
     mocks.checkOpenApi.mockResolvedValue(resultFor("openapi", "pass"));
     mocks.checkLicense.mockResolvedValue(resultFor("license", "pass"));
     mocks.checkEuplLicense.mockReturnValue(resultFor("eupllicense", "warn"));
@@ -470,6 +473,29 @@ describe("runChecks", () => {
     expect(mocks.getRepoTree).not.toHaveBeenCalled();
   });
 
+  it("adds the informative standards result without stars and leaves it out of the verdict", async () => {
+    const configById = criterionConfig(1, "mandatory");
+    configById.standards = { weight: 0, requirementLevel: "informative" };
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: null,
+      config: {
+        criterionConfigByCheckId: configById,
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { apiSpecificationLocations: ["api/openapi.yaml"] });
+
+    const standards = report.results.find((result) => result.id === "standards");
+    expect(standards).toMatchObject({ status: "info", requirementLevel: "informative" });
+    expect(standards?.starRating).toBeUndefined();
+    expect(mocks.checkStandards).toHaveBeenCalledWith(expect.anything(), ["src/main.ts", "README.md"], ["api/openapi.yaml"]);
+    expect(report.endorsement.reasons.join(" ")).not.toContain("standards");
+  });
+
   it("applies weighted scoring and non-register OpenAPI bypass", async () => {
     const configById = criterionConfig(0);
     configById.tests = { weight: 1, requirementLevel: "mandatory" };
@@ -499,7 +525,7 @@ describe("runChecks", () => {
     // (semver, fail) = 0 at weight 0.20: 0.075 / 0.35 = 0.214 => 21%
     expect(report.score).toBe(21);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(38);
+    expect(report.results).toHaveLength(39);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);

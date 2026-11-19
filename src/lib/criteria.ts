@@ -67,6 +67,7 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "cicd",
   "openapi",
   "adrvalidator",
+  "standards",
   "helmchart",
   "sbom",
   "artifacthub",
@@ -98,6 +99,7 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   sourcecode: "Maintainability",
   openapi: "Architecture",
   adrvalidator: "Architecture",
+  standards: "Architecture",
   license: "Governance",
   eupllicense: "Governance",
   licenceconsistency: "Governance",
@@ -207,6 +209,7 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   secretscanning: { introducedIn: "2026.1" },
   openssfscorecard: { introducedIn: "2026.1" },
   projecthealth: { introducedIn: "2026.1" },
+  standards: { introducedIn: "2026.2" },
 };
 
 /** The start of a YYYY-MM-DD date in UTC, or null for anything else. */

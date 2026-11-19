@@ -30,7 +30,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
   maintainability: ["analysability", "modifiability", "testability", "modularity", "reusability", "testing", "size"],
   governance: ["licensing", "ownership", "maintenance", "community-documents", "project-health", "usage-and-ecosystem"],
   "deployment-operations": ["containerisation", "release-management"],
-  architecture: ["api", "layering"],
+  architecture: ["api", "layering", "standards"],
 };
 
 async function renderCategory(slug: string) {
@@ -71,9 +71,9 @@ describe("rating docs data", () => {
     }
   });
 
-  it("only leaves size, project health, usage and layering out of the rating, and only usage is informative", () => {
+  it("only leaves size, project health, usage, layering and standards out of the rating, and only usage is informative", () => {
     const aspects = RATING_DOCS.flatMap((category) => category.aspects);
-    expect(aspects.filter((a) => !a.counted).map((a) => a.id)).toEqual(["size", "project-health", "usage-and-ecosystem", "layering"]);
+    expect(aspects.filter((a) => !a.counted).map((a) => a.id)).toEqual(["size", "project-health", "usage-and-ecosystem", "layering", "standards"]);
     expect(aspects.filter((a) => a.informative).map((a) => a.id)).toEqual(["usage-and-ecosystem"]);
   });
 

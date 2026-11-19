@@ -42,6 +42,7 @@ import { checkSecretScanning } from "./secretScanning";
 import { checkOpenSsfScorecard } from "./openssfScorecard";
 import { checkProjectHealth } from "./projectHealth";
 import { checkUsage } from "./usage";
+import { checkStandards } from "./standards";
 import {
   getActiveScoringConfig,
   type ActiveScoringConfig,
@@ -225,6 +226,7 @@ export async function runChecksOnContext(
       slaTerms: scoringConfig.slaTerms,
       slaLabels: options?.slaLabels,
     }),
+    checkStandards(context, tree, options?.apiSpecificationLocations ?? []),
   ]);
   const usagePromise = networkChecksPromise.then(([, , , publiccodeAnalysis]) =>
     checkUsage(context, meta, tree, publiccodeAnalysis.result.publiccode, {
@@ -305,7 +307,7 @@ export async function runChecksOnContext(
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
-  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth], complexity, maintainability, openTrackMeasurement, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage, artifacthub] = await Promise.all([
+  const [[openapi, license, copyrightowner, publiccodeAnalysis, maintenance, fivelayer, helmchart, licenceconsistency, openssfscorecard, projecthealth, standards], complexity, maintainability, openTrackMeasurement, opensourcehealth, testcoderatio, size, duplication, sonarqube, coupling, codemetrics, owaspsecurecoding, secretscanning, adrvalidator, spdxheaders, usage, artifacthub] = await Promise.all([
     networkChecksPromise,
     complexityPromise,
     maintainabilityPromise,
@@ -399,6 +401,7 @@ export async function runChecksOnContext(
     helmchart,
     projecthealth,
     usage,
+    standards,
   ], openTrackMeasurement);
 
   const categoryAggregates = results.reduce(
