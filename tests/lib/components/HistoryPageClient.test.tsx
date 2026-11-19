@@ -172,6 +172,25 @@ describe("HistoryPageClient", () => {
     cleanup();
   });
 
+  it("shows the open and overdue drops on a repository's card", () => {
+    render(
+      <HistoryPageClient
+        sort="date"
+        direction="desc"
+        query=""
+        repositories={[
+          repositoryWith({ id: "late", name: "late", openDropCount: 2, overdueDropCount: 1 }),
+          repositoryWith({ id: "open", name: "open", openDropCount: 1, overdueDropCount: 0 }),
+          repositoryWith({ id: "fine", name: "fine", openDropCount: 0, overdueDropCount: 0 }),
+        ]}
+      />
+    );
+
+    expect(screen.getByText("2 open drops, 1 overdue")).toBeTruthy();
+    expect(screen.getByText("1 open drop")).toBeTruthy();
+    expect(screen.queryAllByText(/open drop/)).toHaveLength(2);
+  });
+
   it("marks followed repositories and shows their next check", () => {
     render(
       <HistoryPageClient

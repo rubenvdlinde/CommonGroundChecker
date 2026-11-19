@@ -130,6 +130,8 @@ export interface RunChecksOptions {
   ref?: string | null;
   /** The time the check runs at; decides which criteria are still in their transition period */
   now?: Date;
+  /** The repository's own labels for the SLA times, on top of GitHub's default labels */
+  slaLabels?: Record<string, string> | null;
 }
 
 export async function runChecks(
@@ -218,7 +220,11 @@ export async function runChecksOnContext(
     helmChartPromise,
     checkLicenceConsistency(context, tree),
     checkOpenSsfScorecard(context),
-    checkProjectHealth(context, meta),
+    checkProjectHealth(context, meta, checkedAt, {
+      kpiTargets: scoringConfig.kpiTargets,
+      slaTerms: scoringConfig.slaTerms,
+      slaLabels: options?.slaLabels,
+    }),
   ]);
   const usagePromise = networkChecksPromise.then(([, , , publiccodeAnalysis]) =>
     checkUsage(context, meta, tree, publiccodeAnalysis.result.publiccode, {

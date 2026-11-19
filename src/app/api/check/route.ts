@@ -2,6 +2,7 @@
 import { declaredUsersOf } from "@/lib/approval";
 import { countIssues } from "@/lib/issues";
 import { normalizeRequestedRef, ScanRefError } from "@/lib/scanRef";
+import { readSlaLabelsOption } from "@/lib/maintenanceTerms";
 import { getSupportedProviders, resolveRepositoryContext } from "@/lib/providers";
 import type { CheckResult as ApiCheckResult } from "@/generated/openapi-client/models/CheckResult";
 import {
@@ -100,6 +101,7 @@ export async function POST(request: Request) {
       apiSpecificationLocations,
       isRegister,
       ref,
+      slaLabels: readSlaLabelsOption(body?.slaLabels),
     });
 
     const repositoryMetadata: RepoMetadata = {

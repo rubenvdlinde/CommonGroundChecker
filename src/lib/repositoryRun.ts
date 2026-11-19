@@ -8,8 +8,9 @@ import { isRating, type Ratings } from "@/lib/ratings";
 import { isMandatoryFromDate } from "@/lib/criteria";
 import { developmentStatusOf } from "@/lib/approval";
 import { loadStoredRatings } from "@/lib/storedRatings";
+import { parseSla } from "@/lib/sla";
 import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";
-import type { RepoMeta } from "@/generated/openapi-client";
+import type { MaintenanceDrop, RepoMeta } from "@/generated/openapi-client";
 
 /** How many stored runs a repository page loads. */
 export const RUN_HISTORY_LIMIT = 50;
@@ -63,6 +64,8 @@ export interface RepositoryRun {
   latestId: string | null;
   /** The latest run's endorsement and publiccode.yml development status, for the Approved level */
   latest: { endorsement: Endorsement; developmentStatus: string | null };
+  /** Drops the backend recorded, newest first; empty on a backend without drops */
+  drops: MaintenanceDrop[];
 }
 
 export type RepositoryRunResult =
@@ -119,6 +122,7 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         publiccode: (item.id === "publiccode" && readPublicCodeData(item.publiccode)) || undefined,
         usage: item.id === USAGE_CHECK_ID ? readUsageData(item.usage) : undefined,
         mandatoryFrom: isMandatoryFromDate(item.mandatoryFrom) ? item.mandatoryFrom : undefined,
+        sla: parseSla(item.sla),
       } satisfies CheckResult;
 
       // The open-track measures of duplication and coupling, read by shape as openTrackExtras reads them.
@@ -254,6 +258,7 @@ export async function loadRepositoryRun(
         endorsement: ratings[0]?.endorsement ?? { passed: false, reasons: ["Not scanned yet"] },
         developmentStatus: developmentStatusOf(analyses[0]?.results ?? []),
       },
+      drops: response?.drops ?? [],
     },
   };
 }
