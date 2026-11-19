@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ApprovalSection from "@/components/ApprovalSection";
+import MaintainedSection from "@/components/MaintainedSection";
 import CategoryRatings from "@/components/CategoryRatings";
 import CriteriaResults from "@/components/CriteriaResults";
 import DropsCard from "@/components/DropsCard";
@@ -84,7 +84,7 @@ export default function RepositoryRunPage({ owner, repo, result, approval }: Rep
 
       {approval && (
         <>
-          <ApprovalSection
+          <MaintainedSection
             repoId={repository.id}
             endorsement={latest.endorsement}
             developmentStatus={latest.developmentStatus}

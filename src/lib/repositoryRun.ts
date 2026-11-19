@@ -6,7 +6,7 @@ import { readPublicCodeData } from "@/lib/checkers/publiccode";
 import { countIssues } from "@/lib/issues";
 import { isRating, type Ratings } from "@/lib/ratings";
 import { isMandatoryFromDate } from "@/lib/criteria";
-import { developmentStatusOf } from "@/lib/approval";
+import { developmentStatusOf } from "@/lib/maintained";
 import { loadStoredRatings } from "@/lib/storedRatings";
 import { parseSla } from "@/lib/sla";
 import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";

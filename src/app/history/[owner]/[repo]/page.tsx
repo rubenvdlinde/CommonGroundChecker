@@ -1,6 +1,6 @@
 import RepositoryRunPage, { type RepositoryApproval } from "@/components/RepositoryRunPage";
 import { getOrganisations, getRepositoryUsage } from "@/lib/apiClient";
-import { minUsers } from "@/lib/approval";
+import { minUsers } from "@/lib/maintained";
 import { organisationSlugsByKey } from "@/lib/organisations";
 import { loadRepositoryRun } from "@/lib/repositoryRun";
 

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import ApprovalLevel from "@/components/ApprovalLevel";
+import MaintainedLevel from "@/components/MaintainedLevel";
 import { deleteSla, postSla, type UsageStatus } from "@/lib/apiClient";
-import { computeApproval } from "@/lib/approval";
+import { computeMaintained, organisationsLabel } from "@/lib/maintained";
 import { organisationHref, organisationKey } from "@/lib/organisations";
 import type { Endorsement } from "@/lib/types";
 
-interface ApprovalSectionProps {
+interface MaintainedSectionProps {
   repoId: string;
   endorsement: Endorsement;
   /** `developmentStatus` of the latest scanned publiccode.yml, or null */
@@ -43,7 +43,7 @@ function usageSummary(usage: UsageStatus | null): string {
   return `${declared} ${declared === 1 ? "organisation" : "organisations"} named under usedBy in publiccode.yml.`;
 }
 
-export default function ApprovalSection({
+export default function MaintainedSection({
   repoId,
   endorsement,
   developmentStatus,
@@ -51,15 +51,15 @@ export default function ApprovalSection({
   minUsers,
   today,
   organisationSlugs = {},
-}: ApprovalSectionProps) {
+}: MaintainedSectionProps) {
   const idPrefix = useId();
   const [usage, setUsage] = useState(initialUsage);
   const [adminToken, setAdminToken] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ kind: "success" | "error"; text: string } | null>(null);
-  const [sla, setSla] = useState({ party: "VNG", maintainer: "", startsOn: today, until: "", link: "" });
+  const [sla, setSla] = useState({ party: "", maintainer: "", startsOn: today, until: "", link: "" });
 
-  const approval = computeApproval({
+  const level = computeMaintained({
     endorsement,
     developmentStatus,
     declaredUserCount: usage ? usage.declaredUserCount ?? null : null,
@@ -97,11 +97,12 @@ export default function ApprovalSection({
 
   return (
     <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-gray-800">Approval</h3>
-      <ApprovalLevel approval={approval} endorsement={endorsement} minUsers={minUsers} />
+      <h3 className="text-lg font-semibold text-gray-800">Level</h3>
+      <MaintainedLevel level={level} endorsement={endorsement} minUsers={minUsers} />
       <p className="text-xs text-gray-500">
-        The minimum of {minUsers} users declared in publiccode.yml is a proposal: a component with one user is not yet a
-        shared component. Who approves, and what happens when a maintainer misses the SLA, needs a governance decision.
+        The minimum of {organisationsLabel(minUsers)} declared in publiccode.yml follows the Common Ground standard put
+        to the VNG ALV: a component is proven in practice by one or more municipalities. Who decides that a component is Maintained, and what happens when a maintainer misses the SLA,
+        needs a governance decision.
         Usage counts only here. It never gives stars and never counts in a rating.
       </p>
 
@@ -187,10 +188,14 @@ export default function ApprovalSection({
                 <input
                   id={`${idPrefix}-party`}
                   required
+                  aria-describedby={`${idPrefix}-party-help`}
                   value={sla.party}
                   onChange={(event) => setSla({ ...sla, party: event.target.value })}
                   className={inputClass}
                 />
+                <p id={`${idPrefix}-party-help`} className="text-xs text-gray-500">
+                  Who contracts the maintainer, usually a municipality, on the VNG model contract.
+                </p>
               </div>
               <div className="space-y-1">
                 <label htmlFor={`${idPrefix}-maintainer`} className={labelClass}>

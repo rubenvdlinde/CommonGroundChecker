@@ -1,5 +1,5 @@
 ﻿import { runChecks } from "@/lib/checkers";
-import { declaredUsersOf } from "@/lib/approval";
+import { declaredUsersOf } from "@/lib/maintained";
 import { countIssues } from "@/lib/issues";
 import { normalizeRequestedRef, ScanRefError } from "@/lib/scanRef";
 import { readSlaLabelsOption } from "@/lib/maintenanceTerms";
