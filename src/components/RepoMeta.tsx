@@ -24,9 +24,9 @@ export default function RepoMeta({ owner, repo, repoMeta, followed = false }: Re
   return (
     <div className="bg-white rounded-xl border border-gray-200 p-5 space-y-3">
       <div className="flex items-start justify-between gap-2 flex-wrap">
-        <div className="flex items-start gap-3">
+        <div className="flex min-w-0 items-start gap-3">
           <RepoLogo logoUrl={repoMeta.logoUrl ?? null} name={displayName} size={48} />
-          <div>
+          <div className="min-w-0">
             {repoMeta.displayName && (
               <p className="text-lg font-bold text-gray-800">{repoMeta.displayName}</p>
             )}
@@ -34,7 +34,7 @@ export default function RepoMeta({ owner, repo, repoMeta, followed = false }: Re
               href={`https://github.com/${owner}/${repo}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={`${repoMeta.displayName ? "text-sm" : "text-lg font-bold"} text-cg-lightblue hover:underline`}
+              className={`${repoMeta.displayName ? "text-sm" : "text-lg font-bold"} tap-target inline-flex items-center text-cg-lightblue hover:underline break-words`}
             >
               {owner}/{repo}
             </a>
