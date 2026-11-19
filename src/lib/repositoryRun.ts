@@ -5,6 +5,7 @@ import { USAGE_CHECK_ID, readUsageData } from "@/lib/usage";
 import { readPublicCodeData } from "@/lib/checkers/publiccode";
 import { countIssues } from "@/lib/issues";
 import { isRating, type Ratings } from "@/lib/ratings";
+import { isMandatoryFromDate } from "@/lib/criteria";
 import { loadStoredRatings } from "@/lib/storedRatings";
 import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";
 import type { RepoMeta } from "@/generated/openapi-client";
@@ -37,6 +38,8 @@ export interface SelectedRun extends RunSummary {
   scannedRef: string | null;
   scannedRefKind: string | null;
   scannedCommit: string | null;
+  /** The checklist version the run was measured against; null for older runs */
+  checklistVersion: string | null;
 }
 
 export interface RepositoryRun {
@@ -110,6 +113,7 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         metrics: parseMetrics(item.metrics),
         publiccode: (item.id === "publiccode" && readPublicCodeData(item.publiccode)) || undefined,
         usage: item.id === USAGE_CHECK_ID ? readUsageData(item.usage) : undefined,
+        mandatoryFrom: isMandatoryFromDate(item.mandatoryFrom) ? item.mandatoryFrom : undefined,
       } satisfies CheckResult;
 
       // The open-track measures of duplication and coupling, read by shape as openTrackExtras reads them.
@@ -221,6 +225,7 @@ export async function loadRepositoryRun(
           scannedRef: analyses[selectedIndex].scannedRef ?? null,
           scannedRefKind: analyses[selectedIndex].scannedRefKind ?? null,
           scannedCommit: analyses[selectedIndex].scannedCommit ?? null,
+          checklistVersion: analyses[selectedIndex].checklistVersion ?? null,
         };
 
   return {

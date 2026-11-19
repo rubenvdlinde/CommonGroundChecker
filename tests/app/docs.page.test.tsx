@@ -13,6 +13,7 @@ vi.mock("next/navigation", () => ({ notFound }));
 import RatingGuidePage from "@/app/docs/page";
 import CategoryDocPage, { generateStaticParams } from "@/app/docs/[category]/page";
 import { ALL_SOURCES, RATING_DOCS, RATING_SCALE, aspectDocHref } from "@/lib/ratingDocs";
+import { CHECKLIST_CHANGE_PROPOSAL_URL, CHECKLIST_VERSION } from "@/lib/criteria";
 
 const EXPECTED_MODEL: Record<string, string[]> = {
   security: [
@@ -121,6 +122,17 @@ describe("RatingGuidePage", () => {
     expect(within(section).getByText(/4\.5 to 5\.5 is 5 stars, 3\.5 to 4\.5 is 4 stars/)).toBeTruthy();
     expect(within(section).getByRole("link", { name: RATING_SCALE.source.title }).getAttribute("href")).toBe(
       "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/getting-started/approach.md"
+    );
+  });
+
+  it("explains the checklist versions and the transition period, and links the change proposal form", () => {
+    render(<RatingGuidePage />);
+
+    expect(screen.getByRole("heading", { level: 2, name: "The checklist and its versions" })).toBeTruthy();
+    expect(screen.getByText(new RegExp(`This is version ${CHECKLIST_VERSION.replace(".", "\\.")}\\.`))).toBeTruthy();
+    expect(screen.getByText(/Until that date a fail shows as a warning/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Propose a change to the checklist" }).getAttribute("href")).toBe(
+      CHECKLIST_CHANGE_PROPOSAL_URL
     );
   });
 });

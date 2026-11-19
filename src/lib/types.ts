@@ -46,6 +46,11 @@ export interface CheckResult {
   usage?: UsageData;
   /** Raw measures of the open track, for a scorer to band once open thresholds exist */
   openTrack?: OpenTrackMeasures;
+  /**
+   * For a mandatory criterion in its transition period at the time of the check:
+   * the date (YYYY-MM-DD) it becomes mandatory. Until then a fail is a warning.
+   */
+  mandatoryFrom?: string;
 }
 
 /** One clone pair as the open-track duplication tool reported it. */
@@ -369,6 +374,8 @@ export interface CheckReport {
   repo: string;
   checkedAt: string;
   scoringConfigId: string | null;
+  /** The checklist version the analysis was measured against */
+  checklistVersion: string;
   score: number; // 0-100
   /** Overall rating from 0.5 to 5.5, or null when no criterion counts */
   rating: number | null;

@@ -13,7 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { criterionAnchorId } from "@/lib/criteria";
+import { criterionAnchorId, isInTransition, transitionNotice } from "@/lib/criteria";
 
 interface ResultCardProps {
   id: string;
@@ -27,6 +27,8 @@ interface ResultCardProps {
   referenceUrl?: string;
   starRating?: StarRating;
   metrics?: InformativeMetric[];
+  /** The date a mandatory criterion in its transition period becomes mandatory */
+  mandatoryFrom?: string;
 }
 
 const REQUIREMENT_CONFIG: Record<
@@ -93,6 +95,7 @@ export default function ResultCard({
   referenceUrl,
   starRating,
   metrics,
+  mandatoryFrom,
 }: ResultCardProps) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -108,9 +111,15 @@ export default function ResultCard({
     window.addEventListener("hashchange", openWhenTargeted);
     return () => window.removeEventListener("hashchange", openWhenTargeted);
   }, [anchorId]);
+  const transition = isInTransition({ requirementLevel, mandatoryFrom }) ? mandatoryFrom : undefined;
   // An informative criterion does not count, so a failing one is shown as information, not as a failure.
-  const { icon: Icon, bg, border, text, label } = STATUS_CONFIG[requirementLevel === "informative" ? "info" : status];
-  const req = REQUIREMENT_CONFIG[requirementLevel ?? "recommended"];
+  // A mandatory criterion that fails in its transition period shows as a warning.
+  const shownStatus =
+    requirementLevel === "informative" ? "info" : transition && status === "fail" ? "warn" : status;
+  const { icon: Icon, bg, border, text, label } = STATUS_CONFIG[shownStatus];
+  const req = transition
+    ? { label: transitionNotice(transition), className: REQUIREMENT_CONFIG.recommended.className }
+    : REQUIREMENT_CONFIG[requirementLevel ?? "recommended"];
 
   return (
     <div id={anchorId} className={`rounded-xl border ${border} ${bg} overflow-hidden scroll-mt-4`}>

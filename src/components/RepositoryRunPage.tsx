@@ -11,6 +11,7 @@ import RepoMeta from "@/components/RepoMeta";
 import RunList from "@/components/RunList";
 import { repositoryRunHref, type RepositoryRunResult } from "@/lib/repositoryRun";
 import { formatDateTime } from "@/lib/dates";
+import { checklistVersionLabel } from "@/lib/criteria";
 
 interface RepositoryRunPageProps {
   owner: string;
@@ -89,6 +90,7 @@ export default function RepositoryRunPage({ owner, repo, result }: RepositoryRun
             {selected.scannedRef ? " — " : null}
             <ScannedRef scannedRef={selected.scannedRef} kind={selected.scannedRefKind} commit={selected.scannedCommit} />
           </p>
+          <p className="text-xs text-gray-500">{checklistVersionLabel(selected.checklistVersion)}</p>
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
             <RatingSummary rating={selected.rating} endorsement={selected.endorsement} score={selected.score} />
             <span className="inline-flex text-xs font-semibold px-2 py-0.5 rounded-full border border-purple-200 text-purple-700 bg-purple-50">
