@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ResponsiveNav from "@/components/ResponsiveNav";
 
 const NAV_ITEMS = [
   { href: "/", label: "Checker" },
@@ -21,26 +22,22 @@ export default function SiteNav() {
   const pathname = usePathname() ?? "";
 
   return (
-    <nav aria-label="Main" className="border-b border-blue-900 bg-cg-blue">
-      <div className="max-w-5xl mx-auto px-6 flex items-center justify-end gap-4 py-2 text-sm">
-        {NAV_ITEMS.map(({ href, label }) => {
-          const active = isActivePath(pathname, href);
-          return (
-            <Link
-              key={href}
-              href={href}
-              aria-current={active ? "page" : undefined}
-              className={
-                active
-                  ? "text-white font-semibold underline underline-offset-4"
-                  : "text-white hover:text-cg-lightblue transition-colors"
-              }
-            >
-              {label}
-            </Link>
-          );
-        })}
-      </div>
-    </nav>
+    <ResponsiveNav>
+      {NAV_ITEMS.map(({ href, label }) => {
+        const active = isActivePath(pathname, href);
+        return (
+          <Link
+            key={href}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            className={`tap-target inline-flex items-center px-2 sm:py-2 text-white ${
+              active ? "font-semibold underline underline-offset-4" : "hover:text-cg-lightblue transition-colors"
+            }`}
+          >
+            {label}
+          </Link>
+        );
+      })}
+    </ResponsiveNav>
   );
 }
