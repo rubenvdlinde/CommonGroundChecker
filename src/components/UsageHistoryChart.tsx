@@ -1,3 +1,5 @@
+import { formatDate as formatDay } from "@/lib/dates";
+
 export interface UsageHistoryAnalysis {
   id: string;
   checkedAt: string;
@@ -68,10 +70,6 @@ export function buildUsagePoints(analyses: UsageHistoryAnalysis[], minUsers: num
     x: scaleX(time),
     y: scaleY(declared, max),
   }));
-}
-
-function formatDay(checkedAt: string): string {
-  return new Date(checkedAt).toLocaleDateString("nl-NL");
 }
 
 /** Users declared in publiccode.yml per analysis, in the style of the score graph. Informative: no stars. */

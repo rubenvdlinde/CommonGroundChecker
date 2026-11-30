@@ -19,3 +19,16 @@ export function formatDateTime(value: string | number | Date): string {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "Invalid Date" : dateTimeFormat.format(date);
 }
+
+const dateFormat = new Intl.DateTimeFormat("nl-NL", {
+  day: "numeric",
+  month: "numeric",
+  year: "numeric",
+  timeZone: DISPLAY_TIME_ZONE,
+});
+
+/** Formats an ISO timestamp as a Dutch date, e.g. "5-3-2026". */
+export function formatDate(value: string | number | Date): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Invalid Date" : dateFormat.format(date);
+}
