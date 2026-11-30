@@ -33,7 +33,9 @@ concurrency:
 jobs:
   scan-and-build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    # The scan pauses for GitHub's rate limit to reset instead of failing
+    # (at most 180 minutes in all, see scripts/scan-static.ts).
+    timeout-minutes: 360
     permissions:
       contents: write
     # The same base image and analysis tools as the checker's Dockerfile.
@@ -115,12 +117,58 @@ jobs:
   deploy:
     needs: scan-and-build
     runs-on: ubuntu-24.04
+    timeout-minutes: 150
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
+    # The scan uses up most of the 1,000 requests per hour this repository's
+    # token gets, and deploy-pages then fails with "API rate limit exceeded
+    # for installation". Before deploying, pause until the reset when fewer
+    # than MARGIN requests are left (GET /rate_limit itself does not count).
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MARGIN: "50"
     steps:
+      - name: Pause for the API rate limit
+        run: |
+          read -r remaining reset <<< "$(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" https://api.github.com/rate_limit \
+            | jq -r '.resources.core | "\(.remaining) \(.reset)"')"
+          if ! [ "$remaining" -ge 0 ] 2>/dev/null; then echo "could not read the rate limit; deploying anyway"; exit 0; fi
+          echo "core rate limit: $remaining requests left, reset at $(date -u -d "@$reset" +%H:%M:%S) UTC"
+          if [ "$remaining" -lt "$MARGIN" ]; then
+            pause=$(( reset - $(date +%s) + 10 ))
+            if [ "$pause" -gt 3900 ]; then pause=3900; fi
+            if [ "$pause" -gt 0 ]; then
+              echo "pausing $pause s until the reset"
+              sleep "$pause"
+            fi
+          fi
+
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5.0.1
+
+      - name: Pause for the API rate limit before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          read -r remaining reset <<< "$(curl -fsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" https://api.github.com/rate_limit \
+            | jq -r '.resources.core | "\(.remaining) \(.reset)"')"
+          if ! [ "$remaining" -ge 0 ] 2>/dev/null; then echo "could not read the rate limit; deploying anyway"; exit 0; fi
+          echo "core rate limit: $remaining requests left, reset at $(date -u -d "@$reset" +%H:%M:%S) UTC"
+          if [ "$remaining" -lt "$MARGIN" ]; then
+            pause=$(( reset - $(date +%s) + 10 ))
+            if [ "$pause" -gt 3900 ]; then pause=3900; fi
+            if [ "$pause" -gt 0 ]; then
+              echo "pausing $pause s until the reset"
+              sleep "$pause"
+            fi
+          fi
+
+      - id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5.0.1

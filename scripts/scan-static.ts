@@ -4,6 +4,7 @@
  *
  *   npm run --silent scan:static -- [--data DIR] [--only URL]... [--index-only]
  *       [--scoring FILE] [--concurrency N] [--timeout-minutes M] [--full]
+ *       [--max-pause-minutes P]
  *
  * --only scans just those repositories; the index still lists every one.
  * --index-only scans nothing and rebuilds data/index.json from the config
@@ -14,7 +15,11 @@
  * settings did not change since its latest.json reuses the code checks from
  * there and runs only the outside-world checks, unless the code checks are
  * FULL_SCAN_INTERVAL_DAYS (default 7) days old. --full runs every check.
- * Retired repositories are not scanned. A failed scan keeps the previous
+ * GitHub API calls wait for the rate limit to reset instead of failing
+ * (src/lib/githubRateLimit.ts); all waits together take at most
+ * --max-pause-minutes (default 180), and time spent waiting does not count
+ * against --timeout-minutes. A scan that still fails on a rate limit is run
+ * once more. Retired repositories are not scanned. A failed scan keeps the previous
  * analysis and is reported in the index as `lastError`.
  * Exit codes: 0 done (also with failed scans), 1 every scan failed, 2 could not run.
  */
@@ -37,10 +42,11 @@ export interface StaticScanArgs {
   scoring?: string;
   concurrency: number;
   timeoutMinutes: number;
+  maxPauseMinutes: number;
 }
 
 export function parseStaticScanArgs(argv: string[]): StaticScanArgs {
-  const args: StaticScanArgs = { data: "data", only: [], indexOnly: false, full: false, concurrency: 1, timeoutMinutes: 45 };
+  const args: StaticScanArgs = { data: "data", only: [], indexOnly: false, full: false, concurrency: 1, timeoutMinutes: 45, maxPauseMinutes: 180 };
   const value = (i: number, flag: string): string => {
     const v = argv[i + 1];
     if (v === undefined || v.startsWith("--")) throw new Error(`${flag} needs a value`);
@@ -58,6 +64,7 @@ export function parseStaticScanArgs(argv: string[]): StaticScanArgs {
     else if (a === "--scoring") args.scoring = value(i++, a);
     else if (a === "--concurrency") args.concurrency = positive(value(i++, a), a);
     else if (a === "--timeout-minutes") args.timeoutMinutes = positive(value(i++, a), a);
+    else if (a === "--max-pause-minutes") args.maxPauseMinutes = positive(value(i++, a), a);
     else if (a === "--index-only") args.indexOnly = true;
     else if (a === "--full") args.full = true;
     else throw new Error(`unknown argument ${a}`);
@@ -90,10 +97,32 @@ async function writeJson(file: string, value: unknown) {
   await writeFile(file, `${JSON.stringify(value, null, 1)}\n`);
 }
 
-function withTimeout<T>(promise: Promise<T>, minutes: number, what: string): Promise<T> {
+/**
+ * Rejects when the promise takes longer than `minutes`, not counting the time
+ * pausedMs() grew by meanwhile (rate-limit waits).
+ */
+export function withTimeout<T>(
+  promise: Promise<T>,
+  minutes: number,
+  what: string,
+  pausedMs: () => number = () => 0
+): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const pausedAtStart = pausedMs();
+  let granted = 0;
   const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${what} did not finish within ${minutes} minutes`)), minutes * 60_000);
+    const arm = (ms: number) => {
+      timer = setTimeout(() => {
+        const extra = pausedMs() - pausedAtStart - granted;
+        if (extra > 0) {
+          granted += extra;
+          arm(extra);
+        } else {
+          reject(new Error(`${what} did not finish within ${minutes} minutes`));
+        }
+      }, ms);
+    };
+    arm(minutes * 60_000);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
@@ -137,6 +166,9 @@ async function main(argv: string[]): Promise<number> {
   console.info = console.error;
   // The checkers resolve their bundled scripts and tools against the working directory.
   process.chdir(CHECKER_ROOT);
+  const { createRateLimitedFetch, isRateLimitMessage } = await import("../src/lib/githubRateLimit");
+  const github = createRateLimitedFetch(globalThis.fetch.bind(globalThis), { maxPauseMs: args.maxPauseMinutes * 60_000 });
+  globalThis.fetch = github.fetch;
   const { runChecks } = await import("../src/lib/checkers/index");
   const { scoringConfigFromPayload } = await import("../src/lib/checkers/config");
   const { toPreviousAnalysis } = await import("../src/lib/incremental");
@@ -164,7 +196,7 @@ async function main(argv: string[]): Promise<number> {
       const started = Date.now();
       try {
         const previous = await readJson<LatestFile>(path.join(dir, "latest.json"));
-        const report = await withTimeout(
+        const scan = () => withTimeout(
           runChecks(url, {
             helmChartLocations: entry.hints?.helm ?? [],
             dockerLocations: entry.hints?.docker ?? [],
@@ -178,8 +210,17 @@ async function main(argv: string[]): Promise<number> {
             previousAnalysis: toPreviousAnalysis(previous?.analysis),
           } as Parameters<typeof runChecks>[1]),
           args.timeoutMinutes,
-          `The scan of ${url}`
+          `The scan of ${url}`,
+          github.pausedMs
         );
+        let report: Awaited<ReturnType<typeof scan>>;
+        try {
+          report = await scan();
+        } catch (error) {
+          if (!isRateLimitMessage(error instanceof Error ? error.message : String(error))) throw error;
+          process.stdout.write(`retrying ${url} once: ${error instanceof Error ? error.message : String(error)}\n`);
+          report = await scan();
+        }
         const durationSeconds = Math.round((Date.now() - started) / 100) / 10;
         const history = await readJson<HistoryFile>(path.join(dir, "history.json"));
         const latest = records.buildLatestFile(
@@ -206,6 +247,8 @@ async function main(argv: string[]): Promise<number> {
         const message = error instanceof Error ? error.message : String(error);
         lastErrors.set(url.toLowerCase(), message);
         process.stdout.write(`failed ${url} after ${Math.round((Date.now() - started) / 1000)} s: ${message}\n`);
+      } finally {
+        github.forgetRepository(repoPath.owner, repoPath.repo);
       }
     }
   };
@@ -233,6 +276,11 @@ async function main(argv: string[]): Promise<number> {
     );
   }
   await writeJson(path.join(dataRoot, "index.json"), records.buildIndexFile(entries, checkerVersion(), now));
+  const calls = github.stats();
+  process.stdout.write(
+    `github: ${calls.requests} requests, ${calls.cached} answered from this scan's earlier answers, ` +
+      `${calls.pauses} rate-limit pauses (${Math.round(github.pausedMs() / 60_000)} min), ${calls.retries} retries\n`
+  );
   process.stdout.write(
     `index: ${entries.length} repositories, ${toScan.length - failed} scanned, ${failed} failed\n`
   );
