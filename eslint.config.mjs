@@ -12,6 +12,9 @@ const config = [
       "node_modules/**",
       "coverage/**",
       "badges/**",
+      "out/**",
+      "build/**",
+      "data/**",
     ],
   },
 ];
