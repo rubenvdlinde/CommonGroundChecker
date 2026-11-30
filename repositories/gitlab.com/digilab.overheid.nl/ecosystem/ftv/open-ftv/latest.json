@@ -50,10 +50,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-11-29T09:58:11.650Z",
+  "lastCheckedAt": "2026-11-30T11:13:31.109Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:03:37.938Z",
-  "updatedAt": "2026-11-29T09:58:11.650Z",
+  "updatedAt": "2026-11-30T11:13:31.109Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -64,21 +64,21 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-11-29T09-58-11-650Z",
+  "id": "2026-11-30T11-13-31-109Z",
   "repoId": "gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
   "scoringConfigId": null,
-  "checkedAt": "2026-11-29T09:58:11.650Z",
-  "createdAt": "2026-11-29T09:58:11.650Z",
+  "checkedAt": "2026-11-30T11:13:31.109Z",
+  "createdAt": "2026-11-30T11:13:31.109Z",
   "version": "v0.8.0",
   "checklistVersion": "2026.2",
   "scannedRef": "v0.8.0",
   "scannedRefKind": "release",
   "scannedCommit": "eef675ac2fb1b014dd1f224b2cd0c7fb81541247",
   "score": 65,
-  "rating": 2.9,
+  "rating": 2.8,
   "categoryRatings": {
    "Governance": 2,
-   "Security": 3,
+   "Security": 2.4,
    "Architecture": 3,
    "Software Quality": 3.5,
    "Deployment & Operations": 3.3,
@@ -106,7 +106,7 @@
     "rating": null
    },
    "vulnerabilities": {
-    "rating": 5.5
+    "rating": null
    },
    "dependency-freshness": {
     "rating": null
@@ -193,12 +193,12 @@
     "No publiccode.yml was found, so there is no maintenance contract.",
     "Maintainability below 4 stars (3.17)",
     "publiccode.yml developmentStatus is not declared; Suitable needs stable",
-    "publiccode.yml usedBy names 0 organisations; Suitable needs at least 2"
+    "publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"
    ]
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 13
+   "warnings": 14
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -486,12 +486,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.89 (threshold: 15)",
      "Max CCN: 39.00 (threshold: 30)",
-     "3      1     18      1       3 dsnError@47-49@/tmp/cgchecker-repo-LrXylF/repo/utilities/storage/postgresql/pool/pool.go",
-     "3      1     59      1       3 baseError@51-53@/tmp/cgchecker-repo-LrXylF/repo/utilities/storage/postgresql/pool/pool.go",
-     "4      1     41      1       4 connectionError@55-58@/tmp/cgchecker-repo-LrXylF/repo/utilities/storage/postgresql/pool/pool.go",
-     "4      1     25      1       4 principalError@73-76@/tmp/cgchecker-repo-LrXylF/repo/apps/pdp/handlers/authorize.go",
-     "4      1     25      1       4 authenticationError@78-81@/tmp/cgchecker-repo-LrXylF/repo/apps/pdp/handlers/authorize.go",
-     "4      1     62      3       4 error@70-73@/tmp/cgchecker-repo-LrXylF/repo/apps/pdp/handlers/bundle_receiver.go"
+     "3      1     18      1       3 dsnError@47-49@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
+     "3      1     59      1       3 baseError@51-53@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
+     "4      1     41      1       4 connectionError@55-58@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
+     "16      5     88      1      17 policyWriteError@56-72@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/storage/policies.go",
+     "3      1     23      0       3 Error@126-128@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/management/decision_point.go",
+     "4      1     37      0      11 useSyntaxErrorsBeforeSave@190-200@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/ui/src/services/policies.ts"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -1055,135 +1055,15 @@
     "title": "Open Source Health",
     "description": "Rates the third-party dependencies from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities, freshness, activity, licence risk and dependency management.",
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md",
-    "status": "pass",
-    "starRating": 5,
-    "rating": 5.5,
-    "aspectRatings": {
-     "vulnerabilities": 5.5,
-     "freshness": null,
-     "activity": null,
-     "licence": null,
-     "management": null
-    },
-    "measurements": [
-     {
-      "id": "vulnerabilities",
-      "title": "Vulnerabilities",
-      "aspects": [
-       "vulnerabilities"
-      ],
-      "rows": [
-       {
-        "label": "Critical or high",
-        "value": "0",
-        "thresholds": {
-         "2": "≤ 5",
-         "3": "≤ 2",
-         "4": "none",
-         "5": "none"
-        },
-        "stars": 5
-       },
-       {
-        "label": "Moderate",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "any",
-         "4": "any",
-         "5": "none"
-        },
-        "stars": 5
-       },
-       {
-        "label": "Low",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "any",
-         "4": "any",
-         "5": "any"
-        },
-        "stars": null,
-        "starsText": "not rated"
-       },
-       {
-        "label": "Unknown severity",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "any",
-         "4": "any",
-         "5": "any"
-        },
-        "stars": null,
-        "starsText": "not rated"
-       }
-      ]
-     },
-     {
-      "id": "licence",
-      "title": "Licence use",
-      "aspects": [
-       "licence"
-      ],
-      "rows": [
-       {
-        "label": "Critical risk",
-        "value": "0",
-        "thresholds": {
-         "2": "none",
-         "3": "none",
-         "4": "none",
-         "5": "none"
-        },
-        "stars": 5
-       },
-       {
-        "label": "High risk",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "none",
-         "4": "none",
-         "5": "none"
-        },
-        "stars": 5
-       },
-       {
-        "label": "Medium risk",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "any",
-         "4": "none",
-         "5": "none"
-        },
-        "stars": 5
-       },
-       {
-        "label": "Low risk",
-        "value": "0",
-        "thresholds": {
-         "2": "any",
-         "3": "any",
-         "4": "≤ 3",
-         "5": "none"
-        },
-        "stars": 5
-       }
-      ]
-     }
-    ],
-    "message": "Open Source Health 5 of 5 stars over 0 production dependencies (). 4 stars or more passes, 3 stars warns.",
+    "status": "warn",
+    "message": "Open Source Health analysis could not run. It needs python3.",
     "evidence": [
-     "Vulnerabilities: ★★★★★ 0 critical, 0 high, 0 moderate",
-     "Freshness: not rated (data unavailable)",
-     "Activity: not rated (data unavailable)",
-     "Licence use: not rated (data unavailable)",
-     "Management: not rated (data unavailable)"
+     "    with open(self.cache_path, \"w\", encoding=\"utf-8\") as handle:",
+     "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "PermissionError: [Errno 13] Permission denied: '/opt/analysis-tools/open-source-health-cache.json'"
     ],
-    "requirementLevel": "recommended"
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "size",
@@ -1606,12 +1486,12 @@
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:460",
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:620",
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:1536",
+     "generic-api-key: demo/rvig/kong/conf.yaml.template:40",
      "generic-api-key: deploy/kustomize/simulation-pre-release/laadpalen-applicatie.yaml:21",
      "generic-api-key: deploy/kustomize/simulation-release/laadpalen-applicatie.yaml:21",
-     "generic-api-key: demo/rvig/kong/conf.yaml.template:40",
-     "private-key: pki/gemeente-vlierdam/pdp1/key.pem:1",
+     "generic-api-key: mise-tasks/secrets/README.md:73",
      "private-key: pki/gemeente-vlierdam/pdp2/key.pem:1",
-     "private-key: pki/rvig/ca/ca-key.pem:1",
+     "private-key: pki/rdw/pdp1/key.pem:1",
      "... and 8 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -1726,7 +1606,7 @@
     "status": "info",
     "message": "Usage from 1 source. Shown for information; never rated or compared.",
     "evidence": [
-     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-11-29)"
+     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-11-30)"
     ],
     "usage": {
      "sources": [
@@ -1736,7 +1616,7 @@
        "source": "gitlab.com",
        "subject": "digilab.overheid.nl/ecosystem/ftv/open-ftv",
        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
-       "measuredAt": "2026-11-29",
+       "measuredAt": "2026-11-30",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1810,7 +1690,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-08-31 and 2026-11-22.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-01 and 2026-11-23.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1830,8 +1710,8 @@
     ],
     "sla": {
      "notMeasured": "issue response and fix times are read from GitHub only",
-     "from": "2026-11-29",
-     "to": "2026-11-29",
+     "from": "2026-11-30",
+     "to": "2026-11-30",
      "categories": [],
      "openBreaches": [],
      "openBreachCount": 0,
@@ -1951,10 +1831,10 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 33.2,
+  "durationSeconds": 70.3,
   "scanMode": "full",
-  "scanModeReason": "the code checks are 7 days or more old",
-  "toolFingerprint": "sha256:67cf230a1d6577bc4f393f811e90b671",
+  "scanModeReason": "a full scan was asked for",
+  "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
