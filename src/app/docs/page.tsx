@@ -8,6 +8,7 @@ import { PATH_DOC_HREF } from "@/lib/pathDocs";
 import { TOOLS_DOC_HREF } from "@/lib/toolsDocs";
 import { CRITERIA_DOC_HREF } from "@/lib/criterionDocs";
 import { PUBLICCODE_PROFILE_PATH } from "@/lib/publiccodeProfile";
+import { CONTRIBUTION_PLAN_PATH } from "@/lib/contributionPlan";
 
 export const metadata: Metadata = {
   title: "Rating guide | Common Ground Component Checker",
@@ -171,6 +172,19 @@ export default function RatingGuidePage() {
             How the static site works, and how to add your component
           </Link>
           .
+        </p>
+      </section>
+
+      <section aria-labelledby="contribution-plan" className="space-y-3">
+        <h2 id="contribution-plan" className="text-2xl font-bold text-cg-blue">
+          Contribution plan
+        </h2>
+        <p className="text-gray-700">
+          <Link href={CONTRIBUTION_PLAN_PATH} className="text-cg-lightblue hover:underline">
+            The contribution plan
+          </Link>{" "}
+          proposes how the work on this fork goes back to the upstream checker, as one ordered stack of pull
+          requests.
         </p>
       </section>
 
