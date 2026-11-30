@@ -53,6 +53,20 @@ describe("checker fingerprint", () => {
     expect(pageOnly.fingerprint).toBe(base.fingerprint);
   });
 
+  it("leaves Python bytecode out", () => {
+    const files = { Dockerfile: DOCKERFILE, "scripts/maintainability/estimate_report.py": "print(1)" };
+    const base = computeCheckerFingerprint(checkerRoot(files));
+    rmSync(root!, { recursive: true, force: true });
+    const withBytecode = computeCheckerFingerprint(
+      checkerRoot({
+        ...files,
+        "scripts/maintainability/__pycache__/estimate_report.cpython-312.pyc": "bytecode",
+        "scripts/maintainability/old.pyc": "bytecode",
+      })
+    );
+    expect(withBytecode.fingerprint).toBe(base.fingerprint);
+  });
+
   it("reads the build-time file when there is one", () => {
     const written = { fingerprint: "sha256:built", checkerVersion: "0.0.2", tools: [] };
     expect(checkerFingerprint(checkerRoot({ "checker-fingerprint.json": JSON.stringify(written) }))).toEqual(written);

@@ -10,6 +10,7 @@ import {
   type Winner,
 } from "@/lib/compare";
 import type { CompareSide } from "@/lib/compareSide";
+import { formatDate } from "@/lib/dates";
 import { standardOverlap } from "@/lib/compareSide";
 import { describeComponentStandard, type ComponentStandard } from "@/lib/componentStandards";
 import { describeOverlap, functionalityOverlap } from "@/lib/functionalities/overlap";
@@ -232,7 +233,7 @@ function SideHeading({ side }: { side: CompareSide }) {
       </p>
       <p className="break-words text-xs text-gray-500">{componentKeyText(side.key)}</p>
       <p className="text-xs text-gray-500">
-        {side.checkedAt ? `Checked ${new Date(side.checkedAt).toLocaleDateString("nl-NL")}` : "Not checked yet"}
+        {side.checkedAt ? `Checked ${formatDate(side.checkedAt)}` : "Not checked yet"}
         {side.version ? `, version ${side.version}` : ""}
       </p>
     </div>

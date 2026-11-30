@@ -25,7 +25,13 @@ export interface CheckerFingerprint {
   tools: string[];
 }
 
+/** Python bytecode depends on whoever ran the scripts last, not on the checker. */
+function isBytecode(relative: string): boolean {
+  return path.posix.basename(relative) === "__pycache__" || relative.endsWith(".pyc");
+}
+
 function filesUnder(root: string, relative: string): string[] {
+  if (isBytecode(relative)) return [];
   const absolute = path.join(root, relative);
   if (!existsSync(absolute)) return [];
   if (!statSync(absolute).isDirectory()) return [relative];

@@ -1,4 +1,4 @@
-import { formatDateTime } from "@/lib/dates";
+import { formatDate as formatDay, formatDateTime } from "@/lib/dates";
 import { STAR_BOUNDARIES } from "@/lib/componentRating";
 import { MAX_RATING, MIN_RATING, PASSING_RATING } from "@/lib/ratings";
 
@@ -99,10 +99,6 @@ function passText(passed: boolean): string {
 
 function formatDate(checkedAt: string): string {
   return formatDateTime(checkedAt);
-}
-
-function formatDay(checkedAt: string): string {
-  return new Date(checkedAt).toLocaleDateString("nl-NL");
 }
 
 export default function RatingHistoryChart({ runs, selectedId = null, analysisHref }: RatingHistoryChartProps) {
