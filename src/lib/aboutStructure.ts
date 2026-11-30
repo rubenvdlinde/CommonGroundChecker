@@ -1,4 +1,5 @@
 import { criterionDocHref } from "./criteria";
+import { CONTRIBUTION_PLAN_PATH } from "./contributionPlan";
 import { PATH_DOC_HREF, PATH_DOC_SOURCES } from "./pathDocs";
 import { PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
 import { STANDARD_FOR_PUBLIC_CODE_URL } from "./standardForPublicCode";
@@ -227,4 +228,5 @@ export const ABOUT_SITE_LINKS: Reference[] = [
   { title: "The criteria", url: "/docs/criteria" },
   { title: "The path to Common Ground", url: PATH_DOC_HREF },
   { title: "Run the checker without a server", url: "/docs/run-without-a-server" },
+  { title: "The contribution plan for the upstream checker", url: CONTRIBUTION_PLAN_PATH },
 ];
