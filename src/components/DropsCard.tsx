@@ -1,11 +1,8 @@
 import type { MaintenanceDrop } from "@/generated/openapi-client";
+import { formatDate } from "@/lib/dates";
 
 /** How many recovered drops the card lists. */
 const RECOVERED_SHOWN = 5;
-
-function formatDate(value: string): string {
-  return new Date(value).toLocaleDateString("nl-NL");
-}
 
 /** "pass to fail", "4 to 3 stars" or "suitable to not suitable". */
 export function dropChange(drop: Pick<MaintenanceDrop, "kind" | "from" | "to">): string {
