@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   computeEndorsement,
   computeRatings,
@@ -8,6 +8,10 @@ import {
   adoptionFactsOf,
   hasStoredRatings,
   MIN_USERS_FOR_SUITABLE,
+  MIN_USERS_FOR_SUITABLE_ALV,
+  minUsersForSuitable,
+  USERS_THRESHOLD_FROM,
+  USERS_THRESHOLD_NOTE,
   PASSING_MAINTAINABILITY_RATING,
   PASSING_MAINTAINABILITY_STARS,
   ratingsForStoredAnalysis,
@@ -21,6 +25,16 @@ import { ratingToStars } from "@/lib/stars";
 import { ASPECT_MODEL, resolveCategory, type CategoryAspects } from "@/lib/aspects";
 import { CATEGORY_ORDER, CATEGORY_WEIGHTS, withTransition, type CriterionVersions } from "@/lib/criteria";
 import type { RequirementLevel } from "@/lib/types";
+
+/** Tests that do not pass a clock run after the users threshold of checklist 2027.1 counts. */
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2027-06-01T12:00:00Z"));
+});
+
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 function category(name: string): string {
   const resolved = resolveCategory(name);
@@ -521,7 +535,7 @@ describe("computeEndorsement", () => {
         "Mandatory criterion fails: Open source licence",
         "Mandatory criterion fails: publiccode.yml",
         "publiccode.yml developmentStatus is not declared; Suitable needs stable",
-        "publiccode.yml usedBy names 0 organisations; Suitable needs at least 2",
+        "publiccode.yml usedBy names no organisation; Suitable needs at least 2",
       ],
     });
   });
@@ -820,8 +834,9 @@ describe("Suitable needs a stable publiccode.yml and enough users", () => {
     return computeEndorsement([maintainable, { id: "publiccode", status: "pass", publiccode }], 4, noConfig);
   }
 
-  it("asks at least 2 organisations", () => {
+  it("asks at least 2 organisations from checklist 2027.1", () => {
     expect(MIN_USERS_FOR_SUITABLE).toBe(2);
+    expect(minUsersForSuitable()).toBe(2);
   });
 
   it("passes a stable component with 2 organisations under usedBy, whatever the case of the status", () => {
@@ -837,7 +852,7 @@ describe("Suitable needs a stable publiccode.yml and enough users", () => {
   });
 
   it.each([
-    [[], "0 organisations"],
+    [[], "no organisation"],
     [["Utrecht"], "1 organisation"],
     [["Utrecht", " utrecht "], "1 organisation"],
   ])("does not pass with usedBy %j", (usedBy, named) => {
@@ -850,7 +865,7 @@ describe("Suitable needs a stable publiccode.yml and enough users", () => {
   it("gives both reasons without a publiccode.yml", () => {
     expect(computeEndorsement([maintainable, { id: "publiccode", status: "fail" }], 4, noConfig).reasons).toEqual([
       "publiccode.yml developmentStatus is not declared; Suitable needs stable",
-      "publiccode.yml usedBy names 0 organisations; Suitable needs at least 2",
+      "publiccode.yml usedBy names no organisation; Suitable needs at least 2",
     ]);
   });
 
@@ -927,5 +942,105 @@ describe("ratingsForStoredAnalysis with an old Suitable verdict", () => {
 
   it("keeps it when nothing about publiccode.yml was stored", () => {
     expect(ratingsForStoredAnalysis({ ...old, results: [] }, config()).endorsement).toEqual({ passed: true, reasons: [] });
+  });
+});
+
+describe("the users threshold before and after checklist 2027.1", () => {
+  const noConfig: RatingConfig = { criterionConfigByCheckId: {} };
+  const maintainable: RatingInput = { id: "maintainability", status: "pass", rating: 4.4 };
+  const before = new Date("2027-05-18T23:59:59Z");
+  const after = new Date("2027-05-19T00:00:00Z");
+  function verdict(usedBy: string[], now: Date) {
+    return computeEndorsement(
+      [maintainable, { id: "publiccode", status: "pass", publiccode: { developmentStatus: "stable", usedBy } }],
+      4,
+      noConfig,
+      now
+    );
+  }
+
+  it("takes the date from the usage criterion's stricter threshold", () => {
+    expect(USERS_THRESHOLD_FROM).toMatchObject({ version: "2027.1", date: "2027-05-19" });
+    expect(MIN_USERS_FOR_SUITABLE_ALV).toBe(1);
+    expect(minUsersForSuitable(before)).toBe(1);
+    expect(minUsersForSuitable(after)).toBe(2);
+  });
+
+  it("does not pass with no organisation, before and after", () => {
+    expect(verdict([], before)).toEqual({
+      passed: false,
+      reasons: ["publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"],
+    });
+    expect(verdict([], after)).toEqual({
+      passed: false,
+      reasons: ["publiccode.yml usedBy names no organisation; Suitable needs at least 2"],
+    });
+  });
+
+  it("passes with 1 organisation before the date, with a note, and not from the date", () => {
+    expect(verdict(["Utrecht"], before)).toEqual({ passed: true, reasons: [], notes: [USERS_THRESHOLD_NOTE] });
+    expect(USERS_THRESHOLD_NOTE).toBe("From checklist 2027.1 Suitable needs 2 organisations under usedBy (our proposal)");
+    expect(verdict(["Utrecht"], after)).toEqual({
+      passed: false,
+      reasons: ["publiccode.yml usedBy names 1 organisation; Suitable needs at least 2"],
+    });
+  });
+
+  it("passes with 2 organisations before and after, without a note", () => {
+    expect(verdict(["Utrecht", "Tilburg"], before)).toEqual({ passed: true, reasons: [] });
+    expect(verdict(["Utrecht", "Tilburg"], after)).toEqual({ passed: true, reasons: [] });
+  });
+
+  it("judges a stored verdict again with the rule of the day it is shown", () => {
+    const stored = { passed: true, reasons: [] };
+    expect(withAdoptionConditions(stored, { developmentStatus: "stable", declaredUserCount: 1 }, before)).toEqual({
+      passed: true,
+      reasons: [],
+      notes: [USERS_THRESHOLD_NOTE],
+    });
+    expect(withAdoptionConditions(stored, { developmentStatus: "stable", declaredUserCount: 1 }, after)).toEqual({
+      passed: false,
+      reasons: ["publiccode.yml usedBy names 1 organisation; Suitable needs at least 2"],
+    });
+    expect(withAdoptionConditions(stored, { developmentStatus: "stable", declaredUserCount: 0 }, before)).toEqual({
+      passed: false,
+      reasons: ["publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"],
+    });
+    expect(withAdoptionConditions(stored, { developmentStatus: "stable", declaredUserCount: 2 }, after)).toEqual(stored);
+  });
+
+  it("passes a stored verdict that failed on 1 organisation while 1 is enough, and drops a stale note", () => {
+    const failedOnUsers = {
+      passed: false,
+      reasons: ["publiccode.yml usedBy names 1 organisation; Suitable needs at least 2"],
+    };
+    expect(withAdoptionConditions(failedOnUsers, { developmentStatus: "stable", declaredUserCount: 1 }, before)).toEqual({
+      passed: true,
+      reasons: [],
+      notes: [USERS_THRESHOLD_NOTE],
+    });
+    const noted = { passed: true, reasons: [], notes: [USERS_THRESHOLD_NOTE] };
+    expect(withAdoptionConditions(noted, { developmentStatus: "stable", declaredUserCount: 2 }, before)).toEqual({
+      passed: true,
+      reasons: [],
+    });
+  });
+
+  it("re-judges a stored analysis with the rule of the day", () => {
+    const analysis = {
+      rating: 4.2,
+      categoryRatings: { [GOVERNANCE]: 4.2 },
+      aspectRatings: { licensing: { rating: 4.2 } },
+      endorsement: { passed: true, reasons: [] },
+      results: [{ id: "publiccode", status: "pass", publiccode: { developmentStatus: "stable", usedBy: ["Utrecht"] } }],
+    };
+    vi.setSystemTime(before);
+    expect(ratingsForStoredAnalysis(analysis, config()).endorsement).toEqual({
+      passed: true,
+      reasons: [],
+      notes: [USERS_THRESHOLD_NOTE],
+    });
+    vi.setSystemTime(after);
+    expect(ratingsForStoredAnalysis(analysis, config()).endorsement.passed).toBe(false);
   });
 });

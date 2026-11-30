@@ -619,7 +619,7 @@ describe("runChecks", () => {
       reasons: [
         "Maintainability below 4 stars (3.40)",
         "publiccode.yml developmentStatus is not declared; Suitable needs stable",
-        "publiccode.yml usedBy names 0 organisations; Suitable needs at least 2",
+        expect.stringMatching(/^publiccode\.yml usedBy names no organisation; Suitable needs at least [12]/),
       ],
     });
     expect(report.results.find((result) => result.id === "license")?.starRating).toBe(5);
@@ -648,7 +648,7 @@ describe("runChecks", () => {
       reasons: [
         "Mandatory criterion fails: Open source licence",
         "publiccode.yml developmentStatus is not declared; Suitable needs stable",
-        "publiccode.yml usedBy names 0 organisations; Suitable needs at least 2",
+        expect.stringMatching(/^publiccode\.yml usedBy names no organisation; Suitable needs at least [12]/),
       ],
     });
   });

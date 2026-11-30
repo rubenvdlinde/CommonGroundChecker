@@ -141,7 +141,10 @@ describe("RatingGuidePage", () => {
     expect(maintained?.textContent).toContain("Without a decision a component is at most Suitable");
     expect(maintained?.textContent).toContain("Stable and the users come with Suitable");
     const suitable = screen.getByText("A component is suitable for Common Ground").closest("li");
-    expect(suitable?.textContent).toContain("developmentStatus stable and name at least 2 organisations under usedBy");
+    expect(suitable?.textContent).toContain("developmentStatus stable and name at least 1 organisation under usedBy");
+    expect(suitable?.textContent).toContain(
+      "The ALV asks for one or more organisations under usedBy. We propose 2 from checklist 2027.1 (19 May 2027): one user can be the supplier itself, two show that others reuse the component."
+    );
     expect(maintained?.textContent).not.toContain("proposal");
     expect(maintained?.textContent).toContain("never gives stars and never counts in a rating");
   });

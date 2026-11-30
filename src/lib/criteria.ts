@@ -171,9 +171,34 @@ export interface CriterionVersion {
    * does not block the verdict.
    */
   mandatoryFrom?: string;
+  /**
+   * A stricter threshold proposed for a later checklist version. Before its
+   * date the current threshold applies; from that date the stricter one does.
+   */
+  stricterFrom?: StricterThreshold;
+}
+
+export interface StricterThreshold {
+  /** The checklist version that introduces the stricter threshold */
+  version: string;
+  /** The date (YYYY-MM-DD) from which it counts */
+  date: string;
+  /** What changes, in one sentence */
+  change: string;
 }
 
 export type CriterionVersions = Record<string, CriterionVersion>;
+
+/**
+ * From checklist 2027.1 Suitable for Common Ground needs two organisations
+ * under usedBy: our proposal, where the ALV text asks for one or more. The
+ * date is the one the checklist already uses for 2027.1 (Artifact Hub).
+ */
+export const USERS_THRESHOLD_FROM: StricterThreshold = {
+  version: "2027.1",
+  date: "2027-05-19",
+  change: "Suitable for Common Ground needs 2 organisations under usedBy instead of 1 (our proposal)",
+};
 
 export const CRITERION_VERSIONS: CriterionVersions = {
   sourcecode: { introducedIn: "2026.1" },
@@ -204,7 +229,7 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   codeofconduct: { introducedIn: "2026.1" },
   security: { introducedIn: "2026.1" },
   semver: { introducedIn: "2026.1" },
-  usage: { introducedIn: "2026.2" },
+  usage: { introducedIn: "2026.2", stricterFrom: USERS_THRESHOLD_FROM },
   projecthealth: { introducedIn: "2026.2" },
   licenceconsistency: { introducedIn: "2026.2" },
   spdxheaders: { introducedIn: "2026.2" },
@@ -264,6 +289,21 @@ export function withTransition<T extends Pick<CheckResult, "id" | "requirementLe
   return mandatoryFrom === null ? result : { ...result, mandatoryFrom };
 }
 
+/** True when the stricter threshold of a criterion counts at `now`; false when it has none or its date is still ahead. */
+export function stricterThresholdApplies(id: string, now: Date, versions: CriterionVersions = CRITERION_VERSIONS): boolean {
+  const date = versions[id]?.stricterFrom?.date;
+  const parsed = date ? parseDate(date) : null;
+  return parsed !== null && now.getTime() >= parsed.getTime();
+}
+
+/** "19 May 2027" */
+export function formatTransitionDate(date: string): string {
+  const parsed = parseDate(date);
+  return parsed
+    ? parsed.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+    : date;
+}
+
 /** True for a mandatory criterion in its transition period: it does not count as mandatory yet. */
 export function isInTransition(result: Pick<CheckResult, "requirementLevel" | "mandatoryFrom">): boolean {
   return result.requirementLevel === "mandatory" && isMandatoryFromDate(result.mandatoryFrom);
@@ -271,11 +311,7 @@ export function isInTransition(result: Pick<CheckResult, "requirementLevel" | "m
 
 /** "Becomes mandatory on 1 March 2027" */
 export function transitionNotice(mandatoryFrom: string): string {
-  const date = parseDate(mandatoryFrom);
-  const formatted = date
-    ? date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
-    : mandatoryFrom;
-  return `Becomes mandatory on ${formatted}`;
+  return `Becomes mandatory on ${formatTransitionDate(mandatoryFrom)}`;
 }
 
 /** "Measured against checklist version 2026.1", or "version unknown" for an analysis from before the checklist had versions. */

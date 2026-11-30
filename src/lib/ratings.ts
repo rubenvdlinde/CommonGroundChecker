@@ -2,13 +2,18 @@ import type { AspectRating, CheckResult, CheckStatus, Endorsement, PublicCodeDat
 import {
   CATEGORY_ORDER,
   CATEGORY_WEIGHTS,
+  USERS_THRESHOLD_FROM,
+  formatTransitionDate,
   isInTransition,
   isInformativeCategory,
   isMandatoryFromDate,
+  stricterThresholdApplies,
   type CountedCategory,
 } from "./criteria";
 import { ASPECT_MODEL, resolveCategory, type AspectDefinition, type CategoryAspects } from "./aspects";
 import { formatStars, minimumRatingFor, ratingToStars } from "./stars";
+
+export { USERS_THRESHOLD_FROM };
 
 export const MIN_RATING = 0.5;
 export const MAX_RATING = 5.5;
@@ -20,8 +25,26 @@ export const PASSING_MAINTAINABILITY_STARS = 4;
 export const PASSING_MAINTAINABILITY_RATING = minimumRatingFor(PASSING_MAINTAINABILITY_STARS);
 /** The `developmentStatus` in publiccode.yml a component needs to be suitable for Common Ground. */
 export const SUITABLE_DEVELOPMENT_STATUS = "stable";
-/** The organisations under `usedBy` in publiccode.yml a component needs to be suitable for Common Ground. */
+/**
+ * The organisations under `usedBy` in publiccode.yml the ALV text asks for
+ * Suitable for Common Ground: "proven in practice by one or more municipalities".
+ */
+export const MIN_USERS_FOR_SUITABLE_ALV = 1;
+/**
+ * The organisations under `usedBy` we propose for Suitable for Common Ground
+ * from checklist 2027.1. One user can be the supplier itself; two show reuse.
+ */
 export const MIN_USERS_FOR_SUITABLE = 2;
+/** The note on a verdict that passes with one organisation before the stricter threshold counts. */
+export const USERS_THRESHOLD_NOTE = `From checklist ${USERS_THRESHOLD_FROM.version} Suitable needs ${MIN_USERS_FOR_SUITABLE} organisations under usedBy (our proposal)`;
+
+/** Why Suitable asks for organisations under usedBy, and how many: the ALV text and our proposal. */
+export const USERS_RULE_TEXT = `The ALV asks for one or more organisations under usedBy. We propose ${MIN_USERS_FOR_SUITABLE} from checklist ${USERS_THRESHOLD_FROM.version} (${formatTransitionDate(USERS_THRESHOLD_FROM.date)}): one user can be the supplier itself, two show that others reuse the component.`;
+
+/** The organisations under `usedBy` a component needs at `now` to be suitable for Common Ground. */
+export function minUsersForSuitable(now: Date = new Date()): number {
+  return stricterThresholdApplies("usage", now) ? MIN_USERS_FOR_SUITABLE : MIN_USERS_FOR_SUITABLE_ALV;
+}
 
 /**
  * What the scanned publiccode.yml declares for Suitable for Common Ground. A
@@ -253,10 +276,11 @@ export function computeRatings(
  * A component is suitable for Common Ground when no mandatory criterion fails,
  * its overall rating is at least 2.5, it has a valid maintenance contract, its
  * estimated maintainability is at least 4 stars (3.5), and its publiccode.yml
- * declares `developmentStatus: stable` and at least 2 organisations under
- * `usedBy`. It is the threshold the Common Ground programme uses to decide
- * whether to adopt a component as supported, not a condition for being
- * listed. The reasons name each failing mandatory criterion, a rating that is
+ * declares `developmentStatus: stable` and at least 1 organisation under
+ * `usedBy` (2 from checklist 2027.1, our proposal; see minUsersForSuitable).
+ * It is the threshold the Common Ground programme uses to decide whether to
+ * adopt a component as supported, not a condition for being listed. When it
+ * passes with fewer users than the coming threshold, a note says so. The reasons name each failing mandatory criterion, a rating that is
  * too low, in the words of the Maintenance contract criterion why there is no
  * valid contract, a maintainability below 4 stars or not measured, and each
  * unmet publiccode.yml condition. A scan without the maintenance criterion is
@@ -267,7 +291,8 @@ export function computeRatings(
 export function computeEndorsement(
   results: RatingInput[],
   rating: number | null,
-  config: RatingConfig
+  config: RatingConfig,
+  now: Date = new Date()
 ): Endorsement {
   const reasons = results
     .filter((result) => failsMandatory(result, config))
@@ -296,8 +321,9 @@ export function computeEndorsement(
     reasons.push(`Maintainability below ${PASSING_MAINTAINABILITY_STARS} stars (${maintainability.toFixed(2)})`);
   }
 
-  reasons.push(...adoptionReasons(adoptionFactsOf(results)));
-  return { passed: reasons.length === 0, reasons };
+  const facts = adoptionFactsOf(results);
+  reasons.push(...adoptionReasons(facts, now));
+  return withNotes({ passed: reasons.length === 0, reasons }, adoptionNotes(facts, now));
 }
 
 /** Organisations named under `usedBy`, each counted once, ignoring case and spaces at the ends. */
@@ -329,8 +355,17 @@ export function adoptionFactsOf(results: unknown): AdoptionFacts {
   };
 }
 
-/** Why the publiccode.yml facts keep a component from Suitable for Common Ground; a fact not recorded gives no reason. */
-export function adoptionReasons(facts: AdoptionFacts): string[] {
+/** "no organisation", "1 organisation" or "3 organisations" */
+function namedOrganisations(count: number): string {
+  if (count === 0) return "no organisation";
+  return `${count} ${count === 1 ? "organisation" : "organisations"}`;
+}
+
+/**
+ * Why the publiccode.yml facts keep a component from Suitable for Common
+ * Ground at `now`; a fact not recorded gives no reason.
+ */
+export function adoptionReasons(facts: AdoptionFacts, now: Date = new Date()): string[] {
   const reasons: string[] = [];
   const status = facts.developmentStatus;
   if (status !== undefined && status?.toLowerCase() !== SUITABLE_DEVELOPMENT_STATUS) {
@@ -339,12 +374,29 @@ export function adoptionReasons(facts: AdoptionFacts): string[] {
     );
   }
   const users = facts.declaredUserCount;
-  if (typeof users === "number" && users < MIN_USERS_FOR_SUITABLE) {
+  const minUsers = minUsersForSuitable(now);
+  if (typeof users === "number" && users < minUsers) {
+    const upcoming =
+      minUsers < MIN_USERS_FOR_SUITABLE ? ` (${MIN_USERS_FOR_SUITABLE} from checklist ${USERS_THRESHOLD_FROM.version})` : "";
     reasons.push(
-      `publiccode.yml usedBy names ${users} ${users === 1 ? "organisation" : "organisations"}; Suitable needs at least ${MIN_USERS_FOR_SUITABLE}`
+      `publiccode.yml usedBy names ${namedOrganisations(users)}; Suitable needs at least ${minUsers}${upcoming}`
     );
   }
   return reasons;
+}
+
+/** Informative notes on the publiccode.yml facts at `now`: a user count that meets today's threshold but not the coming one. */
+export function adoptionNotes(facts: AdoptionFacts, now: Date = new Date()): string[] {
+  const users = facts.declaredUserCount;
+  return typeof users === "number" && users >= minUsersForSuitable(now) && users < MIN_USERS_FOR_SUITABLE
+    ? [USERS_THRESHOLD_NOTE]
+    : [];
+}
+
+/** The endorsement with these notes, leaving out the notes field when there are none. */
+function withNotes(endorsement: Endorsement, notes: string[]): Endorsement {
+  const rest: Endorsement = { passed: endorsement.passed, reasons: endorsement.reasons };
+  return notes.length > 0 ? { ...rest, notes } : rest;
 }
 
 /** Whether a verdict reason is one of the publiccode.yml conditions. */
@@ -357,13 +409,21 @@ export function isAdoptionReason(reason: string): boolean {
  * analysis stored before they existed does not show Suitable wrongly. Facts
  * that were not recorded leave the stored verdict as it is.
  */
-export function withAdoptionConditions(endorsement: Endorsement, facts: AdoptionFacts): Endorsement {
-  const added = adoptionReasons(facts);
+export function withAdoptionConditions(
+  endorsement: Endorsement,
+  facts: AdoptionFacts,
+  now: Date = new Date()
+): Endorsement {
+  const added = adoptionReasons(facts, now);
   const recorded = facts.developmentStatus !== undefined || typeof facts.declaredUserCount === "number";
   if (!recorded) return endorsement;
   const kept = endorsement.reasons.filter((reason) => !isAdoptionReason(reason));
   const otherwisePassed = endorsement.passed || (kept.length === 0 && endorsement.reasons.length > 0);
-  return { passed: otherwisePassed && added.length === 0, reasons: [...kept, ...added] };
+  const keptNotes = (endorsement.notes ?? []).filter((note) => note !== USERS_THRESHOLD_NOTE);
+  return withNotes(
+    { passed: otherwisePassed && added.length === 0, reasons: [...kept, ...added] },
+    [...keptNotes, ...adoptionNotes(facts, now)]
+  );
 }
 
 /**

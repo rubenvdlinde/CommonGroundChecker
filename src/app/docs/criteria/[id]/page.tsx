@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CHECKLIST_VERSION, transitionNotice } from "@/lib/criteria";
+import { CHECKLIST_VERSION, formatTransitionDate, transitionNotice } from "@/lib/criteria";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "@/lib/checkers/config";
 import {
   CRITERIA_DOC_HREF,
@@ -132,6 +132,15 @@ export default async function CriterionDocPage({ params }: CriterionDocPageProps
           <dd>{doc.counted ? "Yes" : "No, it is shown but never counted"}</dd>
           <dt className="font-semibold">Checklist version</dt>
           <dd>{doc.introducedIn ? `Introduced in ${doc.introducedIn}` : "Not in a released version yet"}</dd>
+          {doc.stricterFrom && (
+            <>
+              <dt className="font-semibold">Coming change</dt>
+              <dd>
+                From checklist {doc.stricterFrom.version}, on {formatTransitionDate(doc.stricterFrom.date)}:{" "}
+                {doc.stricterFrom.change}. Until then the current threshold applies.
+              </dd>
+            </>
+          )}
           <dt className="font-semibold">Category</dt>
           <dd>{doc.category}</dd>
           <dt className="font-semibold">Aspect</dt>

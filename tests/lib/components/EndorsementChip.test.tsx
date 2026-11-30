@@ -31,6 +31,14 @@ describe("EndorsementChip", () => {
     expect(reasons.textContent).toBe("Mandatory criterion fails: LicenseOverall rating below 2.5");
   });
 
+  it("lists the notes of a passing component when asked to", () => {
+    const note = "From checklist 2027.1 Suitable needs 2 organisations under usedBy (our proposal)";
+    render(<EndorsementChip endorsement={{ passed: true, reasons: [], notes: [note] }} showReasons />);
+
+    expect(screen.getByText("Suitable for Common Ground")).toBeTruthy();
+    expect(screen.getByRole("list", { name: "Notes" }).textContent).toBe(note);
+  });
+
   it("lists no reasons by default or when the component passes", () => {
     render(<EndorsementChip endorsement={{ passed: false, reasons: ["Overall rating below 2.5"] }} />);
     render(<EndorsementChip endorsement={{ passed: true, reasons: [] }} showReasons />);

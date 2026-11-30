@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RepoSummary } from "@/generated/openapi-client";
 import { parseBasisset, type Basisset } from "@/lib/basisset";
 import {
@@ -99,14 +99,29 @@ describe("toHistoryIndexEntry", () => {
 });
 
 describe("the verdict of an old stored analysis", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("is judged again on the stored developmentStatus and number of users", () => {
     const beta = toHistoryIndexEntry(summary("beta", {}, { developmentStatus: "beta", declaredUserCount: 2 }), options);
     expect(beta.verdict).toBe(false);
     expect(beta.lifecycle.status).toBe("measured");
     expect(beta.lifecycle.reasons).toEqual(["publiccode.yml developmentStatus is beta; Suitable needs stable"]);
 
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-05-19T00:00:00Z"));
     const oneUser = toHistoryIndexEntry(summary("one", {}, { declaredUserCount: 1 }), options);
     expect(oneUser.verdict).toBe(false);
+  });
+
+  it("passes one user before checklist 2027.1 and not from it", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2027-05-18T12:00:00Z"));
+    expect(toHistoryIndexEntry(summary("one", {}, { declaredUserCount: 1 }), options).verdict).toBe(true);
+    expect(toHistoryIndexEntry(summary("none", {}, { declaredUserCount: 0 }), options).verdict).toBe(false);
+    vi.setSystemTime(new Date("2027-05-19T00:00:00Z"));
+    expect(toHistoryIndexEntry(summary("one", {}, { declaredUserCount: 1 }), options).verdict).toBe(false);
   });
 
   it("stays as stored when the users were not recorded and no developmentStatus is known", () => {

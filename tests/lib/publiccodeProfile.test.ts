@@ -67,11 +67,11 @@ describe("the profile's fields", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("follow the current levels: Suitable needs two users, softwareVersion is compared with the basisset", () => {
+  it("follow the current levels: Suitable needs one user, two from checklist 2027.1, softwareVersion is compared with the basisset", () => {
     const text = (id: string) => PROFILE_FIELDS.find((field) => field.id === id)?.what.join(" ") ?? "";
     const reader = (id: string) => PROFILE_FIELDS.find((field) => field.id === id)?.usedBy ?? "";
-    expect(text("used-by")).toContain("Name at least two");
-    expect(reader("used-by")).toContain("Suitable for Common Ground needs at least 2 organisations");
+    expect(text("used-by")).toContain("one or more municipalities. We propose two from checklist 2027.1 (19 May 2027)");
+    expect(reader("used-by")).toContain("Suitable for Common Ground needs at least 1 organisation, and 2 from checklist 2027.1");
     expect(reader("maintenance")).toContain("Maintenance contract criterion");
     expect(text("software-version")).toContain("code.overheid.nl/CommonGround/vcg-basisset");
     expect(PROFILE_FIELDS.map((field) => field.usedBy).join(" ")).not.toMatch(/Approved/);

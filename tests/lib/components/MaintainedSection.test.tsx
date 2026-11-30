@@ -59,6 +59,14 @@ describe("MaintainedSection", () => {
   beforeEach(() => vi.clearAllMocks());
   afterEach(() => cleanup());
 
+  it("shows the notes of a Suitable verdict that passes with one organisation", () => {
+    const note = "From checklist 2027.1 Suitable needs 2 organisations under usedBy (our proposal)";
+    renderSection({ endorsement: { passed: true, reasons: [], notes: [note] }, minUsers: 1 });
+
+    expect(screen.getByRole("list", { name: "Notes" }).textContent).toBe(note);
+    expect(screen.getByText(/Suitable for Common Ground needs developmentStatus stable and at least 1 organisation/)).toBeTruthy();
+  });
+
   it("shows Maintained above Suitable, with the reasons Maintained is not reached", () => {
     renderSection({ decision: null, initialUsage: { ...usage, slas: [sla] } });
 
@@ -68,6 +76,9 @@ describe("MaintainedSection", () => {
     expect(levels[levels.length - 1].textContent).toContain("names at least 2 organisations under usedBy");
     expect(levels[levels.length - 1].textContent).toContain("Suitable for Common Ground");
     expect(levels[levels.length - 1].textContent).toContain("Reached");
+    expect(levels[levels.length - 1].textContent).toContain(
+      "The ALV asks for one or more organisations under usedBy. We propose 2 from checklist 2027.1 (19 May 2027): one user can be the supplier itself"
+    );
     expect(levels[levels.length - 1].textContent).toContain(
       "the threshold the Common Ground programme uses to decide whether to adopt a component as supported"
     );
