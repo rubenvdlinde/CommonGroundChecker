@@ -146,7 +146,7 @@ Read by: The Maintenance contract criterion (#55). Suitable for Common Ground, t
 
 Needed for Maintained (proposed), proposed.
 
-- The names of the organisations that use the component in production. Name at least two: Suitable for Common Ground asks that the component is proven in use by at least 2 organisations.
+- The names of the organisations that use the component in production. The ALV asks that a component is proven in practice by one or more municipalities. We propose two from checklist 2027.1 (19 May 2027): one user can be the supplier itself, two show that others reuse the component. Name every organisation that uses it.
 - The publiccode.yml standard marks usedBy as deprecated from 0.8 on and names no replacement key. The proposal behind it moves usage to the catalogue level. The reference parser warns, but still accepts the file. The checker reads it until there is a replacement.
 
 ```yaml
@@ -155,7 +155,7 @@ usedBy:
   - Gemeente Proefstad
 ```
 
-Read by: Suitable for Common Ground needs at least 2 organisations, together with developmentStatus stable. Maintained adds a decision by VNG to take the component into management; the SLA follows it. The usage overview and the Users pages list them.
+Read by: Suitable for Common Ground needs at least 1 organisation, and 2 from checklist 2027.1, together with developmentStatus stable. Maintained adds a decision by VNG to take the component into management; the SLA follows it. The usage overview and the Users pages list them.
 
 ### supports (Common Ground layer)
 

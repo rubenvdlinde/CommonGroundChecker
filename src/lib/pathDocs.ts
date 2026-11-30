@@ -56,7 +56,7 @@ export const AUDIENCES: { id: string; title: string; text: string }[] = [
   {
     id: "buyer",
     title: "A buyer",
-    text: "You want to know if you can use a component with confidence. Look at the verdict and the level. Suitable means the code is good enough, the software is stable, at least 2 organisations use it and someone maintains it under a contract. Maintained adds a decision by VNG to take the component into management; the SLA with a maintainer follows that decision.",
+    text: "You want to know if you can use a component with confidence. Look at the verdict and the level. Suitable means the code is good enough, the software is stable, at least 1 organisation uses it (2 from checklist 2027.1) and someone maintains it under a contract. Maintained adds a decision by VNG to take the component into management; the SLA with a maintainer follows that decision.",
   },
   {
     id: "maintainer",
@@ -77,7 +77,7 @@ export const PATH_STEPS: string[] = [
   "Fix every mandatory criterion and reach an overall rating of at least 2.5.",
   "Make the component maintainable: at least 4 stars for maintainability in the estimate.",
   "Name a maintenance contract in publiccode.yml.",
-  "Mark the component stable in publiccode.yml and list at least 2 organisations that use it under usedBy. The component is now suitable for Common Ground.",
+  "Mark the component stable in publiccode.yml and list at least 1 organisation that uses it under usedBy, and 2 from checklist 2027.1. The component is now suitable for Common Ground.",
   "VNG decides to take the component into management. The decision is added to the component list. The component is now Maintained.",
   "Agree an SLA with a maintainer, on the VNG model contract. It follows the decision.",
   "Stay there: the checker measures every night. A drop below a criterion, or a missing SLA, is fixed within the fix term.",
@@ -153,9 +153,15 @@ export const PATH_SECTIONS: PathSection[] = [
       "the maintainability estimate is at least 4 stars, the level at which SIG and TÜViT certify;",
       "publiccode.yml names a valid maintenance contract;",
       "publiccode.yml declares developmentStatus stable;",
-      "publiccode.yml names at least 2 organisations under usedBy.",
+      "publiccode.yml names at least 1 organisation under usedBy, and 2 from checklist 2027.1.",
     ],
     parts: [
+      {
+        title: "One user now, two from checklist 2027.1",
+        paragraphs: [
+          "The ALV text asks that a component is proven in practice by one or more municipalities. We propose two organisations under usedBy from checklist 2027.1, on 19 May 2027. One user can be the supplier itself; two show that others reuse the component. Until then one is enough, and a component with one gets a note.",
+        ],
+      },
       {
         title: "Ready for certification, not certified",
         paragraphs: [
@@ -181,7 +187,7 @@ export const PATH_SECTIONS: PathSection[] = [
       {
         title: "Maintained",
         paragraphs: [
-          "A component is Maintained when it is suitable and VNG decided to take it into management. The decision is recorded in the component list with its date and a link to the published decision. Stable and at least 2 users already come with Suitable. A component that leaves stable is no longer suitable, so it leaves Maintained too.",
+          "A component is Maintained when it is suitable and VNG decided to take it into management. The decision is recorded in the component list with its date and a link to the published decision. Stable and enough users already come with Suitable. A component that leaves stable is no longer suitable, so it leaves Maintained too.",
           "The SLA is not the step to Maintained. It is agreed once the decision is made. From then on the SLA and the hard criteria have fix terms: a missing or expired SLA, or a lost verdict, gets a fix term, and the component stays Maintained during the term. When the term passes it falls back. The decision stays recorded. Without a decision a component is at most Suitable, whatever its SLA.",
           "The SLA rests on the hard criteria and the KPIs below. VNG does not contract the maintainer. Municipalities do, on the VNG model contracts and framework agreements.",
         ],
@@ -236,6 +242,7 @@ export const PATH_SECTIONS: PathSection[] = [
     status: { kind: "in-development" },
     paragraphs: [
       "The checker counts the organisations under usedBy in publiccode.yml. That is the declared number of users. There is no separate confirmation step for now.",
+      "The ALV text asks that a component is proven in practice by one or more municipalities. Until checklist 2027.1 one organisation under usedBy is enough. From 2027.1, on 19 May 2027, we propose two. One user can be the supplier itself; two show that others reuse the component. It is our proposal, not an ALV decision.",
       "Every measurement stores the number, so the history shows whether use grows or shrinks. Usage gives no stars and no ranking. It only counts towards Maintained.",
     ],
   },

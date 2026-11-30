@@ -7,6 +7,7 @@ import { deleteSla, postSla, type UsageStatus } from "@/lib/apiClient";
 import { STATIC_SITE_LINKS } from "@/lib/dataSource/mode";
 import { computeMaintained, organisationsLabel, type MaintainedDecision } from "@/lib/maintained";
 import { organisationHref, organisationKey } from "@/lib/organisations";
+import { USERS_RULE_TEXT } from "@/lib/ratings";
 import type { Endorsement } from "@/lib/types";
 
 interface MaintainedSectionProps {
@@ -103,7 +104,7 @@ export default function MaintainedSection({
       <MaintainedLevel level={level} endorsement={endorsement} minUsers={minUsers} />
       <p className="text-xs text-gray-500">
         Suitable for Common Ground needs developmentStatus stable and at least {organisationsLabel(minUsers)} declared in
-        publiccode.yml. Maintained needs a decision by VNG to take the component into management. That decision is
+        publiccode.yml. {USERS_RULE_TEXT} Maintained needs a decision by VNG to take the component into management. That decision is
         recorded in{" "}
         <a href={STATIC_SITE_LINKS.componentList} className="text-cg-lightblue hover:underline">
           config/repositories.yml

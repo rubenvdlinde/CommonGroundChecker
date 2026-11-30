@@ -1,4 +1,5 @@
 import { organisationsLabel, type MaintainedLevelResult } from "@/lib/maintained";
+import { USERS_RULE_TEXT } from "@/lib/ratings";
 import type { Endorsement } from "@/lib/types";
 
 interface MaintainedLevelProps {
@@ -13,12 +14,14 @@ function LevelRow({
   detail,
   reasons,
   reasonsLabel,
+  notes = [],
 }: {
   title: string;
   reached: boolean;
   detail: string;
   reasons: string[];
   reasonsLabel: string;
+  notes?: string[];
 }) {
   return (
     <li className={`rounded-xl border px-4 py-3 ${reached ? "border-green-300 bg-green-50" : "border-gray-200 bg-white"}`}>
@@ -37,6 +40,13 @@ function LevelRow({
         <ul aria-label={reasonsLabel} className="mt-2 list-disc pl-5 text-xs text-red-700 space-y-0.5">
           {reasons.map((reason) => (
             <li key={reason}>{reason}</li>
+          ))}
+        </ul>
+      )}
+      {notes.length > 0 && (
+        <ul aria-label="Notes" className="mt-2 list-disc pl-5 text-xs text-gray-600 space-y-0.5">
+          {notes.map((note) => (
+            <li key={note}>{note}</li>
           ))}
         </ul>
       )}
@@ -62,8 +72,9 @@ export default function MaintainedLevel({ level, endorsement, minUsers }: Mainta
       <LevelRow
         title="Suitable for Common Ground"
         reached={endorsement.passed}
-        detail={`The checker finds that the component meets the technical conditions, publiccode.yml declares developmentStatus stable and names at least ${organisationsLabel(minUsers)} under usedBy. This is the threshold the Common Ground programme uses to decide whether to adopt a component as supported. It is not a condition for being listed.`}
+        detail={`The checker finds that the component meets the technical conditions, publiccode.yml declares developmentStatus stable and names at least ${organisationsLabel(minUsers)} under usedBy. ${USERS_RULE_TEXT} This is the threshold the Common Ground programme uses to decide whether to adopt a component as supported. It is not a condition for being listed.`}
         reasons={endorsement.reasons}
+        notes={endorsement.notes}
         reasonsLabel="Why it is not yet suitable"
       />
     </ol>

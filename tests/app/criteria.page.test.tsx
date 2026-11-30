@@ -86,6 +86,16 @@ describe("criterion page", () => {
     expect(screen.getByText(/Becomes mandatory on 19 May 2027/)).toBeTruthy();
   });
 
+  it("names the coming stricter users threshold on the usage criterion", async () => {
+    await renderCriterion("usage");
+    expect(
+      screen.getByText(
+        /From checklist 2027\.1, on 19 May 2027: Suitable for Common Ground needs 2 organisations under usedBy instead of 1 \(our proposal\)\. Until then the current threshold applies\./
+      )
+    ).toBeTruthy();
+    expect(screen.getByText(/The ALV asks for one or more\. We propose two from checklist 2027\.1: one user can be the supplier itself/)).toBeTruthy();
+  });
+
   it("shows a tool criterion as measured in this version", async () => {
     await renderCriterion("secretscanning");
     expect(screen.queryByText(/part of an open change to the checker/)).toBeNull();

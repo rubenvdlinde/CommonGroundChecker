@@ -77,17 +77,18 @@ describe("path docs data", () => {
     expect(version.parts?.[0].paragraphs.join(" ")).toMatch(/scannedRef.*scannedCommit/);
   });
 
-  it("asks a stable developmentStatus and 2 users for Suitable wherever its conditions are listed", () => {
+  it("asks a stable developmentStatus and 1 user, 2 from checklist 2027.1, for Suitable wherever its conditions are listed", () => {
     const maintained = PATH_SECTIONS.find((section) => section.id === "levels")!.parts!.find((part) => part.title === "Maintained")!;
-    expect(maintained.paragraphs[0]).toMatch(/Stable and at least 2 users already come with Suitable/);
+    expect(maintained.paragraphs[0]).toMatch(/Stable and enough users already come with Suitable/);
     expect(maintained.paragraphs[0]).toMatch(/A component that leaves stable is no longer suitable, so it leaves Maintained too/);
-    expect(PATH_STEPS.find((step) => step.includes("now suitable"))).toMatch(/stable in publiccode\.yml and list at least 2 organisations/);
-    expect(AUDIENCES.find((audience) => audience.id === "buyer")!.text).toMatch(/the software is stable, at least 2 organisations use it/);
+    expect(PATH_STEPS.find((step) => step.includes("now suitable"))).toMatch(/stable in publiccode\.yml and list at least 1 organisation that uses it under usedBy, and 2 from checklist 2027\.1/);
+    expect(AUDIENCES.find((audience) => audience.id === "buyer")!.text).toMatch(/the software is stable, at least 1 organisation uses it \(2 from checklist 2027\.1\)/);
   });
 
   it("counts declared users under usedBy and asks no confirmation", () => {
     const usage = PATH_SECTIONS.find((section) => section.id === "usage")!;
     expect(usage.paragraphs[0]).toMatch(/organisations under usedBy in publiccode\.yml\. That is the declared number of users/);
+    expect(usage.paragraphs[1]).toMatch(/one or more municipalities.*From 2027\.1, on 19 May 2027, we propose two\. One user can be the supplier itself; two show that others reuse the component\./);
     expect(usage.paragraphs[0]).toMatch(/no separate confirmation step for now/);
     const others = allText().filter((text) => text !== usage.paragraphs[0]);
     for (const text of others) expect(text, text).not.toMatch(/confirm/i);
@@ -191,7 +192,8 @@ describe("CommonGroundPathPage", () => {
     const verdict = document.getElementById("verdict")!;
     expect(within(verdict).getAllByRole("listitem")).toHaveLength(6);
     expect(within(verdict).getByText(/publiccode\.yml declares developmentStatus stable/)).toBeTruthy();
-    expect(within(verdict).getByText(/publiccode\.yml names at least 2 organisations under usedBy/)).toBeTruthy();
+    expect(within(verdict).getByText(/publiccode\.yml names at least 1 organisation under usedBy, and 2 from checklist 2027\.1/)).toBeTruthy();
+    expect(within(verdict).getByText(/We propose two organisations under usedBy from checklist 2027\.1, on 19 May 2027/)).toBeTruthy();
     expect(within(verdict).getByText(/at least 4 stars, the level at which SIG and TÜViT certify/)).toBeTruthy();
     expect(within(verdict).getByText(/The checker does not certify\..*The ALV papers do not ask for one\./)).toBeTruthy();
     expect(within(verdict).getByText(/maintenance\.type: contract/)).toBeTruthy();

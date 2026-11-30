@@ -5,6 +5,7 @@ import {
   RESULT_ORDER_BY_ID,
   criterionDocHref,
   type CriteriaCategory,
+  type StricterThreshold,
 } from "./criteria";
 import { RATING_DOCS, aspectDocHref } from "./ratingDocs";
 import { PROFILE_FIELDS, PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
@@ -195,7 +196,7 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     howToPass: [
       "Add publiccode.yml to the root of the repository.",
       "Fill publiccodeYmlVersion, name, url and legal. The checker warns when one is missing.",
-      "Follow the Common Ground profile for the other fields.",
+      "Follow the Common Ground profile for the other fields. For Suitable for Common Ground, declare developmentStatus stable and name the organisations that use the component under usedBy: at least 1, and 2 from checklist 2027.1 (our proposal).",
     ],
     publiccodeFields: ["file", "publiccode-yml-version"],
   },
@@ -220,7 +221,7 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     source: "information",
     alsoFrom: ["alv"],
     sourceNote:
-      "Context for the verdict: Suitable for Common Ground asks at least 2 organisations in usedBy, so the component is proven in use.",
+      "Context for the verdict: Suitable for Common Ground asks organisations in usedBy, so the component is proven in use. The ALV asks for one or more. We propose two from checklist 2027.1: one user can be the supplier itself, two show that others reuse the component.",
     what: "Who uses the component and how much, per source: users in publiccode.yml, App Store and package downloads, container pulls and dependent projects.",
     why: "Use by other organisations shows the component works in practice. The figures are not compared across components, because each source counts differently.",
     tool: "publiccode.yml usedBy and the public APIs of npm, Packagist, PyPI, the Nextcloud App Store, GitHub releases and the container registries",
@@ -669,6 +670,8 @@ export interface ResolvedCriterionDoc extends CriterionDoc {
   measuredWith?: string;
   introducedIn: string | null;
   mandatoryFrom: string | null;
+  /** A stricter threshold proposed for a later checklist version, or null */
+  stricterFrom: StricterThreshold | null;
   fields: { id: string; keys: string; href: string }[];
   referenceSources: { title: string; url: string }[];
 }
@@ -739,6 +742,7 @@ export function resolveCriterionDoc(
     measuredWith: measuredWith(doc.id) ?? doc.tool,
     introducedIn: version?.introducedIn ?? null,
     mandatoryFrom: level === "mandatory" ? version?.mandatoryFrom ?? null : null,
+    stricterFrom: version?.stricterFrom ?? null,
     fields: (doc.publiccodeFields ?? []).flatMap((fieldId) => {
       const field = PROFILE_FIELDS.find((candidate) => candidate.id === fieldId);
       return field ? [{ id: field.id, keys: field.keys, href: `${PUBLICCODE_PROFILE_PATH}#${field.id}` }] : [];

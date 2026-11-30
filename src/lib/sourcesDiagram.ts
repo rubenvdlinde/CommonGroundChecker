@@ -151,7 +151,7 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
     name: "VNG ALV decisions",
     text: "The Common Ground standard v1.0 (ALV 11 December 2026) and the two wishes: take components into maintenance, and remove duplication.",
     items: [
-      "Suitable: stable and at least 2 users under usedBy",
+      "Suitable: stable and at least 1 user under usedBy (we propose 2 from 2027.1)",
       "Maintained: a VNG decision to take it into management",
       "The agreed standards and the API Design Rules",
       "The basisset, and removing duplication through functionalities",

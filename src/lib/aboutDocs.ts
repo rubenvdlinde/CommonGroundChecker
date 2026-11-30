@@ -129,7 +129,7 @@ export const SETUP_POINTS: SetupPoint[] = [
     id: "levels",
     title: pathSection("levels").title,
     paragraphs: [
-      "Suitable for Common Ground means the checker finds that the component meets the technical conditions, including a valid maintenance contract, developmentStatus stable and at least 2 organisations under usedBy in publiccode.yml. It is the threshold the Common Ground programme uses to decide whether to adopt a component as supported. It is not a condition for being listed: a component that is not yet suitable is still listed.",
+      "Suitable for Common Ground means the checker finds that the component meets the technical conditions, including a valid maintenance contract, developmentStatus stable and at least 1 organisation under usedBy in publiccode.yml. The ALV asks for one or more. We propose 2 from checklist 2027.1 (19 May 2027): one user can be the supplier itself, two show that others reuse the component. It is the threshold the Common Ground programme uses to decide whether to adopt a component as supported. It is not a condition for being listed: a component that is not yet suitable is still listed.",
       "Maintained adds a decision by VNG to take the component into management. The SLA with a maintainer, on the VNG model contract, is agreed after that decision. Without a decision a component is at most Suitable, whatever its SLA.",
     ],
     status: pathSection("levels").status,
@@ -262,7 +262,7 @@ export const CG_STATES: LifecycleState[] = [
   {
     id: "suitable",
     name: "Suitable for Common Ground",
-    text: "The verdict holds: no mandatory criterion fails, the overall rating is at least 2.5, there is a valid maintenance contract, the maintainability estimate is at least 4 stars, developmentStatus is stable and at least 2 organisations are listed under usedBy in publiccode.yml.",
+    text: "The verdict holds: no mandatory criterion fails, the overall rating is at least 2.5, there is a valid maintenance contract, the maintainability estimate is at least 4 stars, developmentStatus is stable and at least 1 organisation is listed under usedBy in publiccode.yml. We propose 2 from checklist 2027.1.",
   },
   {
     id: "maintained",

@@ -5,7 +5,10 @@ import {
   CRITERION_VERSIONS,
   RESULT_CATEGORY_BY_ID,
   RESULT_ORDER_BY_ID,
+  USERS_THRESHOLD_FROM,
   checklistVersionLabel,
+  formatTransitionDate,
+  stricterThresholdApplies,
   isInTransition,
   isMandatoryFromDate,
   transitionNotice,
@@ -92,6 +95,25 @@ describe("withTransition and isInTransition", () => {
     expect(isInTransition({ requirementLevel: "mandatory" })).toBe(false);
     expect(isInTransition({ requirementLevel: "mandatory", mandatoryFrom: "soon" })).toBe(false);
     expect(isInTransition({ requirementLevel: "recommended", mandatoryFrom: "2027-03-01" })).toBe(false);
+  });
+});
+
+describe("stricterThresholdApplies", () => {
+  it("applies the usage criterion's stricter users threshold from checklist 2027.1 on its date", () => {
+    expect(CRITERION_VERSIONS.usage.stricterFrom).toBe(USERS_THRESHOLD_FROM);
+    expect(USERS_THRESHOLD_FROM.date).toBe(CRITERION_VERSIONS.artifacthub.mandatoryFrom);
+    expect(stricterThresholdApplies("usage", new Date("2027-05-18T23:59:59Z"))).toBe(false);
+    expect(stricterThresholdApplies("usage", new Date("2027-05-19T00:00:00Z"))).toBe(true);
+  });
+
+  it("never applies to a criterion without a stricter threshold or with an invalid date", () => {
+    const versions: CriterionVersions = { x: { introducedIn: "2026.1", stricterFrom: { version: "2027.1", date: "soon", change: "" } } };
+    expect(stricterThresholdApplies("license", new Date("2030-01-01T00:00:00Z"))).toBe(false);
+    expect(stricterThresholdApplies("x", new Date("2030-01-01T00:00:00Z"), versions)).toBe(false);
+  });
+
+  it("formats the date", () => {
+    expect(formatTransitionDate("2027-05-19")).toBe("19 May 2027");
   });
 });
 

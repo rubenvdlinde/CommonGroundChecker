@@ -76,7 +76,7 @@ describe("what the checker reports", () => {
     }
     expect(
       within(section).getByText(
-        /no mandatory criterion fails, the overall rating is at least 2\.5, it has a valid maintenance contract, the maintainability estimate is at least 4 stars \(a rating of 3\.5 or more\), publiccode\.yml declares developmentStatus stable, and it names at least 2 organisations under usedBy/
+        /no mandatory criterion fails, the overall rating is at least 2\.5, it has a valid maintenance contract, the maintainability estimate is at least 4 stars \(a rating of 3\.5 or more\), publiccode\.yml declares developmentStatus stable, and it names at least 1 organisation under usedBy\. The ALV asks for one or more; we propose 2 from checklist 2027\.1/
       )
     ).toBeTruthy();
     expect(within(section).getByText(/most components will not reach 4 stars/)).toBeTruthy();

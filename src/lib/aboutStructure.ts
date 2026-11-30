@@ -161,7 +161,7 @@ export const PUBLICCODE_USES: PubliccodeUse[] = [
   },
   {
     feature: "Suitable for Common Ground",
-    fields: "developmentStatus (stable), usedBy (at least 2), maintenance (a valid contract)",
+    fields: "developmentStatus (stable), usedBy (at least 1, 2 from checklist 2027.1), maintenance (a valid contract)",
     href: "#setup-levels",
   },
   { feature: "Maintained", fields: "everything Suitable reads, plus the VNG decision in the component list", href: "#setup-levels" },
