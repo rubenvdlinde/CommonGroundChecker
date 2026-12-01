@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-11-30T10:48:16.949Z",
+  "lastCheckedAt": "2026-12-01T18:42:27.131Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:57:15.170Z",
-  "updatedAt": "2026-11-30T10:48:16.949Z",
+  "updatedAt": "2026-12-01T18:42:27.131Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,21 +44,21 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-11-30T10-48-16-949Z",
+  "id": "2026-12-01T18-42-27-131Z",
   "repoId": "github.com/ConductionNL/planninq",
   "scoringConfigId": null,
-  "checkedAt": "2026-11-30T10:48:16.949Z",
-  "createdAt": "2026-11-30T10:48:16.949Z",
+  "checkedAt": "2026-12-01T18:42:27.131Z",
+  "createdAt": "2026-12-01T18:42:27.131Z",
   "version": "v0.1.4",
   "checklistVersion": "2026.2",
   "scannedRef": "development",
   "scannedRefKind": "branch",
-  "scannedCommit": "e249d20b188466ded60445e36db65adc78c1482c",
+  "scannedCommit": "e0440cbc447c1855d6b2586c8bc9bf77951963fd",
   "score": 100,
-  "rating": 5.3,
+  "rating": 5.1,
   "categoryRatings": {
    "Governance": 5.4,
-   "Security": 5.5,
+   "Security": 4.9,
    "Architecture": 5.5,
    "Software Quality": 4.3,
    "Deployment & Operations": 5.5,
@@ -86,19 +86,19 @@
     "rating": null
    },
    "vulnerabilities": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-freshness": {
-    "rating": null
+    "rating": 3.5
    },
    "dependency-activity": {
-    "rating": null
+    "rating": 2.3
    },
    "dependency-licences": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-management": {
-    "rating": null
+    "rating": 5.5
    },
    "container-images": {
     "rating": null
@@ -172,7 +172,7 @@
   },
   "issueCounts": {
    "errors": 0,
-   "warnings": 2
+   "warnings": 1
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -645,13 +645,13 @@
      "Analyzer: lizard",
      "Average CCN: 2.52 (threshold: 15)",
      "Max CCN: 13.00 (threshold: 30)",
-     "9      3     56      0       9 projectsError@104-112@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/ProjectsViewEditDialog.vue",
-     "6      2     27      0       6 titleError@61-66@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/LabelEditDialog.vue",
-     "6      2     27      0       6 colorError@73-78@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/LabelEditDialog.vue",
-     "8      3     37      0       8 durationError@107-114@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/TimeEntryDialog.vue",
-     "3      2     25      0       3 titleError@77-79@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/ColumnEditDialog.vue",
-     "6      3     31      0       6 colorError@84-89@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/ColumnEditDialog.vue",
-     "3      2     25      0       3 nameError@49-51@/tmp/cgchecker-repo-WmD0cC/repo/src/dialogs/BoardFilterSaveDialog.vue"
+     "10      4     62      2      10 runError@119-128@/tmp/cgchecker-repo-GRMOBS/repo/src/utils/scheduling.js",
+     "4      1     24      1       4 onSearchError@71-74@/tmp/cgchecker-repo-GRMOBS/repo/src/components/OwnerGroupPicker.vue",
+     "4      1     24      1       4 onSearchError@67-70@/tmp/cgchecker-repo-GRMOBS/repo/src/components/MemberSearch.vue",
+     "4      4     38      2       4 exportErrorMessage@35-38@/tmp/cgchecker-repo-GRMOBS/repo/src/api/projectExport.js",
+     "7      4     38      2       7 saveErrorOf@79-85@/tmp/cgchecker-repo-GRMOBS/repo/src/store/timeEntries.js",
+     "3      2     13      2       3 errorText@81-83@/tmp/cgchecker-repo-GRMOBS/repo/src/store/projects.js",
+     "3      2     25      0       3 titleError@77-79@/tmp/cgchecker-repo-GRMOBS/repo/src/dialogs/ColumnEditDialog.vue"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -1337,15 +1337,263 @@
     "title": "Open Source Health",
     "description": "Rates the third-party dependencies from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities, freshness, activity, licence risk and dependency management.",
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md",
-    "status": "warn",
-    "message": "Open Source Health analysis could not run. It needs python3.",
-    "evidence": [
-     "    with open(self.cache_path, \"w\", encoding=\"utf-8\") as handle:",
-     "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "PermissionError: [Errno 13] Permission denied: '/opt/analysis-tools/open-source-health-cache.json'"
+    "status": "pass",
+    "starRating": 4,
+    "rating": 4.46,
+    "aspectRatings": {
+     "vulnerabilities": 5.5,
+     "freshness": 3.49,
+     "activity": 2.32,
+     "licence": 5.5,
+     "management": 5.5
+    },
+    "measurements": [
+     {
+      "id": "vulnerabilities",
+      "title": "Vulnerabilities",
+      "aspects": [
+       "vulnerabilities"
+      ],
+      "rows": [
+       {
+        "label": "Critical or high",
+        "value": "0",
+        "thresholds": {
+         "2": "≤ 5",
+         "3": "≤ 2",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Moderate",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       },
+       {
+        "label": "Unknown severity",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       }
+      ]
+     },
+     {
+      "id": "freshness",
+      "title": "Freshness",
+      "aspects": [
+       "freshness"
+      ],
+      "rows": [
+       {
+        "label": "> 1 year",
+        "value": "17.1%",
+        "thresholds": {
+         "2": "any",
+         "3": "≤ 68.4%",
+         "4": "≤ 34.2%",
+         "5": "≤ 17.1%"
+        },
+        "stars": 5
+       },
+       {
+        "label": "> 2 years",
+        "value": "10.2%",
+        "thresholds": {
+         "2": "≤ 76.4%",
+         "3": "≤ 38.2%",
+         "4": "≤ 19.1%",
+         "5": "≤ 9.6%"
+        },
+        "stars": 4
+       },
+       {
+        "label": "> 3.5 years",
+        "value": "4.8%",
+        "thresholds": {
+         "2": "≤ 44.4%",
+         "3": "≤ 22.2%",
+         "4": "≤ 11.1%",
+         "5": "≤ 5.5%"
+        },
+        "stars": 5
+       },
+       {
+        "label": "> 5 years, absolute bound",
+        "value": "11 dependencies",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": null,
+        "starsText": "caps at 3 stars"
+       }
+      ]
+     },
+     {
+      "id": "activity",
+      "title": "Activity",
+      "aspects": [
+       "activity"
+      ],
+      "rows": [
+       {
+        "label": "> 1 year",
+        "value": "41.7%",
+        "thresholds": {
+         "2": "≤ 85.6%",
+         "3": "≤ 42.8%",
+         "4": "≤ 21.4%",
+         "5": "≤ 10.7%"
+        },
+        "stars": 3
+       },
+       {
+        "label": "> 2 years",
+        "value": "30.8%",
+        "thresholds": {
+         "2": "≤ 52.0%",
+         "3": "≤ 26.0%",
+         "4": "≤ 13.0%",
+         "5": "≤ 6.5%"
+        },
+        "stars": 2
+       },
+       {
+        "label": "> 4 years",
+        "value": "12.7%",
+        "thresholds": {
+         "2": "≤ 38.4%",
+         "3": "≤ 19.2%",
+         "4": "≤ 9.6%",
+         "5": "≤ 4.8%"
+        },
+        "stars": 3
+       },
+       {
+        "label": "> 5.5 years, absolute bound",
+        "value": "28 dependencies",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": null,
+        "starsText": "caps at 3 stars"
+       }
+      ]
+     },
+     {
+      "id": "licence",
+      "title": "Licence use",
+      "aspects": [
+       "licence"
+      ],
+      "rows": [
+       {
+        "label": "Critical risk",
+        "value": "0",
+        "thresholds": {
+         "2": "none",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "High risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Medium risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "≤ 3",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     },
+     {
+      "id": "management",
+      "title": "Management",
+      "aspects": [
+       "management"
+      ],
+      "rows": [
+       {
+        "label": "Unmanaged third-party code",
+        "value": "0.0%",
+        "thresholds": {
+         "2": "≤ 24.0%",
+         "3": "≤ 12.0%",
+         "4": "≤ 6.0%",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     }
     ],
-    "requirementLevel": "recommended",
-    "starRating": 3
+    "message": "Open Source Health 4 of 5 stars over 393 production dependencies (npm). 4 stars or more passes, 3 stars warns.",
+    "evidence": [
+     "Vulnerabilities: ★★★★★ 0 critical, 0 high, 0 moderate",
+     "Freshness: ★★★☆☆ >1.0y 17.1%, >2.0y 10.2%, >3.5y 4.8%, >5.0y count 11",
+     "Activity: ★★☆☆☆ >1.0y 41.7%, >2.0y 30.8%, >4.0y 12.7%, >5.5y count 28",
+     "Licence use: ★★★★★ 0 critical, 0 high, 0 medium, 0 low risk (18 excluded by sigrid.yaml)",
+     "Management: ★★★★★ 0 unmanaged of 393 dependencies"
+    ],
+    "requirementLevel": "recommended"
    },
    {
     "id": "size",
@@ -1776,12 +2024,12 @@
     "title": "API Design Rules",
     "description": "The component should comply with the Common Ground API Design Rules (ADR).",
     "status": "pass",
-    "message": "API specification(s) at https://raw.githubusercontent.com/ConductionNL/planninq/e249d20b188466ded60445e36db65adc78c1482c/openapi.json comply with Common Ground API Design Rules.",
+    "message": "API specification(s) at https://raw.githubusercontent.com/ConductionNL/planninq/e0440cbc447c1855d6b2586c8bc9bf77951963fd/openapi.json comply with Common Ground API Design Rules.",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/planninq/e249d20b188466ded60445e36db65adc78c1482c/openapi.json",
+     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/planninq/e0440cbc447c1855d6b2586c8bc9bf77951963fd/openapi.json",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "No API Design Rules violations found for https://raw.githubusercontent.com/ConductionNL/planninq/e249d20b188466ded60445e36db65adc78c1482c/openapi.json.",
+     "No API Design Rules violations found for https://raw.githubusercontent.com/ConductionNL/planninq/e0440cbc447c1855d6b2586c8bc9bf77951963fd/openapi.json.",
      "Ruleset: https://static.developer.overheid.nl/adr/ruleset.yaml",
      "No API Design Rules violations found by Spectral."
     ],
@@ -1899,10 +2147,10 @@
     "status": "info",
     "message": "Usage from 4 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub releases: 1 release file downloads, 5 releases with files (2026-11-30)",
-     "GitHub Container Registry conductionnl/planninq: not measured: GitHub publishes no pull count for container images through its API (2026-11-30)",
-     "GitHub ConductionNL/planninq: 1 stars, 0 forks, 0 watchers (2026-11-30)",
-     "GitHub commits ConductionNL/planninq: 7 contributors, 4 from the owning organisation, 2 from other organisations, 1 unknown (2026-11-30)"
+     "GitHub releases: 1 release file downloads, 5 releases with files (2026-12-01)",
+     "GitHub Container Registry conductionnl/planninq: not measured: GitHub publishes no pull count for container images through its API (2026-12-01)",
+     "GitHub ConductionNL/planninq: 1 stars, 0 forks, 0 watchers (2026-12-01)",
+     "GitHub commits ConductionNL/planninq: 7 contributors, 4 from the owning organisation, 2 from other organisations, 1 unknown (2026-12-01)"
     ],
     "usage": {
      "sources": [
@@ -1913,7 +2161,7 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/planninq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "figures": [
         {
          "label": "release file downloads",
@@ -1931,7 +2179,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/planninq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/planninq",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -1942,7 +2190,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/planninq",
        "url": "https://github.com/ConductionNL/planninq",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1966,7 +2214,7 @@
        "subject": "ConductionNL/planninq",
        "url": "https://github.com/ConductionNL/planninq/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "figures": [
         {
          "label": "contributors",
@@ -1994,7 +2242,7 @@
     "title": "Project health (CHAOSS)",
     "description": "How active and widely carried the project is: the bus factor, the spread over organisations, how change requests and issues are handled, and how often it releases. Informative: shown, not rated.",
     "status": "info",
-    "message": "5 of 6 CHAOSS metrics measured. They are shown for information and do not count in any rating.",
+    "message": "6 of 6 CHAOSS metrics measured. They are shown for information and do not count in any rating.",
     "evidence": [],
     "referenceUrl": "https://chaoss.community/kb-metrics-and-metrics-models/",
     "metrics": [
@@ -2025,7 +2273,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.98",
-      "explanation": "761 change requests were closed (merged or not) and 774 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "759 change requests were closed (merged or not) and 777 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2036,7 +2284,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-01 and 2026-11-23 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-02 and 2026-11-24 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -2046,11 +2294,11 @@
       "id": "issue-response-time",
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
-      "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-01 and 2026-11-23.",
+      "value": "no response",
+      "explanation": "None of the 2 latest issues opened by people between 2026-09-02 and 2026-11-24 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
-       "met": null
+       "met": false
       }
      },
      {
@@ -2067,8 +2315,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-01",
-     "to": "2026-11-30",
+     "from": "2026-09-02",
+     "to": "2026-12-01",
      "categories": [
       {
        "category": "bug",
@@ -2080,8 +2328,8 @@
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 0,
-        "waiting": 0
+        "breaches": 13,
+        "waiting": 13
        },
        "fix": {
         "measured": 2,
@@ -2101,8 +2349,8 @@
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 0,
-        "waiting": 0
+        "breaches": 1,
+        "waiting": 1
        },
        "fix": null
       },
@@ -2116,8 +2364,8 @@
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 0,
-        "waiting": 0
+        "breaches": 1,
+        "waiting": 1
        },
        "fix": null
       },
@@ -2128,86 +2376,156 @@
        "fixDays": null,
        "count": 114,
        "response": {
-        "measured": 1,
-        "median": 25,
-        "worst": 25,
-        "breaches": 58,
-        "waiting": 79
+        "measured": 0,
+        "median": null,
+        "worst": null,
+        "breaches": 95,
+        "waiting": 112
        },
        "fix": null
       }
      ],
-     "openBreachCount": 10,
+     "openBreachCount": 53,
      "openBreaches": [
       {
-       "title": "[OpenSpec] adopt-cnapproot-manifest-shell",
-       "url": "https://github.com/ConductionNL/planninq/issues/340",
+       "title": "feat(dashboard): replace hardcoded sample KPIs with seed-driven counts",
+       "url": "https://github.com/ConductionNL/planninq/issues/194",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-05-29T09:14:12.000Z"
       },
       {
-       "title": "[OpenSpec] adopt-five-menu-navigation-ia",
-       "url": "https://github.com/ConductionNL/planninq/issues/341",
+       "title": "Implement: Admin & User Settings Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/212",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:19:41.000Z"
       },
       {
-       "title": "[OpenSpec] adopt-apphost",
-       "url": "https://github.com/ConductionNL/planninq/issues/339",
+       "title": "Implement: Dashboard & My Work Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/213",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:19:58.000Z"
       },
       {
-       "title": "[OpenSpec] implement-time-tracking-mvp",
-       "url": "https://github.com/ConductionNL/planninq/issues/345",
+       "title": "Implement: Kanban Board Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/214",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:20:11.000Z"
       },
       {
-       "title": "[OpenSpec] e2e-seed-fixtures-for-real-assertions",
-       "url": "https://github.com/ConductionNL/planninq/issues/343",
+       "title": "Implement: Procest Integration Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/215",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:20:24.000Z"
       },
       {
-       "title": "[OpenSpec] beta-surface-alignment",
-       "url": "https://github.com/ConductionNL/planninq/issues/342",
+       "title": "Implement: Projects Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/216",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:20:37.000Z"
       },
       {
-       "title": "[OpenSpec] portal-identity",
-       "url": "https://github.com/ConductionNL/planninq/issues/348",
+       "title": "Implement: Spec: Register Schemas",
+       "url": "https://github.com/ConductionNL/planninq/issues/217",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:20:50.000Z"
       },
       {
-       "title": "[OpenSpec] portal-contribution",
-       "url": "https://github.com/ConductionNL/planninq/issues/347",
+       "title": "Implement: Tasks Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/218",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:21:13.000Z"
       },
       {
-       "title": "[OpenSpec] fix-l10n-parity-gate",
-       "url": "https://github.com/ConductionNL/planninq/issues/344",
+       "title": "Implement: Time Tracking Specification",
+       "url": "https://github.com/ConductionNL/planninq/issues/219",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T22:00:00.000Z"
+       "due": "2026-06-04T08:21:25.000Z"
       },
       {
-       "title": "[OpenSpec] school-timetable-target",
-       "url": "https://github.com/ConductionNL/planninq/issues/693",
+       "title": "Lint debt cleanup post-canonical-sync (Phase 2 fleet rollout)",
+       "url": "https://github.com/ConductionNL/planninq/issues/223",
+       "category": "feature-request",
+       "kind": "response",
+       "due": "2026-06-05T20:24:13.000Z"
+      },
+      {
+       "title": "Implement: BBV Programma Tree (Programma → Doel → Indicator)",
+       "url": "https://github.com/ConductionNL/planninq/issues/226",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-10-12T06:04:49.000Z"
+       "due": "2026-06-08T05:46:51.000Z"
+      },
+      {
+       "title": "Implement: Capacity Planning — Resource Scheduling",
+       "url": "https://github.com/ConductionNL/planninq/issues/227",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T05:47:05.000Z"
+      },
+      {
+       "title": "Implement: Portfolio Dashboard PMO (Project Management Office Rollup)",
+       "url": "https://github.com/ConductionNL/planninq/issues/228",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T05:48:01.000Z"
+      },
+      {
+       "title": "Implement: Risk Register & Issue Tracking",
+       "url": "https://github.com/ConductionNL/planninq/issues/229",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T05:50:10.000Z"
+      },
+      {
+       "title": "Implement: Raadsbesluit Deliverable Chain (decidesk → planix → procest → mydash)",
+       "url": "https://github.com/ConductionNL/planninq/issues/230",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T06:03:39.000Z"
+      },
+      {
+       "title": "Implement: Raadsbesluit Deliverable Chain (decidesk → planix → procest → mydash)",
+       "url": "https://github.com/ConductionNL/planninq/issues/231",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T07:08:21.000Z"
+      },
+      {
+       "title": "Fleet coverage retrofit: bring planix to 100% spec coverage",
+       "url": "https://github.com/ConductionNL/planninq/issues/236",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T22:00:00.000Z"
+      },
+      {
+       "title": "Adopt Documentation links in widget/page Actions menus (nc-vue#447)",
+       "url": "https://github.com/ConductionNL/planninq/issues/243",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-08T23:35:05.000Z"
+      },
+      {
+       "title": "Implement: Issue 180",
+       "url": "https://github.com/ConductionNL/planninq/issues/247",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-09T05:06:25.000Z"
+      },
+      {
+       "title": "Implement: P2 Meeting Management",
+       "url": "https://github.com/ConductionNL/planninq/issues/248",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-06-09T05:06:29.000Z"
       }
      ],
      "fixesByRelease": 0,
@@ -2215,7 +2533,7 @@
      "notes": [
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "50 of 130 issues were opened by the maintainers themselves; they have a fix term but no response term.",
+      "3 of 130 issues were opened by the maintainers themselves; they have a fix term but no response term.",
       "No issue carries a blocking label (such as blocker or critical), so every bug counts as an other bug."
      ]
     },
@@ -2371,9 +2689,9 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 61.2,
+  "durationSeconds": 48.6,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
+  "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },

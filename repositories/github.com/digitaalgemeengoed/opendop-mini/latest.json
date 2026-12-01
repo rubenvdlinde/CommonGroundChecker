@@ -14,7 +14,7 @@
    "defaultBranch": "main",
    "topics": [],
    "license": "European Union Public License 1.2",
-   "version": "v0.20.1",
+   "version": "v0.22.1",
    "versionEvidence": {
     "source": "manifest",
     "detail": "root manifest package.json"
@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-11-30T11:19:04.681Z",
+  "lastCheckedAt": "2026-12-01T19:27:39.617Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-20T10:52:40.798Z",
-  "updatedAt": "2026-11-30T11:19:04.681Z",
+  "updatedAt": "2026-12-01T19:27:39.617Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -42,21 +42,21 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-11-30T11-19-04-681Z",
+  "id": "2026-12-01T19-27-39-617Z",
   "repoId": "github.com/digitaalgemeengoed/opendop-mini",
   "scoringConfigId": null,
-  "checkedAt": "2026-11-30T11:19:04.681Z",
-  "createdAt": "2026-11-30T11:19:04.681Z",
-  "version": "v0.20.1",
+  "checkedAt": "2026-12-01T19:27:39.617Z",
+  "createdAt": "2026-12-01T19:27:39.617Z",
+  "version": "v0.22.1",
   "checklistVersion": "2026.2",
   "scannedRef": "main",
   "scannedRefKind": "default-branch-fallback",
-  "scannedCommit": "d593cb8c0dd0a0f4a3e5fb67390cd88329ce3f2b",
+  "scannedCommit": "f8e211e6234ac09d7f956a9434996797b9839a76",
   "score": 59,
   "rating": 3.5,
   "categoryRatings": {
    "Governance": 2.2,
-   "Security": 4.7,
+   "Security": 4.9,
    "Architecture": 4.3,
    "Software Quality": 3.4,
    "Deployment & Operations": 2.6,
@@ -84,7 +84,7 @@
     "rating": null
    },
    "vulnerabilities": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-freshness": {
     "rating": null
@@ -126,13 +126,13 @@
     "rating": 4
    },
    "testability": {
-    "rating": 1.4
+    "rating": 1.3
    },
    "modularity": {
     "rating": 5.5
    },
    "reusability": {
-    "rating": 2.1
+    "rating": 2
    },
    "testing": {
     "rating": 3.5
@@ -169,14 +169,14 @@
     "Mandatory criterion fails: Available Docker image",
     "Mandatory criterion fails: Helm chart (Kubernetes)",
     "No publiccode.yml was found, so there is no maintenance contract.",
-    "Maintainability below 4 stars (3.02)",
+    "Maintainability below 4 stars (2.96)",
     "publiccode.yml developmentStatus is not declared; Suitable needs stable",
     "publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"
    ]
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 14
+   "warnings": 13
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -187,8 +187,9 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 4,531 lines of code, 573 functions, 557 files analyzed.",
+    "message": "Code metrics: 5,845 lines of code, 727 functions, 707 files analyzed.",
     "evidence": [
+     "src/aggregaties.ts",
      "src/classificatie.ts",
      "src/config.ts",
      "src/db.ts",
@@ -198,11 +199,10 @@
      "src/objecten.ts",
      "src/omzetter.ts",
      "src/opslag.ts",
-     "src/piiregister.ts",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 4,531",
-     "Function count: 573",
-     "Files analyzed: 557"
+     "Total lines of code (NLOC): 5,845",
+     "Function count: 727",
+     "Files analyzed: 707"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -280,8 +280,9 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "fail",
     "starRating": 1,
-    "message": "0.0% of 30 source files carry an SPDX header (1 of 5 stars). 30 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+    "message": "0.0% of 34 source files carry an SPDX header (1 of 5 stars). 34 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
+     "src/aggregaties.ts",
      "src/classificatie.ts",
      "src/config.ts",
      "src/db.ts",
@@ -295,13 +296,12 @@
      "src/server.ts",
      "src/sleutelbeheer.ts",
      "src/validatie.ts",
+     "src/vernietigen.ts",
      "src/worker.ts",
      "src/zoekindex.ts",
+     "test/aggregaties.test.js",
      "test/anonimiseren-document.test.js",
-     "test/anonimisering.test.js",
-     "test/archiefregeling.test.js",
-     "test/classificatie.test.js",
-     "test/kwaliteit.test.js"
+     "test/anonimisering.test.js"
     ],
     "requirementLevel": "recommended"
    },
@@ -416,6 +416,7 @@
     "status": "pass",
     "message": "Test files or test configuration detected.",
     "evidence": [
+     "test/aggregaties.test.js",
      "test/anonimiseren-document.test.js",
      "test/anonimisering.test.js",
      "test/archiefregeling.test.js",
@@ -424,8 +425,7 @@
      "test/metadatamodel.test.js",
      "test/nep-openbao.js",
      "test/nep-opensearch.js",
-     "test/pdfa.test.js",
-     "test/persoonlijk.test.js"
+     "test/pdfa.test.js"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests",
     "requirementLevel": "mandatory",
@@ -446,13 +446,13 @@
     "id": "complexity",
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
-    "status": "pass",
-    "message": "Lizard analysis executed successfully. Avg CCN 3.02 <= 15 and Max CCN 28.00 <= 30.",
+    "status": "fail",
+    "message": "Lizard analysis ran. Avg CCN 3.30 (threshold: 15); Max CCN 40.00 (threshold: 30). Threshold exceeded: MaxCCN 40.00 > 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 3.02 (threshold: 15)",
-     "Max CCN: 28.00 (threshold: 30)",
+     "Average CCN: 3.30 (threshold: 15)",
+     "Max CCN: 40.00 (threshold: 30)",
      "!!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
@@ -466,13 +466,13 @@
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md",
     "status": "warn",
     "starRating": 3,
-    "rating": 3.025,
+    "rating": 2.965,
     "aspectRatings": {
-     "analysability": 4.03,
-     "modifiability": 3.98,
-     "testability": 1.38,
+     "analysability": 3.97,
+     "modifiability": 3.95,
+     "testability": 1.31,
      "modularity": 5.5,
-     "reusability": 2.09
+     "reusability": 2.02
     },
     "measurements": [
      {
@@ -485,7 +485,7 @@
       "rows": [
        {
         "label": "TypeScript",
-        "value": "1.5%",
+        "value": "1.6%",
         "thresholds": {
          "4": "≤ 5.8%"
         },
@@ -503,7 +503,7 @@
       "rows": [
        {
         "label": "TypeScript, more than 15 lines",
-        "value": "51.0%",
+        "value": "53.0%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -511,7 +511,7 @@
        },
        {
         "label": "TypeScript, more than 30 lines",
-        "value": "29.6%",
+        "value": "30.5%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -519,7 +519,7 @@
        },
        {
         "label": "TypeScript, more than 60 lines",
-        "value": "6.0%",
+        "value": "6.6%",
         "thresholds": {
          "4": "≤ 9.1%"
         },
@@ -537,7 +537,7 @@
       "rows": [
        {
         "label": "TypeScript, complexity above 5",
-        "value": "42.6%",
+        "value": "46.8%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -545,7 +545,7 @@
        },
        {
         "label": "TypeScript, complexity above 10",
-        "value": "21.6%",
+        "value": "26.9%",
         "thresholds": {
          "4": "≤ 7.5%"
         },
@@ -553,7 +553,7 @@
        },
        {
         "label": "TypeScript, complexity above 25",
-        "value": "3.6%",
+        "value": "5.6%",
         "thresholds": {
          "4": "≤ 1.1%"
         },
@@ -570,7 +570,7 @@
       "rows": [
        {
         "label": "TypeScript, 3 or more parameters",
-        "value": "48.6%",
+        "value": "52.3%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -578,7 +578,7 @@
        },
        {
         "label": "TypeScript, 5 or more parameters",
-        "value": "32.0%",
+        "value": "31.0%",
         "thresholds": {
          "4": "≤ 3.4%"
         },
@@ -586,7 +586,7 @@
        },
        {
         "label": "TypeScript, 7 or more parameters",
-        "value": "13.2%",
+        "value": "10.0%",
         "thresholds": {
          "4": "≤ 0.9%"
         },
@@ -664,18 +664,18 @@
       ]
      }
     ],
-    "message": "Estimated maintainability rating 2.65 to 3.40 (3 of 5 stars) over 15 file(s). 4 stars or more passes, 3 stars warns.",
+    "message": "Estimated maintainability rating 2.58 to 3.35 (3 of 5 stars) over 17 file(s). 4 stars or more passes, 3 stars warns.",
     "evidence": [
-     "Duplication: ★★★★★ 5.1 (typescript 5.1)",
-     "Unit size: ★★★☆☆ 3.0 (typescript 3.0)",
-     "Unit complexity: ★☆☆☆☆ 1.4 (typescript 1.4)",
-     "Unit interfacing: ★☆☆☆☆ 1.2 (typescript 1.2)",
+     "Duplication: ★★★★★ 5.0 (typescript 5.0)",
+     "Unit size: ★★★☆☆ 2.9 (typescript 2.9)",
+     "Unit complexity: ★☆☆☆☆ 1.3 (typescript 1.3)",
+     "Unit interfacing: ★☆☆☆☆ 1.1 (typescript 1.1)",
      "Module coupling: ★★★★★ 5.5 (js/ts/vue 5.5)",
-     "Not rated (js/ts/vue): all 15 modules fall into one component ((root), directory rule), so component independence and entanglement are trivial; neither is rated.",
-     "Lever: unit complexity in typescript, about 267 lines to fix for half a star",
-     "Lever: unit interfacing in typescript, about 638 lines to fix for half a star",
-     "Lever: unit size in typescript, about 133 lines to fix for half a star",
-     "Duplication cross-check, Simian 4.2.1 strict against the estimate: typescript 1.5% against 1.5%"
+     "Not rated (js/ts/vue): all 17 modules fall into one component ((root), directory rule), so component independence and entanglement are trivial; neither is rated.",
+     "Lever: unit complexity in typescript, about 492 lines to fix for half a star",
+     "Lever: unit size in typescript, about 178 lines to fix for half a star",
+     "Lever: unit interfacing in typescript, about 925 lines to fix for half a star",
+     "Duplication cross-check, Simian 4.2.1 strict against the estimate: typescript 1.6% against 1.6%"
     ],
     "requirementLevel": "recommended"
    },
@@ -686,7 +686,7 @@
     "referenceUrl": "https://doi.org/10.1109/ICSM.2010.5609747",
     "status": "info",
     "starRating": 3,
-    "rating": 3.142857142857143,
+    "rating": 3,
     "measurements": [
      {
       "id": "open-unit-size",
@@ -695,7 +695,7 @@
       "rows": [
        {
         "label": "All languages, more than 29 lines",
-        "value": "33.1%",
+        "value": "34.0%",
         "thresholds": {
          "2": "≤ 60.2%",
          "3": "≤ 37.0%",
@@ -706,7 +706,7 @@
        },
        {
         "label": "All languages, more than 42 lines",
-        "value": "14.5%",
+        "value": "14.7%",
         "thresholds": {
          "2": "≤ 46.7%",
          "3": "≤ 24.3%",
@@ -717,7 +717,7 @@
        },
        {
         "label": "All languages, more than 71 lines",
-        "value": "3.6%",
+        "value": "2.7%",
         "thresholds": {
          "2": "≤ 33.4%",
          "3": "≤ 11.1%",
@@ -735,18 +735,18 @@
       "rows": [
        {
         "label": "All languages, complexity above 5",
-        "value": "42.6%",
+        "value": "46.8%",
         "thresholds": {
          "2": "≤ 45.1%",
          "3": "≤ 34.4%",
          "4": "≤ 24.9%",
          "5": "≤ 8.2%"
         },
-        "stars": 2
+        "stars": 1
        },
        {
         "label": "All languages, complexity above 7",
-        "value": "30.2%",
+        "value": "37.5%",
         "thresholds": {
          "2": "≤ 38.1%",
          "3": "≤ 23.9%",
@@ -757,7 +757,7 @@
        },
        {
         "label": "All languages, complexity above 10",
-        "value": "21.6%",
+        "value": "26.9%",
         "thresholds": {
          "2": "≤ 32.2%",
          "3": "≤ 13.1%",
@@ -775,7 +775,7 @@
       "rows": [
        {
         "label": "All languages, 3 or more parameters",
-        "value": "48.6%",
+        "value": "52.3%",
         "thresholds": {
          "2": "≤ 31.4%",
          "3": "≤ 21.6%",
@@ -786,7 +786,7 @@
        },
        {
         "label": "All languages, 4 or more parameters",
-        "value": "38.0%",
+        "value": "39.9%",
         "thresholds": {
          "2": "≤ 19.2%",
          "3": "≤ 10.4%",
@@ -797,7 +797,7 @@
        },
        {
         "label": "All languages, 5 or more parameters",
-        "value": "32.0%",
+        "value": "31.0%",
         "thresholds": {
          "2": "≤ 12.3%",
          "3": "≤ 6.6%",
@@ -815,7 +815,7 @@
       "rows": [
        {
         "label": "All languages",
-        "value": "4.0%",
+        "value": "3.9%",
         "thresholds": {
          "2": "≤ 34.8%",
          "3": "≤ 8.6%",
@@ -833,18 +833,18 @@
       "rows": [
        {
         "label": "All languages, fan-in above 2",
-        "value": "27.8%",
+        "value": "39.2%",
         "thresholds": {
          "2": "≤ 54.0%",
          "3": "≤ 29.1%",
          "4": "≤ 20.0%",
          "5": "≤ 4.4%"
         },
-        "stars": 3
+        "stars": 2
        },
        {
         "label": "All languages, fan-in above 3",
-        "value": "23.1%",
+        "value": "25.9%",
         "thresholds": {
          "2": "≤ 43.9%",
          "3": "≤ 22.7%",
@@ -855,14 +855,14 @@
        },
        {
         "label": "All languages, fan-in above 5",
-        "value": "0.0%",
+        "value": "15.9%",
         "thresholds": {
          "2": "≤ 30.4%",
          "3": "≤ 13.8%",
          "4": "≤ 6.7%",
          "5": "≤ 0.0%"
         },
-        "stars": 5
+        "stars": 2
        }
       ]
      },
@@ -903,13 +903,13 @@
       ]
      }
     ],
-    "message": "Open-track rating 3.1 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
+    "message": "Open-track rating 3.0 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
     "evidence": [
-     "Unit size: ★★★☆☆ 33.1% / 14.5% / 3.6% of the code above 29 / 42 / 71 lines",
-     "Unit complexity: ★★☆☆☆ 42.6% / 30.2% / 21.6% of the code above 5 / 7 / 10 complexity",
-     "Unit interfacing: ★☆☆☆☆ 48.6% / 38.0% / 32.0% of the code above 2 / 3 / 4 parameters",
-     "Duplication: ★★★★☆ 4.0% duplicated lines",
-     "Module coupling: ★★☆☆☆ 27.8% / 23.1% / 0.0% of the code above 2 / 3 / 5 fan-in",
+     "Unit size: ★★★☆☆ 34.0% / 14.7% / 2.7% of the code above 29 / 42 / 71 lines",
+     "Unit complexity: ★☆☆☆☆ 46.8% / 37.5% / 26.9% of the code above 5 / 7 / 10 complexity",
+     "Unit interfacing: ★☆☆☆☆ 52.3% / 39.9% / 31.0% of the code above 2 / 3 / 4 parameters",
+     "Duplication: ★★★★☆ 3.9% duplicated lines",
+     "Module coupling: ★★☆☆☆ 39.2% / 25.9% / 15.9% of the code above 2 / 3 / 5 fan-in",
      "Component independence: ★★★★★ 100.0% of the code hidden from other components",
      "Component entanglement: ★★★★★ 0.000 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)"
@@ -922,11 +922,11 @@
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "fail",
     "starRating": 2,
-    "message": "Test code ratio 53.8% (2 of 5 stars).",
+    "message": "Test code ratio 49.4% (2 of 5 stars).",
     "evidence": [
-     "Test code ratio: 53.8%",
-     "Test code: 1,839 lines in 15 files",
-     "Production code: 3,416 lines in 15 files",
+     "Test code ratio: 49.4%",
+     "Test code: 2,191 lines in 17 files",
+     "Production code: 4,432 lines in 17 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -937,15 +937,135 @@
     "title": "Open Source Health",
     "description": "Rates the third-party dependencies from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities, freshness, activity, licence risk and dependency management.",
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md",
-    "status": "warn",
-    "message": "Open Source Health analysis could not run. It needs python3.",
-    "evidence": [
-     "    with open(self.cache_path, \"w\", encoding=\"utf-8\") as handle:",
-     "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "PermissionError: [Errno 13] Permission denied: '/opt/analysis-tools/open-source-health-cache.json'"
+    "status": "pass",
+    "starRating": 5,
+    "rating": 5.5,
+    "aspectRatings": {
+     "vulnerabilities": 5.5,
+     "freshness": null,
+     "activity": null,
+     "licence": null,
+     "management": null
+    },
+    "measurements": [
+     {
+      "id": "vulnerabilities",
+      "title": "Vulnerabilities",
+      "aspects": [
+       "vulnerabilities"
+      ],
+      "rows": [
+       {
+        "label": "Critical or high",
+        "value": "0",
+        "thresholds": {
+         "2": "≤ 5",
+         "3": "≤ 2",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Moderate",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       },
+       {
+        "label": "Unknown severity",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       }
+      ]
+     },
+     {
+      "id": "licence",
+      "title": "Licence use",
+      "aspects": [
+       "licence"
+      ],
+      "rows": [
+       {
+        "label": "Critical risk",
+        "value": "0",
+        "thresholds": {
+         "2": "none",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "High risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Medium risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "≤ 3",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     }
     ],
-    "requirementLevel": "recommended",
-    "starRating": 3
+    "message": "Open Source Health 5 of 5 stars over 0 production dependencies (). 4 stars or more passes, 3 stars warns.",
+    "evidence": [
+     "Vulnerabilities: ★★★★★ 0 critical, 0 high, 0 moderate",
+     "Freshness: not rated (data unavailable)",
+     "Activity: not rated (data unavailable)",
+     "Licence use: not rated (data unavailable)",
+     "Management: not rated (data unavailable)"
+    ],
+    "requirementLevel": "recommended"
    },
    {
     "id": "size",
@@ -956,29 +1076,29 @@
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
-     "files": 28,
-     "loc": 3748,
+     "files": 32,
+     "loc": 4848,
      "languages": [
       {
        "language": "TypeScript",
        "family": "typescript",
-       "files": 15,
-       "loc": 3430
+       "files": 17,
+       "loc": 4446
       },
       {
        "language": "SQL",
        "family": "sql",
-       "files": 13,
-       "loc": 318
+       "files": 15,
+       "loc": 402
       }
      ]
     },
-    "message": "3,748 lines of production code in 28 file(s), counted with scc 4.1.0. Rebuild effort about 0.4 person-years (open estimate).",
+    "message": "4,848 lines of production code in 32 file(s), counted with scc 4.1.0. Rebuild effort about 0.5 person-years (open estimate).",
     "evidence": [
-     "TypeScript: 3,430 lines in 15 file(s)",
-     "SQL: 318 lines in 13 file(s)",
-     "Rebuild effort, open estimate: 88 function points, 0.4 person-years (proxies: TypeScript uses the JavaScript factor)",
-     "SIG-style volume, context, not part of the 2026 rating: 0.5 person-years (proxies: SQL uses the JavaScript factor)"
+     "TypeScript: 4,446 lines in 17 file(s)",
+     "SQL: 402 lines in 15 file(s)",
+     "Rebuild effort, open estimate: 114 function points, 0.5 person-years (proxies: TypeScript uses the JavaScript factor)",
+     "SIG-style volume, context, not part of the 2026 rating: 0.6 person-years (proxies: SQL uses the JavaScript factor)"
     ]
    },
    {
@@ -987,121 +1107,121 @@
     "description": "Duplicated lines per language as jscpd reports them, over the production code the maintainability estimate rates. Informative: the raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "referenceUrl": "https://github.com/kucherenko/jscpd",
     "status": "info",
-    "message": "jscpd 5.4.2 duplicated lines: 4.0% overall (typescript 4.0%) over 15 file(s). Shown for information; it does not count towards the score.",
+    "message": "jscpd 5.4.2 duplicated lines: 3.9% overall (typescript 3.9%) over 17 file(s). Shown for information; it does not count towards the score.",
     "evidence": [
-     "typescript: 4.0% (166 of 4097 lines, 22 clone(s) in 15 file(s))",
-     "Clone of 9 lines: src/server.ts:644-652 and src/server.ts:686-694",
-     "Clone of 8 lines: src/server.ts:407-414 and src/server.ts:625-632",
-     "Clone of 8 lines: src/server.ts:407-414 and src/server.ts:775-782",
-     "Clone of 8 lines: src/server.ts:414-421 and src/server.ts:632-637",
-     "Clone of 8 lines: src/server.ts:539-546 and src/server.ts:566-573"
+     "typescript: 3.9% (209 of 5373 lines, 28 clone(s) in 17 file(s))",
+     "Clone of 9 lines: src/server.ts:706-714 and src/server.ts:748-756",
+     "Clone of 8 lines: src/server.ts:426-433 and src/server.ts:837-844",
+     "Clone of 8 lines: src/server.ts:433-440 and src/server.ts:694-699",
+     "Clone of 8 lines: src/server.ts:486-493 and src/server.ts:1063-1066",
+     "Clone of 8 lines: src/server.ts:558-565 and src/server.ts:585-592"
     ],
     "openTrack": {
      "duplication": {
       "tool": "jscpd 5.4.2",
-      "percentage": 4.05,
+      "percentage": 3.89,
       "languages": {
-       "typescript": 4.05
+       "typescript": 3.89
       },
       "largestClones": [
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 644,
-        "endLine": 652,
+        "startLine": 706,
+        "endLine": 714,
         "otherFile": "src/server.ts",
-        "otherStartLine": 686,
-        "otherEndLine": 694,
+        "otherStartLine": 748,
+        "otherEndLine": 756,
         "lines": 9
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 407,
-        "endLine": 414,
+        "startLine": 426,
+        "endLine": 433,
         "otherFile": "src/server.ts",
-        "otherStartLine": 625,
-        "otherEndLine": 632,
+        "otherStartLine": 837,
+        "otherEndLine": 844,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 407,
-        "endLine": 414,
+        "startLine": 433,
+        "endLine": 440,
         "otherFile": "src/server.ts",
-        "otherStartLine": 775,
-        "otherEndLine": 782,
+        "otherStartLine": 694,
+        "otherEndLine": 699,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 414,
-        "endLine": 421,
+        "startLine": 486,
+        "endLine": 493,
         "otherFile": "src/server.ts",
-        "otherStartLine": 632,
-        "otherEndLine": 637,
+        "otherStartLine": 1063,
+        "otherEndLine": 1066,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 539,
-        "endLine": 546,
+        "startLine": 558,
+        "endLine": 565,
         "otherFile": "src/server.ts",
-        "otherStartLine": 566,
-        "otherEndLine": 573,
+        "otherStartLine": 585,
+        "otherEndLine": 592,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 539,
-        "endLine": 546,
+        "startLine": 558,
+        "endLine": 565,
         "otherFile": "src/server.ts",
-        "otherStartLine": 723,
-        "otherEndLine": 730,
+        "otherStartLine": 785,
+        "otherEndLine": 792,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 539,
-        "endLine": 546,
+        "startLine": 558,
+        "endLine": 565,
         "otherFile": "src/server.ts",
-        "otherStartLine": 832,
-        "otherEndLine": 839,
+        "otherStartLine": 894,
+        "otherEndLine": 901,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 573,
-        "endLine": 580,
+        "startLine": 558,
+        "endLine": 565,
         "otherFile": "src/server.ts",
-        "otherStartLine": 653,
-        "otherEndLine": 658,
+        "otherStartLine": 1044,
+        "otherEndLine": 1051,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 694,
-        "endLine": 701,
+        "startLine": 592,
+        "endLine": 599,
         "otherFile": "src/server.ts",
-        "otherStartLine": 841,
-        "otherEndLine": 847,
+        "otherStartLine": 715,
+        "otherEndLine": 720,
         "lines": 8
        },
        {
         "language": "typescript",
         "file": "src/server.ts",
-        "startLine": 694,
-        "endLine": 701,
+        "startLine": 641,
+        "endLine": 648,
         "otherFile": "src/server.ts",
-        "otherStartLine": 867,
-        "otherEndLine": 873,
+        "otherStartLine": 686,
+        "otherEndLine": 693,
         "lines": 8
        }
       ]
@@ -1117,7 +1237,7 @@
     "status": "info",
     "message": "Measured the module structure of JavaScript, TypeScript and Vue. The raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "evidence": [
-     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 15 modules, 29 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 100.0% / 0.0% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 2 modules in 1 cycles, largest component cycle 0",
+     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 17 modules, 39 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 100.0% / 0.0% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 3 modules in 1 cycles, largest component cycle 0",
      "JavaScript, TypeScript and Vue components: directories below src/ (a level is descended while one directory holds more than 80% of the modules)"
     ],
     "openTrack": {
@@ -1127,9 +1247,9 @@
        "javascript": {
         "measured": true,
         "tool": "dependency-cruiser 17.4.3",
-        "modules": 15,
-        "edges": 29,
-        "loc": 3416,
+        "modules": 17,
+        "edges": 39,
+        "loc": 4432,
         "componentDefinition": "directories below src/ (a level is descended while one directory holds more than 80% of the modules)",
         "componentDefinitionKind": "directories",
         "components": 1,
@@ -1159,40 +1279,40 @@
          ],
          "fanInHistogram": {
           "0": 50,
-          "1": 1606,
-          "2": 810,
-          "3": 161,
-          "4": 632,
-          "5": 157
+          "1": 1858,
+          "2": 788,
+          "3": 590,
+          "5": 440,
+          "6": 706
          },
          "highestFanIn": [
+          {
+           "module": "src/objecten.ts",
+           "fanIn": 6
+          },
+          {
+           "module": "src/aggregaties.ts",
+           "fanIn": 5
+          },
           {
            "module": "src/sleutelbeheer.ts",
            "fanIn": 5
           },
           {
-           "module": "src/objecten.ts",
-           "fanIn": 4
+           "module": "src/classificatie.ts",
+           "fanIn": 3
           },
           {
            "module": "src/zoekindex.ts",
            "fanIn": 3
-          },
-          {
-           "module": "src/classificatie.ts",
-           "fanIn": 2
-          },
-          {
-           "module": "src/config.ts",
-           "fanIn": 2
           }
          ]
         },
         "cycles": {
          "moduleCycles": 1,
-         "modulesInCycles": 2,
-         "locShareInCycles": 0.3097,
-         "largestModuleCycle": 2,
+         "modulesInCycles": 3,
+         "locShareInCycles": 0.3199,
+         "largestModuleCycle": 3,
          "componentCycles": 0,
          "largestComponentCycle": 0
         },
@@ -1208,8 +1328,9 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "pass",
-    "message": "No obvious OWASP-style risky coding patterns were detected in 15 scanned source files.",
+    "message": "No obvious OWASP-style risky coding patterns were detected in 17 scanned source files.",
     "evidence": [
+     "src/aggregaties.ts",
      "src/classificatie.ts",
      "src/config.ts",
      "src/db.ts",
@@ -1218,8 +1339,7 @@
      "src/migreer.ts",
      "src/objecten.ts",
      "src/omzetter.ts",
-     "src/opslag.ts",
-     "src/piiregister.ts"
+     "src/opslag.ts"
     ],
     "referenceUrl": "https://cheatsheetseries.owasp.org/IndexTopTen.html",
     "requirementLevel": "mandatory",
@@ -1297,9 +1417,9 @@
     "title": "Semantic Versioning",
     "description": "The repository should publish versions that follow semantic versioning (MAJOR.MINOR.PATCH).",
     "status": "pass",
-    "message": "Version \"v0.20.1\" follows semantic versioning.",
+    "message": "Version \"v0.22.1\" follows semantic versioning.",
     "evidence": [
-     "v0.20.1"
+     "v0.22.1"
     ],
     "referenceUrl": "https://semver.org/",
     "requirementLevel": "mandatory",
@@ -1339,8 +1459,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub digitaalgemeengoed/opendop-mini: 0 stars, 0 forks, 0 watchers (2026-11-30)",
-     "GitHub commits digitaalgemeengoed/opendop-mini: 1 contributors, 1 from the owning organisation, 0 from other organisations, 0 unknown (2026-11-30)"
+     "GitHub digitaalgemeengoed/opendop-mini: 0 stars, 0 forks, 0 watchers (2026-12-01)",
+     "GitHub commits digitaalgemeengoed/opendop-mini: 1 contributors, 1 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-01)"
     ],
     "usage": {
      "sources": [
@@ -1350,7 +1470,7 @@
        "source": "GitHub",
        "subject": "digitaalgemeengoed/opendop-mini",
        "url": "https://github.com/digitaalgemeengoed/opendop-mini",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1374,7 +1494,7 @@
        "subject": "digitaalgemeengoed/opendop-mini",
        "url": "https://github.com/digitaalgemeengoed/opendop-mini/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "figures": [
         {
          "label": "contributors",
@@ -1422,7 +1542,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": "1 organisation; largest 100%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (28 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is an organisation with one author, with 100% of the 28 commits whose organisation is known; 0% of the commits come from 0 of 1 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (31 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is an organisation with one author, with 100% of the 31 commits whose organisation is known; 0% of the commits come from 0 of 1 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": false
@@ -1444,7 +1564,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": null,
-      "explanation": "Not measured: no change requests were opened by people between 2026-09-01 and 2026-11-23.",
+      "explanation": "Not measured: no change requests were opened by people between 2026-09-02 and 2026-11-24.",
       "target": {
        "text": "at most 48 hours",
        "met": null
@@ -1455,7 +1575,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-01 and 2026-11-23.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-02 and 2026-11-24.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1475,8 +1595,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-01",
-     "to": "2026-11-30",
+     "from": "2026-09-02",
+     "to": "2026-12-01",
      "categories": [],
      "openBreachCount": 0,
      "openBreaches": [],
@@ -1570,9 +1690,9 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 1279.8,
+  "durationSeconds": 66.2,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
+  "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },

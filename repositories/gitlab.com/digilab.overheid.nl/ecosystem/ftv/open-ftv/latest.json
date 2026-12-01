@@ -36,10 +36,10 @@
     "rego"
    ],
    "license": null,
-   "version": "v0.8.0",
+   "version": "v0.9.0",
    "versionEvidence": {
     "source": "release",
-    "detail": "latest GitLab release: v0.8.0"
+    "detail": "latest GitLab release: v0.9.0"
    },
    "displayName": null,
    "shortDescription": null,
@@ -50,10 +50,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-11-30T11:13:31.109Z",
+  "lastCheckedAt": "2026-12-01T19:16:56.865Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:03:37.938Z",
-  "updatedAt": "2026-11-30T11:13:31.109Z",
+  "updatedAt": "2026-12-01T19:16:56.865Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -64,21 +64,21 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-11-30T11-13-31-109Z",
+  "id": "2026-12-01T19-16-56-865Z",
   "repoId": "gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
   "scoringConfigId": null,
-  "checkedAt": "2026-11-30T11:13:31.109Z",
-  "createdAt": "2026-11-30T11:13:31.109Z",
-  "version": "v0.8.0",
+  "checkedAt": "2026-12-01T19:16:56.865Z",
+  "createdAt": "2026-12-01T19:16:56.865Z",
+  "version": "v0.9.0",
   "checklistVersion": "2026.2",
-  "scannedRef": "v0.8.0",
+  "scannedRef": "v0.9.0",
   "scannedRefKind": "release",
-  "scannedCommit": "eef675ac2fb1b014dd1f224b2cd0c7fb81541247",
+  "scannedCommit": "4919a0461f558b890bb674eb506dcbe2fc6ebf06",
   "score": 65,
-  "rating": 2.8,
+  "rating": 2.9,
   "categoryRatings": {
    "Governance": 2,
-   "Security": 2.4,
+   "Security": 3,
    "Architecture": 3,
    "Software Quality": 3.5,
    "Deployment & Operations": 3.3,
@@ -106,7 +106,7 @@
     "rating": null
    },
    "vulnerabilities": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-freshness": {
     "rating": null
@@ -191,14 +191,14 @@
     "Mandatory criterion fails: Available Docker image",
     "Mandatory criterion fails: API Design Rules",
     "No publiccode.yml was found, so there is no maintenance contract.",
-    "Maintainability below 4 stars (3.17)",
+    "Maintainability below 4 stars (3.19)",
     "publiccode.yml developmentStatus is not declared; Suitable needs stable",
     "publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"
    ]
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 14
+   "warnings": 13
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -209,7 +209,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 71,983 lines of code, 5,074 functions, 5,055 files analyzed.",
+    "message": "Code metrics: 70,514 lines of code, 4,966 functions, 4,947 files analyzed.",
     "evidence": [
      "apps/laadpalen-applicatie/cmd/main.go",
      "apps/laadpalen-applicatie/config/config.go",
@@ -222,9 +222,9 @@
      "apps/laadpalen-applicatie/server/demoreset_test.go",
      "apps/laadpalen-applicatie/server/health.go",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 71,983",
-     "Function count: 5,074",
-     "Files analyzed: 5,055"
+     "Total lines of code (NLOC): 70,514",
+     "Function count: 4,966",
+     "Files analyzed: 4,947"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -299,7 +299,7 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "fail",
     "starRating": 1,
-    "message": "0.0% of 957 source files carry an SPDX header (1 of 5 stars). 957 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+    "message": "0.0% of 937 source files carry an SPDX header (1 of 5 stars). 937 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "apps/laadpalen-applicatie/cmd/main.go",
      "apps/laadpalen-applicatie/config/config.go",
@@ -452,13 +452,13 @@
      ".gitlab/ci/tests/linters.yml",
      ".gitlab/ci/tests/security.yml",
      ".gitlab/ci/tests/unittests.yml",
+     "apps/manager/ui/src/auth/SessionFailed.test.tsx",
      "apps/manager/ui/src/auth/capabilities.test.ts",
      "apps/manager/ui/src/auth/principal.test.ts",
      "apps/manager/ui/src/auth/profile.test.ts",
      "apps/manager/ui/src/auth/retryWhenBack.test.ts",
      "apps/manager/ui/src/auth/useSession.test.tsx",
-     "apps/manager/ui/src/routes/beslispunten/$id/-lib/format.test.ts",
-     "apps/manager/ui/src/routes/beslispunten/$id/-lib/summary.test.ts"
+     "apps/manager/ui/src/routes/beslispunten/$id/-lib/format.test.ts"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests",
     "requirementLevel": "mandatory",
@@ -480,18 +480,18 @@
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
     "status": "fail",
-    "message": "Lizard analysis ran. Avg CCN 2.89 (threshold: 15); Max CCN 39.00 (threshold: 30). Threshold exceeded: MaxCCN 39.00 > 30.",
+    "message": "Lizard analysis ran. Avg CCN 2.91 (threshold: 15); Max CCN 39.00 (threshold: 30). Threshold exceeded: MaxCCN 39.00 > 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 2.89 (threshold: 15)",
+     "Average CCN: 2.91 (threshold: 15)",
      "Max CCN: 39.00 (threshold: 30)",
-     "3      1     18      1       3 dsnError@47-49@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
-     "3      1     59      1       3 baseError@51-53@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
-     "4      1     41      1       4 connectionError@55-58@/tmp/cgchecker-repo-0xEeQK/repo/utilities/storage/postgresql/pool/pool.go",
-     "16      5     88      1      17 policyWriteError@56-72@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/storage/policies.go",
-     "3      1     23      0       3 Error@126-128@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/management/decision_point.go",
-     "4      1     37      0      11 useSyntaxErrorsBeforeSave@190-200@/tmp/cgchecker-repo-0xEeQK/repo/apps/manager/ui/src/services/policies.ts"
+     "16      4    104      2      21 anonymous__0@18-38@/tmp/cgchecker-repo-FBBgKG/repo/eam/server/fiber/error.go",
+     "3      1     16      1      23 ErrorHandler@17-39@/tmp/cgchecker-repo-FBBgKG/repo/eam/server/fiber/error.go",
+     "4      1     49      2       4 Error@36-39@/tmp/cgchecker-repo-FBBgKG/repo/eam/pdp/openfga-embedded/logger.go",
+     "4      1     56      3       4 ErrorWithContext@77-80@/tmp/cgchecker-repo-FBBgKG/repo/eam/pdp/openfga-embedded/logger.go",
+     "3      1     38      2       3 Error@28-30@/tmp/cgchecker-repo-FBBgKG/repo/eam/pdp/opa-embedded/logging.go",
+     "4      1     40      2       4 error@120-123@/tmp/cgchecker-repo-FBBgKG/repo/eam/bundles/run.go"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -503,10 +503,10 @@
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md",
     "status": "warn",
     "starRating": 3,
-    "rating": 3.175,
+    "rating": 3.185,
     "aspectRatings": {
      "analysability": 1.69,
-     "modifiability": 2.97,
+     "modifiability": 2.98,
      "testability": 3.49,
      "modularity": 5.5,
      "reusability": 3.37
@@ -530,7 +530,7 @@
        },
        {
         "label": "TypeScript",
-        "value": "18.2%",
+        "value": "18.1%",
         "thresholds": {
          "4": "≤ 5.8%"
         },
@@ -572,7 +572,7 @@
        },
        {
         "label": "TypeScript, more than 15 lines",
-        "value": "57.6%",
+        "value": "57.9%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -580,7 +580,7 @@
        },
        {
         "label": "TypeScript, more than 30 lines",
-        "value": "45.1%",
+        "value": "44.7%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -588,7 +588,7 @@
        },
        {
         "label": "TypeScript, more than 60 lines",
-        "value": "30.3%",
+        "value": "30.2%",
         "thresholds": {
          "4": "≤ 9.1%"
         },
@@ -630,7 +630,7 @@
        },
        {
         "label": "TypeScript, complexity above 5",
-        "value": "32.2%",
+        "value": "30.8%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -638,7 +638,7 @@
        },
        {
         "label": "TypeScript, complexity above 10",
-        "value": "12.8%",
+        "value": "13.1%",
         "thresholds": {
          "4": "≤ 7.5%"
         },
@@ -646,7 +646,7 @@
        },
        {
         "label": "TypeScript, complexity above 25",
-        "value": "5.0%",
+        "value": "5.1%",
         "thresholds": {
          "4": "≤ 1.1%"
         },
@@ -687,7 +687,7 @@
        },
        {
         "label": "TypeScript, 3 or more parameters",
-        "value": "2.5%",
+        "value": "2.6%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -781,7 +781,7 @@
       ]
      }
     ],
-    "message": "Estimated maintainability rating 2.95 to 3.40 (3 of 5 stars) over 160 file(s). 4 stars or more passes, 3 stars warns.",
+    "message": "Estimated maintainability rating 2.96 to 3.41 (3 of 5 stars) over 161 file(s). 4 stars or more passes, 3 stars warns.",
     "evidence": [
      "Duplication: ★★☆☆☆ 1.9 (javascript 5.5, typescript 1.9)",
      "Unit size: ★☆☆☆☆ 1.4 (javascript 5.5, typescript 1.4)",
@@ -790,10 +790,10 @@
      "Module coupling: ★★★★★ 5.5 (js/ts/vue 5.5)",
      "Component independence: ★★★★★ 5.5 (js/ts/vue 5.5)",
      "Component entanglement: ★★★★★ 5.5 (js/ts/vue 5.5)",
-     "Lever: unit size in typescript, about 521 lines to fix for half a star",
-     "Lever: unit complexity in typescript, about 157 lines to fix for half a star",
-     "Lever: duplication in typescript, about 760 lines to fix for half a star",
-     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.0% against 0.0%, typescript 17.0% against 18.2%"
+     "Lever: unit size in typescript, about 506 lines to fix for half a star",
+     "Lever: unit complexity in typescript, about 160 lines to fix for half a star",
+     "Lever: duplication in typescript, about 750 lines to fix for half a star",
+     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.0% against 0.0%, typescript 17.0% against 18.1%"
     ],
     "requirementLevel": "recommended"
    },
@@ -813,7 +813,7 @@
       "rows": [
        {
         "label": "All languages, more than 29 lines",
-        "value": "46.6%",
+        "value": "46.2%",
         "thresholds": {
          "2": "≤ 60.2%",
          "3": "≤ 37.0%",
@@ -835,7 +835,7 @@
        },
        {
         "label": "All languages, more than 71 lines",
-        "value": "25.5%",
+        "value": "25.3%",
         "thresholds": {
          "2": "≤ 33.4%",
          "3": "≤ 11.1%",
@@ -853,7 +853,7 @@
       "rows": [
        {
         "label": "All languages, complexity above 5",
-        "value": "32.1%",
+        "value": "30.7%",
         "thresholds": {
          "2": "≤ 45.1%",
          "3": "≤ 34.4%",
@@ -864,7 +864,7 @@
        },
        {
         "label": "All languages, complexity above 7",
-        "value": "22.4%",
+        "value": "20.7%",
         "thresholds": {
          "2": "≤ 38.1%",
          "3": "≤ 23.9%",
@@ -875,7 +875,7 @@
        },
        {
         "label": "All languages, complexity above 10",
-        "value": "12.8%",
+        "value": "13.0%",
         "thresholds": {
          "2": "≤ 32.2%",
          "3": "≤ 13.1%",
@@ -893,7 +893,7 @@
       "rows": [
        {
         "label": "All languages, 3 or more parameters",
-        "value": "2.5%",
+        "value": "2.6%",
         "thresholds": {
          "2": "≤ 31.4%",
          "3": "≤ 21.6%",
@@ -933,7 +933,7 @@
       "rows": [
        {
         "label": "All languages",
-        "value": "23.2%",
+        "value": "23.0%",
         "thresholds": {
          "2": "≤ 34.8%",
          "3": "≤ 8.6%",
@@ -951,7 +951,7 @@
       "rows": [
        {
         "label": "All languages, fan-in above 2",
-        "value": "5.8%",
+        "value": "5.9%",
         "thresholds": {
          "2": "≤ 54.0%",
          "3": "≤ 29.1%",
@@ -962,7 +962,7 @@
        },
        {
         "label": "All languages, fan-in above 3",
-        "value": "3.0%",
+        "value": "4.7%",
         "thresholds": {
          "2": "≤ 43.9%",
          "3": "≤ 22.7%",
@@ -1023,11 +1023,11 @@
     ],
     "message": "Open-track rating 3.6 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
     "evidence": [
-     "Unit size: ★★☆☆☆ 46.6% / 37.3% / 25.5% of the code above 29 / 42 / 71 lines",
-     "Unit complexity: ★★★☆☆ 32.1% / 22.4% / 12.8% of the code above 5 / 7 / 10 complexity",
-     "Unit interfacing: ★★★★☆ 2.5% / 0.5% / 0.0% of the code above 2 / 3 / 4 parameters",
-     "Duplication: ★★☆☆☆ 23.2% duplicated lines",
-     "Module coupling: ★★★★☆ 5.8% / 3.0% / 2.6% of the code above 2 / 3 / 5 fan-in",
+     "Unit size: ★★☆☆☆ 46.2% / 37.3% / 25.3% of the code above 29 / 42 / 71 lines",
+     "Unit complexity: ★★★☆☆ 30.7% / 20.7% / 13.0% of the code above 5 / 7 / 10 complexity",
+     "Unit interfacing: ★★★★☆ 2.6% / 0.5% / 0.0% of the code above 2 / 3 / 4 parameters",
+     "Duplication: ★★☆☆☆ 23.0% duplicated lines",
+     "Module coupling: ★★★★☆ 5.9% / 4.7% / 2.6% of the code above 2 / 3 / 5 fan-in",
      "Component independence: ★★★★★ 100.0% of the code hidden from other components",
      "Component entanglement: ★★★★★ 0.000 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)"
@@ -1040,11 +1040,11 @@
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "pass",
     "starRating": 4,
-    "message": "Test code ratio 111.9% (4 of 5 stars).",
+    "message": "Test code ratio 111.3% (4 of 5 stars).",
     "evidence": [
-     "Test code ratio: 111.9%",
-     "Test code: 46,258 lines in 338 files",
-     "Production code: 41,346 lines in 617 files",
+     "Test code ratio: 111.3%",
+     "Test code: 45,224 lines in 331 files",
+     "Production code: 40,632 lines in 603 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -1055,15 +1055,135 @@
     "title": "Open Source Health",
     "description": "Rates the third-party dependencies from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities, freshness, activity, licence risk and dependency management.",
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md",
-    "status": "warn",
-    "message": "Open Source Health analysis could not run. It needs python3.",
-    "evidence": [
-     "    with open(self.cache_path, \"w\", encoding=\"utf-8\") as handle:",
-     "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "PermissionError: [Errno 13] Permission denied: '/opt/analysis-tools/open-source-health-cache.json'"
+    "status": "pass",
+    "starRating": 5,
+    "rating": 5.5,
+    "aspectRatings": {
+     "vulnerabilities": 5.5,
+     "freshness": null,
+     "activity": null,
+     "licence": null,
+     "management": null
+    },
+    "measurements": [
+     {
+      "id": "vulnerabilities",
+      "title": "Vulnerabilities",
+      "aspects": [
+       "vulnerabilities"
+      ],
+      "rows": [
+       {
+        "label": "Critical or high",
+        "value": "0",
+        "thresholds": {
+         "2": "≤ 5",
+         "3": "≤ 2",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Moderate",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       },
+       {
+        "label": "Unknown severity",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       }
+      ]
+     },
+     {
+      "id": "licence",
+      "title": "Licence use",
+      "aspects": [
+       "licence"
+      ],
+      "rows": [
+       {
+        "label": "Critical risk",
+        "value": "0",
+        "thresholds": {
+         "2": "none",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "High risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Medium risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "≤ 3",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     }
     ],
-    "requirementLevel": "recommended",
-    "starRating": 3
+    "message": "Open Source Health 5 of 5 stars over 0 production dependencies (). 4 stars or more passes, 3 stars warns.",
+    "evidence": [
+     "Vulnerabilities: ★★★★★ 0 critical, 0 high, 0 moderate",
+     "Freshness: not rated (data unavailable)",
+     "Activity: not rated (data unavailable)",
+     "Licence use: not rated (data unavailable)",
+     "Management: not rated (data unavailable)"
+    ],
+    "requirementLevel": "recommended"
    },
    {
     "id": "size",
@@ -1074,14 +1194,14 @@
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
-     "files": 220,
-     "loc": 12308,
+     "files": 219,
+     "loc": 12163,
      "languages": [
       {
        "language": "TypeScript",
        "family": "typescript",
-       "files": 155,
-       "loc": 11671
+       "files": 156,
+       "loc": 11541
       },
       {
        "language": "CSS",
@@ -1092,8 +1212,8 @@
       {
        "language": "SQL",
        "family": "sql",
-       "files": 56,
-       "loc": 273
+       "files": 54,
+       "loc": 258
       },
       {
        "language": "HTML",
@@ -1115,15 +1235,15 @@
       }
      ]
     },
-    "message": "12,308 lines of production code in 220 file(s), counted with scc 4.1.0. Rebuild effort about 1.2 person-years (open estimate).",
+    "message": "12,163 lines of production code in 219 file(s), counted with scc 4.1.0. Rebuild effort about 1.2 person-years (open estimate).",
     "evidence": [
-     "TypeScript: 11,671 lines in 155 file(s)",
+     "TypeScript: 11,541 lines in 156 file(s)",
      "CSS: 302 lines in 2 file(s)",
-     "SQL: 273 lines in 56 file(s)",
+     "SQL: 258 lines in 54 file(s)",
      "HTML: 33 lines in 2 file(s)",
      "JavaScript: 23 lines in 3 file(s)",
      "TypeScript Typings: 6 lines in 2 file(s)",
-     "Rebuild effort, open estimate: 272 function points, 1.2 person-years (proxies: TypeScript uses the JavaScript factor; CSS uses the HTML factor)",
+     "Rebuild effort, open estimate: 268 function points, 1.2 person-years (proxies: TypeScript uses the JavaScript factor; CSS uses the HTML factor)",
      "SIG-style volume, context, not part of the 2026 rating: 1.5 person-years (proxies: CSS, SQL and HTML use the JavaScript factor)"
     ]
    },
@@ -1133,23 +1253,23 @@
     "description": "Duplicated lines per language as jscpd reports them, over the production code the maintainability estimate rates. Informative: the raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "referenceUrl": "https://github.com/kucherenko/jscpd",
     "status": "info",
-    "message": "jscpd 5.4.2 duplicated lines: 23.2% overall (javascript 0.0%, typescript 23.2%) over 160 file(s). Shown for information; it does not count towards the score.",
+    "message": "jscpd 5.4.2 duplicated lines: 23.0% overall (javascript 0.0%, typescript 23.0%) over 161 file(s). Shown for information; it does not count towards the score.",
     "evidence": [
      "javascript: 0.0% (0 of 29 lines, 0 clone(s) in 3 file(s))",
-     "typescript: 23.2% (3441 of 14819 lines, 280 clone(s) in 157 file(s))",
+     "typescript: 23.0% (3369 of 14630 lines, 276 clone(s) in 158 file(s))",
      "Clone of 82 lines: apps/manager/ui/src/oas/attributes.ts:1055-1136 and apps/manager/ui/src/oas/policies.ts:693-795",
      "Clone of 46 lines: apps/manager/ui/src/oas/attributes.ts:1056-1101 and apps/manager/ui/src/oas/authlog.ts:147-192",
      "Clone of 37 lines: apps/manager/ui/src/oas/attributes.ts:517-553 and apps/manager/ui/src/oas/bundles.ts:166-202",
-     "Clone of 37 lines: apps/manager/ui/src/oas/attributes.ts:517-553 and apps/manager/ui/src/oas/settings.ts:26-62",
-     "Clone of 36 lines: apps/manager/ui/src/oas/attributes.ts:1055-1090 and apps/manager/ui/src/oas/settings.ts:133-177"
+     "Clone of 35 lines: apps/manager/ui/src/oas/attributes.ts:565-599 and apps/manager/ui/src/oas/policies.ts:332-366",
+     "Clone of 34 lines: apps/laadpalen-applicatie/src/pages/AanvraagDetail.tsx:325-358 and apps/laadpalen-applicatie/src/pages/Behandelaar.tsx:42-75"
     ],
     "openTrack": {
      "duplication": {
       "tool": "jscpd 5.4.2",
-      "percentage": 23.17,
+      "percentage": 22.98,
       "languages": {
        "javascript": 0,
-       "typescript": 23.22
+       "typescript": 23.03
       },
       "largestClones": [
        {
@@ -1181,26 +1301,6 @@
         "otherStartLine": 166,
         "otherEndLine": 202,
         "lines": 37
-       },
-       {
-        "language": "typescript",
-        "file": "apps/manager/ui/src/oas/attributes.ts",
-        "startLine": 517,
-        "endLine": 553,
-        "otherFile": "apps/manager/ui/src/oas/settings.ts",
-        "otherStartLine": 26,
-        "otherEndLine": 62,
-        "lines": 37
-       },
-       {
-        "language": "typescript",
-        "file": "apps/manager/ui/src/oas/attributes.ts",
-        "startLine": 1055,
-        "endLine": 1090,
-        "otherFile": "apps/manager/ui/src/oas/settings.ts",
-        "otherStartLine": 133,
-        "otherEndLine": 177,
-        "lines": 36
        },
        {
         "language": "typescript",
@@ -1248,9 +1348,29 @@
         "startLine": 895,
         "endLine": 925,
         "otherFile": "apps/manager/ui/src/oas/settings.ts",
-        "otherStartLine": 95,
-        "otherEndLine": 121,
+        "otherStartLine": 59,
+        "otherEndLine": 89,
         "lines": 31
+       },
+       {
+        "language": "typescript",
+        "file": "apps/manager/ui/src/oas/attributes.ts",
+        "startLine": 807,
+        "endLine": 835,
+        "otherFile": "apps/manager/ui/src/oas/attributes.ts",
+        "otherStartLine": 867,
+        "otherEndLine": 895,
+        "lines": 29
+       },
+       {
+        "language": "typescript",
+        "file": "apps/manager/ui/src/oas/attributes.ts",
+        "startLine": 897,
+        "endLine": 925,
+        "otherFile": "apps/manager/ui/src/oas/authlog.ts",
+        "otherStartLine": 104,
+        "otherEndLine": 128,
+        "lines": 29
        }
       ]
      }
@@ -1265,7 +1385,7 @@
     "status": "info",
     "message": "Measured the module structure of JavaScript, TypeScript and Vue. The raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "evidence": [
-     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 160 modules, 133 edges, 4 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 100.0% / 0.0% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 0 modules in 0 cycles, largest component cycle 0",
+     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 161 modules, 137 edges, 4 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 100.0% / 0.0% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 0 modules in 0 cycles, largest component cycle 0",
      "JavaScript, TypeScript and Vue components: directories below apps/ (a level is descended while one directory holds more than 80% of the modules)"
     ],
     "openTrack": {
@@ -1275,9 +1395,9 @@
        "javascript": {
         "measured": true,
         "tool": "dependency-cruiser 17.4.3",
-        "modules": 160,
-        "edges": 133,
-        "loc": 11663,
+        "modules": 161,
+        "edges": 137,
+        "loc": 11533,
         "componentDefinition": "directories below apps/ (a level is descended while one directory holds more than 80% of the modules)",
         "componentDefinitionKind": "directories",
         "components": 4,
@@ -1306,11 +1426,11 @@
           0
          ],
          "fanInHistogram": {
-          "0": 8008,
-          "1": 2797,
-          "2": 178,
-          "3": 334,
-          "4": 31,
+          "0": 7820,
+          "1": 2813,
+          "2": 214,
+          "3": 149,
+          "4": 222,
           "5": 15,
           "6": 42,
           "7": 156,
@@ -1348,7 +1468,7 @@
          "componentCycles": 0,
          "largestComponentCycle": 0
         },
-        "unresolvedLocalImports": 228
+        "unresolvedLocalImports": 225
        }
       }
      }
@@ -1360,7 +1480,7 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "pass",
-    "message": "No obvious OWASP-style risky coding patterns were detected in 617 scanned source files.",
+    "message": "No obvious OWASP-style risky coding patterns were detected in 603 scanned source files.",
     "evidence": [
      "apps/laadpalen-applicatie/cmd/main.go",
      "apps/laadpalen-applicatie/config/config.go",
@@ -1382,59 +1502,59 @@
     "title": "API Design Rules",
     "description": "The component should comply with the Common Ground API Design Rules (ADR).",
     "status": "fail",
-    "message": "API Design Rules violations found across 8 specification(s): 16 error(s), 34 warning(s), 0 info, 0 hint(s).",
+    "message": "API Design Rules violations found across 8 specification(s): 16 error(s), 33 warning(s), 0 info, 0 hint(s).",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AlreadyExists.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.Conflict.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.UnexpectedError.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/attributes/openapi.yaml)",
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml",
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AlreadyExists.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.Conflict.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.UnexpectedError.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/attributes/openapi.yaml)",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.UnexpectedError.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authlog/openapi.yaml)",
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml",
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.UnexpectedError.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authlog/openapi.yaml)",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/authzen/openapi.yaml)",
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml",
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.AccessDenied.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/authzen/openapi.yaml)",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthenticated.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/bundles/openapi.yaml)",
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/errors/openapi.yaml",
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.BadRequest.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthenticated.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotAuthorized.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ components.responses.NotFound.content (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/bundles/openapi.yaml)",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/errors/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/errors/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/errors/openapi.yaml)",
-     "WARNING [oas3-unused-component] Potentially unused component has been detected. @ components.schemas.ErrorResponse (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/errors/openapi.yaml)",
-     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/liveness/openapi.yaml",
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/errors/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/errors/openapi.yaml)",
+     "WARNING [oas3-unused-component] Potentially unused component has been detected. @ components.schemas.ErrorResponse (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/errors/openapi.yaml)",
+     "API specification was auto-discovered by the checker: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/liveness/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/liveness/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/eef675ac2fb1b014dd1f224b2cd0c7fb81541247/oas/liveness/openapi.yaml)",
-     "... and 24 more"
+     "ERROR [info-contact-fields-exist] Missing fields in `info.contact` field. Must specify email, name and url. @ info.contact (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/liveness/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/raw/4919a0461f558b890bb674eb506dcbe2fc6ebf06/oas/liveness/openapi.yaml)",
+     "... and 23 more"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
     "requirementLevel": "mandatory",
@@ -1480,19 +1600,19 @@
     "title": "No committed secrets",
     "description": "The repository's working tree is scanned with gitleaks for committed secrets such as API keys, tokens and private keys. Findings in test paths such as tests/ and fixtures/ are left out, unless the project has its own .gitleaks.toml. A project's own .gitleaks.toml and .gitleaksignore are honoured.",
     "status": "fail",
-    "message": "Gitleaks found 18 potential secrets in the working tree. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. 9 findings in test paths (tests, fixtures and test files) were left out; add a .gitleaks.toml to the repository to decide this yourself.",
+    "message": "Gitleaks found 17 potential secrets in the working tree. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. 5 findings in test paths (tests, fixtures and test files) were left out; add a .gitleaks.toml to the repository to decide this yourself.",
     "evidence": [
      "generic-api-key: apps/laadpalen-applicatie/.env:3",
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:460",
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:620",
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:1536",
      "generic-api-key: demo/rvig/kong/conf.yaml.template:40",
-     "generic-api-key: deploy/kustomize/simulation-pre-release/laadpalen-applicatie.yaml:21",
-     "generic-api-key: deploy/kustomize/simulation-release/laadpalen-applicatie.yaml:21",
+     "generic-api-key: deploy/kustomize/base/laadpalen-applicatie.yaml:21",
      "generic-api-key: mise-tasks/secrets/README.md:73",
+     "private-key: pki/gemeente-vlierdam/ca/ca-key.pem:1",
      "private-key: pki/gemeente-vlierdam/pdp2/key.pem:1",
-     "private-key: pki/rdw/pdp1/key.pem:1",
-     "... and 8 more"
+     "private-key: pki/rdw/ca/ca-key.pem:1",
+     "... and 7 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -1513,9 +1633,9 @@
     "title": "Semantic Versioning",
     "description": "The repository should publish versions that follow semantic versioning (MAJOR.MINOR.PATCH).",
     "status": "pass",
-    "message": "Version \"v0.8.0\" follows semantic versioning.",
+    "message": "Version \"v0.9.0\" follows semantic versioning.",
     "evidence": [
-     "v0.8.0"
+     "v0.9.0"
     ],
     "referenceUrl": "https://semver.org/",
     "requirementLevel": "mandatory",
@@ -1578,7 +1698,7 @@
      "Found path segment \"ui\" in apps/laadpalen-applicatie/src/components/ui/select.tsx",
      "Found path segment \"ui\" in apps/laadpalen-applicatie/src/components/ui/sonner.tsx",
      "Found path segment \"ui\" in apps/laadpalen-applicatie/src/components/ui/textarea.tsx",
-     "... and 477 more"
+     "... and 467 more"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476261/5-lagen-model",
     "confidence": "medium",
@@ -1606,7 +1726,7 @@
     "status": "info",
     "message": "Usage from 1 source. Shown for information; never rated or compared.",
     "evidence": [
-     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-11-30)"
+     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-12-01)"
     ],
     "usage": {
      "sources": [
@@ -1616,7 +1736,7 @@
        "source": "gitlab.com",
        "subject": "digilab.overheid.nl/ecosystem/ftv/open-ftv",
        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1656,8 +1776,8 @@
       "id": "organizational-diversity",
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
-      "value": "4 organisations; largest 93%",
-      "explanation": "Organisations are told apart by the email domain of the latest 500 commits of the last 12 months (483 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 93% of the 466 commits whose organisation is known; 4% of the commits come from 1 of 5 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "value": "4 organisations; largest 92%",
+      "explanation": "Organisations are told apart by the email domain of the latest 500 commits of the last 12 months (483 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 92% of the 466 commits whose organisation is known; 4% of the commits come from 1 of 5 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -1667,8 +1787,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "1.02",
-      "explanation": "136 change requests were closed (merged or not) and 133 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "0.96",
+      "explanation": "129 change requests were closed (merged or not) and 135 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -1690,7 +1810,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-01 and 2026-11-23.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-02 and 2026-11-24.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1700,8 +1820,8 @@
       "id": "release-frequency",
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
-      "value": "11 in 12 months",
-      "explanation": "11 final releases were published in the last 12 months, about one every 33 days, counted from the GitLab releases. The latest final release is from 2026-11-18. Drafts and pre-releases are left out.",
+      "value": "12 in 12 months",
+      "explanation": "12 final releases were published in the last 12 months, about one every 30 days, counted from the GitLab releases. The latest final release is from 2026-12-01. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -1710,8 +1830,8 @@
     ],
     "sla": {
      "notMeasured": "issue response and fix times are read from GitHub only",
-     "from": "2026-11-30",
-     "to": "2026-11-30",
+     "from": "2026-12-01",
+     "to": "2026-12-01",
      "categories": [],
      "openBreaches": [],
      "openBreachCount": 0,
@@ -1761,7 +1881,7 @@
     "description": "Numbered architecture decision records tell a coding agent which choices were made and why, so it does not undo them.",
     "status": "pass",
     "rating": 5.5,
-    "message": "16 decision records found.",
+    "message": "18 decision records found.",
     "evidence": [
      "docs/adr/0001-management-plane-trust-model.md",
      "docs/adr/0002-roles-as-open-data-flat-claim.md",
@@ -1778,7 +1898,9 @@
      "docs/adr/0011-manager-logs-its-own-decisions.md",
      "docs/adr/0012-policy-ids-are-names.md",
      "docs/adr/0013-secrets-in-the-repo-encrypted-with-sops.md",
-     "docs/adr/0014-decision-points-replace-tags.md"
+     "docs/adr/0014-decision-points-replace-tags.md",
+     "docs/adr/0015-ui-settings-come-from-a-file.md",
+     "docs/adr/0016-manager-accepts-only-bearer-tokens.md"
     ],
     "referenceUrl": "https://agents.md/",
     "requirementLevel": "informative"
@@ -1831,9 +1953,9 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 70.3,
+  "durationSeconds": 26.3,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
+  "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },

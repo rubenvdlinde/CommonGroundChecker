@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-11-30T10:43:55.832Z",
+  "lastCheckedAt": "2026-12-01T18:37:04.498Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:54:54.974Z",
-  "updatedAt": "2026-11-30T10:43:55.832Z",
+  "updatedAt": "2026-12-01T18:37:04.498Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,21 +44,21 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-11-30T10-43-55-832Z",
+  "id": "2026-12-01T18-37-04-498Z",
   "repoId": "github.com/ConductionNL/launchpad",
   "scoringConfigId": null,
-  "checkedAt": "2026-11-30T10:43:55.832Z",
-  "createdAt": "2026-11-30T10:43:55.832Z",
+  "checkedAt": "2026-12-01T18:37:04.498Z",
+  "createdAt": "2026-12-01T18:37:04.498Z",
   "version": "v1.1.0",
   "checklistVersion": "2026.2",
   "scannedRef": "development",
   "scannedRefKind": "branch",
-  "scannedCommit": "77d1a804dc06cc4671f4e0b04cb88615d8f33447",
+  "scannedCommit": "a515f775b09ad7ff98979cf50030f55fa99dbfa6",
   "score": 87,
-  "rating": 4.2,
+  "rating": 4.4,
   "categoryRatings": {
    "Governance": 5.5,
-   "Security": 3,
+   "Security": 3.9,
    "Architecture": 3,
    "Software Quality": 4.2,
    "Deployment & Operations": 5.5,
@@ -86,19 +86,19 @@
     "rating": null
    },
    "vulnerabilities": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-freshness": {
-    "rating": null
+    "rating": 3.5
    },
    "dependency-activity": {
-    "rating": null
+    "rating": 2.2
    },
    "dependency-licences": {
-    "rating": null
+    "rating": 5.5
    },
    "dependency-management": {
-    "rating": null
+    "rating": 5.5
    },
    "container-images": {
     "rating": null
@@ -128,7 +128,7 @@
     "rating": 4.3
    },
    "testability": {
-    "rating": 4.1
+    "rating": 4
    },
    "modularity": {
     "rating": 4
@@ -173,7 +173,7 @@
   },
   "issueCounts": {
    "errors": 1,
-   "warnings": 3
+   "warnings": 2
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -184,7 +184,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 18,410 lines of code, 3,144 functions, 3,117 files analyzed.",
+    "message": "Code metrics: 71,056 lines of code, 12,016 functions, 11,934 files analyzed.",
     "evidence": [
      ".php-cs-fixer.dist.php",
      "appinfo/routes.php",
@@ -197,9 +197,9 @@
      "l10n/bg.js",
      "l10n/bs.js",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 18,410",
-     "Function count: 3,144",
-     "Files analyzed: 3,117"
+     "Total lines of code (NLOC): 71,056",
+     "Function count: 12,016",
+     "Files analyzed: 11,934"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -280,7 +280,7 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "pass",
     "starRating": 5,
-    "message": "100.0% of 3148 source files carry an SPDX header (5 of 5 stars).",
+    "message": "100.0% of 3164 source files carry an SPDX header (5 of 5 stars).",
     "evidence": [],
     "requirementLevel": "recommended"
    },
@@ -630,19 +630,19 @@
     "id": "complexity",
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
-    "status": "pass",
-    "message": "Lizard analysis executed successfully. Avg CCN 2.64 <= 15 and Max CCN 19.00 <= 30.",
+    "status": "fail",
+    "message": "Lizard analysis ran. Avg CCN 2.65 (threshold: 15); Max CCN 34.00 (threshold: 30). Threshold exceeded: MaxCCN 34.00 > 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 2.64 (threshold: 15)",
-     "Max CCN: 19.00 (threshold: 30)",
-     "8      2     44      1       8 embedLoadError@48-55@/tmp/cgchecker-repo-MSxgMh/repo/src/services/embedApi.js",
-     "11      9     77      1      11 lastErrorOf@69-79@/tmp/cgchecker-repo-MSxgMh/repo/src/services/dashboardConnections.js",
-     "15      6     81      1      15 rejectionError@120-134@/tmp/cgchecker-repo-MSxgMh/repo/src/services/resourceService.js",
-     "2      2     13      0       2 reader.onerror@174-175@/tmp/cgchecker-repo-MSxgMh/repo/src/services/resourceService.js",
-     "21      4     76      2      21 transportError@124-144@/tmp/cgchecker-repo-MSxgMh/repo/src/services/graphqlClient.js",
-     "12      4     66      0      12 nameError@81-92@/tmp/cgchecker-repo-MSxgMh/repo/src/dialogs/CreateGroupDashboardModal.vue"
+     "Average CCN: 2.65 (threshold: 15)",
+     "Max CCN: 34.00 (threshold: 30)",
+     "3      1     31      2       3 parseError@289-291@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/parser.js",
+     "8      1     40      2       8 cycleError@192-199@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/cycleDetector.js",
+     "8      1     58      5       8 signatureError@151-158@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/typeChecker.js",
+     "14      1     97      0      14 messages@18-31@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/errorText.js",
+     "3      2     14      1       3 calculatedFieldMessage@40-42@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/errorText.js",
+     "1      1     10      0       1 (anonymous)@55-55@/tmp/cgchecker-repo-3touU1/repo/src/utils/calculatedFields/errorText.js"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -654,13 +654,13 @@
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md",
     "status": "pass",
     "starRating": 4,
-    "rating": 4.0649999999999995,
+    "rating": 4.0600000000000005,
     "aspectRatings": {
      "analysability": 4.34,
      "modifiability": 4.26,
-     "testability": 4.05,
-     "modularity": 4.02,
-     "reusability": 3.68
+     "testability": 4.02,
+     "modularity": 4.04,
+     "reusability": 3.66
     },
     "measurements": [
      {
@@ -697,7 +697,7 @@
        },
        {
         "label": "Vue",
-        "value": "3.5%",
+        "value": "3.4%",
         "thresholds": {
          "4": "≤ 5.8%"
         },
@@ -715,7 +715,7 @@
       "rows": [
        {
         "label": "JavaScript, more than 15 lines",
-        "value": "22.7%",
+        "value": "23.2%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -723,7 +723,7 @@
        },
        {
         "label": "JavaScript, more than 30 lines",
-        "value": "3.2%",
+        "value": "3.6%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -787,7 +787,7 @@
        },
        {
         "label": "Vue, more than 15 lines",
-        "value": "25.0%",
+        "value": "25.1%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -795,7 +795,7 @@
        },
        {
         "label": "Vue, more than 30 lines",
-        "value": "5.6%",
+        "value": "5.7%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -821,7 +821,7 @@
       "rows": [
        {
         "label": "JavaScript, complexity above 5",
-        "value": "21.0%",
+        "value": "21.6%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -829,7 +829,7 @@
        },
        {
         "label": "JavaScript, complexity above 10",
-        "value": "2.1%",
+        "value": "2.9%",
         "thresholds": {
          "4": "≤ 7.5%"
         },
@@ -837,7 +837,7 @@
        },
        {
         "label": "JavaScript, complexity above 25",
-        "value": "0.0%",
+        "value": "0.5%",
         "thresholds": {
          "4": "≤ 1.1%"
         },
@@ -845,7 +845,7 @@
        },
        {
         "label": "PHP, complexity above 5",
-        "value": "18.2%",
+        "value": "18.3%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -893,7 +893,7 @@
        },
        {
         "label": "Vue, complexity above 5",
-        "value": "14.4%",
+        "value": "14.7%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -901,7 +901,7 @@
        },
        {
         "label": "Vue, complexity above 10",
-        "value": "1.4%",
+        "value": "1.3%",
         "thresholds": {
          "4": "≤ 7.5%"
         },
@@ -926,7 +926,7 @@
       "rows": [
        {
         "label": "JavaScript, 3 or more parameters",
-        "value": "8.8%",
+        "value": "9.0%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -950,15 +950,15 @@
        },
        {
         "label": "PHP, 3 or more parameters",
-        "value": "18.2%",
+        "value": "18.4%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
-        "stars": 3
+        "stars": 2
        },
        {
         "label": "PHP, 5 or more parameters",
-        "value": "2.1%",
+        "value": "2.2%",
         "thresholds": {
          "4": "≤ 3.4%"
         },
@@ -998,7 +998,7 @@
        },
        {
         "label": "Vue, 3 or more parameters",
-        "value": "1.7%",
+        "value": "1.8%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -1032,7 +1032,7 @@
       "rows": [
        {
         "label": "PHP, fan-in above 10",
-        "value": "7.8%",
+        "value": "8.2%",
         "thresholds": {
          "4": "≤ 9.7%"
         },
@@ -1052,7 +1052,7 @@
         "thresholds": {
          "4": "≤ 1.8%"
         },
-        "stars": 3
+        "stars": 4
        },
        {
         "label": "js/ts/vue, fan-in above 10",
@@ -1064,7 +1064,7 @@
        },
        {
         "label": "js/ts/vue, fan-in above 20",
-        "value": "1.1%",
+        "value": "1.0%",
         "thresholds": {
          "4": "≤ 5.3%"
         },
@@ -1072,7 +1072,7 @@
        },
        {
         "label": "js/ts/vue, fan-in above 50",
-        "value": "1.1%",
+        "value": "1.0%",
         "thresholds": {
          "4": "≤ 1.8%"
         },
@@ -1132,21 +1132,21 @@
       ]
      }
     ],
-    "message": "Estimated maintainability rating 4.06 to 4.07 (4 of 5 stars) over 1251 file(s). 4 stars or more passes, 3 stars warns.",
+    "message": "Estimated maintainability rating 4.05 to 4.07 (4 of 5 stars) over 1259 file(s). 4 stars or more passes, 3 stars warns.",
     "evidence": [
      "Duplication: ★★★★★ 4.7 (javascript 5.4, php 4.7, typescript 5.5, vue 4.5)",
      "Unit size: ★★★★☆ 4.0 (javascript 4.9, php 3.6, vue 4.8)",
-     "Unit complexity: ★★★★☆ 4.0 (javascript 3.5, php 4.0, vue 4.6)",
+     "Unit complexity: ★★★★☆ 4.0 (javascript 3.4, php 4.0, vue 4.6)",
      "Unit interfacing: ★★★☆☆ 3.4 (javascript 4.8, php 2.5, vue 5.4)",
      "Module coupling: ★★★★☆ 4.0 (php 3.5, js/ts/vue 4.6)",
-     "Not rated (php): all 852 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
-     "Not rated (js/ts/vue): all 392 modules fall into one component (src, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
-     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 4.06 to 4.07, modularity 4.02 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 1 components, exposed 0.0%, violation degree 0). The score uses this one.",
-     "Rating with directory components: 3.40 to 3.55, modularity 2.93 (php 22 components, exposed 47.5%, violation degree 0.0424; js/ts/vue 11 components, exposed 69.3%, violation degree 0.1122).",
-     "Lever: module coupling in php, about 418 lines to fix for half a star",
+     "Not rated (php): all 857 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
+     "Not rated (js/ts/vue): all 395 modules fall into one component (src, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
+     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 4.05 to 4.07, modularity 4.04 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 1 components, exposed 0.0%, violation degree 0). The score uses this one.",
+     "Rating with directory components: 3.39 to 3.55, modularity 2.94 (php 22 components, exposed 47.6%, violation degree 0.0418; js/ts/vue 11 components, exposed 69.7%, violation degree 0.111).",
+     "Lever: module coupling in php, about 523 lines to fix for half a star",
      "Lever: module coupling in js/ts/vue",
-     "Lever: unit complexity in php, about 3929 lines to fix for half a star",
-     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.4% against 0.5%, php 2.0% against 2.8%, typescript 0.0% against 0.0%, vue not measured (Simian has no support for this language) against 3.5%"
+     "Lever: unit complexity in php, about 3827 lines to fix for half a star",
+     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.4% against 0.5%, php 2.0% against 2.8%, typescript 0.0% against 0.0%, vue not measured (Simian has no support for this language) against 3.4%"
     ],
     "requirementLevel": "recommended"
    },
@@ -1166,7 +1166,7 @@
       "rows": [
        {
         "label": "All languages, more than 29 lines",
-        "value": "8.5%",
+        "value": "8.6%",
         "thresholds": {
          "2": "≤ 60.2%",
          "3": "≤ 37.0%",
@@ -1177,7 +1177,7 @@
        },
        {
         "label": "All languages, more than 42 lines",
-        "value": "2.1%",
+        "value": "2.2%",
         "thresholds": {
          "2": "≤ 46.7%",
          "3": "≤ 24.3%",
@@ -1206,7 +1206,7 @@
       "rows": [
        {
         "label": "All languages, complexity above 5",
-        "value": "17.8%",
+        "value": "18.0%",
         "thresholds": {
          "2": "≤ 45.1%",
          "3": "≤ 34.4%",
@@ -1217,7 +1217,7 @@
        },
        {
         "label": "All languages, complexity above 7",
-        "value": "7.3%",
+        "value": "7.4%",
         "thresholds": {
          "2": "≤ 38.1%",
          "3": "≤ 23.9%",
@@ -1228,7 +1228,7 @@
        },
        {
         "label": "All languages, complexity above 10",
-        "value": "0.9%",
+        "value": "1.0%",
         "thresholds": {
          "2": "≤ 32.2%",
          "3": "≤ 13.1%",
@@ -1246,7 +1246,7 @@
       "rows": [
        {
         "label": "All languages, 3 or more parameters",
-        "value": "13.8%",
+        "value": "13.9%",
         "thresholds": {
          "2": "≤ 31.4%",
          "3": "≤ 21.6%",
@@ -1286,7 +1286,7 @@
       "rows": [
        {
         "label": "All languages",
-        "value": "6.8%",
+        "value": "6.7%",
         "thresholds": {
          "2": "≤ 34.8%",
          "3": "≤ 8.6%",
@@ -1315,7 +1315,7 @@
        },
        {
         "label": "All languages, fan-in above 3",
-        "value": "15.9%",
+        "value": "15.8%",
         "thresholds": {
          "2": "≤ 43.9%",
          "3": "≤ 22.7%",
@@ -1376,11 +1376,11 @@
     ],
     "message": "Open-track rating 3.9 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
     "evidence": [
-     "Unit size: ★★★★☆ 8.5% / 2.1% / 0.2% of the code above 29 / 42 / 71 lines",
-     "Unit complexity: ★★★★☆ 17.8% / 7.3% / 0.9% of the code above 5 / 7 / 10 complexity",
-     "Unit interfacing: ★★★☆☆ 13.8% / 5.3% / 1.5% of the code above 2 / 3 / 4 parameters",
-     "Duplication: ★★★☆☆ 6.8% duplicated lines",
-     "Module coupling: ★★★☆☆ 22.3% / 15.9% / 11.2% of the code above 2 / 3 / 5 fan-in",
+     "Unit size: ★★★★☆ 8.6% / 2.2% / 0.2% of the code above 29 / 42 / 71 lines",
+     "Unit complexity: ★★★★☆ 18.0% / 7.4% / 1.0% of the code above 5 / 7 / 10 complexity",
+     "Unit interfacing: ★★★☆☆ 13.9% / 5.3% / 1.5% of the code above 2 / 3 / 4 parameters",
+     "Duplication: ★★★☆☆ 6.7% duplicated lines",
+     "Module coupling: ★★★☆☆ 22.3% / 15.8% / 11.2% of the code above 2 / 3 / 5 fan-in",
      "Component independence: ★★★★★ 100.0% of the code hidden from other components",
      "Component entanglement: ★★★★★ 0.000 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)"
@@ -1396,8 +1396,8 @@
     "message": "Test code ratio 105.2% (4 of 5 stars).",
     "evidence": [
      "Test code ratio: 105.2%",
-     "Test code: 263,873 lines in 1,744 files",
-     "Production code: 250,811 lines in 1,393 files",
+     "Test code: 265,677 lines in 1,751 files",
+     "Production code: 252,595 lines in 1,402 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -1408,15 +1408,263 @@
     "title": "Open Source Health",
     "description": "Rates the third-party dependencies from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities, freshness, activity, licence risk and dependency management.",
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md",
-    "status": "warn",
-    "message": "Open Source Health analysis could not run. It needs python3.",
-    "evidence": [
-     "    with open(self.cache_path, \"w\", encoding=\"utf-8\") as handle:",
-     "         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "PermissionError: [Errno 13] Permission denied: '/opt/analysis-tools/open-source-health-cache.json'"
+    "status": "pass",
+    "starRating": 4,
+    "rating": 4.44,
+    "aspectRatings": {
+     "vulnerabilities": 5.5,
+     "freshness": 3.49,
+     "activity": 2.23,
+     "licence": 5.5,
+     "management": 5.5
+    },
+    "measurements": [
+     {
+      "id": "vulnerabilities",
+      "title": "Vulnerabilities",
+      "aspects": [
+       "vulnerabilities"
+      ],
+      "rows": [
+       {
+        "label": "Critical or high",
+        "value": "0",
+        "thresholds": {
+         "2": "≤ 5",
+         "3": "≤ 2",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Moderate",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       },
+       {
+        "label": "Unknown severity",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "any",
+         "5": "any"
+        },
+        "stars": null,
+        "starsText": "not rated"
+       }
+      ]
+     },
+     {
+      "id": "freshness",
+      "title": "Freshness",
+      "aspects": [
+       "freshness"
+      ],
+      "rows": [
+       {
+        "label": "> 1 year",
+        "value": "13.9%",
+        "thresholds": {
+         "2": "any",
+         "3": "≤ 68.4%",
+         "4": "≤ 34.2%",
+         "5": "≤ 17.1%"
+        },
+        "stars": 5
+       },
+       {
+        "label": "> 2 years",
+        "value": "9.4%",
+        "thresholds": {
+         "2": "≤ 76.4%",
+         "3": "≤ 38.2%",
+         "4": "≤ 19.1%",
+         "5": "≤ 9.6%"
+        },
+        "stars": 5
+       },
+       {
+        "label": "> 3.5 years",
+        "value": "6.4%",
+        "thresholds": {
+         "2": "≤ 44.4%",
+         "3": "≤ 22.2%",
+         "4": "≤ 11.1%",
+         "5": "≤ 5.5%"
+        },
+        "stars": 4
+       },
+       {
+        "label": "> 5 years, absolute bound",
+        "value": "19 dependencies",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": null,
+        "starsText": "caps at 3 stars"
+       }
+      ]
+     },
+     {
+      "id": "activity",
+      "title": "Activity",
+      "aspects": [
+       "activity"
+      ],
+      "rows": [
+       {
+        "label": "> 1 year",
+        "value": "44.1%",
+        "thresholds": {
+         "2": "≤ 85.6%",
+         "3": "≤ 42.8%",
+         "4": "≤ 21.4%",
+         "5": "≤ 10.7%"
+        },
+        "stars": 2
+       },
+       {
+        "label": "> 2 years",
+        "value": "33.1%",
+        "thresholds": {
+         "2": "≤ 52.0%",
+         "3": "≤ 26.0%",
+         "4": "≤ 13.0%",
+         "5": "≤ 6.5%"
+        },
+        "stars": 2
+       },
+       {
+        "label": "> 4 years",
+        "value": "13.2%",
+        "thresholds": {
+         "2": "≤ 38.4%",
+         "3": "≤ 19.2%",
+         "4": "≤ 9.6%",
+         "5": "≤ 4.8%"
+        },
+        "stars": 3
+       },
+       {
+        "label": "> 5.5 years, absolute bound",
+        "value": "31 dependencies",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": null,
+        "starsText": "caps at 3 stars"
+       }
+      ]
+     },
+     {
+      "id": "licence",
+      "title": "Licence use",
+      "aspects": [
+       "licence"
+      ],
+      "rows": [
+       {
+        "label": "Critical risk",
+        "value": "0",
+        "thresholds": {
+         "2": "none",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "High risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "none",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Medium risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "none",
+         "5": "none"
+        },
+        "stars": 5
+       },
+       {
+        "label": "Low risk",
+        "value": "0",
+        "thresholds": {
+         "2": "any",
+         "3": "any",
+         "4": "≤ 3",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     },
+     {
+      "id": "management",
+      "title": "Management",
+      "aspects": [
+       "management"
+      ],
+      "rows": [
+       {
+        "label": "Unmanaged third-party code",
+        "value": "0.0%",
+        "thresholds": {
+         "2": "≤ 24.0%",
+         "3": "≤ 12.0%",
+         "4": "≤ 6.0%",
+         "5": "none"
+        },
+        "stars": 5
+       }
+      ]
+     }
     ],
-    "requirementLevel": "recommended",
-    "starRating": 3
+    "message": "Open Source Health 4 of 5 stars over 438 production dependencies (npm). 4 stars or more passes, 3 stars warns.",
+    "evidence": [
+     "Vulnerabilities: ★★★★★ 0 critical, 0 high, 0 moderate",
+     "Freshness: ★★★☆☆ >1.0y 13.9%, >2.0y 9.4%, >3.5y 6.4%, >5.0y count 19",
+     "Activity: ★★☆☆☆ >1.0y 44.1%, >2.0y 33.1%, >4.0y 13.2%, >5.5y count 31",
+     "Licence use: ★★★★★ 0 critical, 0 high, 0 medium, 0 low risk (20 excluded by sigrid.yaml)",
+     "Management: ★★★★★ 0 unmanaged of 438 dependencies"
+    ],
+    "requirementLevel": "recommended"
    },
    {
     "id": "size",
@@ -1427,32 +1675,32 @@
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
-     "files": 1261,
-     "loc": 141463,
+     "files": 1269,
+     "loc": 143082,
      "languages": [
       {
        "language": "PHP",
        "family": "php",
-       "files": 859,
-       "loc": 73576
+       "files": 864,
+       "loc": 74090
       },
       {
        "language": "Vue",
        "family": "vue",
        "files": 219,
-       "loc": 53109
+       "loc": 53954
       },
       {
        "language": "JavaScript",
        "family": "javascript",
-       "files": 172,
-       "loc": 13730
+       "files": 175,
+       "loc": 13976
       },
       {
        "language": "CSS",
        "family": "css",
        "files": 10,
-       "loc": 1022
+       "loc": 1036
       },
       {
        "language": "TypeScript",
@@ -1462,15 +1710,15 @@
       }
      ]
     },
-    "message": "141,463 lines of production code in 1,261 file(s), counted with scc 4.1.0. Rebuild effort about 12.7 person-years (open estimate).",
+    "message": "143,082 lines of production code in 1,269 file(s), counted with scc 4.1.0. Rebuild effort about 12.8 person-years (open estimate).",
     "evidence": [
-     "PHP: 73,576 lines in 859 file(s)",
-     "Vue: 53,109 lines in 219 file(s)",
-     "JavaScript: 13,730 lines in 172 file(s)",
-     "CSS: 1,022 lines in 10 file(s)",
+     "PHP: 74,090 lines in 864 file(s)",
+     "Vue: 53,954 lines in 219 file(s)",
+     "JavaScript: 13,976 lines in 175 file(s)",
+     "CSS: 1,036 lines in 10 file(s)",
      "TypeScript: 26 lines in 1 file(s)",
-     "Rebuild effort, open estimate: 3,018 function points, 12.7 person-years (proxies: PHP, Vue and TypeScript use the JavaScript factor; CSS uses the HTML factor)",
-     "SIG-style volume, context, not part of the 2026 rating: 15.2 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
+     "Rebuild effort, open estimate: 3,053 function points, 12.8 person-years (proxies: PHP, Vue and TypeScript use the JavaScript factor; CSS uses the HTML factor)",
+     "SIG-style volume, context, not part of the 2026 rating: 15.4 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
     ]
    },
    {
@@ -1479,25 +1727,25 @@
     "description": "Duplicated lines per language as jscpd reports them, over the production code the maintainability estimate rates. Informative: the raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "referenceUrl": "https://github.com/kucherenko/jscpd",
     "status": "info",
-    "message": "jscpd 5.4.2 duplicated lines: 6.8% overall (javascript 0.6%, php 11.7%, typescript 0.0%, vue 1.3%) over 1251 file(s). Shown for information; it does not count towards the score.",
+    "message": "jscpd 5.4.2 duplicated lines: 6.7% overall (javascript 0.6%, php 11.6%, typescript 0.0%, vue 1.3%) over 1259 file(s). Shown for information; it does not count towards the score.",
     "evidence": [
-     "javascript: 0.6% (187 of 29765 lines, 16 clone(s) in 172 file(s))",
-     "php: 11.7% (20871 of 178453 lines, 1168 clone(s) in 859 file(s))",
+     "javascript: 0.6% (187 of 30190 lines, 16 clone(s) in 175 file(s))",
+     "php: 11.6% (20872 of 179644 lines, 1168 clone(s) in 864 file(s))",
      "typescript: 0.0% (0 of 46 lines, 0 clone(s) in 1 file(s))",
-     "vue: 1.3% (1606 of 125266 lines, 185 clone(s) in 219 file(s))",
+     "vue: 1.3% (1634 of 127415 lines, 189 clone(s) in 219 file(s))",
      "Clone of 61 lines: src/dialogs/KioskPlaylistDialog.vue:126-186 and src/dialogs/RevokeEmbedTokenDialog.vue:27-37",
      "Clone of 55 lines: lib/Service/HealthPingService.php:616-670 and lib/Service/LiveTileService.php:948-1006",
-     "Clone of 50 lines: src/components/Widgets/Renderers/LiveTileWidget.vue:175-224 and src/components/Widgets/Renderers/WeatherWidget.vue:129-180",
-     "Clone of 48 lines: lib/Service/ActionAuthService.php:1-48 and lib/Service/FavouriteDashboardService.php:1-28",
-     "Clone of 45 lines: lib/Db/Acknowledgement.php:1-45 and lib/Db/DashboardLock.php:1-46"
+     "Clone of 50 lines: src/components/Widgets/Renderers/LiveTileWidget.vue:197-246 and src/components/Widgets/Renderers/WeatherWidget.vue:129-180",
+     "Clone of 49 lines: lib/Service/HealthPingService.php:1-49 and lib/Service/LiveTileService.php:1-53",
+     "Clone of 49 lines: lib/Service/HealthPingService.php:1-49 and lib/Service/TemplateService.php:1-23"
     ],
     "openTrack": {
      "duplication": {
       "tool": "jscpd 5.4.2",
-      "percentage": 6.8,
+      "percentage": 6.73,
       "languages": {
-       "javascript": 0.63,
-       "php": 11.7,
+       "javascript": 0.62,
+       "php": 11.62,
        "typescript": 0,
        "vue": 1.28
       },
@@ -1525,12 +1773,42 @@
        {
         "language": "vue",
         "file": "src/components/Widgets/Renderers/LiveTileWidget.vue",
-        "startLine": 175,
-        "endLine": 224,
+        "startLine": 197,
+        "endLine": 246,
         "otherFile": "src/components/Widgets/Renderers/WeatherWidget.vue",
         "otherStartLine": 129,
         "otherEndLine": 180,
         "lines": 50
+       },
+       {
+        "language": "php",
+        "file": "lib/Service/HealthPingService.php",
+        "startLine": 1,
+        "endLine": 49,
+        "otherFile": "lib/Service/LiveTileService.php",
+        "otherStartLine": 1,
+        "otherEndLine": 53,
+        "lines": 49
+       },
+       {
+        "language": "php",
+        "file": "lib/Service/HealthPingService.php",
+        "startLine": 1,
+        "endLine": 49,
+        "otherFile": "lib/Service/TemplateService.php",
+        "otherStartLine": 1,
+        "otherEndLine": 23,
+        "lines": 49
+       },
+       {
+        "language": "php",
+        "file": "lib/Service/HealthPingService.php",
+        "startLine": 1,
+        "endLine": 49,
+        "otherFile": "lib/Service/WeatherService.php",
+        "otherStartLine": 1,
+        "otherEndLine": 37,
+        "lines": 49
        },
        {
         "language": "php",
@@ -1571,36 +1849,6 @@
         "otherStartLine": 1,
         "otherEndLine": 48,
         "lines": 44
-       },
-       {
-        "language": "php",
-        "file": "lib/Db/RoleLayoutDefault.php",
-        "startLine": 79,
-        "endLine": 121,
-        "otherFile": "lib/Db/WidgetPlacement.php",
-        "otherStartLine": 198,
-        "otherEndLine": 240,
-        "lines": 43
-       },
-       {
-        "language": "php",
-        "file": "lib/Service/BulkOperationService.php",
-        "startLine": 1,
-        "endLine": 42,
-        "otherFile": "lib/Service/DemoShowcasesService.php",
-        "otherStartLine": 1,
-        "otherEndLine": 39,
-        "lines": 42
-       },
-       {
-        "language": "php",
-        "file": "lib/Controller/HealthController.php",
-        "startLine": 1,
-        "endLine": 41,
-        "otherFile": "lib/Controller/MetricsController.php",
-        "otherStartLine": 1,
-        "otherEndLine": 56,
-        "lines": 41
        }
       ]
      }
@@ -1615,12 +1863,12 @@
     "status": "info",
     "message": "Measured the module structure of PHP, JavaScript, TypeScript and Vue. The raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "evidence": [
-     "PHP (pdepend 3.0.0): 852 modules, 2,186 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 92.8% / 4.3% / 1.5% / 1.4% of code at 0-10 / 11-20 / 21-50 / over 50; 108 modules in 3 cycles, largest component cycle 0",
-     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 852 files under lib/ (composer.json PSR-4)",
-     "PHP with directory components (directories below lib/ (a level is descended while one directory holds more than 80% of the modules)): 22 components; independence 53.4%, entanglement 0.041 (density 3.76), largest component cycle 15. The figures above use the declared components.",
-     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 392 modules, 908 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 98.7% / 0.2% / 0.0% / 1.1% of code at 0-10 / 11-20 / 21-50 / over 50; 4 modules in 1 cycles, largest component cycle 0",
+     "PHP (pdepend 3.0.0): 857 modules, 2,217 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 92.4% / 4.7% / 1.5% / 1.4% of code at 0-10 / 11-20 / 21-50 / over 50; 112 modules in 4 cycles, largest component cycle 0",
+     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 857 files under lib/ (composer.json PSR-4)",
+     "PHP with directory components (directories below lib/ (a level is descended while one directory holds more than 80% of the modules)): 22 components; independence 53.3%, entanglement 0.040 (density 3.86), largest component cycle 16. The figures above use the declared components.",
+     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 395 modules, 916 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 98.8% / 0.2% / 0.0% / 1.0% of code at 0-10 / 11-20 / 21-50 / over 50; 4 modules in 1 cycles, largest component cycle 0",
      "JavaScript, TypeScript and Vue components: sigrid.yaml component_base_dirs [\"\"]",
-     "JavaScript, TypeScript and Vue with directory components (directories below src/ (a level is descended while one directory holds more than 80% of the modules)): 11 components; independence 30.7%, entanglement 0.112 (density 3.91), largest component cycle 8. The figures above use the declared components."
+     "JavaScript, TypeScript and Vue with directory components (directories below src/ (a level is descended while one directory holds more than 80% of the modules)): 11 components; independence 30.3%, entanglement 0.111 (density 3.91), largest component cycle 8. The figures above use the declared components."
     ],
     "openTrack": {
      "coupling": {
@@ -1629,10 +1877,10 @@
        "php": {
         "measured": true,
         "tool": "pdepend 3.0.0",
-        "scope": "852 files under lib/ (composer.json PSR-4)",
-        "modules": 852,
-        "edges": 2186,
-        "loc": 73513,
+        "scope": "857 files under lib/ (composer.json PSR-4)",
+        "modules": 857,
+        "edges": 2217,
+        "loc": 74026,
         "componentDefinition": "sigrid.yaml component_base_dirs [\"\"]",
         "componentDefinitionKind": "declared",
         "components": 1,
@@ -1650,33 +1898,33 @@
           50
          ],
          "riskProfile": {
-          "low": 0.9285,
-          "moderate": 0.0427,
-          "high": 0.0147,
-          "veryHigh": 0.0141
+          "low": 0.9244,
+          "moderate": 0.047,
+          "high": 0.0146,
+          "veryHigh": 0.014
          },
          "above": [
-          0.0715,
-          0.0288,
-          0.0141
+          0.0756,
+          0.0286,
+          0.014
          ],
          "fanInHistogram": {
-          "0": 16398,
-          "1": 23830,
-          "2": 10584,
-          "3": 5453,
-          "4": 3356,
-          "5": 1746,
-          "6": 2944,
-          "7": 1120,
-          "8": 538,
-          "9": 1339,
+          "0": 16436,
+          "1": 23668,
+          "2": 11060,
+          "3": 5498,
+          "4": 3260,
+          "5": 1809,
+          "6": 2889,
+          "7": 1181,
+          "8": 411,
+          "9": 1270,
           "10": 949,
           "11": 742,
-          "13": 183,
-          "14": 80,
-          "15": 92,
-          "17": 1972,
+          "13": 332,
+          "14": 263,
+          "16": 97,
+          "17": 1974,
           "18": 59,
           "19": 10,
           "21": 59,
@@ -1687,17 +1935,17 @@
           "48": 298,
           "57": 251,
           "65": 346,
-          "79": 193,
-          "153": 245
+          "81": 193,
+          "154": 245
          },
          "highestFanIn": [
           {
            "module": "lib/AppInfo/Application.php",
-           "fanIn": 153
+           "fanIn": 154
           },
           {
            "module": "lib/Db/Dashboard.php",
-           "fanIn": 79
+           "fanIn": 81
           },
           {
            "module": "lib/Db/DashboardMapper.php",
@@ -1714,38 +1962,38 @@
          ]
         },
         "cycles": {
-         "moduleCycles": 3,
-         "modulesInCycles": 108,
-         "locShareInCycles": 0.2596,
-         "largestModuleCycle": 104,
+         "moduleCycles": 4,
+         "modulesInCycles": 112,
+         "locShareInCycles": 0.2653,
+         "largestModuleCycle": 106,
          "componentCycles": 0,
          "largestComponentCycle": 0
         },
         "directoryView": {
          "componentDefinition": "directories below lib/ (a level is descended while one directory holds more than 80% of the modules)",
          "components": 22,
-         "componentIndependence": 0.5344,
+         "componentIndependence": 0.5335,
          "componentEntanglement": {
-          "violationDegree": 0.0411,
-          "density": 3.76,
-          "communicationLines": 79,
+          "violationDegree": 0.0404,
+          "density": 3.86,
+          "communicationLines": 81,
           "violations": {
-           "cyclic": 14,
+           "cyclic": 15,
            "indirect-cyclic": 5,
-           "transitive": 7
+           "transitive": 6
           }
          },
          "componentCycles": 1,
-         "largestComponentCycle": 15
+         "largestComponentCycle": 16
         },
         "batches": 1
        },
        "javascript": {
         "measured": true,
         "tool": "dependency-cruiser 17.4.3",
-        "modules": 392,
-        "edges": 908,
-        "loc": 66453,
+        "modules": 395,
+        "edges": 916,
+        "loc": 67544,
         "componentDefinition": "sigrid.yaml component_base_dirs [\"\"]",
         "componentDefinitionKind": "declared",
         "components": 1,
@@ -1763,27 +2011,27 @@
           50
          ],
          "riskProfile": {
-          "low": 0.9873,
+          "low": 0.9875,
           "moderate": 0.0022,
           "high": 0,
-          "veryHigh": 0.0105
+          "veryHigh": 0.0103
          },
          "above": [
-          0.0127,
-          0.0105,
-          0.0105
+          0.0125,
+          0.0103,
+          0.0103
          ],
          "fanInHistogram": {
-          "0": 1241,
-          "1": 49059,
-          "2": 7586,
-          "3": 3556,
+          "0": 1322,
+          "1": 49646,
+          "2": 7927,
+          "3": 3597,
           "4": 581,
-          "5": 930,
-          "6": 630,
-          "7": 332,
+          "5": 907,
+          "6": 170,
+          "7": 829,
           "8": 221,
-          "9": 1470,
+          "9": 1497,
           "16": 149,
           "62": 642,
           "75": 21,
@@ -1815,7 +2063,7 @@
         "cycles": {
          "moduleCycles": 1,
          "modulesInCycles": 4,
-         "locShareInCycles": 0.0192,
+         "locShareInCycles": 0.0191,
          "largestModuleCycle": 4,
          "componentCycles": 0,
          "largestComponentCycle": 0
@@ -1823,9 +2071,9 @@
         "directoryView": {
          "componentDefinition": "directories below src/ (a level is descended while one directory holds more than 80% of the modules)",
          "components": 11,
-         "componentIndependence": 0.3069,
+         "componentIndependence": 0.3032,
          "componentEntanglement": {
-          "violationDegree": 0.1122,
+          "violationDegree": 0.111,
           "density": 3.91,
           "communicationLines": 43,
           "violations": {
@@ -1848,7 +2096,7 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "warn",
-    "message": "Potential OWASP secure coding issues were detected (2 findings across 1393 scanned source files, failing from 14).",
+    "message": "Potential OWASP secure coding issues were detected (2 findings across 1402 scanned source files, failing from 15).",
     "evidence": [
      "Dynamic code execution: l10n/et.js",
      "Possible hardcoded secret: lib/Service/DemoSeedService.php"
@@ -1864,42 +2112,42 @@
     "status": "fail",
     "message": "API Design Rules violations found across 1 specification(s): 29 error(s), 4 warning(s), 0 info, 0 hint(s).",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json",
+     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [openapi3] Use OpenAPI Specification for documentation @ openapi (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/footer-settings.put.requestBody.content.application/json.schema.properties.footerHtml (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/footer-settings.put.requestBody.content.application/json.schema.properties.footerConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/search-shortcuts.put.requestBody.content.application/json.schema.properties.shortcuts (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.linkCreateFileExts (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.forcedShareGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.linkCreateFileExtensions (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.sharingAllowedGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.tileAllowedSchemes (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.ssoLaunchTemplates (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.announcementEditorGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.officeNetworks (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.pinnedCommunities (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/templates.post.requestBody.content.application/json.schema.properties.targetGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/templates/{id}.put.requestBody.content.application/json.schema.properties.targetGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./announcements/seen.post.requestBody.content.application/json.schema.properties.uuids (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboard/{dashboardId}/tiles/import.post.requestBody.content.application/json.schema.properties.folders (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboard/{dashboardId}/tiles/import.post.requestBody.content.application/json.schema.properties.bookmarks (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboards/group/{groupId}/{uuid}.put.requestBody.content.application/json.schema.properties.placements (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./kiosk/playlists.post.requestBody.content.application/json.schema.properties.entries (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./kiosk/playlists/{id}.put.requestBody.content.application/json.schema.properties.entries (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./profile-fields/definitions.put.requestBody.content.application/json.schema.properties.fields (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./profile-fields/me.put.requestBody.content.application/json.schema.properties.values (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./rules/{ruleId}.put.requestBody.content.application/json.schema.properties.ruleConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./store/publish.post.requestBody.content.application/json.schema.properties.item (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./store/publish.post.requestBody.content.application/json.schema.properties.objects (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles.post.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles/{id}.put.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles/{id}.delete.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./visibility/preview.post.requestBody.content.application/json.schema.properties.rules (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./visibility/preview.post.requestBody.content.application/json.schema.properties.context (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./widgets/{placementId}.put.responses.400.content (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)",
-     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./widgets/{placementId}/rules.post.requestBody.content.application/json.schema.properties.ruleConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/77d1a804dc06cc4671f4e0b04cb88615d8f33447/openapi.json)"
+     "ERROR [openapi3] Use OpenAPI Specification for documentation @ openapi (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/footer-settings.put.requestBody.content.application/json.schema.properties.footerHtml (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/footer-settings.put.requestBody.content.application/json.schema.properties.footerConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/search-shortcuts.put.requestBody.content.application/json.schema.properties.shortcuts (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.linkCreateFileExts (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.forcedShareGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.linkCreateFileExtensions (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.sharingAllowedGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.tileAllowedSchemes (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.ssoLaunchTemplates (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.announcementEditorGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.officeNetworks (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/settings.put.requestBody.content.application/json.schema.properties.pinnedCommunities (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/templates.post.requestBody.content.application/json.schema.properties.targetGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./admin/templates/{id}.put.requestBody.content.application/json.schema.properties.targetGroups (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./announcements/seen.post.requestBody.content.application/json.schema.properties.uuids (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboard/{dashboardId}/tiles/import.post.requestBody.content.application/json.schema.properties.folders (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboard/{dashboardId}/tiles/import.post.requestBody.content.application/json.schema.properties.bookmarks (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./dashboards/group/{groupId}/{uuid}.put.requestBody.content.application/json.schema.properties.placements (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./kiosk/playlists.post.requestBody.content.application/json.schema.properties.entries (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./kiosk/playlists/{id}.put.requestBody.content.application/json.schema.properties.entries (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./profile-fields/definitions.put.requestBody.content.application/json.schema.properties.fields (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./profile-fields/me.put.requestBody.content.application/json.schema.properties.values (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./rules/{ruleId}.put.requestBody.content.application/json.schema.properties.ruleConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./store/publish.post.requestBody.content.application/json.schema.properties.item (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./store/publish.post.requestBody.content.application/json.schema.properties.objects (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles.post.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles/{id}.put.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "WARNING [operation-success-response] Operation must have at least one \"2xx\" or \"3xx\" response. @ paths./tiles/{id}.delete.responses (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./visibility/preview.post.requestBody.content.application/json.schema.properties.rules (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./visibility/preview.post.requestBody.content.application/json.schema.properties.context (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./widgets/{placementId}.put.responses.400.content (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)",
+     "ERROR [array-items] Schemas with \"type: array\", require a sibling \"items\" field @ paths./widgets/{placementId}/rules.post.requestBody.content.application/json.schema.properties.ruleConfig (https://raw.githubusercontent.com/ConductionNL/launchpad/a515f775b09ad7ff98979cf50030f55fa99dbfa6/openapi.json)"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
     "requirementLevel": "mandatory",
@@ -2018,13 +2266,13 @@
     "description": "Who uses the component and how much, per source. Informative: not rated and not compared across components.",
     "requirementLevel": "informative",
     "status": "info",
-    "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
+    "message": "Usage from 5 sources, 2 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store launchpad: 0 ratings given (2026-11-30)",
-     "GitHub releases: 2,001 release file downloads, 497 releases with files (2026-11-30)",
-     "GitHub Container Registry conductionnl/launchpad: not measured: GitHub publishes no pull count for container images through its API (2026-11-30)",
-     "GitHub ConductionNL/launchpad: 0 stars, 0 forks, 0 watchers (2026-11-30)",
-     "GitHub commits ConductionNL/launchpad: 21 contributors, 17 from the owning organisation, 0 from other organisations, 4 unknown (2026-11-30)"
+     "Nextcloud App Store launchpad: not measured: no answer in time (2026-12-01)",
+     "GitHub releases: 2,097 release file downloads, 500 most recent releases with files (2026-12-01)",
+     "GitHub Container Registry conductionnl/launchpad: not measured: GitHub publishes no pull count for container images through its API (2026-12-01)",
+     "GitHub ConductionNL/launchpad: 0 stars, 0 forks, 0 watchers (2026-12-01)",
+     "GitHub commits ConductionNL/launchpad: 21 contributors, 17 from the owning organisation, 0 from other organisations, 4 unknown (2026-12-01)"
     ],
     "usage": {
      "sources": [
@@ -2035,13 +2283,9 @@
        "subject": "launchpad",
        "url": "https://apps.nextcloud.com/apps/launchpad",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-11-30",
-       "figures": [
-        {
-         "label": "ratings given",
-         "value": 0
-        }
-       ]
+       "measuredAt": "2026-12-01",
+       "figures": [],
+       "notMeasured": "no answer in time"
       },
       {
        "id": "github-releases",
@@ -2050,15 +2294,15 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/launchpad/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 2001
+         "value": 2097
         },
         {
-         "label": "releases with files",
-         "value": 497
+         "label": "most recent releases with files",
+         "value": 500
         }
        ]
       },
@@ -2068,7 +2312,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/launchpad",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/launchpad",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -2079,7 +2323,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/launchpad",
        "url": "https://github.com/ConductionNL/launchpad",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2103,7 +2347,7 @@
        "subject": "ConductionNL/launchpad",
        "url": "https://github.com/ConductionNL/launchpad/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-11-30",
+       "measuredAt": "2026-12-01",
        "figures": [
         {
          "label": "contributors",
@@ -2131,7 +2375,7 @@
     "title": "Project health (CHAOSS)",
     "description": "How active and widely carried the project is: the bus factor, the spread over organisations, how change requests and issues are handled, and how often it releases. Informative: shown, not rated.",
     "status": "info",
-    "message": "5 of 6 CHAOSS metrics measured. They are shown for information and do not count in any rating.",
+    "message": "6 of 6 CHAOSS metrics measured. They are shown for information and do not count in any rating.",
     "evidence": [],
     "referenceUrl": "https://chaoss.community/kb-metrics-and-metrics-models/",
     "metrics": [
@@ -2162,7 +2406,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.98",
-      "explanation": "2,070 change requests were closed (merged or not) and 2,121 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "2,228 change requests were closed (merged or not) and 2,262 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2173,7 +2417,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-01 and 2026-11-23 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-02 and 2026-11-24 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -2183,11 +2427,11 @@
       "id": "issue-response-time",
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
-      "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-01 and 2026-11-23.",
+      "value": "no response",
+      "explanation": "None of the 1 latest issues opened by people between 2026-09-02 and 2026-11-24 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
-       "met": null
+       "met": false
       }
      },
      {
@@ -2195,7 +2439,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "8 in 12 months",
-      "explanation": "8 final releases were published in the last 12 months, about one every 46 days, counted from the GitHub releases. The latest final release is from 2026-09-06. Besides these, 489 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "8 final releases were published in the last 12 months, about one every 46 days, counted from the GitHub releases. The latest final release is from 2026-09-06. Besides these, 499 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -2204,8 +2448,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-01",
-     "to": "2026-11-30",
+     "from": "2026-09-02",
+     "to": "2026-12-01",
      "categories": [
       {
        "category": "feature-request",
@@ -2218,7 +2462,7 @@
         "median": null,
         "worst": null,
         "breaches": 0,
-        "waiting": 0
+        "waiting": 1
        },
        "fix": null
       },
@@ -2227,19 +2471,68 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 249,
+       "count": 262,
        "response": {
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 84,
-        "waiting": 212
+        "breaches": 139,
+        "waiting": 262
        },
        "fix": null
       }
      ],
-     "openBreachCount": 50,
+     "openBreachCount": 87,
      "openBreaches": [
+      {
+       "title": "Pre-existing hydra gate failures on development (6 gates)",
+       "url": "https://github.com/ConductionNL/launchpad/issues/5",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-06T21:04:52.000Z"
+      },
+      {
+       "title": "Legacy @spec tags point at archived change dirs (~253 unresolved gate-46 anchors)",
+       "url": "https://github.com/ConductionNL/launchpad/issues/13",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-06T23:15:23.000Z"
+      },
+      {
+       "title": "Suppression & baseline audit: what the green PHPMD number hides",
+       "url": "https://github.com/ConductionNL/launchpad/issues/48",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-18T15:38:11.000Z"
+      },
+      {
+       "title": "Hydra Gates were dead (pin missing gate script paths); with the pin removed, 9 real gate findings surface",
+       "url": "https://github.com/ConductionNL/launchpad/issues/64",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-20T12:50:26.000Z"
+      },
+      {
+       "title": "gate-57: the GroupFolder dashboard-content backend (REQ-GFSB-001) receives no reads, writes or deletes",
+       "url": "https://github.com/ConductionNL/launchpad/issues/65",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-21T08:18:08.000Z"
+      },
+      {
+       "title": "gate-19's covered half is mostly illusory: 108 of 117 @e2e anchors point at tests CI never runs (4 of ~107 execute)",
+       "url": "https://github.com/ConductionNL/launchpad/issues/82",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-21T22:00:00.000Z"
+      },
+      {
+       "title": "groupfolder-storage-backend is unreachable: read/write/delete all have zero callers, while migrate --prune-source already NULLs the DB column",
+       "url": "https://github.com/ConductionNL/launchpad/issues/80",
+       "category": "unclassified",
+       "kind": "response",
+       "due": "2026-08-21T22:00:00.000Z"
+      },
       {
        "title": "Question: Availability on Nextcloud App Store",
        "url": "https://github.com/ConductionNL/launchpad/issues/83",
@@ -2248,137 +2541,88 @@
        "due": "2026-08-24T07:46:54.000Z"
       },
       {
-       "title": "[OpenSpec] bbv-programma-templates",
-       "url": "https://github.com/ConductionNL/launchpad/issues/151",
+       "title": "First full e2e execution: 15 of 80 root-suite tests fail — including a non-admin Create CTA that answers 400",
+       "url": "https://github.com/ConductionNL/launchpad/issues/86",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:46.000Z"
+       "due": "2026-08-24T12:35:32.000Z"
       },
       {
-       "title": "[OpenSpec] dashboard-switcher",
-       "url": "https://github.com/ConductionNL/launchpad/issues/152",
+       "title": "gate-26: the admin templates page has no CI e2e coverage, and its only 'test' targets a data-testid that does not exist",
+       "url": "https://github.com/ConductionNL/launchpad/issues/88",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:47.000Z"
+       "due": "2026-08-24T20:31:49.000Z"
       },
       {
-       "title": "[OpenSpec] drill-down-cross-widget-filter",
-       "url": "https://github.com/ConductionNL/launchpad/issues/153",
+       "title": "dashboard-kiosk-mode: 23 spec scenarios are unsatisfiable — the kiosk frontend was removed in 1fd075c5, backend still routed",
+       "url": "https://github.com/ConductionNL/launchpad/issues/93",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:48.000Z"
+       "due": "2026-08-25T10:02:50.000Z"
       },
       {
-       "title": "[OpenSpec] embedded-analytics",
-       "url": "https://github.com/ConductionNL/launchpad/issues/154",
+       "title": "runtime-shell REQ-SHELL-003 describes a toolbar removed in 18d601a0 — and its two sibling scenarios were @e2e-excluded without noticing",
+       "url": "https://github.com/ConductionNL/launchpad/issues/94",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:48.000Z"
+       "due": "2026-08-25T10:03:36.000Z"
       },
       {
-       "title": "[OpenSpec] launchpad-ai-dashboard-assistant",
-       "url": "https://github.com/ConductionNL/launchpad/issues/155",
+       "title": "No conditional-visibility EXCLUDE rule can be created: isInclude=false is a boolean bound into a smallint column (400 on PostgreSQL = the CI default)",
+       "url": "https://github.com/ConductionNL/launchpad/issues/96",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:49.000Z"
+       "due": "2026-08-25T13:56:14.000Z"
       },
       {
-       "title": "[OpenSpec] launchpad-enterprise-security-access",
-       "url": "https://github.com/ConductionNL/launchpad/issues/156",
+       "title": "conditional-visibility editor: the group picker is always empty — Views.vue never passes available-groups, so group rules cannot be built or previewed in the UI",
+       "url": "https://github.com/ConductionNL/launchpad/issues/97",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:50.000Z"
+       "due": "2026-08-25T13:56:44.000Z"
       },
       {
-       "title": "[OpenSpec] launchpad-file-access-widget",
-       "url": "https://github.com/ConductionNL/launchpad/issues/157",
+       "title": "Conditional visibility is never enforced: checkRulesForPlacement() has no render-time caller, so preview says Hidden and the dashboard shows the widget anyway",
+       "url": "https://github.com/ConductionNL/launchpad/issues/98",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:52.000Z"
+       "due": "2026-08-25T14:45:50.000Z"
       },
       {
-       "title": "[OpenSpec] launchpad-meeting-calendar-actions",
-       "url": "https://github.com/ConductionNL/launchpad/issues/158",
+       "title": "spec(grid-layout): the \"Placement key regeneration\" scenario mandates a WCAG 2.1.1 regression, and is filed under \"Grid Styling\"",
+       "url": "https://github.com/ConductionNL/launchpad/issues/101",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:53.000Z"
+       "due": "2026-08-25T21:05:41.000Z"
       },
       {
-       "title": "[OpenSpec] launchpad-mobile-remote-access",
-       "url": "https://github.com/ConductionNL/launchpad/issues/159",
+       "title": "spec(dashboards): two different requirements share the id REQ-DASH-015, so any #req-dash-015 anchor is ambiguous",
+       "url": "https://github.com/ConductionNL/launchpad/issues/102",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:54.000Z"
+       "due": "2026-08-25T21:06:43.000Z"
       },
       {
-       "title": "[OpenSpec] public-dashboard-publication",
-       "url": "https://github.com/ConductionNL/launchpad/issues/160",
+       "title": "filterDashboards() would blank every result — extractUuid() probes a magic accessor on launchpad's own Dashboard entity (latent: no callers yet)",
+       "url": "https://github.com/ConductionNL/launchpad/issues/103",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:55.000Z"
+       "due": "2026-08-25T22:16:40.000Z"
       },
       {
-       "title": "[OpenSpec] scheduled-exports",
-       "url": "https://github.com/ConductionNL/launchpad/issues/161",
+       "title": "stylelint lints 31 of 82 .vue files — the globs are unquoted, so POSIX sh expands them one level deep",
+       "url": "https://github.com/ConductionNL/launchpad/issues/105",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:56.000Z"
+       "due": "2026-08-26T08:01:36.000Z"
       },
       {
-       "title": "[OpenSpec] widget-calculated-fields",
-       "url": "https://github.com/ConductionNL/launchpad/issues/162",
+       "title": "clock-weather-widgets: the clock and weather requirements share two scenario titles, collapsing four scenarios to two addressable slugs",
+       "url": "https://github.com/ConductionNL/launchpad/issues/112",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T05:06:57.000Z"
-      },
-      {
-       "title": "[OpenSpec] add-dashboard-sharing-e2e-coverage",
-       "url": "https://github.com/ConductionNL/launchpad/issues/287",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:33.000Z"
-      },
-      {
-       "title": "[OpenSpec] beta-surface-alignment",
-       "url": "https://github.com/ConductionNL/launchpad/issues/288",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:38.000Z"
-      },
-      {
-       "title": "[OpenSpec] cleanup-category-boolean-getter-name",
-       "url": "https://github.com/ConductionNL/launchpad/issues/289",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:41.000Z"
-      },
-      {
-       "title": "[OpenSpec] fix-group-dashboard-admin-auth-attribute",
-       "url": "https://github.com/ConductionNL/launchpad/issues/290",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:51.000Z"
-      },
-      {
-       "title": "[OpenSpec] fix-l10n-domain-mismatch-mydash-calls",
-       "url": "https://github.com/ConductionNL/launchpad/issues/291",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:53.000Z"
-      },
-      {
-       "title": "[OpenSpec] fix-people-widget-unbounded-user-scan",
-       "url": "https://github.com/ConductionNL/launchpad/issues/292",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:55.000Z"
-      },
-      {
-       "title": "[OpenSpec] harden-activity-debounce-cache-reliability",
-       "url": "https://github.com/ConductionNL/launchpad/issues/293",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-09-04T07:58:58.000Z"
+       "due": "2026-08-26T23:12:26.000Z"
       }
      ],
      "fixesByRelease": 0,
@@ -2386,8 +2630,7 @@
      "notes": [
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
-      "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "38 of 250 issues were opened by the maintainers themselves; they have a fix term but no response term."
+      "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured."
      ]
     },
     "requirementLevel": "informative"
@@ -2422,13 +2665,14 @@
     "description": "Specifications in a known layout (OpenSpec, Spec Kit or Kiro) tell a coding agent what the code must do and which changes are under way.",
     "status": "pass",
     "rating": 5.5,
-    "message": "111 specifications and 297 changes found.",
+    "message": "113 specifications and 360 changes found.",
     "evidence": [
      "openspec/specs/action-authorization/spec.md",
      "openspec/specs/activity-feed-integration/spec.md",
      "openspec/specs/admin-roles/spec.md",
      "openspec/specs/admin-settings/spec.md",
      "openspec/specs/admin-templates/spec.md",
+     "openspec/specs/announcement-texts-per-language/spec.md",
      "openspec/specs/announcements/spec.md",
      "openspec/specs/api-contract/spec.md",
      "openspec/specs/app-catalogue/spec.md",
@@ -2473,8 +2717,7 @@
      "openspec/specs/dashboards/spec.md",
      "openspec/specs/default-widget-bundle/spec.md",
      "openspec/specs/demo-data-showcases/spec.md",
-     "openspec/specs/divider-widget/spec.md",
-     "... and 61 more"
+     "... and 63 more"
     ],
     "referenceUrl": "https://agents.md/",
     "requirementLevel": "informative"
@@ -2552,9 +2795,9 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 58.1,
+  "durationSeconds": 65,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
+  "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
