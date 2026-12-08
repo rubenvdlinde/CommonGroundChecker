@@ -185,7 +185,8 @@ function syllables(word: string): number {
   return Math.max(1, groups?.length ?? 1);
 }
 
-const ENGLISH_WORDS = new Set(["the", "and", "of", "to", "is", "in", "for", "with", "this", "that", "you", "it", "on", "are", "be", "can", "or", "by", "as", "from"]);
+// Common English words that are not also common Dutch, German or French words.
+const ENGLISH_WORDS = new Set(["the", "and", "of", "to", "for", "with", "this", "that", "you", "it", "on", "are", "be", "can", "or", "by", "as", "from", "your", "which"]);
 
 /**
  * The Flesch-Kincaid grade of a text's sentences and whether it is mostly
