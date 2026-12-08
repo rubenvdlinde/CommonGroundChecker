@@ -115,8 +115,8 @@ const KNOWN_HOSTS: Array<{ pattern: RegExp; operator: string; region: Region }> 
 ];
 
 /** The operator and region of a host: from the list of known operators, else from its domain. */
-export function hostInfo(host: string): HostInfo {
-  const name = host.trim().toLowerCase().replace(/^www\./, "");
+export function hostInfo(host: string | null | undefined): HostInfo {
+  const name = (host ?? "").trim().toLowerCase().replace(/^www\./, "");
   const known = KNOWN_HOSTS.find((entry) => entry.pattern.test(name));
   if (known) return { host: name, operator: known.operator, region: known.region, known: true };
   return { host: name, operator: null, region: regionOfDomain(name), known: false };

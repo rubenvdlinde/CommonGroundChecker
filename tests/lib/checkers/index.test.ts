@@ -39,6 +39,14 @@ const ids = [
   "helmchart",
   "projecthealth",
   "artifacthub",
+  "sov-1",
+  "sov-2",
+  "sov-3",
+  "sov-4",
+  "sov-5",
+  "sov-6",
+  "sov-7",
+  "sov-8",
 ] as const;
 
 const mocks = vi.hoisted(() => ({
@@ -506,7 +514,7 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(46);
+    expect(report.results).toHaveLength(54);
     expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -703,8 +711,8 @@ describe("runChecks", () => {
 
       const license = report.results.find((result) => result.id === "license");
       expect(license).not.toHaveProperty("mandatoryFrom");
-      // Governance 0 (weight 0.2) and Software Quality 1 (weight 0.15): 0.15 / 0.35 = 43%.
-      expect(report.score).toBe(43);
+      // Governance 0 (weight 0.18) and Software Quality 1 (weight 0.13): 0.13 / 0.31 = 42%.
+      expect(report.score).toBe(42);
       expect(report.endorsement.reasons).toContain("Mandatory criterion fails: Open source licence");
     });
   });

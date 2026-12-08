@@ -86,11 +86,11 @@ function copyrightOwnerOf(
   publiccode: PublicCodeData | undefined,
   owner: SovereigntySignals["owner"]
 ): SovereigntySignals["copyrightOwner"] {
-  const name = publiccode?.legal.mainCopyrightOwner ?? publiccode?.legal.repoOwner ?? null;
+  const name = publiccode?.legal?.mainCopyrightOwner ?? publiccode?.legal?.repoOwner ?? null;
   if (!name) return null;
   const sameAsOwner =
     owner?.name && (name.toLowerCase().includes(owner.name.toLowerCase()) || owner.name.toLowerCase().includes(name.toLowerCase()));
-  const contractor = publiccode?.maintenance.contractors.find(
+  const contractor = (publiccode?.maintenance?.contractors ?? []).find(
     (entry) => entry.name && name.toLowerCase().includes(entry.name.toLowerCase())
   );
   const contractorRegion = regionOfDomain(domainOf(contractor?.website ?? contractor?.email ?? null));
@@ -122,12 +122,12 @@ export function sovereigntySignals(results: CheckResult[], context: SovereigntyC
     documentationHosts: uniqueHosts(docUrls),
     imageRegistries: passes(image) ? uniqueHosts(image?.evidence ?? []) : [],
     openSourceLicence: licence ? licence.status === "pass" : null,
-    licenceName: publiccode?.legal.license ?? null,
+    licenceName: publiccode?.legal?.license ?? null,
     publicIssueTracker: context.hasIssues,
     owner,
     copyrightOwner: copyrightOwnerOf(publiccode, owner),
     contributors,
-    proprietaryDependencies: (publiccode?.dependsOn.proprietary ?? []).flatMap((dependency) => dependency.name ?? []),
+    proprietaryDependencies: (publiccode?.dependsOn?.proprietary ?? []).flatMap((dependency) => dependency.name ?? []),
     fundedBy: (publiccode?.fundedBy ?? []).flatMap((party) => party.name ?? []),
     selfHostable: [docker, image, helm].flatMap((result) => (passes(result) ? [result!.title] : [])),
     openApiDocuments: passes(openapi) ? (openapi?.evidence ?? []) : [],
