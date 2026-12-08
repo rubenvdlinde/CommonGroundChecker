@@ -4,7 +4,7 @@ import RatingBadge from "@/components/RatingBadge";
 import SealPill, { SEAL_CLASSES, UNKNOWN_SEAL_CLASS } from "@/components/SealPill";
 import { criterionDocHref } from "@/lib/criteria";
 import { CSF } from "@/lib/frameworks/csf";
-import { sovereigntySummaryOf } from "@/lib/sovereignty/summary";
+import { coverageOf, sealCoverageText, sovereigntySummaryOf } from "@/lib/sovereignty/summary";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
 import type { AnswerProvenance, CheckResult, SovereigntyQuestionResult } from "@/lib/types";
 
@@ -18,7 +18,8 @@ export const PROVENANCE_LABELS: Record<AnswerProvenance, string> = {
   unknown: "Unknown",
 };
 
-function QuestionSeal({ seal }: { seal: number | null }) {
+function QuestionSeal({ seal, unanswered }: { seal: number | null; unanswered: boolean }) {
+  if (unanswered) return <span className="text-gray-600">left out</span>;
   if (seal === null) return <span className="text-gray-600">n/a</span>;
   return (
     <span className={`inline-flex rounded-full border px-1.5 text-xs font-semibold ${SEAL_CLASSES[seal] ?? UNKNOWN_SEAL_CLASS}`}>
@@ -87,7 +88,7 @@ function QuestionTable({ title, questions }: { title: string; questions: Soverei
               </th>
               <AnswerCell question={question} />
               <td className="px-2 py-1 align-top whitespace-nowrap">
-                <QuestionSeal seal={question.provenance === "unknown" ? 0 : question.seal} />
+                <QuestionSeal seal={question.seal} unanswered={question.answerId === null} />
               </td>
               <td className="px-2 py-1 align-top whitespace-nowrap text-gray-800">{PROVENANCE_LABELS[question.provenance]}</td>
             </tr>
@@ -100,6 +101,7 @@ function QuestionTable({ title, questions }: { title: string; questions: Soverei
 
 function ObjectiveRow({ result }: { result: CheckResult }) {
   const objective = result.sovereignty!;
+  const coverage = coverageOf(objective.questions);
   const headingId = `aspect-rating-${result.id}`;
   return (
     <div role="group" aria-labelledby={headingId} className="space-y-2">
@@ -110,10 +112,15 @@ function ObjectiveRow({ result }: { result: CheckResult }) {
           </Link>
           {objective.seal === null ? (
             <span className="inline-flex text-xs font-semibold px-2 py-0.5 rounded-full border border-gray-300 text-gray-700 bg-gray-50">
-              Not applicable
+              {coverage.applicable === 0 ? "Not applicable" : "Not assessed"}
             </span>
           ) : (
-            <SealPill seal={objective.seal} />
+            <SealPill seal={objective.seal} coverage={coverage} />
+          )}
+          {coverage.applicable > 0 && (
+            <span className="text-xs font-normal text-gray-700">
+              {coverage.answered} of {coverage.applicable} answered
+            </span>
           )}
         </h5>
         <AspectBar title={result.title} rating={typeof result.rating === "number" ? result.rating : null} />
@@ -164,7 +171,10 @@ export default function SovereigntySection({ results, rating }: { results: Check
             Sovereignty (CSF)
           </Link>
         </h4>
-        <SealPill seal={summary?.seal ?? null} />
+        <SealPill seal={summary?.seal ?? null} coverage={summary} />
+        {summary && summary.applicable > 0 && (
+          <span className="text-sm text-gray-800">{sealCoverageText(summary.seal, summary)}</span>
+        )}
         <RatingBadge rating={rating} label="Sovereignty (CSF) rating" />
       </div>
       {objectives.length === 0 ? (
@@ -172,10 +182,11 @@ export default function SovereigntySection({ results, rating }: { results: Check
       ) : (
         <>
           <p className="text-sm text-gray-800">
-            The overall SEAL is the lowest SEAL of the eight objectives of the EU Cloud Sovereignty Framework. Of the{" "}
+            The overall SEAL is the lowest SEAL of the assessed objectives of the EU Cloud Sovereignty Framework. Of the{" "}
             {CSF.questions.length} questions, {(summary?.measured ?? 0) - partial} were measured, {partial} partly measured,{" "}
-            {summary?.declared ?? 0} declared by the supplier and {summary?.unknown ?? 0} are unknown. Unknown answers
-            count as SEAL-0 and 0 points.
+            {summary?.declared ?? 0} declared by the supplier and {summary?.unknown ?? 0} are unknown. As in the
+            Commission&apos;s calculator, unanswered questions are left out of the SEAL, so a SEAL is only as strong as
+            its coverage. They still count as 0 points in the rating, so answering them pays off.
             {contradictions > 0 ? ` ${contradictions} declared answers disagree with the measurement.` : ""}
           </p>
           <p className="text-xs text-gray-600">

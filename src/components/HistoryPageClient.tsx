@@ -543,7 +543,7 @@ export default function HistoryPageClient({
                           </p>
                           <p className="mt-1 flex flex-wrap items-center gap-2">
                             <LifecycleChip status={repository.lifecycle.status} />
-                            <SealPill seal={repository.sovereignty?.seal ?? null} />
+                            <SealPill seal={repository.sovereignty?.seal ?? null} coverage={repository.sovereignty} />
                             <SfpcPill {...sfpcPillProps(repository.sfpc ?? null)} />
                             {repository.basisset.entries.length > 0 && (
                               <BasissetChip inBasisset={repository.basisset.entries.some((entry) => entry.inBasisset)} />

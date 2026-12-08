@@ -39,10 +39,10 @@ function plural(count: number, word: string): string {
   return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
-/** The answers the export attests for the checker: measured ones, and partial ones nobody declared. */
+/** What the scan measured, with its confidence, as the CycloneDX export reads it. */
 function measuredAnswers(criterion: SfpcCriterionResult): MeasuredAnswer[] {
   return criterion.requirements.flatMap((requirement) =>
-    requirement.measured && (requirement.provenance === "measured" || requirement.provenance === "partial")
+    requirement.measured
       ? [
           {
             frameworkId: SFPC_FRAMEWORK_ID,
@@ -51,6 +51,7 @@ function measuredAnswers(criterion: SfpcCriterionResult): MeasuredAnswer[] {
             evidence: [],
             checkId: sfpcCheckId(criterion.criterionId),
             rationale: `${requirement.measured.confidence === "measured" ? "Measured" : "Partly measured"}: ${requirement.measured.evidence.join(" ")}`,
+            confidence: requirement.measured.confidence,
           },
         ]
       : []

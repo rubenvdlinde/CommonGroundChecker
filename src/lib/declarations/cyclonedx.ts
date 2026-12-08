@@ -229,14 +229,17 @@ export function componentAttestationBom(input: AttestationInput): Json {
       });
     } else if (answer.declared) {
       const assessor = assessorRef(answer.declared.declaredBy, false);
+      const signal = answer.measured;
       mapsByAssessor.get(assessor)!.push({
         requirement,
-        claims: [declaredClaim(answer.declared)],
+        claims: [declaredClaim(answer.declared), ...(signal ? [measuredClaim(signal)] : [])],
         conformance: conformance(
           framework,
           answer.questionId,
           answer.answerId,
-          `Declared by ${answer.declared.declaredBy}; not measured.`
+          signal
+            ? `Declared by ${answer.declared.declaredBy}; the declaration wins over the checker's partial measurement (answer ${signal.answerId}, ${signal.checkId}), which is shown as a signal.`
+            : `Declared by ${answer.declared.declaredBy}; not measured.`
         ),
       });
     }

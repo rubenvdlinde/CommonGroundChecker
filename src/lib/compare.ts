@@ -89,6 +89,9 @@ export interface SealSide {
   /** Null for an objective declared not applicable */
   seal: number | null;
   marker: CellMarker | null;
+  /** Answered of applicable questions; applicable 0 means not applicable */
+  answered?: number;
+  applicable?: number;
 }
 
 export interface SealRow {
@@ -104,10 +107,10 @@ export function compareSeals(a: SovereigntySummary | null, b: SovereigntySummary
   const winner = (x: SealSide | null, y: SealSide | null): Winner =>
     !x || !y || x.seal === null || y.seal === null ? "not-comparable" : x.seal === y.seal ? "equal" : x.seal > y.seal ? "a" : "b";
   const overall = (summary: SovereigntySummary | null): SealSide | null =>
-    summary && summary.seal !== null ? { seal: summary.seal, marker: null } : null;
+    summary ? { seal: summary.seal, marker: null, answered: summary.answered, applicable: summary.applicable } : null;
   const objective = (summary: SovereigntySummary | null, id: string): SealSide | null => {
     const found = summary?.objectives[id];
-    return found ? { seal: found.seal, marker: found.marker } : null;
+    return found ? { seal: found.seal, marker: found.marker, answered: found.answered, applicable: found.applicable } : null;
   };
   return [
     { id: "overall", title: "Overall SEAL (weakest objective)", a: overall(a), b: overall(b) },

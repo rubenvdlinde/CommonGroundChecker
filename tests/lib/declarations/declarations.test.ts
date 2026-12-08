@@ -9,7 +9,7 @@ import {
   withExpiry,
   type RepoFileReader,
 } from "@/lib/declarations";
-import { mergeAnswers, type MeasuredAnswer } from "@/lib/declarations/merge";
+import { confidenceOf, mergeAnswers, type MeasuredAnswer } from "@/lib/declarations/merge";
 import { declarationsTemplate } from "@/lib/declarations/template";
 import { checkDeclarations } from "@/lib/checkers/declarations";
 import { EXAMPLE_DECLARATIONS } from "@/lib/declarations/example";
@@ -234,17 +234,22 @@ SOV-8.4:
 });
 
 describe("mergeAnswers", () => {
-  const measured = (questionId: string, answerId: string): MeasuredAnswer => ({
+  const measured = (questionId: string, answerId: string, confidence?: "measured" | "partial"): MeasuredAnswer => ({
     frameworkId: "csf",
     questionId,
     answerId,
     evidence: [{ url: "https://example.org/LICENSE" }],
     checkId: "sovereignty",
+    ...(confidence ? { confidence } : {}),
   });
   const decl = loadDeclarations(reader({ "declarations.yml": VALID }), { today: TODAY });
 
-  it("lets the measurement win and records a contradiction", () => {
-    const merged = mergeAnswers([measured("SOV-2.1", "1"), measured("SOV-6.3", "3")], declaredAnswers(decl, "csf"), "csf");
+  it("lets a full measurement win and records a contradiction", () => {
+    const merged = mergeAnswers(
+      [measured("SOV-2.1", "1", "measured"), measured("SOV-6.3", "3", "measured")],
+      declaredAnswers(decl, "csf"),
+      "csf"
+    );
     expect(merged.map((answer) => [answer.questionId, answer.answerId, answer.source, answer.contradiction])).toEqual([
       ["SOV-1.1", "4", "declared", false],
       ["SOV-2.1", "1", "measured", true],
@@ -253,6 +258,20 @@ describe("mergeAnswers", () => {
     ]);
     expect(merged[1].seal).toBe(1);
     expect(merged[1].declared?.answerId).toBe("3");
+  });
+
+  it("lets a declaration win over a partial measurement and keeps the measurement as a signal", () => {
+    const merged = mergeAnswers([measured("SOV-1.1", "2", "partial")], declaredAnswers(decl, "csf"), "csf");
+    expect(merged[0]).toMatchObject({ questionId: "SOV-1.1", answerId: "4", source: "declared", contradiction: false });
+    expect(merged[0].measured?.answerId).toBe("2");
+  });
+
+  it("reads the confidence of an older answer from its rationale, else from the framework", () => {
+    expect(confidenceOf({ ...measured("SOV-6.3", "3"), rationale: "Partly measured: a signal." })).toBe("partial");
+    expect(confidenceOf(measured("SOV-6.3", "3"))).toBe("measured");
+    expect(confidenceOf(measured("SOV-1.1", "3"))).toBe("partial");
+    const merged = mergeAnswers([measured("SOV-2.1", "1")], declaredAnswers(decl, "csf"), "csf");
+    expect(merged.find((answer) => answer.questionId === "SOV-2.1")).toMatchObject({ answerId: "3", source: "declared" });
   });
 
   it("leaves out expired declarations", () => {

@@ -16,18 +16,31 @@ export function sealName(seal: number | null | undefined): string {
   return level ? `${level.id} ${level.title}` : "SEAL not measured yet";
 }
 
+/** Answered of applicable CSF questions behind a SEAL. */
+export interface SealCoverage {
+  answered: number;
+  applicable: number;
+}
+
+function coverageClause(coverage: SealCoverage | null | undefined): string {
+  return coverage && coverage.applicable > 0 ? `, ${coverage.answered} of ${coverage.applicable} questions answered` : "";
+}
+
 /** What the pill says to a tooltip and a screen reader. */
-export function sealPillDescription(seal: number | null | undefined): string {
+export function sealPillDescription(seal: number | null | undefined, coverage?: SealCoverage | null): string {
   if (seal === null || seal === undefined) {
+    if (coverage && coverage.applicable > 0) {
+      return `Sovereignty (CSF): SEAL unknown${coverageClause(coverage)}. No objective has an answered question yet; unanswered questions are left out of the SEAL.`;
+    }
     return "Sovereignty (CSF): not measured yet. The overall SEAL is the lowest SEAL of the eight objectives.";
   }
-  return `Sovereignty (CSF): ${sealName(seal)}, the lowest SEAL of the eight objectives.`;
+  return `Sovereignty (CSF): ${sealName(seal)}${coverageClause(coverage)}. The lowest SEAL of the assessed objectives; unanswered questions are left out.`;
 }
 
 /** The overall CSF SEAL of a component as a chip, next to its status chips. */
-export default function SealPill({ seal }: { seal: number | null | undefined }) {
+export default function SealPill({ seal, coverage }: { seal: number | null | undefined; coverage?: SealCoverage | null }) {
   const known = typeof seal === "number" && SEAL_CLASSES[seal] !== undefined;
-  const description = sealPillDescription(known ? seal : null);
+  const description = sealPillDescription(known ? seal : null, coverage);
   return (
     <span
       className={`inline-flex text-xs font-semibold px-2 py-0.5 rounded-full border ${known ? SEAL_CLASSES[seal] : UNKNOWN_SEAL_CLASS}`}

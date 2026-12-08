@@ -113,7 +113,7 @@ export default function RepositoryRunPage({ owner, repo, result, maintained, lif
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-2xl font-bold text-cg-blue">Component rating</h2>
-          {selected && <SealPill seal={sovereigntySummaryOf(selected.results)?.seal ?? null} />}
+          {selected && <SealPill seal={sovereigntySummaryOf(selected.results)?.seal ?? null} coverage={sovereigntySummaryOf(selected.results)} />}
           {selected && <SfpcPill {...sfpcPillProps(sfpcSummaryOf(selected.results))} />}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 text-sm">

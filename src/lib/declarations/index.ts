@@ -22,7 +22,7 @@
  *
  *   A check that measures an answer puts it on its result as
  *   CheckResult.frameworkAnswers: MeasuredAnswer[]; mergeAnswers(measured,
- *   declared) in ./merge combines both, the measurement winning.
+ *   declared) in ./merge combines both by the rule of ./precedence.
  */
 import Ajv from "ajv";
 import schema from "../../../config/schema/declarations.schema.json";

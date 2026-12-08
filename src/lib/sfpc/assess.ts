@@ -2,9 +2,10 @@
  * The Standard for Public Code assessment of a component: per requirement the
  * answer that counts, per criterion a compliance share and a rating.
  *
- * - A measured answer wins over a declaration; a declaration that says
- *   otherwise is kept as a contradiction. A declaration overrides a partial
- *   measurement, which is a signal, not the answer.
+ * - Which answer counts follows ../declarations/precedence: a measured answer
+ *   wins over a declaration, and a declaration that says otherwise is kept as a
+ *   contradiction; a declaration overrides a partial measurement, which is a
+ *   signal shown next to it.
  * - An expired declaration does not count.
  * - Met counts 1, partly met 0.5, not met and unanswered 0.
  * - A MUST requirement weighs 3, a SHOULD 1, a MAY 0: a MAY is shown, never counted.
@@ -23,7 +24,8 @@ import {
   requirementWeight,
 } from "../frameworks/sfpc";
 import type { FrameworkQuestion } from "../frameworks/types";
-import type { AnswerProvenance, SfpcCriterionResult, SfpcRequirementResult } from "../types";
+import { resolveAnswer } from "../declarations/precedence";
+import type { SfpcCriterionResult, SfpcRequirementResult } from "../types";
 import type { Measurement } from "./measure";
 
 export type DeclaredAnswerLookup = (requirementId: string) => DeclaredAnswer | undefined;
@@ -73,23 +75,11 @@ export function assessRequirement(
     !!declared &&
     !declared.expired &&
     (declared.answerId === ANSWER_NOT_APPLICABLE || requirement.answers.some((answer) => answer.id === declared.answerId));
-  const wins = measurement?.confidence === "measured";
-  let answerId: string | null = null;
-  let provenance: AnswerProvenance = "unknown";
-  if (wins) {
-    answerId = measurement!.answerId;
-    provenance = "measured";
-  } else if (valid) {
-    answerId = declared!.answerId;
-    provenance = "declared";
-  } else if (measurement) {
-    answerId = measurement.answerId;
-    provenance = "partial";
-  }
-  const contradiction =
-    wins && valid && declared!.answerId !== measurement!.answerId
-      ? `Declared ${ANSWER_TEXT[declared!.answerId] ?? declared!.answerId}, but the scan measured ${ANSWER_TEXT[measurement!.answerId]}; the measurement counts.`
-      : null;
+  const outcome = resolveAnswer({ measured: measurement, declared: valid ? declared : null });
+  const { answerId, provenance } = outcome;
+  const contradiction = outcome.contradiction
+    ? `Declared ${ANSWER_TEXT[declared!.answerId] ?? declared!.answerId}, but the scan measured ${ANSWER_TEXT[measurement!.answerId]}; the measurement counts.`
+    : null;
   return {
     id: requirement.id,
     level: requirement.level ?? "MAY",

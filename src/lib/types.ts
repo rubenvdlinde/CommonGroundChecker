@@ -100,7 +100,7 @@ export interface SovereigntyQuestionResult {
   /** The answer that counts, "1" to "5" or "not-applicable", or null when unanswered */
   answerId: string | null;
   answerText: string | null;
-  /** SEAL of the answer that counts; 0 when unanswered, null when declared not applicable */
+  /** SEAL of the answer that counts; null when unanswered or declared not applicable */
   seal: number | null;
   points: number;
   maxPoints: number;
@@ -131,8 +131,12 @@ export interface SovereigntyQuestionResult {
 export interface SovereigntyObjectiveResult {
   /** For example "SOV-6" */
   objectiveId: string;
-  /** The objective's SEAL: the lowest SEAL of its questions; null when every question is declared not applicable */
+  /** The lowest SEAL of its answered questions; null when none is answered (not assessed) or every question is declared not applicable */
   seal: number | null;
+  /** Answered questions among the applicable ones; absent on results stored before coverage was kept */
+  answered?: number;
+  /** Questions not declared not applicable */
+  applicable?: number;
   points: number;
   maxPoints: number;
   /** The objective's weight in the CSF score, 0 to 1 */

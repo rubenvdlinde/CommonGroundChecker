@@ -93,15 +93,15 @@ describe("criteria", () => {
     expect(result.message).toContain("0% compliant");
   });
 
-  it("puts measured answers, and signals nobody declared, on the result for the CycloneDX export", () => {
+  it("puts every measurement with its confidence on the result, so the CycloneDX export applies the same precedence", () => {
     const criteria = assessCriteria({
       "code-in-the-open.3": { answerId: "met", confidence: "measured", evidence: ["Gitleaks found nothing."] },
       "code-in-the-open.1": { answerId: "met", confidence: "partial", evidence: ["Public on github.com."] },
     });
     const result = criterionResult(criteria[0]);
-    expect(result.frameworkAnswers?.map((answer) => [answer.questionId, answer.answerId, answer.checkId])).toEqual([
-      ["code-in-the-open.1", "met", "sfpc-code-in-the-open"],
-      ["code-in-the-open.3", "met", "sfpc-code-in-the-open"],
+    expect(result.frameworkAnswers?.map((answer) => [answer.questionId, answer.answerId, answer.checkId, answer.confidence])).toEqual([
+      ["code-in-the-open.1", "met", "sfpc-code-in-the-open", "partial"],
+      ["code-in-the-open.3", "met", "sfpc-code-in-the-open", "measured"],
     ]);
   });
 });

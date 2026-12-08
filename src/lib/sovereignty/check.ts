@@ -6,7 +6,7 @@
  */
 import { CSF } from "../frameworks/csf";
 import type { CheckResult, CheckStatus, SovereigntyObjectiveResult } from "../types";
-import { assessObjectives, csfDeclarations, objectiveScore, scoreToRating } from "./assess";
+import { assessObjectives, coverageOf, csfDeclarations, objectiveNotApplicable, objectiveScore, scoreToRating, type Coverage } from "./assess";
 import type { MeasuredAnswer } from "../declarations/merge";
 import { CSF_FRAMEWORK_ID } from "../frameworks/csf";
 import type { CodeSignals } from "./codeSignals";
@@ -53,10 +53,16 @@ function measuredAnswers(objective: SovereigntyObjectiveResult): MeasuredAnswer[
             evidence: [],
             checkId: sovereigntyCheckId(objective.objectiveId),
             rationale: `${question.measured.confidence === "measured" ? "Measured" : "Partly measured"}: ${question.measured.evidence.join(" ")}`,
+            confidence: question.measured.confidence,
           },
         ]
       : []
   );
+}
+
+/** "20 of 48 answered": the coverage of a SEAL. */
+export function coverageText(coverage: Coverage): string {
+  return `${coverage.answered} of ${coverage.applicable} answered`;
 }
 
 /** The result of one objective. */
@@ -66,38 +72,48 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
   const measured = count("measured") + count("partial");
   const declared = count("declared");
   const unknown = count("unknown");
+  const coverage = coverageOf(objective.questions);
   const contradictions = objective.questions.filter((question) => question.contradiction).length;
-  const weakest = objective.questions.filter((question) => question.seal === objective.seal).map((question) => question.id);
+  const weakest = objective.questions.filter((question) => question.seal !== null && question.seal === objective.seal).map((question) => question.id);
   const weakestText = weakest.length > 0 ? ` (${weakest.join(", ")})` : "";
   const score = objectiveScore(objective);
-  if (objective.seal === null) {
-    return {
-      id: sovereigntyCheckId(objective.objectiveId),
-      title: `${objective.objectiveId} ${definition?.title ?? ""}`.trim(),
-      description: definition?.description ?? "",
-      status: "info",
-      notApplicable: true,
-      message: `Not applicable: the supplier declared all ${objective.questions.length} questions not applicable. The objective is left out of the overall SEAL and the score.`,
-      evidence: [],
-      referenceUrl: CSF_REFERENCE_URL,
-      sovereignty: objective,
-      frameworkAnswers: measuredAnswers(objective),
-    };
-  }
-  return {
+  const base = {
     id: sovereigntyCheckId(objective.objectiveId),
     title: `${objective.objectiveId} ${definition?.title ?? ""}`.trim(),
     description: definition?.description ?? "",
-    status: statusOf(objective.seal),
-    rating: Math.round(scoreToRating(score) * 100) / 100,
-    message:
-      `${sealLabel(objective.seal)}: the lowest SEAL of its ${objective.questions.length} questions${weakestText}. ` +
-      `Score ${Math.round(score * 100)}% of its points. ${measured} measured, ${declared} declared, ${unknown} unknown` +
-      `${unknown > 0 ? "; unknown answers count as SEAL-0" : ""}${contradictions > 0 ? `; ${plural(contradictions, "contradiction")} between declaration and measurement` : ""}.`,
     evidence: [],
     referenceUrl: CSF_REFERENCE_URL,
     sovereignty: objective,
     frameworkAnswers: measuredAnswers(objective),
+  };
+  const rating = Math.round(scoreToRating(score) * 100) / 100;
+  const tail = `${contradictions > 0 ? `; ${plural(contradictions, "contradiction")} between declaration and measurement` : ""}.`;
+  if (objectiveNotApplicable(objective)) {
+    return {
+      ...base,
+      status: "info",
+      notApplicable: true,
+      message: `Not applicable: the supplier declared all ${objective.questions.length} questions not applicable. The objective is left out of the overall SEAL and the score.`,
+    };
+  }
+  if (objective.seal === null) {
+    return {
+      ...base,
+      status: "warn",
+      rating,
+      message:
+        `Not assessed: none of its ${coverage.applicable} questions is answered, so it has no SEAL and the overall SEAL skips it. ` +
+        `Unanswered questions still count as 0 points: score ${Math.round(score * 100)}%${tail}`,
+    };
+  }
+  return {
+    ...base,
+    status: statusOf(objective.seal),
+    rating,
+    message:
+      `${sealLabel(objective.seal)}, ${coverageText(coverage)}: the lowest SEAL of its answered questions${weakestText}. ` +
+      `Score ${Math.round(score * 100)}% of its points. ${measured} measured, ${declared} declared, ${unknown} unknown` +
+      `${unknown > 0 ? "; unanswered questions are left out of the SEAL, as the CSF calculator does, but count as 0 points in the score" : ""}${tail}`,
   };
 }
 

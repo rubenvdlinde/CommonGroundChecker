@@ -8,6 +8,7 @@ import { CSF } from "@/lib/frameworks/csf";
 import type { MatrixRow } from "@/lib/sovereignty/matrix";
 import {
   meetsTarget,
+  objectiveState,
   parseTargetProfile,
   shortfalls,
   targetProfileQuery,
@@ -23,21 +24,25 @@ const MARKERS: Record<CellMarker, { symbol: string; label: string }> = {
   unknown: { symbol: "?", label: "nothing measured or declared" },
 };
 
-function Cell({ seal, marker, missed }: { seal: number; marker: CellMarker; missed: boolean }) {
+function Cell({ seal, marker, missed, answered, applicable }: { seal: number; marker: CellMarker; missed: boolean; answered: number; applicable: number }) {
+  const coverage = `${answered} of ${applicable} answered`;
   return (
     <td className={`px-2 py-1 text-center ${missed ? "outline outline-2 -outline-offset-2 outline-red-600" : ""}`}>
       <span
         className={`inline-flex items-center gap-1 rounded-full border px-1.5 text-xs font-semibold ${SEAL_CLASSES[seal] ?? UNKNOWN_SEAL_CLASS}`}
-        title={`SEAL-${seal}, ${MARKERS[marker].label}${missed ? ", below the target" : ""}`}
+        title={`SEAL-${seal}, ${coverage}, ${MARKERS[marker].label}${missed ? ", below the target" : ""}`}
       >
         <span aria-hidden="true">
           {seal}
           <sup>{MARKERS[marker].symbol}</sup>
         </span>
         <span className="sr-only">
-          SEAL-{seal}, {MARKERS[marker].label}
+          SEAL-{seal}, {coverage}, {MARKERS[marker].label}
           {missed ? ", below the target" : ""}
         </span>
+      </span>
+      <span aria-hidden="true" className="block text-[0.65rem] text-gray-600">
+        {answered}/{applicable}
       </span>
     </td>
   );
@@ -196,14 +201,25 @@ export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onCha
                   {CSF.objectives.map((objective) => {
                     const cell = row.summary?.objectives[objective.id];
                     if (cell && cell.seal === null) {
+                      const assessed = objectiveState(cell) === "not-assessed";
                       return (
-                        <td key={objective.id} className="px-2 py-1 text-center text-xs text-gray-600">
-                          not applicable
+                        <td
+                          key={objective.id}
+                          className={`px-2 py-1 text-center text-xs text-gray-600 ${missed.has(objective.id) ? "outline outline-2 -outline-offset-2 outline-red-600" : ""}`}
+                        >
+                          {assessed ? `not assessed, 0 of ${cell.applicable} answered` : "not applicable"}
                         </td>
                       );
                     }
                     return cell ? (
-                      <Cell key={objective.id} seal={cell.seal ?? 0} marker={cell.marker} missed={missed.has(objective.id)} />
+                      <Cell
+                        key={objective.id}
+                        seal={cell.seal ?? 0}
+                        marker={cell.marker}
+                        missed={missed.has(objective.id)}
+                        answered={cell.answered}
+                        applicable={cell.applicable}
+                      />
                     ) : (
                       <td key={objective.id} className="px-2 py-1 text-center text-xs text-gray-600">
                         not rated
@@ -211,7 +227,12 @@ export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onCha
                     );
                   })}
                   <td className="px-2 py-1 text-center">
-                    <SealPill seal={row.summary?.seal ?? null} />
+                    <SealPill seal={row.summary?.seal ?? null} coverage={row.summary} />
+                    {row.summary && row.summary.applicable > 0 && (
+                      <span aria-hidden="true" className="block text-[0.65rem] text-gray-600">
+                        {row.summary.answered}/{row.summary.applicable}
+                      </span>
+                    )}
                   </td>
                 </tr>
               );

@@ -127,6 +127,22 @@ describe("a component's attestation", () => {
     expect(checker.map[1].counterClaims).toBeUndefined();
   });
 
+  it("lets a declaration win over a partial measurement and shows the measurement as a signal", () => {
+    const signal: MeasuredAnswer = { frameworkId: "csf", questionId: "SOV-1.1", answerId: "2", evidence: [], checkId: "sov-1", confidence: "partial" };
+    const withSignal = componentAttestationBom({
+      framework: CSF,
+      component: { owner: "example", repo: "app", repoUrl: "https://github.com/example/app" },
+      merged: mergeAnswers([...measured, signal], declared, "csf"),
+      timestamp: "2026-12-08T10:00:00Z",
+    }) as typeof bom;
+    expectValid(withSignal);
+    const supplier = withSignal.declarations.attestations[1];
+    const entry = supplier.map.find((item) => item.requirement === "csf-2026-06/SOV-1.1")! as { claims: string[]; counterClaims?: string[]; conformance: { rationale?: string } };
+    expect(entry.claims).toEqual(["claim/SOV-1.1/declared", "claim/SOV-1.1/measured"]);
+    expect(entry.counterClaims).toBeUndefined();
+    expect(entry.conformance.rationale).toContain("the declaration wins over the checker's partial measurement (answer 2");
+  });
+
   it("states the answer in each claim and dates declared evidence", () => {
     expect(bom.declarations.claims.find((claim) => claim["bom-ref"] === "claim/SOV-1.1/declared")?.predicate).toBe(
       "SOV-1.1: answer 4. Entirely within the EU (SEAL-4)."

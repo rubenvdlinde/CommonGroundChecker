@@ -4,6 +4,9 @@ import type { DeclaredAnswer } from "@/lib/declarations";
 import {
   assessObjectives,
   assessQuestion,
+  objectiveNotApplicable,
+  objectiveNotAssessed,
+  overallCoverage,
   objectiveScore,
   overallSeal,
   provenanceCounts,
@@ -36,13 +39,25 @@ function lookup(answers: DeclaredAnswer[]): DeclaredAnswerLookup {
 const allTop = lookup(CSF.questions.map((item) => declared(item.id, item.answers[item.answers.length - 1].id)));
 
 describe("CSF assessment", () => {
-  it("counts an unanswered question as SEAL-0 and 0 points", () => {
+  it("leaves an unanswered question out of the SEAL but counts it as 0 points", () => {
     const result = assessQuestion(question("SOV-8.1"), undefined, undefined);
-    expect(result).toMatchObject({ answerId: null, seal: 0, points: 0, provenance: "unknown" });
+    expect(result).toMatchObject({ answerId: null, seal: null, points: 0, provenance: "unknown" });
     const objectives = assessObjectives({});
-    expect(objectives.every((objective) => objective.seal === 0 && objective.points === 0)).toBe(true);
-    expect(overallSeal(objectives)).toBe(0);
+    expect(objectives.every((objective) => objective.seal === null && objective.points === 0)).toBe(true);
+    expect(objectives.every((objective) => objectiveNotAssessed(objective) && !objectiveNotApplicable(objective))).toBe(true);
+    expect(overallSeal(objectives)).toBeNull();
+    expect(overallCoverage(objectives)).toEqual({ answered: 0, applicable: 48 });
     expect(scoreToRating(sovereigntyScore(objectives))).toBe(0.5);
+  });
+
+  it("takes the SEAL of the answered questions only and gives their coverage", () => {
+    const objectives = assessObjectives({ "SOV-6.3": { answerId: "3", confidence: "measured", evidence: ["licence"] } });
+    const technology = objectives.find((objective) => objective.objectiveId === "SOV-6")!;
+    expect(technology.seal).toBe(3);
+    expect([technology.answered, technology.applicable]).toEqual([1, 5]);
+    expect(objectiveScore(technology)).toBeLessThan(0.5);
+    expect(overallSeal(objectives)).toBe(3);
+    expect(overallCoverage(objectives)).toEqual({ answered: 1, applicable: 48 });
   });
 
   it("rolls each objective up to the lowest SEAL of its questions and the whole to the lowest objective", () => {
@@ -74,16 +89,25 @@ describe("CSF assessment", () => {
     expect(result.declared?.evidence).toEqual(["Evidence: https://example.nl/evidence"]);
   });
 
-  it("shows a contradiction when a declaration claims more than the evidence allows, or less than a measured answer", () => {
+  it("lets a full measurement win over a differing declaration and keeps the declaration as a contradiction", () => {
     const github: Measurement = { answerId: "1", confidence: "measured", evidence: ["github.com"], maxAnswerId: "1" };
     const above = assessQuestion(question("SOV-4.5"), github, declared("SOV-4.5", "4"));
-    expect(above.answerId).toBe("4");
-    expect(above.contradiction).toBe("Declared answer 4, but the evidence allows at most answer 1.");
+    expect(above).toMatchObject({ answerId: "1", provenance: "measured" });
+    expect(above.contradiction).toBe("Declared answer 4, but the scan measured answer 1; the measurement counts.");
 
     const measured: Measurement = { answerId: "5", confidence: "measured", evidence: ["open source"] };
-    expect(assessQuestion(question("SOV-7.7"), measured, declared("SOV-7.7", "2")).contradiction).toBe(
-      "Declared answer 2, lower than the measured answer 5."
-    );
+    const below = assessQuestion(question("SOV-7.7"), measured, declared("SOV-7.7", "2"));
+    expect(below.answerId).toBe("5");
+    expect(below.contradiction).toBe("Declared answer 2, but the scan measured answer 5; the measurement counts.");
+    expect(assessQuestion(question("SOV-7.7"), measured, declared("SOV-7.7", "5")).contradiction).toBeNull();
+  });
+
+  it("lets a declaration win over a partial measurement and flags one above what the evidence allows", () => {
+    const signal: Measurement = { answerId: "1", confidence: "partial", evidence: ["owner outside the EU"], maxAnswerId: "2" };
+    const result = assessQuestion(question("SOV-1.1"), signal, declared("SOV-1.1", "4"));
+    expect(result).toMatchObject({ answerId: "4", provenance: "declared" });
+    expect(result.measured?.answerId).toBe("1");
+    expect(result.contradiction).toBe("Declared answer 4, but the evidence allows at most answer 2.");
   });
 
   it("does not count an expired declaration and falls back to the measurement", () => {

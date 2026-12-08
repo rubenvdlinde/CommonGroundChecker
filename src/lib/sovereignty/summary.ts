@@ -7,26 +7,60 @@
  */
 import { CSF } from "../frameworks/csf";
 
+/** ANSWER_NOT_APPLICABLE of ../declarations, kept here so lists do not load the declarations validator. */
+const ANSWER_NOT_APPLICABLE = "not-applicable";
+
 /** What a matrix cell is based on: any declared answer, else any measured answer, else nothing. */
 export type CellMarker = "declared" | "measured" | "unknown";
 
 export interface ObjectiveSummary {
-  /** Null when the objective does not apply: every question was declared not applicable */
+  /** Null when no question is answered (not assessed, `applicable` > 0) or every question was declared not applicable (`applicable` 0) */
   seal: number | null;
   marker: CellMarker;
   measured: number;
   declared: number;
   unknown: number;
+  /** Answered questions among the applicable ones: the SEAL's coverage */
+  answered: number;
+  /** Questions not declared not applicable */
+  applicable: number;
 }
 
 export interface SovereigntySummary {
-  /** The lowest objective SEAL; null when an objective is missing */
+  /** The lowest SEAL of the assessed objectives; null when an objective is missing or none is assessed */
   seal: number | null;
   /** By objective id, for example "SOV-6" */
   objectives: Record<string, ObjectiveSummary>;
   measured: number;
   declared: number;
   unknown: number;
+  /** Answered questions among the applicable ones, over all objectives */
+  answered: number;
+  applicable: number;
+}
+
+/** How many questions count (not declared not applicable) and how many of those are answered. */
+export interface Coverage {
+  answered: number;
+  applicable: number;
+}
+
+/** The coverage of a list of questions. */
+export function coverageOf(questions: Array<{ answerId: string | null }>): Coverage {
+  const applicable = questions.filter((question) => question.answerId !== ANSWER_NOT_APPLICABLE);
+  return { answered: applicable.filter((question) => question.answerId !== null).length, applicable: applicable.length };
+}
+
+/** "not-applicable", "not-assessed" or "assessed". */
+export function objectiveState(objective: Pick<ObjectiveSummary, "seal" | "applicable">): "assessed" | "not-assessed" | "not-applicable" {
+  if (objective.seal !== null) return "assessed";
+  return objective.applicable > 0 ? "not-assessed" : "not-applicable";
+}
+
+/** "SEAL-2, 20 of 48 answered", or "SEAL ?" with the coverage when nothing is assessed. */
+export function sealCoverageText(seal: number | null, coverage: { answered: number; applicable: number } | null | undefined): string {
+  const level = seal === null ? "SEAL ?" : `SEAL-${seal}`;
+  return coverage && coverage.applicable > 0 ? `${level}, ${coverage.answered} of ${coverage.applicable} answered` : level;
 }
 
 export const OBJECTIVE_IDS = CSF.objectives.map((objective) => objective.id);
@@ -51,24 +85,49 @@ export function sovereigntySummaryOf(results: unknown): SovereigntySummary | nul
     const count = (...kinds: string[]) => questions.filter((question) => kinds.includes(String(question.provenance))).length;
     const measured = count("measured", "partial");
     const declared = count("declared");
+    const withAnswers = questions.some((question) => "answerId" in question);
+    // Without answer ids an objective stored without a SEAL was not applicable.
+    const applicable =
+      withAnswers || objective.seal !== null ? questions.filter((question) => question.answerId !== ANSWER_NOT_APPLICABLE) : [];
+    const answered = applicable.filter((question) =>
+      withAnswers ? typeof question.answerId === "string" : question.provenance !== "unknown"
+    ).length;
+    // Read from the questions, so results stored when an unanswered question was SEAL-0 get the current rule.
+    const seal = withAnswers ? lowestAnswered(applicable) : isSeal(objective.seal) ? objective.seal : null;
     objectives[objective.objectiveId] = {
-      seal: isSeal(objective.seal) ? objective.seal : null,
+      seal,
       marker: declared > 0 ? "declared" : measured > 0 ? "measured" : "unknown",
       measured,
       declared,
       unknown: count("unknown"),
+      answered,
+      applicable: applicable.length,
     };
   }
+  return summaryOf(objectives);
+}
+
+/** The lowest SEAL of the answered questions; null when none carries one. */
+function lowestAnswered(questions: Array<Record<string, unknown>>): number | null {
+  const seals = questions.flatMap((question) => (typeof question.answerId === "string" && isSeal(question.seal) ? [question.seal] : []));
+  return seals.length > 0 ? Math.min(...seals) : null;
+}
+
+function summaryOf(objectives: Record<string, ObjectiveSummary>): SovereigntySummary | null {
   const found = Object.values(objectives);
   if (found.length === 0) return null;
   const complete = OBJECTIVE_IDS.every((id) => objectives[id]);
-  const applicable = found.flatMap((objective) => (objective.seal === null ? [] : [objective.seal]));
+  const assessed = found.flatMap((objective) => (objective.seal === null ? [] : [objective.seal]));
+  const total = (key: "measured" | "declared" | "unknown" | "answered" | "applicable") =>
+    found.reduce((sum, objective) => sum + objective[key], 0);
   return {
-    seal: complete && applicable.length > 0 ? Math.min(...applicable) : null,
+    seal: complete && assessed.length > 0 ? Math.min(...assessed) : null,
     objectives,
-    measured: found.reduce((sum, objective) => sum + objective.measured, 0),
-    declared: found.reduce((sum, objective) => sum + objective.declared, 0),
-    unknown: found.reduce((sum, objective) => sum + objective.unknown, 0),
+    measured: total("measured"),
+    declared: total("declared"),
+    unknown: total("unknown"),
+    answered: total("answered"),
+    applicable: total("applicable"),
   };
 }
 
@@ -79,16 +138,29 @@ export function parseSovereigntySummary(value: unknown): SovereigntySummary | nu
   for (const [id, raw] of Object.entries(value.objectives)) {
     if (!isObject(raw) || !(isSeal(raw.seal) || raw.seal === null)) continue;
     const marker = raw.marker === "declared" || raw.marker === "measured" ? raw.marker : "unknown";
-    const number = (key: string) => (typeof raw[key] === "number" ? (raw[key] as number) : 0);
-    objectives[id] = { seal: isSeal(raw.seal) ? raw.seal : null, marker, measured: number("measured"), declared: number("declared"), unknown: number("unknown") };
+    const number = (key: string, fallback = 0) => (typeof raw[key] === "number" ? (raw[key] as number) : fallback);
+    const measured = number("measured");
+    const declared = number("declared");
+    const unknown = number("unknown");
+    objectives[id] = {
+      seal: isSeal(raw.seal) ? raw.seal : null,
+      marker,
+      measured,
+      declared,
+      unknown,
+      answered: number("answered", measured + declared),
+      applicable: number("applicable", measured + declared + unknown),
+    };
   }
-  const number = (key: string) => (typeof value[key] === "number" ? (value[key] as number) : 0);
-  return {
-    seal: isSeal(value.seal) ? value.seal : null,
+  const summary = summaryOf(objectives);
+  return summary ? { ...summary, seal: isSeal(value.seal) ? value.seal : null } : {
+    seal: null,
     objectives,
-    measured: number("measured"),
-    declared: number("declared"),
-    unknown: number("unknown"),
+    measured: 0,
+    declared: 0,
+    unknown: 0,
+    answered: 0,
+    applicable: 0,
   };
 }
 
@@ -118,7 +190,7 @@ export function shortfalls(summary: SovereigntySummary | null, profile: TargetPr
   return OBJECTIVE_IDS.filter((id) => {
     if ((profile[id] ?? 0) <= 0) return false;
     const objective = summary?.objectives[id];
-    if (objective && objective.seal === null) return false;
+    if (objective && objectiveState(objective) === "not-applicable") return false;
     return (objective?.seal ?? -1) < profile[id];
   });
 }

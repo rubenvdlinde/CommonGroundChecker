@@ -6,8 +6,10 @@ import { matrixRows } from "@/lib/sovereignty/matrix";
 import {
   OBJECTIVE_IDS,
   meetsTarget,
+  objectiveState,
   parseSovereigntySummary,
   parseTargetProfile,
+  sealCoverageText,
   shortfalls,
   sovereigntySummaryOf,
   targetProfileQuery,
@@ -28,8 +30,16 @@ describe("sovereignty summary", () => {
   it("gives the lowest objective SEAL and a marker per objective, and survives a JSON round trip", () => {
     const value = summary({ "SOV-3": 1, "SOV-6": 4 });
     expect(value.seal).toBe(1);
-    expect(value.objectives["SOV-6"]).toEqual({ seal: 4, marker: "measured", measured: 1, declared: 0, unknown: 1 });
-    expect([value.measured, value.declared, value.unknown]).toEqual([8, 0, 8]);
+    expect(value.objectives["SOV-6"]).toEqual({
+      seal: 4,
+      marker: "measured",
+      measured: 1,
+      declared: 0,
+      unknown: 1,
+      answered: 1,
+      applicable: 2,
+    });
+    expect([value.measured, value.declared, value.unknown, value.answered, value.applicable]).toEqual([8, 0, 8, 8, 16]);
     expect(parseSovereigntySummary(JSON.parse(JSON.stringify(value)))).toEqual(value);
     expect(sovereigntySummaryOf(results({}, "declared"))?.objectives["SOV-1"].marker).toBe("declared");
     expect(sovereigntySummaryOf([{ id: "license" }])).toBeNull();
@@ -38,6 +48,36 @@ describe("sovereignty summary", () => {
 
   it("skips an objective that does not apply in the overall SEAL", () => {
     expect(summary({ "SOV-8": null, "SOV-1": 3, "SOV-2": 3, "SOV-3": 3, "SOV-4": 3, "SOV-5": 3, "SOV-6": 3, "SOV-7": 3 }).seal).toBe(3);
+    expect(objectiveState(summary({ "SOV-8": null }).objectives["SOV-8"])).toBe("not-applicable");
+  });
+
+  it("reads the SEAL from the answered questions, also of a result stored when unanswered meant SEAL-0", () => {
+    const question = (answerId: string | null, seal: number | null) => ({ answerId, seal, provenance: answerId ? "measured" : "unknown" });
+    const stored = OBJECTIVE_IDS.map((id) => ({
+      id: id.toLowerCase(),
+      sovereignty: {
+        objectiveId: id,
+        seal: 0,
+        questions: id === "SOV-8" ? [question(null, 0)] : [question("3", 2), question(null, 0), question("not-applicable", null)],
+      },
+    }));
+    const value = sovereigntySummaryOf(stored)!;
+    expect(value.objectives["SOV-1"]).toMatchObject({ seal: 2, answered: 1, applicable: 2 });
+    expect(objectiveState(value.objectives["SOV-8"])).toBe("not-assessed");
+    expect(value.seal).toBe(2);
+    expect(sealCoverageText(value.seal, value)).toBe("SEAL-2, 7 of 15 answered");
+    expect(sealCoverageText(null, { answered: 0, applicable: 48 })).toBe("SEAL ?, 0 of 48 answered");
+    const none = stored.map((item) => ({ ...item, sovereignty: { ...item.sovereignty, questions: [question(null, 0)] } }));
+    expect(sovereigntySummaryOf(none)?.seal).toBeNull();
+  });
+
+  it("counts a not-assessed objective as missing a target", () => {
+    const question = (answerId: string | null, seal: number | null) => ({ answerId, seal, provenance: answerId ? "measured" : "unknown" });
+    const stored = OBJECTIVE_IDS.map((id) => ({
+      id: id.toLowerCase(),
+      sovereignty: { objectiveId: id, seal: 0, questions: id === "SOV-2" ? [question(null, 0)] : [question("5", 4)] },
+    }));
+    expect(shortfalls(sovereigntySummaryOf(stored), { "SOV-2": 1, "SOV-3": 4 })).toEqual(["SOV-2"]);
   });
 });
 

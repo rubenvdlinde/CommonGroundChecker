@@ -117,10 +117,14 @@ function RatingTable({ caption, rows, a, b }: { caption: string; rows: RatingRow
   );
 }
 
+function coverage(side: SealSide): string {
+  return side.applicable ? `, ${side.answered ?? 0} of ${side.applicable} answered` : "";
+}
+
 function sealText(side: SealSide | null): string {
   if (!side) return "Not measured";
-  if (side.seal === null) return "Not applicable";
-  return side.marker ? `SEAL-${side.seal}, ${side.marker}` : `SEAL-${side.seal}`;
+  if (side.seal === null) return side.applicable === 0 ? "Not applicable" : `Not assessed${coverage(side)}`;
+  return `SEAL-${side.seal}${side.marker ? `, ${side.marker}` : ""}${coverage(side)}`;
 }
 
 function criterionText(side: CriterionSide | null): string {
@@ -254,7 +258,7 @@ function SideHeading({ side }: { side: CompareSide }) {
       </p>
       <p className="break-words text-xs text-gray-500">{componentKeyText(side.key)}</p>
       <p className="pt-1">
-        <SealPill seal={side.sovereignty?.seal ?? null} /> <SfpcPill {...sfpcPillProps(side.sfpc)} />
+        <SealPill seal={side.sovereignty?.seal ?? null} coverage={side.sovereignty} /> <SfpcPill {...sfpcPillProps(side.sfpc)} />
       </p>
       <p className="text-xs text-gray-500">
         {side.checkedAt ? `Checked ${formatDate(side.checkedAt)}` : "Not checked yet"}

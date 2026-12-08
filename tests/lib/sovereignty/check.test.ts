@@ -43,14 +43,18 @@ describe("Sovereignty (CSF) criteria", () => {
     expect(Object.values(CATEGORY_WEIGHTS).reduce((sum, weight) => sum + weight, 0)).toBeCloseTo(1);
   });
 
-  it("rate each objective, keep the code signals on the first, and give SEAL-0 where nothing is answered", () => {
+  it("rate each objective, keep the code signals on the first, and mark an objective without answers not assessed", () => {
     const results = checkSovereignty(RESULTS, CONTEXT);
     expect(results.map((result) => result.id)).toEqual(SOVEREIGNTY_CHECK_IDS);
     expect(results[0].sovereignty?.codeSignals).toEqual(CONTEXT.code);
     expect(results.slice(1).every((result) => result.sovereignty?.codeSignals === undefined)).toBe(true);
     const environmental = results.find((result) => result.id === "sov-8")!;
-    expect(environmental).toMatchObject({ status: "fail", rating: 0.5 });
-    expect(environmental.message).toContain("0 measured, 0 declared, 4 unknown; unknown answers count as SEAL-0");
+    expect(environmental).toMatchObject({ status: "warn", rating: 0.5 });
+    expect(environmental.sovereignty?.seal).toBeNull();
+    expect(environmental.message).toContain("Not assessed: none of its 4 questions is answered");
+    const answered = results.find((result) => result.sovereignty?.seal !== null)!;
+    expect(answered.message).toMatch(/SEAL-\d [^,]+, \d+ of \d+ answered/);
+    expect(answered.frameworkAnswers?.every((answer) => answer.confidence === "measured" || answer.confidence === "partial")).toBe(true);
     const technology = results.find((result) => result.id === "sov-6")!;
     expect(technology.frameworkAnswers?.map((answer) => answer.questionId)).toEqual(
       expect.arrayContaining(["SOV-6.3", "SOV-6.4"])
