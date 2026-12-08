@@ -15,6 +15,9 @@
  *   questions). An objective without answered questions is not assessed and
  *   is skipped by the weakest-link rule. The score still counts an unanswered
  *   question as 0 points.
+ * - Nine questions give every answer SEAL 4 in the calculator, so they never
+ *   lower a SEAL: they add points, but do not set their objective's SEAL. An
+ *   objective whose answered questions are all of these has no SEAL.
  * - A question declared not applicable is left out of its objective: it sets
  *   no SEAL and adds no points or maximum points. An objective whose questions
  *   are all not applicable has no SEAL and no score, and is skipped by the
@@ -22,7 +25,7 @@
  * - The category rating is the CSF Sovereignty Score (the weighted objective
  *   scores, 0 to 1) mapped linearly onto 0.5 to 5.5: 0.5 + 5 x score.
  */
-import { CSF, CSF_FRAMEWORK_ID } from "../frameworks/csf";
+import { CSF, CSF_FRAMEWORK_ID, csfLimitsSeal } from "../frameworks/csf";
 import { ANSWER_NOT_APPLICABLE, getAnswer, type DeclaredAnswer, type Declarations } from "../declarations";
 import type { Framework, FrameworkQuestion } from "../frameworks/types";
 import { resolveAnswer } from "../declarations/precedence";
@@ -130,7 +133,7 @@ export function assessObjectives(
       .map((question) => assessQuestion(question, measurements[question.id], declarations(question.id)));
     return {
       objectiveId: objective.id,
-      seal: lowest(questions.map((question) => question.seal)),
+      seal: lowest(questions.map((question) => (csfLimitsSeal(question.id) ? question.seal : null))),
       ...coverageOf(questions),
       points: questions.reduce((sum, question) => sum + question.points, 0),
       maxPoints: questions.reduce((sum, question) => sum + question.maxPoints, 0),

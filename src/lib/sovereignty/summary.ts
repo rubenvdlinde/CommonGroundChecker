@@ -5,7 +5,7 @@
  * sov-1 to sov-8 results of an analysis, so the backend list and the static
  * index can give it without the full results.
  */
-import { CSF } from "../frameworks/csf";
+import { CSF, csfLimitsSeal } from "../frameworks/csf";
 
 /** ANSWER_NOT_APPLICABLE of ../declarations, kept here so lists do not load the declarations validator. */
 const ANSWER_NOT_APPLICABLE = "not-applicable";
@@ -14,7 +14,7 @@ const ANSWER_NOT_APPLICABLE = "not-applicable";
 export type CellMarker = "declared" | "measured" | "unknown";
 
 export interface ObjectiveSummary {
-  /** Null when no question is answered (not assessed, `applicable` > 0) or every question was declared not applicable (`applicable` 0) */
+  /** Null when no question that can lower the SEAL is answered (not assessed, `applicable` > 0) or every question was declared not applicable (`applicable` 0) */
   seal: number | null;
   marker: CellMarker;
   measured: number;
@@ -107,9 +107,11 @@ export function sovereigntySummaryOf(results: unknown): SovereigntySummary | nul
   return summaryOf(objectives);
 }
 
-/** The lowest SEAL of the answered questions; null when none carries one. */
+/** The lowest SEAL of the answered questions that can lower it; null when none carries one. */
 function lowestAnswered(questions: Array<Record<string, unknown>>): number | null {
-  const seals = questions.flatMap((question) => (typeof question.answerId === "string" && isSeal(question.seal) ? [question.seal] : []));
+  const seals = questions.flatMap((question) =>
+    typeof question.answerId === "string" && isSeal(question.seal) && csfLimitsSeal(String(question.id)) ? [question.seal] : []
+  );
   return seals.length > 0 ? Math.min(...seals) : null;
 }
 

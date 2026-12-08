@@ -74,6 +74,20 @@ describe("CSF assessment", () => {
     expect(overallSeal(oneWeak)).toBe(2);
   });
 
+  it("does not take an objective's SEAL from a question whose every answer allows SEAL-4", () => {
+    const onlyOpen = assessObjectives({}, lookup([declared("SOV-2.5", "1")]));
+    const legal = onlyOpen.find((objective) => objective.objectiveId === "SOV-2")!;
+    expect(legal.questions.find((item) => item.id === "SOV-2.5")).toMatchObject({ answerId: "1", seal: 4, points: 0 });
+    expect(legal.seal).toBeNull();
+    expect([legal.answered, legal.applicable]).toEqual([1, 6]);
+    expect(overallSeal(onlyOpen)).toBeNull();
+
+    const withLimit = assessObjectives({}, lookup([declared("SOV-2.5", "1"), declared("SOV-2.1", "3")]));
+    expect(withLimit.find((objective) => objective.objectiveId === "SOV-2")?.seal).toBe(4);
+    const lowered = assessObjectives({}, lookup([declared("SOV-2.5", "5"), declared("SOV-2.2", "1")]));
+    expect(lowered.find((objective) => objective.objectiveId === "SOV-2")?.seal).toBe(1);
+  });
+
   it("weighs the objective scores with the 2026 weights", () => {
     const objectives = assessObjectives({}, (id) => (id.startsWith("SOV-1.") ? allTop(id) : undefined));
     expect(objectiveScore(objectives[0])).toBeCloseTo(1);

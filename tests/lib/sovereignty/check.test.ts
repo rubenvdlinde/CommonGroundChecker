@@ -4,7 +4,8 @@ import { checkDeclarations } from "@/lib/checkers/declarations";
 import { CATEGORY_WEIGHTS, CRITERION_VERSIONS, RESULT_CATEGORY_BY_ID } from "@/lib/criteria";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID, criterionFreshness } from "@/lib/checkers/config";
 import { computeRatings } from "@/lib/ratings";
-import { SOVEREIGNTY_CATEGORY, SOVEREIGNTY_CHECK_IDS, checkSovereignty, storedCodeSignals } from "@/lib/sovereignty/check";
+import { SOVEREIGNTY_CATEGORY, SOVEREIGNTY_CHECK_IDS, checkSovereignty, objectiveResult, storedCodeSignals } from "@/lib/sovereignty/check";
+import { assessObjectives } from "@/lib/sovereignty/assess";
 import type { CheckResult } from "@/lib/types";
 import { codeSignals } from "./fixtures";
 
@@ -61,6 +62,17 @@ describe("Sovereignty (CSF) criteria", () => {
     );
     expect(storedCodeSignals(results)).toEqual(CONTEXT.code);
     expect(storedCodeSignals([])).toBeNull();
+  });
+
+  it("explain an objective answered only on questions that never lower the SEAL, and leave those out of the weakest", () => {
+    const measured = (answerId: string) => ({ answerId, confidence: "measured" as const, evidence: ["signal"] });
+    const [, legal] = assessObjectives({ "SOV-2.5": measured("4") });
+    const onlyOpen = objectiveResult(legal);
+    expect(onlyOpen.sovereignty?.seal).toBeNull();
+    expect(onlyOpen.message).toContain("Not assessed: only SOV-2.5 is answered, and the CSF calculator gives every answer to that question SEAL-4");
+    expect(onlyOpen.message).toContain("1 of 6 answered");
+    const [, both] = assessObjectives({ "SOV-2.5": measured("5"), "SOV-2.1": measured("3") });
+    expect(objectiveResult(both).message).toContain("the lowest SEAL of its answered questions (SOV-2.1)");
   });
 
   it("raise SOV-4.5 for a mirror declared in declarations.yml, without a contradiction", () => {

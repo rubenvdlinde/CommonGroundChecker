@@ -16,7 +16,13 @@ one block per question (column A the row number, title and text in B). Each
 answer is a row with its text in C, its points in D and its SEAL level in F.
 Rows without points are leftovers of the sheet (an empty row, a "0") and are
 skipped. Answer texts are kept as published, typos and blank intermediate
-levels included; the ids are their position, 1 to 5.
+levels included; the ids are their position, 1 to 5. Every question lists its
+answers worst first, so points and SEAL never go down along the ids.
+
+F is the highest SEAL an answer allows: the hidden column H repeats F for the
+chosen answers (=IF(E5,1*F5,"")) and the calculator's SEAL is their minimum
+(F2, ="SEAL-"&MIN(H5:H251)). Nine questions give every answer SEAL 4, so no
+answer to them can lower the SEAL; limitsSeal is false for those.
 
 The Commission publishes no question ids. The ids SOV-<objective>.<row> follow
 the row numbers of the calculator.
@@ -121,6 +127,7 @@ def extract(path):
         })
     for item in questions:
         item["maxPoints"] = max(answer["points"] for answer in item["answers"])
+        item["limitsSeal"] = any(answer["seal"] < 4 for answer in item["answers"])
     return {
         "source": {
             "title": "Cloud Sovereignty Framework, Annex: Sovereignty assessment calculator",

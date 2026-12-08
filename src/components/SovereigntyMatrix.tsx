@@ -209,7 +209,7 @@ export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onCha
                           key={objective.id}
                           className={`px-2 py-1 text-center text-xs text-gray-600 ${missed.has(objective.id) ? "outline outline-2 -outline-offset-2 outline-red-600" : ""}`}
                         >
-                          {assessed ? `not assessed, 0 of ${cell.applicable} answered` : "not applicable"}
+                          {assessed ? `not assessed, ${cell.answered} of ${cell.applicable} answered` : "not applicable"}
                         </td>
                       );
                     }
