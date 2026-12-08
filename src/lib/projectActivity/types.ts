@@ -30,7 +30,8 @@ export interface CommitCounts {
  * null when it is unknown.
  */
 export interface CommitDomains {
-  commits: Array<{ organisation: string | null; author: number }>;
+  /** `location` is the author's public profile location, looked up only when the domain gives no country */
+  commits: Array<{ organisation: string | null; author: number; location?: string | null }>;
   scope: string;
   /** Authors with a personal or hidden address whose profile was not looked up because of the limit */
   notLookedUp: number;

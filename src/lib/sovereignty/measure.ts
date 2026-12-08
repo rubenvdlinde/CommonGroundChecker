@@ -57,7 +57,9 @@ export function euCommitShare(signals: SovereigntySignals): { share: number; evi
   const share = origin.eu / known;
   return {
     share,
-    evidence: `${origin.eu} of ${known} commits of known origin come from EU/EEA domains (${percent(share)}); ${origin.unknown} more have a generic or unknown domain. Sample: ${origin.scope}.`,
+    evidence: `${origin.eu} of ${known} commits of known origin come from the EU/EEA (${percent(share)}), read from country-code email domains${
+      origin.fromProfiles ? ` and, for ${origin.fromProfiles} commits, from the location on the author's public profile` : ""
+    }; ${origin.unknown} more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: ${origin.scope}.`,
   };
 }
 

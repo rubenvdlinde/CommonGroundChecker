@@ -87,6 +87,8 @@ export interface ContributorOrigin {
   scope: string;
   /** The owning organisation's public profile location and the region read from it or from its website */
   owner: { name: string | null; location: string | null; region: "eu" | "non-eu" | null } | null;
+  /** Commits placed by a public profile location rather than a country-code domain */
+  fromProfiles?: number;
 }
 
 /** Where an answer to a framework question comes from. */

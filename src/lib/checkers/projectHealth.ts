@@ -245,8 +245,10 @@ function releaseMetric(data: Measured<Releases>, now: Date): InformativeMetric {
 
 /**
  * Where the sampled commits come from: by the country-code domain of their
- * organisation, and for the owner's own website domain by the owner's profile
- * location. Null when the commits were not measured.
+ * organisation, for the owner's own website domain by the owner's profile
+ * location, and otherwise by the public profile location of the author or of
+ * the organisation the author names as company. Null when the commits were
+ * not measured.
  */
 export function contributorOrigin(domains: Measured<CommitDomains>): ContributorOrigin | null {
   if (!domains.measured) return null;
@@ -260,16 +262,20 @@ export function contributorOrigin(domains: Measured<CommitDomains>): Contributor
     scope: domains.value.scope,
     owner: profile ? { name: profile.name, location: profile.location, region: ownerRegion } : null,
   };
-  for (const { organisation } of domains.value.commits) {
+  let fromProfiles = 0;
+  for (const { organisation, location } of domains.value.commits) {
     const domain = organisation && !organisation.startsWith("company:") ? organisation : null;
-    const region =
+    const byDomain =
       regionOfDomain(domain) ??
       (domain && ownerDomain && (domain === ownerDomain || domain.endsWith(`.${ownerDomain}`)) ? ownerRegion : null);
+    const byProfile = byDomain ? null : regionOfLocation(location);
+    if (byProfile) fromProfiles += 1;
+    const region = byDomain ?? byProfile;
     if (region === "eu") origin.eu += 1;
     else if (region === "non-eu") origin.nonEu += 1;
     else origin.unknown += 1;
   }
-  return origin;
+  return fromProfiles > 0 ? { ...origin, fromProfiles } : origin;
 }
 
 /** The six CHAOSS metrics of the light project health set, from the activity a forge reports. */

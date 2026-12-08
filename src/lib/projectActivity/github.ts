@@ -19,9 +19,11 @@ import {
 import {
   canonicalEmail,
   parseMailmap,
+  profileLookupLimit,
   resolveOrganisations,
   type ContributorIdentity,
 } from "../contributorOrganisations";
+import { regionOfDomain } from "../sovereignty/regions";
 
 const BASE = "https://api.github.com";
 /** Activity changes slowly, so responses may be reused for an hour. */
@@ -111,6 +113,69 @@ async function ownerProfile(owner: string): Promise<OwnerProfile | null> {
   }
 }
 
+/** What a public GitHub profile says about where someone works and lives. */
+interface PublicProfile {
+  company: string | null;
+  location: string | null;
+}
+
+/** Public profiles by login, shared by the scans of one process so a contributor to several repositories is read once. */
+const PROFILE_CACHE = new Map<string, Promise<PublicProfile>>();
+const PROFILE_CACHE_LIMIT = 5000;
+
+function profileText(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+/** A user's or organisation's public company and location, read once per login. */
+export function publicProfile(login: string, kind: "users" | "orgs" = "users"): Promise<PublicProfile> {
+  const key = `${kind}/${login.toLowerCase()}`;
+  const cached = PROFILE_CACHE.get(key);
+  if (cached) return cached;
+  if (PROFILE_CACHE.size >= PROFILE_CACHE_LIMIT) PROFILE_CACHE.clear();
+  const read = ghGet(`/${kind}/${encodeURIComponent(login)}`)
+    .then(({ data }) => {
+      const profile = (data ?? {}) as { company?: unknown; location?: unknown };
+      return { company: profileText(profile.company), location: profileText(profile.location) };
+    })
+    .catch(() => ({ company: null, location: null }));
+  PROFILE_CACHE.set(key, read);
+  return read;
+}
+
+/**
+ * The profile location of each author whose organisation gives no country: a
+ * personal or generic address. The user's own location first, else that of
+ * the organisation named as company ("@org"). At most `limit` profile reads.
+ */
+export async function profileLocations(
+  identities: ContributorIdentity[],
+  organisations: Array<string | null>,
+  limit: number,
+  read: (login: string, kind: "users" | "orgs") => Promise<PublicProfile> = publicProfile
+): Promise<Array<string | null>> {
+  const locations: Array<string | null> = identities.map(() => null);
+  const wanted = identities.flatMap((identity, index) => {
+    const organisation = organisations[index];
+    const domain = organisation && !organisation.startsWith("company:") ? organisation : null;
+    return identity?.login && regionOfDomain(domain) === null ? [index] : [];
+  });
+  let reads = 0;
+  for (const index of wanted) {
+    if (reads >= limit) break;
+    reads += 1;
+    const profile = await read(identities[index].login as string, "users");
+    let location = profile.location;
+    const org = /^@([A-Za-z0-9-]+)$/.exec(profile.company ?? "")?.[1];
+    if (!location && org && reads < limit) {
+      reads += 1;
+      location = (await read(org, "orgs")).location;
+    }
+    locations[index] = location;
+  }
+  return locations;
+}
+
 async function commitDomains(fullName: string, since: Date): Promise<Measured<CommitDomains>> {
   const owner = fullName.split("/")[0];
   const [mailmap, profile] = await Promise.all([readMailmap(fullName), ownerProfile(owner)]);
@@ -140,13 +205,18 @@ async function commitDomains(fullName: string, since: Date): Promise<Measured<Co
   }
   const resolution = await resolveOrganisations(identities, {
     ownerNames: [owner, ...(name ? [name] : [])],
-    lookupCompany: async (login) => {
-      const { data } = await ghGet(`/users/${encodeURIComponent(login)}`);
-      const company = (data as { company?: unknown } | null)?.company;
-      return typeof company === "string" ? company : null;
-    },
+    lookupCompany: async (login) => (await publicProfile(login)).company,
   });
-  const commits = sampledAuthors.map((author) => ({ organisation: resolution.contributors[author].organisation, author }));
+  const locations = await profileLocations(
+    identities,
+    resolution.contributors.map((contributor) => contributor.organisation),
+    profileLookupLimit()
+  );
+  const commits = sampledAuthors.map((author) => ({
+    organisation: resolution.contributors[author].organisation,
+    author,
+    ...(locations[author] ? { location: locations[author] } : {}),
+  }));
   const scope = complete ? "the commits of the last 12 months" : `the latest ${sampled} commits of the last 12 months`;
   return {
     measured: true,

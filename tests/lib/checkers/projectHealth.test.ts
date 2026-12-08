@@ -704,4 +704,50 @@ describe("contributorOrigin", () => {
     });
     expect(contributorOrigin({ measured: false, reason: "no API" })).toBeNull();
   });
+
+  it("places commits with a generic or personal address by the author's public profile location", async () => {
+    const { contributorOrigin } = await import("@/lib/checkers/projectHealth");
+    const origin = contributorOrigin({
+      measured: true,
+      value: {
+        commits: [
+          { organisation: "gmail.com", author: 0, location: "Groningen, the Netherlands" },
+          { organisation: null, author: 1, location: "Austin, TX" },
+          { organisation: "example.de", author: 2, location: "San Francisco" },
+          { organisation: "company:acme", author: 3, location: "somewhere" },
+        ],
+        scope: "the commits of the last 12 months",
+        notLookedUp: 0,
+        lookupAvailable: true,
+      },
+    });
+    expect(origin).toMatchObject({ eu: 2, nonEu: 1, unknown: 1, fromProfiles: 2 });
+  });
+});
+
+describe("profileLocations", () => {
+  it("reads the profile of authors without a country-code domain once each, falls back to the company's organisation, and keeps to the limit", async () => {
+    const { profileLocations } = await import("@/lib/projectActivity/github");
+    const reads: string[] = [];
+    const read = async (login: string, kind: "users" | "orgs") => {
+      reads.push(`${kind}/${login}`);
+      if (login === "anna") return { company: null, location: "Utrecht" };
+      if (login === "bob") return { company: "@acme-eu", location: null };
+      if (login === "acme-eu") return { company: null, location: "Berlin, Germany" };
+      return { company: null, location: null };
+    };
+    const identities = [
+      { email: "anna@gmail.com", login: "anna" },
+      { email: "x@conduction.nl", login: "xander" },
+      { email: "bob@example.com", login: "bob" },
+      { email: "carl@example.org", login: null },
+      { email: "dora@example.com", login: "dora" },
+    ];
+    const organisations = ["gmail.com", "conduction.nl", "example.com", "example.org", "example.com"];
+    expect(await profileLocations(identities, organisations, 10, read)).toEqual(["Utrecht", null, "Berlin, Germany", null, null]);
+    expect(reads).toEqual(["users/anna", "users/bob", "orgs/acme-eu", "users/dora"]);
+    reads.length = 0;
+    expect(await profileLocations(identities, organisations, 1, read)).toEqual(["Utrecht", null, null, null, null]);
+    expect(reads).toEqual(["users/anna"]);
+  });
 });

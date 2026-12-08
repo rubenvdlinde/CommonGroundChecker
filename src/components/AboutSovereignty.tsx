@@ -124,7 +124,7 @@ export default function AboutSovereignty() {
           </li>
           <li>
             <strong>Partly measured ({total("partly")}).</strong> The repository gives a signal, not proof. Contributor
-            origin from email domains is an example. The checker then picks the lowest answer the signal supports.
+            origin from email domains and public profile locations is an example. The checker then picks the lowest answer the signal supports.
           </li>
           <li>
             <strong>Declared ({total("declaration")}).</strong> Only the supplier knows: where the company is based, who
