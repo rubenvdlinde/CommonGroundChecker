@@ -4,9 +4,9 @@ import { BASISSET_PAGE_HREF, COMPARE_PAGE_HREF, FUNCTIONALITIES_PAGE_HREF } from
 import { sfpcNotMeasuredList } from "./standardForPublicCode";
 
 /** The sources the diagram draws on the left, with our own informative additions last. */
-export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "own";
+export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "csf" | "own";
 
-export const DIAGRAM_SOURCE_ORDER: DiagramSourceId[] = ["hugo", "sig", "alv", "fpc", "own"];
+export const DIAGRAM_SOURCE_ORDER: DiagramSourceId[] = ["hugo", "sig", "alv", "fpc", "csf", "own"];
 
 export interface DiagramSource {
   id: DiagramSourceId;
@@ -43,6 +43,7 @@ const CRITERION_SOURCE_TO_DIAGRAM: Record<CriterionSource, DiagramSourceId | nul
   alv: "alv",
   information: null,
   agents: null,
+  csf: "csf",
 };
 
 /** A measure that is not a criterion: a level, a page or a count the checker derives from the results. */
@@ -134,6 +135,12 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
     ],
   },
   {
+    id: "sovereignty",
+    name: "Sovereignty (CSF)",
+    tool: "the CSF questions: signals in the repository, its hosting and contributors, and declarations.yml",
+    criteria: ["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"],
+  },
+  {
     id: "ai-readiness",
     name: "AI readiness",
     tool: "a look at the file tree, our own addition",
@@ -169,6 +176,16 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
     text: "The Standard for Public Code: code in the open, an open licence, documentation, open standards, continuous integration, versions and a welcome for contributors.",
     items: [
       `Not measured: ${sfpcNotMeasuredList()}`,
+    ],
+  },
+  {
+    id: "csf",
+    name: "EU Cloud Sovereignty Framework",
+    text: "The European Commission's 48 questions on sovereignty in eight objectives, each answer worth points and a SEAL level from 0 to 4.",
+    items: [
+      "The overall SEAL is the lowest objective",
+      "Counts for 10% of the overall rating (our proposal)",
+      "Measured where the repository can tell, declared by the supplier elsewhere",
     ],
   },
   {
