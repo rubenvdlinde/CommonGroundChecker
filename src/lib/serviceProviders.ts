@@ -47,6 +47,10 @@ export interface OwnedComponent {
   status: LifecycleStatus | null;
   /** The overall CSF SEAL of its latest analysis; null when it has none */
   seal: number | null;
+  /** Answered of applicable CSF questions behind the SEAL; null when unknown */
+  sealCoverage: { answered: number; applicable: number } | null;
+  /** Standard for Public Code compliance of its latest analysis; null when it has none */
+  sfpc: { compliance: number | null; criteriaMet: number; criteriaApplicable: number } | null;
   /** Null when the basisset does not list it; false when it is listed next to the basisset */
   basisset: boolean | null;
   /** Services the owner itself listed for this component */
@@ -73,6 +77,8 @@ export interface ComponentInput {
   rating?: number | null;
   status?: LifecycleStatus | null;
   seal?: number | null;
+  sealCoverage?: { answered: number; applicable: number } | null;
+  sfpc?: { compliance: number | null; criteriaMet: number; criteriaApplicable: number } | null;
   basisset?: boolean | null;
 }
 
@@ -188,6 +194,8 @@ export function collectProviders(components: ComponentInput[], config: Repositor
       rating,
       status: input.status ?? null,
       seal: input.seal ?? null,
+      sealCoverage: input.sealCoverage ?? null,
+      sfpc: input.sfpc ?? null,
       basisset: input.basisset ?? null,
       services,
     });
@@ -212,6 +220,10 @@ export function componentInputOf(repository: RepoSummary, basisset: Basisset | n
     rating: entry.rating,
     status: entry.lifecycle.status,
     seal: entry.sovereignty?.seal ?? null,
+    sealCoverage: entry.sovereignty ? { answered: entry.sovereignty.answered, applicable: entry.sovereignty.applicable } : null,
+    sfpc: entry.sfpc
+      ? { compliance: entry.sfpc.compliance, criteriaMet: entry.sfpc.criteriaMet, criteriaApplicable: entry.sfpc.criteriaApplicable }
+      : null,
     basisset: entry.basisset.entries.length > 0 ? isInBasisset(entry.basisset) : null,
   };
 }

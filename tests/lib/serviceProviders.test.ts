@@ -79,7 +79,19 @@ describe("collectProviders", () => {
   it("gives every owner one provider, with most components first and then by name", () => {
     const providers = collectProviders(
       [
-        { repoUrl: "https://github.com/Org/a", owner: "Org", repo: "a", displayName: "Alpha", analysed: true, rating: 3.2, status: "measured", basisset: true },
+        {
+          repoUrl: "https://github.com/Org/a",
+          owner: "Org",
+          repo: "a",
+          displayName: "Alpha",
+          analysed: true,
+          rating: 3.2,
+          status: "measured",
+          basisset: true,
+          seal: 2,
+          sealCoverage: { answered: 20, applicable: 48 },
+          sfpc: { compliance: 0.45, criteriaMet: 5, criteriaApplicable: 16 },
+        },
         { repoUrl: "https://github.com/org/b", analysed: true, rating: 4.1, status: "suitable", basisset: null },
       ],
       config
@@ -95,6 +107,12 @@ describe("collectProviders", () => {
       ["Alpha", "/components/Org/a", true, "measured"],
       ["org/b", "/components/org/b", true, "suitable"],
     ]);
+    expect(org.components[0]).toMatchObject({
+      seal: 2,
+      sealCoverage: { answered: 20, applicable: 48 },
+      sfpc: { compliance: 0.45, criteriaMet: 5, criteriaApplicable: 16 },
+    });
+    expect(org.components[1]).toMatchObject({ seal: null, sealCoverage: null, sfpc: null });
     expect(org.components[1].services).toEqual(["maintenance", "hosting"]);
     expect(org.services).toEqual(["maintenance", "hosting"]);
     expect(providers[1]).toMatchObject({ name: "group/sub", hostLabel: "GitLab", avatarUrl: null, bestRating: null });
