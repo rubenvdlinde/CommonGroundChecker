@@ -82,10 +82,6 @@ function result(signals: SfpcSignals, id: string): CheckResult | undefined {
   return found && !found.notApplicable ? found : undefined;
 }
 
-function status(signals: SfpcSignals, id: string): CheckResult["status"] | null {
-  return result(signals, id)?.status ?? null;
-}
-
 function metric(signals: SfpcSignals, id: string): string | null {
   return signals.results.get("projecthealth")?.metrics?.find((item) => item.id === id)?.value ?? null;
 }
@@ -194,7 +190,7 @@ const DERIVATIONS: Record<string, Derivation> = {
     return null;
   },
   "make-the-codebase-reusable-and-portable.2": (s) => {
-    const proprietary = (s.publiccode?.dependsOn.proprietary ?? []).flatMap((item) => item.name ?? []);
+    const proprietary = (s.publiccode?.dependsOn?.proprietary ?? []).flatMap((item) => item.name ?? []);
     const cloud = s.code?.cloudSdks ?? [];
     if (proprietary.length > 0) return measured(NOT_MET, `publiccode.yml lists proprietary dependencies: ${list(proprietary)}.`);
     if (cloud.length > 0) return partial(PARTLY, `Runtime dependencies on cloud provider SDKs: ${list(cloud)}.`);
@@ -220,10 +216,10 @@ const DERIVATIONS: Record<string, Derivation> = {
     return files.length > 0 ? partial(MET, `Configuration examples: ${list(files)}.`) : null;
   },
   "make-the-codebase-reusable-and-portable.7": (s) => {
-    if (s.publiccode?.localisation.localisationReady === true) return measured(MET, "publiccode.yml says localisationReady: true.");
+    if (s.publiccode?.localisation?.localisationReady === true) return measured(MET, "publiccode.yml says localisationReady: true.");
     const translations = s.repo?.translations ?? [];
     if (translations.length > 0) return measured(MET, `Translation files: ${list(translations)}.`);
-    if (s.publiccode?.localisation.localisationReady === false) return measured(NOT_MET, "publiccode.yml says localisationReady: false.");
+    if (s.publiccode?.localisation?.localisationReady === false) return measured(NOT_MET, "publiccode.yml says localisationReady: false.");
     return s.repo ? partial(NOT_MET, "No translation catalogue or locale directory found.") : null;
   },
   "make-the-codebase-reusable-and-portable.10": (s) => {
@@ -242,11 +238,11 @@ const DERIVATIONS: Record<string, Derivation> = {
   },
   "welcome-contributors.5": (s) => {
     const parties = [
-      ...(s.publiccode?.maintenance.contractors ?? []).flatMap((item) => item.name ?? []),
+      ...(s.publiccode?.maintenance?.contractors ?? []).flatMap((item) => item.name ?? []),
       ...(s.publiccode?.fundedBy ?? []).flatMap((item) => item.name ?? []),
     ];
     if (parties.length > 0) return partial(MET, `publiccode.yml names maintainers or funders: ${list(parties)}.`);
-    return s.publiccode?.maintenance.type ? partial(PARTLY, `publiccode.yml maintenance type: ${s.publiccode.maintenance.type}.`) : null;
+    return s.publiccode?.maintenance?.type ? partial(PARTLY, `publiccode.yml maintenance type: ${s.publiccode.maintenance.type}.`) : null;
   },
   "welcome-contributors.6": (s) => {
     if (s.publiccode?.roadmap) return measured(MET, `Roadmap in publiccode.yml: ${s.publiccode.roadmap}.`);
@@ -269,7 +265,7 @@ const DERIVATIONS: Record<string, Derivation> = {
   },
   "make-contributing-easy.3": (s) => {
     const channels = s.repo?.channels ?? [];
-    const contacts = (s.publiccode?.maintenance.contacts ?? []).flatMap((contact) => contact.email ?? []);
+    const contacts = (s.publiccode?.maintenance?.contacts ?? []).flatMap((contact) => contact.email ?? []);
     if (channels.length > 0) return partial(MET, `Communication channels named: ${list(channels)}.`);
     if (contacts.length > 0) return partial(PARTLY, `Only maintenance contacts in publiccode.yml: ${list(contacts)}.`);
     return s.repo ? partial(NOT_MET, "No mailing list, chat or forum named in the README, contribution guidelines or support file.") : null;
@@ -371,7 +367,7 @@ const DERIVATIONS: Record<string, Derivation> = {
     return partial(answer, `Readability signal only: the README prose has a Flesch-Kincaid grade of ${grade} (lower secondary is about 9 or less).`);
   },
   "use-plain-english.8": (s) => {
-    const languages = s.publiccode?.localisation.availableLanguages ?? [];
+    const languages = s.publiccode?.localisation?.availableLanguages ?? [];
     return languages.length > 1 ? partial(MET, `publiccode.yml lists ${languages.length} languages: ${list(languages, 6)}.`) : null;
   },
 

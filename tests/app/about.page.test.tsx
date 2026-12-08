@@ -220,9 +220,8 @@ describe("about docs data", () => {
     expect(source("component-checker").links!.map((link) => link.href)).toEqual([`${HUGO_REPOSITORY_URL}#readme`, SETUP_ISSUE_URL]);
     expect(source("fpc").title).toBe("The Standard for Public Code of the Foundation for Public Code");
     expect(source("fpc").links!.map((link) => link.href)).toEqual([STANDARD_FOR_PUBLIC_CODE_URL]);
-    for (const title of ["Bundle policy and source code", "Require review of contributions", "Use plain English", "Use a coherent style"]) {
-      expect(source("fpc").text).toContain(`"${title}"`);
-    }
+    expect(source("fpc").text).toContain("The checker covers all 112 requirements of version 0.8.0");
+    expect(source("fpc").text).toContain("A measurement wins over a declaration.");
     expect(CHECKLIST_OUTCOMES.map((outcome) => outcome.name)).toEqual(["Suitable for Common Ground", "Maintained"]);
   });
 

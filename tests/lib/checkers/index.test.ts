@@ -47,6 +47,22 @@ const ids = [
   "sov-6",
   "sov-7",
   "sov-8",
+  "sfpc-code-in-the-open",
+  "sfpc-bundle-policy-and-source-code",
+  "sfpc-make-the-codebase-reusable-and-portable",
+  "sfpc-welcome-contributors",
+  "sfpc-make-contributing-easy",
+  "sfpc-maintain-version-control",
+  "sfpc-require-review-of-contributions",
+  "sfpc-document-codebase-objectives",
+  "sfpc-document-the-code",
+  "sfpc-use-plain-english",
+  "sfpc-use-open-standards",
+  "sfpc-use-continuous-integration",
+  "sfpc-publish-with-an-open-license",
+  "sfpc-make-the-codebase-findable",
+  "sfpc-use-a-coherent-style",
+  "sfpc-document-codebase-maturity",
 ] as const;
 
 const mocks = vi.hoisted(() => ({
@@ -358,7 +374,7 @@ describe("runChecks", () => {
     expect(standards).toMatchObject({ status: "info", requirementLevel: "informative" });
     expect(standards?.starRating).toBeUndefined();
     expect(mocks.checkStandards).toHaveBeenCalledWith(expect.anything(), ["src/main.ts", "README.md"], ["api/openapi.yaml"]);
-    expect(report.endorsement.reasons.join(" ")).not.toContain("standards");
+    expect(report.endorsement.reasons).not.toContain(`Mandatory criterion fails: ${standards!.title}`);
   });
 
   function useScanRefProvider(overrides: Record<string, unknown> = {}) {
@@ -514,7 +530,7 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(54);
+    expect(report.results).toHaveLength(70);
     expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -711,8 +727,8 @@ describe("runChecks", () => {
 
       const license = report.results.find((result) => result.id === "license");
       expect(license).not.toHaveProperty("mandatoryFrom");
-      // Governance 0 (weight 0.18) and Software Quality 1 (weight 0.13): 0.13 / 0.31 = 42%.
-      expect(report.score).toBe(42);
+      // Governance 0 (weight 0.16) and Software Quality 1 (weight 0.12): 0.12 / 0.28 = 43%.
+      expect(report.score).toBe(43);
       expect(report.endorsement.reasons).toContain("Mandatory criterion fails: Open source licence");
     });
   });
