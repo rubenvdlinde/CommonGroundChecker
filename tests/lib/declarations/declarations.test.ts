@@ -12,6 +12,9 @@ import {
 import { mergeAnswers, type MeasuredAnswer } from "@/lib/declarations/merge";
 import { declarationsTemplate } from "@/lib/declarations/template";
 import { checkDeclarations } from "@/lib/checkers/declarations";
+import { EXAMPLE_DECLARATIONS } from "@/lib/declarations/example";
+import { componentAttestation, frameworkFile, frameworkFileNames } from "@/lib/declarations/exports";
+import type { CheckResult } from "@/lib/types";
 
 const TODAY = "2026-12-08";
 
@@ -306,5 +309,51 @@ describe("declarationsTemplate", () => {
     expect(decl.files[0].valid).toBe(true);
     expect(getAnswer(decl, "csf", "SOV-6.3")).toMatchObject({ answerId: "3", declaredBy: "Name of your organisation" });
     expect(yaml.load(filled)).toBeTruthy();
+  });
+});
+
+describe("the docs example", () => {
+  it("is valid and answers five questions", () => {
+    const decl = loadDeclarations(reader({ "declarations.yml": EXAMPLE_DECLARATIONS }), { today: TODAY });
+    expect(decl.files[0]).toMatchObject({ valid: true, errors: [] });
+    expect(declaredAnswers(decl, "csf").map((answer) => answer.questionId)).toEqual([
+      "SOV-1.1", "SOV-2.1", "SOV-4.4", "SOV-5.1", "SOV-6.3",
+    ]);
+  });
+});
+
+describe("the published framework files", () => {
+  it("names a CycloneDX file and a template per framework", () => {
+    expect(frameworkFileNames()).toEqual(["csf.cdx.json", "csf-declarations-template.yml"]);
+  });
+
+  it("serves the standard as CycloneDX JSON and the template as YAML", () => {
+    const standard = frameworkFile("csf.cdx.json", TODAY)!;
+    expect(standard.contentType).toBe("application/vnd.cyclonedx+json");
+    expect(JSON.parse(standard.body)).toMatchObject({ bomFormat: "CycloneDX", specVersion: "1.7" });
+    const template = frameworkFile("csf-declarations-template.yml", TODAY)!;
+    expect(template.body).toContain(`last-reviewed: "${TODAY}"`);
+    expect(frameworkFile("unknown.cdx.json", TODAY)).toBeNull();
+    expect(frameworkFile("csf.txt", TODAY)).toBeNull();
+  });
+
+  it("builds a component's attestation from its stored results", () => {
+    const declarations = checkDeclarations(loadDeclarations(reader({ "declarations.yml": VALID }), { today: TODAY }));
+    const measuring: CheckResult = {
+      id: "sovereignty",
+      title: "Sovereignty",
+      description: "",
+      status: "info",
+      message: "",
+      frameworkAnswers: [{ frameworkId: "csf", questionId: "SOV-6.3", answerId: "3", evidence: [], checkId: "sovereignty" }],
+    };
+    const bom = componentAttestation(
+      CSF,
+      { owner: "o", repo: "r", repoUrl: "https://github.com/o/r" },
+      [declarations, measuring],
+      { today: "2028-01-01", timestamp: "2028-01-01T00:00:00Z" }
+    ) as { declarations: { attestations: Array<{ map: Array<{ requirement: string }> }> } };
+    const requirements = bom.declarations.attestations.flatMap((attestation) => attestation.map.map((entry) => entry.requirement));
+    expect(requirements.sort()).toEqual(["csf-2026-06/SOV-2.1", "csf-2026-06/SOV-5.1", "csf-2026-06/SOV-6.3"]);
   });
 });

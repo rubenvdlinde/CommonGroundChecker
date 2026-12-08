@@ -175,6 +175,20 @@ export default function RatingGuidePage() {
         </p>
       </section>
 
+      <section aria-labelledby="declarations" className="space-y-3">
+        <h2 id="declarations" className="text-2xl font-bold text-cg-blue">
+          Declarations
+        </h2>
+        <p className="text-gray-700">
+          Answer what the checker cannot measure, such as the questions of the EU Cloud Sovereignty Framework, in a
+          dated file in your repository.{" "}
+          <Link href="/docs/declarations" className="text-cg-lightblue hover:underline">
+            How to write declarations.yml
+          </Link>
+          .
+        </p>
+      </section>
+
       <section aria-labelledby="contribution-plan" className="space-y-3">
         <h2 id="contribution-plan" className="text-2xl font-bold text-cg-blue">
           Contribution plan

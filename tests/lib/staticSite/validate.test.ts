@@ -146,6 +146,34 @@ describe("checkRemote", () => {
   });
 });
 
+describe("checkRemote with declaration files", () => {
+  it("warns about an invalid declarations.yml of a listed repository, and is silent about a valid one", async () => {
+    const valid = 'schema-version: "1.0"\nlast-reviewed: "2026-12-01"\ndeclared-by: X\ncsf:\n  SOV-1.1:\n    answer: 4\n';
+    const remote: RemoteChecks = {
+      isPublic: async () => true,
+      publiccodeFile: async () => "publiccode.yml",
+      declarationFiles: async (url) =>
+        url.endsWith("/bad")
+          ? { "declarations.yml": valid.replace("answer: 4", "answer: 7") }
+          : url.endsWith("/good")
+            ? { "sovereignty.yml": 'schema-version: "1.0"\nlast-reviewed: "2026-12-01"\ndeclared-by: X\nSOV-1.1:\n  answer: 4\n' }
+            : {},
+    };
+    const findings = await checkRemote(
+      [{ url: "https://github.com/a/bad" }, { url: "https://github.com/a/good" }, { url: "https://github.com/a/none" }],
+      remote
+    );
+    expect(findings).toEqual([
+      {
+        level: "warning",
+        subject: "https://github.com/a/bad",
+        message:
+          "declarations.yml is invalid, so the scan ignores its answers: /csf/SOV-1.1/answer 7 is not an answer to SOV-1.1; choose 1 to 4 or not-applicable",
+      },
+    ]);
+  });
+});
+
 describe("checkConfig with the functionality taxonomy", () => {
   const taxonomy = {
     source: { name: "GEMMA", licence: "EUPL-1.2" },
