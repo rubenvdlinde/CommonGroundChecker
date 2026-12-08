@@ -54,6 +54,7 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     title: "How a component is rated",
     blocks: [page("rating"), setup("three-systems"), setup("ai-readiness"), page("checklist-versions")],
   },
+  { id: "sovereignty", title: "Sovereignty: the EU Cloud Sovereignty Framework", blocks: [page("sovereignty")] },
   {
     id: "levels-and-lifecycle",
     title: "Levels and lifecycle",
@@ -192,6 +193,7 @@ export const PUBLICCODE_NOT_READ =
 export const RATING_TEXT: string[] = [
   "The checker groups its criteria into categories, such as Governance, Security and Software Quality. Each criterion passes, warns or fails. The results add up to 1 to 5 stars per aspect, per category and overall, with the same criteria and thresholds for every component.",
   "Some criteria are mandatory. A mandatory criterion that fails stops a component from being suitable, whatever its stars. Informative categories, such as AI readiness, have their own stars but never count in the overall rating.",
+  "Sovereignty (CSF) counts for 10% of the overall rating. It also shows a SEAL level from 0 to 4, explained in the next section.",
 ];
 
 export const BASISSET_TEXT =
