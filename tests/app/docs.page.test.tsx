@@ -31,6 +31,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
   governance: ["licensing", "ownership", "maintenance", "community-documents", "usage-and-ecosystem", "project-health"],
   "deployment-operations": ["containerisation", "release-management"],
   architecture: ["api", "layering", "standards"],
+  "sovereignty-csf": ["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"],
   "ai-readiness": ["agent-instructions", "specifications-and-decisions", "runnable-environment", "interfaces-and-tooling"],
 };
 

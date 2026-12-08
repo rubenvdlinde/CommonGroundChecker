@@ -49,6 +49,7 @@ import { checkSovereignty, storedCodeSignals } from "../sovereignty/check";
 import { checkSfpc, storedRepoSignals } from "../sfpc/check";
 import { readRepoSignals, type RepoSignals } from "../sfpc/repoSignals";
 import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
+import { hostOf } from "../sovereignty/regions";
 import { checkDeclarations } from "./declarations";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
 import {
@@ -631,7 +632,7 @@ export async function runChecksOnContext(
     ...aiReadiness,
   ];
   const sovereignty = checkSovereignty(measuredResults, {
-    forgeHost: context.provider.hostname,
+    forgeHost: context.provider.hostname ?? hostOf(context.repoUrl) ?? "",
     hasIssues: typeof meta.has_issues === "boolean" ? meta.has_issues : null,
     code: codeSignals,
   });

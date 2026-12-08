@@ -131,7 +131,7 @@ describe("the aspect model", () => {
   it("has unique kebab-case aspect ids", () => {
     const ids = aspects.map((aspect) => aspect.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids.every((id) => /^[a-z]+(-[a-z]+)*$/.test(id))).toBe(true);
+    expect(ids.every((id) => /^[a-z]+(-[a-z0-9]+)*$/.test(id))).toBe(true);
   });
 
   it("rates every category of CATEGORY_ORDER", () => {

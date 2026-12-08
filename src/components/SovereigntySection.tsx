@@ -41,6 +41,7 @@ function AnswerCell({ question }: { question: SovereigntyQuestionResult }) {
       ) : (
         <span className="text-gray-600">Not answered. Counts as SEAL-0.</span>
       )}
+      {question.declared?.note && <p className="text-xs text-gray-700">Supplier&apos;s note: {question.declared.note}</p>}
       {question.declared && (
         <p className="text-xs text-gray-600">
           Declared by {question.declared.declaredBy} on {question.declared.declaredAt}
@@ -107,7 +108,13 @@ function ObjectiveRow({ result }: { result: CheckResult }) {
           <Link href={criterionDocHref(result.id)} className={LINK_CLASS}>
             {result.title}
           </Link>
-          <SealPill seal={objective.seal} />
+          {objective.seal === null ? (
+            <span className="inline-flex text-xs font-semibold px-2 py-0.5 rounded-full border border-gray-300 text-gray-700 bg-gray-50">
+              Not applicable
+            </span>
+          ) : (
+            <SealPill seal={objective.seal} />
+          )}
         </h5>
         <AspectBar title={result.title} rating={typeof result.rating === "number" ? result.rating : null} />
         <span className="inline-flex items-baseline gap-2">

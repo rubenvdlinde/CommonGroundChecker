@@ -674,3 +674,34 @@ describe("SLA times and KPI targets on GitHub", () => {
     });
   });
 });
+
+describe("contributorOrigin", () => {
+  it("counts commits by the region of their domain, and the owner's own domain by its profile location", async () => {
+    const { contributorOrigin } = await import("@/lib/checkers/projectHealth");
+    const origin = contributorOrigin({
+      measured: true,
+      value: {
+        commits: [
+          { organisation: "conduction.nl", author: 0 },
+          { organisation: "example.co.uk", author: 1 },
+          { organisation: "company.com", author: 2 },
+          { organisation: "dev.company.com", author: 3 },
+          { organisation: "company:acme", author: 4 },
+          { organisation: null, author: 5 },
+        ],
+        scope: "the commits of the last 12 months",
+        notLookedUp: 0,
+        lookupAvailable: true,
+        owner: { name: "Company", location: "Utrecht, Netherlands", website: "https://company.com", email: null },
+      },
+    });
+    expect(origin).toEqual({
+      eu: 3,
+      nonEu: 1,
+      unknown: 2,
+      scope: "the commits of the last 12 months",
+      owner: { name: "Company", location: "Utrecht, Netherlands", region: "eu" },
+    });
+    expect(contributorOrigin({ measured: false, reason: "no API" })).toBeNull();
+  });
+});

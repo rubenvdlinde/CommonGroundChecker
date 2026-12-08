@@ -56,6 +56,10 @@ const MAX_FILE_BYTES = 512 * 1024;
 
 const FOREIGN = /(^|\/)(node_modules|vendor|third_party|bower_components|\.git|dist|build)\//;
 const TESTS = /(^|\/)(tests?|__tests__|fixtures?|spec|testdata|examples?)\//i;
+/** Documentation, specifications and the docs site: they describe the component, they do not run in it. */
+const DOCUMENTATION = /(^|\/)(docs?|documentation|website|openspec|specs?)\/|\.(md|mdx|rst|adoc|txt)$/i;
+/** Source files, where a feature such as an audit trail lives. */
+const SOURCE_FILE = /\.(php|js|mjs|cjs|ts|tsx|jsx|vue|py|go|java|kt|rb|cs|rs|scala|ex|exs)$/i;
 
 const MANIFEST = /(^|\/)(package\.json|composer\.json|requirements[^/]*\.txt|pyproject\.toml|setup\.cfg|Pipfile|go\.mod|pom\.xml|build\.gradle(\.kts)?|Gemfile|[^/]+\.csproj|Cargo\.toml)$/;
 const LOCKFILE = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|composer\.lock|poetry\.lock|Pipfile\.lock|uv\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|packages\.lock\.json)$/;
@@ -149,6 +153,10 @@ function isScanned(filePath: string): boolean {
   return !FOREIGN.test(filePath) && !TESTS.test(filePath);
 }
 
+function isSourceFile(filePath: string): boolean {
+  return SOURCE_FILE.test(filePath) && !DOCUMENTATION.test(filePath);
+}
+
 /** Runtime dependency names a manifest declares; development dependencies are left out where the format tells them apart. */
 export function dependencyNames(manifestPath: string, content: string): string[] {
   const file = manifestPath.split("/").pop() ?? manifestPath;
@@ -240,7 +248,7 @@ export function collectCodeSignals(
   const readmeText = readme ? (files[readme] ?? "") : "";
   const policy = tree.find((file) => SECURITY_POLICY.test(file));
   const fileHosts = Object.entries(files).flatMap(([file, content]) =>
-    MANIFEST.test(file) || LOCKFILE.test(file) ? [] : serviceHostsIn(file, content)
+    MANIFEST.test(file) || LOCKFILE.test(file) || DOCUMENTATION.test(file) || file === "publiccode.yml" ? [] : serviceHostsIn(file, content)
   );
   const mirrorText = `${readmeText}\n${files["publiccode.yml"] ?? ""}`;
 
@@ -254,9 +262,9 @@ export function collectCodeSignals(
     keyManagement: matching(names, KEY_MANAGEMENT),
     auditLogging: [
       ...matching(names, AUDIT_PACKAGES),
-      ...scanned.filter((file) => AUDIT_PATH.test(file.split("/").pop() ?? "")).slice(0, 5),
+      ...scanned.filter((file) => isSourceFile(file) && AUDIT_PATH.test(file.split("/").pop() ?? "")).slice(0, 5),
     ],
-    erasure: scanned.filter((file) => ERASURE_PATH.test(file.split("/").pop() ?? "") && !DOCUMENT.test(file)).slice(0, 5),
+    erasure: scanned.filter((file) => isSourceFile(file) && ERASURE_PATH.test(file.split("/").pop() ?? "")).slice(0, 5),
     openTelemetry: matching(names, OPEN_TELEMETRY),
     ciSystems: [...new Set(ciFiles.flatMap((file) => CI_SYSTEMS.filter(([test]) => test.test(file)).map(([, name]) => name)))],
     selfHostedRunners: SELF_HOSTED.test(ciText),
@@ -301,7 +309,7 @@ export function hostsFromGrep(output: string): string[] {
     const separator = line.indexOf(":");
     if (separator <= 0) continue;
     const file = line.slice(0, separator);
-    if (!isScanned(file)) continue;
+    if (!isScanned(file) || DOCUMENTATION.test(file)) continue;
     for (const hit of serviceHostsIn(file, ` ${line.slice(separator + 1)} `)) found.add(hit);
   }
   return [...found];

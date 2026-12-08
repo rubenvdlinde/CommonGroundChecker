@@ -1,0 +1,96 @@
+import { describe, expect, it } from "vitest";
+import { loadDeclarations } from "@/lib/declarations";
+import { checkDeclarations } from "@/lib/checkers/declarations";
+import { CATEGORY_WEIGHTS, CRITERION_VERSIONS, RESULT_CATEGORY_BY_ID } from "@/lib/criteria";
+import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID, criterionFreshness } from "@/lib/checkers/config";
+import { computeRatings } from "@/lib/ratings";
+import { SOVEREIGNTY_CATEGORY, SOVEREIGNTY_CHECK_IDS, checkSovereignty, storedCodeSignals } from "@/lib/sovereignty/check";
+import type { CheckResult } from "@/lib/types";
+import { codeSignals } from "./fixtures";
+
+const pass = (id: string, extra: Partial<CheckResult> = {}): CheckResult => ({
+  id,
+  title: id,
+  description: "",
+  status: "pass",
+  message: "",
+  evidence: [],
+  ...extra,
+});
+
+const RESULTS: CheckResult[] = [
+  pass("license"),
+  pass("security"),
+  pass("documentation"),
+  pass("contributing"),
+  pass("tests"),
+  pass("sbom"),
+  pass("docker"),
+];
+
+const CONTEXT = { forgeHost: "github.com", hasIssues: true, code: codeSignals() };
+
+describe("Sovereignty (CSF) criteria", () => {
+  it("are eight recommended, per-run criteria in a counted category of 10%, introduced in 2026.3", () => {
+    expect(SOVEREIGNTY_CHECK_IDS).toEqual(["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"]);
+    for (const id of SOVEREIGNTY_CHECK_IDS) {
+      expect(RESULT_CATEGORY_BY_ID[id]).toBe(SOVEREIGNTY_CATEGORY);
+      expect(DEFAULT_CRITERION_CONFIG_BY_CHECK_ID[id]).toEqual({ weight: 1, requirementLevel: "recommended" });
+      expect(criterionFreshness(id)).toBe("per-run");
+      expect(CRITERION_VERSIONS[id]).toEqual({ introducedIn: "2026.3" });
+    }
+    expect(CATEGORY_WEIGHTS[SOVEREIGNTY_CATEGORY]).toBe(0.1);
+    expect(Object.values(CATEGORY_WEIGHTS).reduce((sum, weight) => sum + weight, 0)).toBeCloseTo(1);
+  });
+
+  it("rate each objective, keep the code signals on the first, and give SEAL-0 where nothing is answered", () => {
+    const results = checkSovereignty(RESULTS, CONTEXT);
+    expect(results.map((result) => result.id)).toEqual(SOVEREIGNTY_CHECK_IDS);
+    expect(results[0].sovereignty?.codeSignals).toEqual(CONTEXT.code);
+    expect(results.slice(1).every((result) => result.sovereignty?.codeSignals === undefined)).toBe(true);
+    const environmental = results.find((result) => result.id === "sov-8")!;
+    expect(environmental).toMatchObject({ status: "fail", rating: 0.5 });
+    expect(environmental.message).toContain("0 measured, 0 declared, 4 unknown; unknown answers count as SEAL-0");
+    const technology = results.find((result) => result.id === "sov-6")!;
+    expect(technology.frameworkAnswers?.map((answer) => answer.questionId)).toEqual(
+      expect.arrayContaining(["SOV-6.3", "SOV-6.4"])
+    );
+    expect(storedCodeSignals(results)).toEqual(CONTEXT.code);
+    expect(storedCodeSignals([])).toBeNull();
+  });
+
+  it("read the supplier's answers from the declarations result", () => {
+    const file = [
+      'schema-version: "1.0"',
+      'last-reviewed: "2026-12-01"',
+      'declared-by: "Example B.V."',
+      "csf:",
+      "  SOV-8.1:",
+      "    answer: 5",
+      "    evidence:",
+      "      - https://example.nl/pue",
+      "  SOV-5.1:",
+      "    answer: not-applicable",
+      "    note: Software only.",
+    ].join("\n");
+    const declarations = checkDeclarations(
+      loadDeclarations((path) => (path === "declarations.yml" ? file : null), { today: "2026-12-08" })
+    );
+    const results = checkSovereignty([...RESULTS, declarations], CONTEXT);
+    const question = results.find((result) => result.id === "sov-8")!.sovereignty!.questions.find((item) => item.id === "SOV-8.1")!;
+    expect(declarations.declarations?.files[0]?.errors ?? []).toEqual([]);
+    expect(question).toMatchObject({ answerId: "5", provenance: "declared", seal: 4 });
+    const hardware = results.find((result) => result.id === "sov-5")!.sovereignty!.questions.find((item) => item.id === "SOV-5.1")!;
+    expect(hardware).toMatchObject({ answerId: "not-applicable", seal: null, declared: { note: "Software only." } });
+  });
+
+  it("count in the overall rating with the CSF weights per objective", () => {
+    const results = checkSovereignty(RESULTS, CONTEXT).map((result) => ({ ...result, requirementLevel: "recommended" as const }));
+    const ratings = computeRatings(results, { criterionConfigByCheckId: DEFAULT_CRITERION_CONFIG_BY_CHECK_ID });
+    const weighted =
+      results.reduce((sum, result) => sum + (result.rating ?? 0) * (result.sovereignty?.weight ?? 0), 0) /
+      results.reduce((sum, result) => sum + (result.sovereignty?.weight ?? 0), 0);
+    expect(ratings.categoryRatings[SOVEREIGNTY_CATEGORY]).toBeCloseTo(weighted, 1);
+    expect(ratings.rating).toBe(ratings.categoryRatings[SOVEREIGNTY_CATEGORY]);
+  });
+});

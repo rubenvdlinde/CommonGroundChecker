@@ -119,6 +119,7 @@ function RatingTable({ caption, rows, a, b }: { caption: string; rows: RatingRow
 
 function sealText(side: SealSide | null): string {
   if (!side) return "Not measured";
+  if (side.seal === null) return "Not applicable";
   return side.marker ? `SEAL-${side.seal}, ${side.marker}` : `SEAL-${side.seal}`;
 }
 

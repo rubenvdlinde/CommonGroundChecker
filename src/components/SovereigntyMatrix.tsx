@@ -85,15 +85,30 @@ export default function SovereigntyMatrix({ rows, error }: { rows: MatrixRow[]; 
   const router = useRouter();
   const pathname = usePathname();
   const profile = useMemo(() => parseTargetProfile((key) => params.get(key)), [params]);
-  const onlyMeeting = params.get("only") === "1";
-  const hasTarget = Object.keys(profile).length > 0;
-  const meeting = rows.filter((row) => meetsTarget(row.summary, profile));
-  const shown = hasTarget && onlyMeeting ? meeting : rows;
-
   const update = (next: TargetProfile, only: boolean) => {
     const query = targetProfileQuery(next, only ? { only: "1" } : {});
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
+  return (
+    <SovereigntyMatrixView rows={rows} error={error} profile={profile} onlyMeeting={params.get("only") === "1"} onChange={update} />
+  );
+}
+
+interface SovereigntyMatrixViewProps {
+  rows: MatrixRow[];
+  error: string | null;
+  profile: TargetProfile;
+  onlyMeeting: boolean;
+  /** Absent while the URL has not been read: the controls then do nothing */
+  onChange?: (profile: TargetProfile, onlyMeeting: boolean) => void;
+}
+
+/** The matrix for a given target profile; the static export renders it without one until the URL is read. */
+export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onChange }: SovereigntyMatrixViewProps) {
+  const update = onChange ?? (() => undefined);
+  const hasTarget = Object.keys(profile).length > 0;
+  const meeting = rows.filter((row) => meetsTarget(row.summary, profile));
+  const shown = hasTarget && onlyMeeting ? meeting : rows;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -105,7 +120,8 @@ export default function SovereigntyMatrix({ rows, error }: { rows: MatrixRow[]; 
         </p>
         <p className="text-sm text-gray-700">
           M means the checker measured at least one answer. D means the supplier declared at least one. A question
-          nobody answered counts as SEAL-0, so most components start low on the objectives only a supplier can answer.{" "}
+          nobody answered counts as SEAL-0, so most components start low on the objectives only a supplier can answer.
+          An objective the supplier declared not applicable is left out of the overall SEAL and meets any target.{" "}
           <Link href="/about#sovereignty" className={LINK}>
             How sovereignty is rated
           </Link>
@@ -179,8 +195,15 @@ export default function SovereigntyMatrix({ rows, error }: { rows: MatrixRow[]; 
                   </th>
                   {CSF.objectives.map((objective) => {
                     const cell = row.summary?.objectives[objective.id];
+                    if (cell && cell.seal === null) {
+                      return (
+                        <td key={objective.id} className="px-2 py-1 text-center text-xs text-gray-600">
+                          not applicable
+                        </td>
+                      );
+                    }
                     return cell ? (
-                      <Cell key={objective.id} seal={cell.seal} marker={cell.marker} missed={missed.has(objective.id)} />
+                      <Cell key={objective.id} seal={cell.seal ?? 0} marker={cell.marker} missed={missed.has(objective.id)} />
                     ) : (
                       <td key={objective.id} className="px-2 py-1 text-center text-xs text-gray-600">
                         not rated
