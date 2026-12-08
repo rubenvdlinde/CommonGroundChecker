@@ -1,11 +1,13 @@
 /** Every framework a declarations.yml section can answer, by id. */
 import { CSF } from "./csf";
+import { SFPC } from "./sfpc";
 import type { Framework, FrameworkAnswer, FrameworkQuestion } from "./types";
 
-export type { Framework, FrameworkAnswer, FrameworkLevel, FrameworkObjective, FrameworkQuestion, Measurability } from "./types";
+export type { Framework, FrameworkAnswer, FrameworkLevel, FrameworkObjective, FrameworkQuestion, Measurability, RequirementKeyword } from "./types";
 
 export const FRAMEWORKS: Record<string, Framework> = {
   [CSF.id]: CSF,
+  [SFPC.id]: SFPC,
 };
 
 export function getFramework(id: string): Framework | undefined {

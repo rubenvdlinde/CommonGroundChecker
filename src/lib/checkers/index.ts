@@ -46,6 +46,8 @@ import { checkSecretScanning } from "./secretScanning";
 import { checkOpenSsfScorecard } from "./openssfScorecard";
 import { AI_READINESS_CHECK_IDS, checkAiReadiness } from "./aiReadiness";
 import { checkSovereignty, storedCodeSignals } from "../sovereignty/check";
+import { checkSfpc, storedRepoSignals } from "../sfpc/check";
+import { readRepoSignals, type RepoSignals } from "../sfpc/repoSignals";
 import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
 import { checkDeclarations } from "./declarations";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
@@ -366,6 +368,11 @@ export async function runChecksOnContext(
   const codeSignalsPromise: Promise<CodeSignals | null> = reusedCodeSignals
     ? Promise.resolve(reusedCodeSignals)
     : checkout().then((root) => (root ? readCodeSignals(root, tree) : null));
+  // The Standard for Public Code repository signals also depend on the commit only.
+  const reusedRepoSignals = decision.mode === "partial" ? storedRepoSignals(options?.previousAnalysis?.results) : null;
+  const repoSignalsPromise: Promise<RepoSignals | null> = reusedRepoSignals
+    ? Promise.resolve(reusedRepoSignals)
+    : checkout().then((root) => (root ? readRepoSignals(root, tree) : null));
   const adrValidatorPromise = measure("adrvalidator", () =>
     checkAdrValidator(
       owner,
@@ -422,6 +429,7 @@ export async function runChecksOnContext(
     aiReadinessPromise,
   ]);
   const codeSignals = await codeSignalsPromise;
+  const repoSignals = await repoSignalsPromise;
   const publiccode = reused.get("publiccode") ?? publiccodeAnalysis.result;
 
   // Always merge code metrics into Actual Source Code result if available
@@ -627,7 +635,14 @@ export async function runChecksOnContext(
     hasIssues: typeof meta.has_issues === "boolean" ? meta.has_issues : null,
     code: codeSignals,
   });
-  const resultsWithRequirementLevels = [...measuredResults, ...sovereignty].map((result) =>
+  const sfpc = checkSfpc(measuredResults, {
+    forgeHost: context.provider.hostname,
+    hasIssues: typeof meta.has_issues === "boolean" ? meta.has_issues : null,
+    description: typeof meta.description === "string" ? meta.description : null,
+    code: codeSignals,
+    repo: repoSignals,
+  });
+  const resultsWithRequirementLevels = [...measuredResults, ...sovereignty, ...sfpc].map((result) =>
     withTransition(
       {
         ...result,

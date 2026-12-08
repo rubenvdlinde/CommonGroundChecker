@@ -24,10 +24,16 @@
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^SOV-[1-8]\\.[1-9]$" },
       "additionalProperties": { "$ref": "#/definitions/answer" }
+    },
+    "sfpc": {
+      "description": "Answers to the Standard for Public Code (version 0.8.0), keyed by requirement id <criterion>.<n>, the n-th requirement of the criterion: met, partly, not-met or not-applicable.",
+      "type": ["object", "null"],
+      "propertyNames": { "pattern": "^[a-z]+(-[a-z]+)*\\.[1-9][0-9]?$" },
+      "additionalProperties": { "$ref": "#/definitions/requirementAnswer" }
     }
   },
   "patternProperties": {
-    "^(?!csf$)[a-z][a-z0-9]*$": {
+    "^(?!(csf|sfpc)$)[a-z][a-z0-9]*$": {
       "description": "Answers to another framework, keyed by its question ids.",
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
@@ -63,6 +69,29 @@
             { "type": "string", "pattern": "^([1-9]|not-applicable)$" },
             { "type": "integer", "minimum": 1, "maximum": 9 }
           ]
+        },
+        "evidence": {
+          "description": "Public https links that support the answer, as a URL or as url and title.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        },
+        "declared-by": { "$ref": "#/definitions/text" },
+        "declared-at": { "$ref": "#/definitions/date" },
+        "valid-until": {
+          "description": "After this day the answer counts as unanswered until it is reviewed again.",
+          "$ref": "#/definitions/date"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "requirementAnswer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer"],
+      "properties": {
+        "answer": {
+          "description": "met, partly or not-met, or not-applicable when the requirement does not apply to the software.",
+          "enum": ["met", "partly", "not-met", "not-applicable"]
         },
         "evidence": {
           "description": "Public https links that support the answer, as a URL or as url and title.",

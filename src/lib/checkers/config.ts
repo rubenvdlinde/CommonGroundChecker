@@ -116,6 +116,22 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   "sov-6": { weight: 1, requirementLevel: "recommended" },
   "sov-7": { weight: 1, requirementLevel: "recommended" },
   "sov-8": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-code-in-the-open": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-bundle-policy-and-source-code": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-make-the-codebase-reusable-and-portable": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-welcome-contributors": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-make-contributing-easy": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-maintain-version-control": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-require-review-of-contributions": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-document-codebase-objectives": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-document-the-code": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-use-plain-english": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-use-open-standards": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-use-continuous-integration": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-publish-with-an-open-license": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-make-the-codebase-findable": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-use-a-coherent-style": { weight: 1, requirementLevel: "recommended" },
+  "sfpc-document-codebase-maturity": { weight: 1, requirementLevel: "recommended" },
 };
 
 /**
@@ -199,6 +215,23 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   "sov-6": "per-run",
   "sov-7": "per-run",
   "sov-8": "per-run",
+  // Derived on every scan from the other results and the declarations; the repository signals are reused for an unchanged commit.
+  "sfpc-code-in-the-open": "per-run",
+  "sfpc-bundle-policy-and-source-code": "per-run",
+  "sfpc-make-the-codebase-reusable-and-portable": "per-run",
+  "sfpc-welcome-contributors": "per-run",
+  "sfpc-make-contributing-easy": "per-run",
+  "sfpc-maintain-version-control": "per-run",
+  "sfpc-require-review-of-contributions": "per-run",
+  "sfpc-document-codebase-objectives": "per-run",
+  "sfpc-document-the-code": "per-run",
+  "sfpc-use-plain-english": "per-run",
+  "sfpc-use-open-standards": "per-run",
+  "sfpc-use-continuous-integration": "per-run",
+  "sfpc-publish-with-an-open-license": "per-run",
+  "sfpc-make-the-codebase-findable": "per-run",
+  "sfpc-use-a-coherent-style": "per-run",
+  "sfpc-document-codebase-maturity": "per-run",
 };
 
 /** The class of a criterion; per-run when it has none. */

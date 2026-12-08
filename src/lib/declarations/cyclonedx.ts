@@ -6,7 +6,7 @@
  * Neither is signed.
  */
 import { createHash } from "node:crypto";
-import { findAnswer, findQuestion, type Framework, type FrameworkQuestion } from "../frameworks";
+import { findAnswer, findQuestion, type Framework, type FrameworkAnswer, type FrameworkQuestion } from "../frameworks";
 import { ANSWER_NOT_APPLICABLE, type DeclaredAnswer } from "./index";
 import type { MergedAnswer, MeasuredAnswer } from "./merge";
 
@@ -38,10 +38,14 @@ export function requirementRef(framework: Framework, id: string): string {
   return `${standardRef(framework)}/${id}`;
 }
 
+function answerText(answer: FrameworkAnswer): string {
+  const text = answer.text || "(an intermediate level without text)";
+  return /^\d+$/.test(answer.id) ? `${answer.id}. ${text}` : text;
+}
+
 function answerLine(question: FrameworkQuestion, answerId: string): string {
   const answer = findAnswer(question, answerId);
-  if (!answer) return `${answerId}`;
-  return `${answer.id}. ${answer.text || "(an intermediate level without text)"}`;
+  return answer ? answerText(answer) : answerId;
 }
 
 function checkerTool(): Json {
@@ -63,15 +67,16 @@ export function frameworkStandard(framework: Framework): Json {
     title: question.title,
     text: question.text,
     descriptions: question.answers.map(
-      (answer) => `${answer.id}. ${answer.text || "(an intermediate level without text)"} (${answer.points} points, SEAL-${answer.seal})`
+      (answer) => `${answerText(answer)} (${answer.points} points${answer.seal === undefined ? "" : `, SEAL-${answer.seal}`})`
     ),
     parent: requirementRef(framework, question.objectiveId),
     properties: [
+      ...(question.level ? [{ name: "cgc:level", value: question.level }] : []),
       { name: "cgc:measurability", value: question.measurability },
       { name: "cgc:maxPoints", value: String(question.maxPoints) },
       ...question.answers.flatMap((answer) => [
         { name: `cgc:answer:${answer.id}:points`, value: String(answer.points) },
-        { name: `cgc:answer:${answer.id}:seal`, value: String(answer.seal) },
+        ...(answer.seal === undefined ? [] : [{ name: `cgc:answer:${answer.id}:seal`, value: String(answer.seal) }]),
       ]),
     ],
   }));
@@ -124,7 +129,8 @@ function predicate(framework: Framework, answer: { questionId: string; answerId:
   const question = findQuestion(framework, answer.questionId);
   if (answer.answerId === ANSWER_NOT_APPLICABLE) return `${answer.questionId}: not applicable to the software.`;
   const line = question ? answerLine(question, answer.answerId) : answer.answerId;
-  return `${answer.questionId}: answer ${line}${seal === undefined ? "" : ` (SEAL-${seal})`}.`;
+  const level = question?.level ? ` (${question.level})` : "";
+  return `${answer.questionId}${level}: answer ${line}${seal === undefined ? "" : ` (SEAL-${seal})`}.`;
 }
 
 export interface AttestationInput {

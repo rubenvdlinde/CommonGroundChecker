@@ -7,6 +7,7 @@ export type CriteriaCategory =
   | "Software Quality"
   | "Deployment & Operations"
   | "Sovereignty (CSF)"
+  | "Standard for Public Code"
   | "AI readiness";
 
 export const CATEGORY_ORDER: CriteriaCategory[] = [
@@ -16,6 +17,7 @@ export const CATEGORY_ORDER: CriteriaCategory[] = [
   "Software Quality",
   "Deployment & Operations",
   "Sovereignty (CSF)",
+  "Standard for Public Code",
   "AI readiness",
 ];
 
@@ -36,17 +38,18 @@ export type CountedCategory = Exclude<CriteriaCategory, "AI readiness">;
 export type CategoryWeights = Record<CountedCategory, number>;
 
 /**
- * Sovereignty (CSF) counts for 10%, a proposal that can be adjusted; the other
- * categories keep their proportions in the remaining 90%, rounded to whole
- * percents as the admin form stores them.
+ * Sovereignty (CSF) and the Standard for Public Code count for 10% each, a
+ * proposal that can be adjusted; the other categories keep their proportions
+ * in the remaining 80%.
  */
 export const CATEGORY_WEIGHTS: CategoryWeights = {
-  Governance: 0.18,
-  Architecture: 0.18,
-  Security: 0.23,
-  "Deployment & Operations": 0.18,
-  "Software Quality": 0.13,
+  Governance: 0.16,
+  Architecture: 0.16,
+  Security: 0.2,
+  "Deployment & Operations": 0.16,
+  "Software Quality": 0.12,
   "Sovereignty (CSF)": 0.1,
+  "Standard for Public Code": 0.1,
 };
 
 export const RESULT_ORDER_BY_ID: string[] = [
@@ -106,6 +109,22 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "sov-6",
   "sov-7",
   "sov-8",
+  "sfpc-code-in-the-open",
+  "sfpc-bundle-policy-and-source-code",
+  "sfpc-make-the-codebase-reusable-and-portable",
+  "sfpc-welcome-contributors",
+  "sfpc-make-contributing-easy",
+  "sfpc-maintain-version-control",
+  "sfpc-require-review-of-contributions",
+  "sfpc-document-codebase-objectives",
+  "sfpc-document-the-code",
+  "sfpc-use-plain-english",
+  "sfpc-use-open-standards",
+  "sfpc-use-continuous-integration",
+  "sfpc-publish-with-an-open-license",
+  "sfpc-make-the-codebase-findable",
+  "sfpc-use-a-coherent-style",
+  "sfpc-document-codebase-maturity",
 ];
 
 export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
@@ -165,6 +184,22 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   "sov-6": "Sovereignty (CSF)",
   "sov-7": "Sovereignty (CSF)",
   "sov-8": "Sovereignty (CSF)",
+  "sfpc-code-in-the-open": "Standard for Public Code",
+  "sfpc-bundle-policy-and-source-code": "Standard for Public Code",
+  "sfpc-make-the-codebase-reusable-and-portable": "Standard for Public Code",
+  "sfpc-welcome-contributors": "Standard for Public Code",
+  "sfpc-make-contributing-easy": "Standard for Public Code",
+  "sfpc-maintain-version-control": "Standard for Public Code",
+  "sfpc-require-review-of-contributions": "Standard for Public Code",
+  "sfpc-document-codebase-objectives": "Standard for Public Code",
+  "sfpc-document-the-code": "Standard for Public Code",
+  "sfpc-use-plain-english": "Standard for Public Code",
+  "sfpc-use-open-standards": "Standard for Public Code",
+  "sfpc-use-continuous-integration": "Standard for Public Code",
+  "sfpc-publish-with-an-open-license": "Standard for Public Code",
+  "sfpc-make-the-codebase-findable": "Standard for Public Code",
+  "sfpc-use-a-coherent-style": "Standard for Public Code",
+  "sfpc-document-codebase-maturity": "Standard for Public Code",
 };
 
 /** DOM id of a criterion's result card, used as the target of links to it. */
@@ -283,6 +318,22 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   "sov-6": { introducedIn: "2026.3" },
   "sov-7": { introducedIn: "2026.3" },
   "sov-8": { introducedIn: "2026.3" },
+  "sfpc-code-in-the-open": { introducedIn: "2026.3" },
+  "sfpc-bundle-policy-and-source-code": { introducedIn: "2026.3" },
+  "sfpc-make-the-codebase-reusable-and-portable": { introducedIn: "2026.3" },
+  "sfpc-welcome-contributors": { introducedIn: "2026.3" },
+  "sfpc-make-contributing-easy": { introducedIn: "2026.3" },
+  "sfpc-maintain-version-control": { introducedIn: "2026.3" },
+  "sfpc-require-review-of-contributions": { introducedIn: "2026.3" },
+  "sfpc-document-codebase-objectives": { introducedIn: "2026.3" },
+  "sfpc-document-the-code": { introducedIn: "2026.3" },
+  "sfpc-use-plain-english": { introducedIn: "2026.3" },
+  "sfpc-use-open-standards": { introducedIn: "2026.3" },
+  "sfpc-use-continuous-integration": { introducedIn: "2026.3" },
+  "sfpc-publish-with-an-open-license": { introducedIn: "2026.3" },
+  "sfpc-make-the-codebase-findable": { introducedIn: "2026.3" },
+  "sfpc-use-a-coherent-style": { introducedIn: "2026.3" },
+  "sfpc-document-codebase-maturity": { introducedIn: "2026.3" },
 };
 
 /** The start of a YYYY-MM-DD date in UTC, or null for anything else. */

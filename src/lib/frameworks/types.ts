@@ -31,7 +31,7 @@ export interface FrameworkAnswer {
   text: string;
   points: number;
   /** The level this answer reaches, when the framework has levels */
-  seal: number;
+  seal?: number;
 }
 
 export interface FrameworkQuestion {
@@ -43,7 +43,12 @@ export interface FrameworkQuestion {
   answers: FrameworkAnswer[];
   maxPoints: number;
   measurability: Measurability;
+  /** The RFC 2119 level of a requirement, for a framework of requirements such as the Standard for Public Code */
+  level?: RequirementKeyword;
 }
+
+/** MUST (also MUST NOT, REQUIRED, SHALL), SHOULD (also SHOULD NOT, RECOMMENDED) or MAY (also OPTIONAL). */
+export type RequirementKeyword = "MUST" | "SHOULD" | "MAY";
 
 export interface FrameworkSource {
   title: string;
@@ -63,6 +68,8 @@ export interface Framework {
   /** Path of the docs page that explains it */
   docsHref: string;
   sources: FrameworkSource[];
+  /** What the framework calls an objective and a question, when not "objective" and "question" */
+  terms?: { objective: string; question: string };
   /** How the question ids were made, when the source publishes none */
   idNote?: string;
   levels: FrameworkLevel[];

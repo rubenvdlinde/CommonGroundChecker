@@ -1,5 +1,6 @@
 import { CATEGORY_ORDER, type CriteriaCategory } from "./criteria";
 import { CSF } from "./frameworks/csf";
+import { SFPC } from "./frameworks/sfpc";
 
 /** How an aspect is rated from the check results. */
 export type AspectSource =
@@ -150,6 +151,15 @@ export const ASPECT_MODEL: CategoryAspects[] = [
       title: `${objective.id} ${objective.title}`,
       source: { type: "criteria", checkIds: [objective.id.toLowerCase()] },
       weight: objective.weight,
+    })),
+  },
+  {
+    category: "Standard for Public Code",
+    aspects: SFPC.objectives.map((criterion) => ({
+      id: `sfpc-${criterion.id}`,
+      title: criterion.title,
+      source: { type: "criteria", checkIds: [`sfpc-${criterion.id}`] },
+      weight: criterion.weight,
     })),
   },
   {

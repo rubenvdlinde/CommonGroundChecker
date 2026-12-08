@@ -2,6 +2,7 @@
 
 import type { ScanRefKind } from "./scanRef";
 import type { CodeSignals } from "./sovereignty/codeSignals";
+import type { RepoSignals } from "./sfpc/repoSignals";
 import type { Declarations } from "./declarations";
 import type { MeasuredAnswer } from "./declarations/merge";
 
@@ -64,6 +65,10 @@ export interface CheckResult {
   contributorOrigin?: ContributorOrigin;
   /** For a sovereignty criterion: the CSF objective it rates, with an answer per question */
   sovereignty?: SovereigntyObjectiveResult;
+  /** For the OpenSSF Scorecard criterion: the score of every Scorecard check */
+  scorecardChecks?: ScorecardCheck[];
+  /** For a Standard for Public Code criterion: its requirements as a scan answered them */
+  sfpc?: SfpcCriterionResult;
   /** For the declarations criterion: the files read and the declared answers */
   declarations?: Declarations;
   /** Answers to a framework's questions this check measured, such as CSF answers */
@@ -137,6 +142,45 @@ export interface SovereigntyObjectiveResult {
   frameworkVersion: string;
   /** On the first objective only: the code signals of the commit, so a scan of an unchanged commit can reuse them */
   codeSignals?: CodeSignals;
+}
+
+/** One check of an OpenSSF Scorecard, 0 to 10, or -1 when it does not apply. */
+export interface ScorecardCheck {
+  name: string;
+  score: number;
+  reason?: string;
+}
+
+/** One requirement of the Standard for Public Code as a scan answered it. */
+export interface SfpcRequirementResult {
+  /** For example "code-in-the-open.3" */
+  id: string;
+  level: "MUST" | "SHOULD" | "MAY";
+  text: string;
+  /** "met", "partly", "not-met" or "not-applicable"; null when unanswered */
+  answerId: string | null;
+  provenance: AnswerProvenance;
+  /** What the scan measured, also when a declaration overrides it */
+  measured: { answerId: string; confidence: "measured" | "partial"; evidence: string[] } | null;
+  /** What the supplier declared, also when it expired */
+  declared: SovereigntyQuestionResult["declared"];
+  /** Set when the declaration and the measurement disagree */
+  contradiction: string | null;
+}
+
+/** One criterion of the Standard for Public Code as a scan rated it. */
+export interface SfpcCriterionResult {
+  /** For example "code-in-the-open" */
+  criterionId: string;
+  /** Weighted share of its requirements that is met, 0 to 1 */
+  compliance: number;
+  /** Every applicable MUST requirement is met */
+  mustsMet: boolean;
+  requirements: SfpcRequirementResult[];
+  /** The version of the Standard, for example "0.8.0" */
+  standardVersion: string;
+  /** On the first criterion only: the repository signals of the commit, so a scan of an unchanged commit can reuse them */
+  repoSignals?: RepoSignals;
 }
 
 /** The analysis a reused result was measured in. */

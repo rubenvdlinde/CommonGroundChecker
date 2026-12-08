@@ -49,15 +49,22 @@ export function declarationsTemplate(framework: Framework, options: TemplateOpti
     ...wrap(framework.idNote ?? "", 86, "# "),
     `${framework.id}:`,
   ];
+  const noun = framework.terms?.question ?? "question";
   for (const objective of framework.objectives) {
-    out.push("", `  # ${objective.id} ${objective.title} (weight ${Math.round(objective.weight * 100)}%)`);
+    out.push(
+      "",
+      framework.terms
+        ? `  # ${objective.title} (${framework.terms.objective} ${objective.id})`
+        : `  # ${objective.id} ${objective.title} (weight ${Math.round(objective.weight * 100)}%)`
+    );
     for (const question of framework.questions.filter((item) => item.objectiveId === objective.id)) {
-      out.push("", ...wrap(`${question.id} ${question.text}`, 86, "  # "));
-      out.push(...wrap(MEASURABILITY_NOTE[question.measurability], 86, "  # "));
+      out.push("", ...wrap(`${question.id}${question.level ? ` (${question.level})` : ""} ${question.text}`, 86, "  # "));
+      out.push(...wrap(framework.terms ? MEASURABILITY_NOTE[question.measurability].replace("this one", `this ${noun}`) : MEASURABILITY_NOTE[question.measurability], 86, "  # "));
       for (const answer of question.answers) {
-        out.push(`  #   ${answer.id}: ${answer.text || "(an intermediate level without text)"} (SEAL-${answer.seal})`);
+        const seal = answer.seal === undefined ? "" : ` (SEAL-${answer.seal})`;
+        out.push(`  #   ${answer.id}: ${answer.text || "(an intermediate level without text)"}${seal}`);
       }
-      out.push(`  #   ${ANSWER_NOT_APPLICABLE}: the question does not apply to the software`);
+      out.push(`  #   ${ANSWER_NOT_APPLICABLE}: the ${noun} does not apply to the software`);
       out.push(
         `  # ${question.id}:`,
         "  #   answer: ",

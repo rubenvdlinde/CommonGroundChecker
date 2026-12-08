@@ -1,5 +1,5 @@
 import type { RepoContext } from "../providers/types";
-import type { CheckResult, CheckStatus, StarRating } from "../types";
+import type { CheckResult, CheckStatus, ScorecardCheck, StarRating } from "../types";
 
 const CHECK_ID = "openssfscorecard";
 const TITLE = "OpenSSF Scorecard";
@@ -34,7 +34,13 @@ export function starsToStatus(stars: StarRating): CheckStatus {
   return "fail";
 }
 
-function result(status: CheckStatus, message: string, evidence: string[], starRating?: StarRating): CheckResult {
+function result(
+  status: CheckStatus,
+  message: string,
+  evidence: string[],
+  starRating?: StarRating,
+  checks?: ScorecardCheck[]
+): CheckResult {
   return {
     id: CHECK_ID,
     title: TITLE,
@@ -44,7 +50,17 @@ function result(status: CheckStatus, message: string, evidence: string[], starRa
     evidence,
     referenceUrl: REFERENCE_URL,
     ...(starRating ? { starRating } : {}),
+    ...(checks && checks.length > 0 ? { scorecardChecks: checks } : {}),
   };
+}
+
+/** Every check of the response with a name and a score; -1 means not applicable. */
+export function scorecardChecks(data: ScorecardResponse): ScorecardCheck[] {
+  return (data.checks ?? []).flatMap((check) =>
+    typeof check.name === "string" && typeof check.score === "number"
+      ? [{ name: check.name, score: check.score, ...(check.reason ? { reason: check.reason } : {}) }]
+      : []
+  );
 }
 
 /** Lists the lowest-scoring applicable checks; a score of -1 means "not applicable" and is skipped. */
@@ -72,7 +88,8 @@ export function scorecardToResult(data: ScorecardResponse): CheckResult {
     starsToStatus(stars),
     `OpenSSF Scorecard ${data.score} / 10 (${stars} of 5 stars).`,
     evidence,
-    stars
+    stars,
+    scorecardChecks(data)
   );
 }
 
