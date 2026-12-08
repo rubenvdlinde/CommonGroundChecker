@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
+import SealPill from "@/components/SealPill";
 import LifecycleChip from "@/components/LifecycleChip";
 import ProviderAvatar from "@/components/ProviderAvatar";
 import ProvidersEmptyState from "@/components/ProvidersEmptyState";
@@ -63,6 +64,7 @@ export default async function ProvidersPage() {
                       <span className="break-all text-gray-700">{component.name}</span>
                     )}
                     {component.status && <LifecycleChip status={component.status} />}
+                {component.analysed && <SealPill seal={component.seal} />}
                   </li>
                 ))}
               </ul>
