@@ -3,7 +3,7 @@ import AspectBar from "@/components/AspectBar";
 import RatingBadge from "@/components/RatingBadge";
 import SealPill, { SEAL_CLASSES, UNKNOWN_SEAL_CLASS } from "@/components/SealPill";
 import { criterionDocHref } from "@/lib/criteria";
-import { CSF } from "@/lib/frameworks/csf";
+import { CSF, csfLimitsSeal } from "@/lib/frameworks/csf";
 import { coverageOf, sealCoverageText, sovereigntySummaryOf } from "@/lib/sovereignty/summary";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
 import type { AnswerProvenance, CheckResult, SovereigntyQuestionResult } from "@/lib/types";
@@ -18,9 +18,10 @@ export const PROVENANCE_LABELS: Record<AnswerProvenance, string> = {
   unknown: "Unknown",
 };
 
-function QuestionSeal({ seal, unanswered }: { seal: number | null; unanswered: boolean }) {
+function QuestionSeal({ seal, unanswered, limits }: { seal: number | null; unanswered: boolean; limits: boolean }) {
   if (unanswered) return <span className="text-gray-600">left out</span>;
   if (seal === null) return <span className="text-gray-600">n/a</span>;
+  if (!limits) return <span className="text-gray-600">no limit, every answer allows SEAL-4</span>;
   return (
     <span className={`inline-flex rounded-full border px-1.5 text-xs font-semibold ${SEAL_CLASSES[seal] ?? UNKNOWN_SEAL_CLASS}`}>
       SEAL-{seal}
@@ -88,7 +89,7 @@ function QuestionTable({ title, questions }: { title: string; questions: Soverei
               </th>
               <AnswerCell question={question} />
               <td className="px-2 py-1 align-top whitespace-nowrap">
-                <QuestionSeal seal={question.seal} unanswered={question.answerId === null} />
+                <QuestionSeal seal={question.seal} unanswered={question.answerId === null} limits={csfLimitsSeal(question.id)} />
               </td>
               <td className="px-2 py-1 align-top whitespace-nowrap text-gray-800">{PROVENANCE_LABELS[question.provenance]}</td>
             </tr>

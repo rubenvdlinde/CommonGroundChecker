@@ -42,6 +42,8 @@ export interface FrameworkQuestion {
   text: string;
   answers: FrameworkAnswer[];
   maxPoints: number;
+  /** False when every answer allows the highest level, so no answer can lower it */
+  limitsSeal?: boolean;
   measurability: Measurability;
   /** The RFC 2119 level of a requirement, for a framework of requirements such as the Standard for Public Code */
   level?: RequirementKeyword;

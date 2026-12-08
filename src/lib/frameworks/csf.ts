@@ -70,6 +70,14 @@ export function csfMeasurability(questionId: string): Measurability {
   return "declaration";
 }
 
+/**
+ * Whether an answer to the question can lower the SEAL. In the calculator nine
+ * questions give every answer SEAL 4; they add points but never set a SEAL.
+ */
+export function csfLimitsSeal(questionId: string): boolean {
+  return calculator.questions.find((question) => question.id === questionId)?.limitsSeal !== false;
+}
+
 export const CSF: Framework = {
   id: CSF_FRAMEWORK_ID,
   name: "EU Cloud Sovereignty Framework",

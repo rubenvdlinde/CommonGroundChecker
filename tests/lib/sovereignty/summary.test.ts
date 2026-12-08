@@ -71,6 +71,24 @@ describe("sovereignty summary", () => {
     expect(sovereigntySummaryOf(none)?.seal).toBeNull();
   });
 
+  it("re-rates stored results: a question whose every answer allows SEAL-4 sets no objective SEAL", () => {
+    const stored = OBJECTIVE_IDS.map((id) => ({
+      id: id.toLowerCase(),
+      sovereignty: {
+        objectiveId: id,
+        seal: id === "SOV-2" ? 4 : 2,
+        questions:
+          id === "SOV-2"
+            ? [{ id: "SOV-2.5", answerId: "4", seal: 4, provenance: "measured" }, { id: "SOV-2.1", answerId: null, seal: null, provenance: "unknown" }]
+            : [{ id: `${id}.1`, answerId: "3", seal: 2, provenance: "measured" }],
+      },
+    }));
+    const value = sovereigntySummaryOf(stored)!;
+    expect(value.objectives["SOV-2"]).toMatchObject({ seal: null, answered: 1, applicable: 2 });
+    expect(objectiveState(value.objectives["SOV-2"])).toBe("not-assessed");
+    expect(value.seal).toBe(2);
+  });
+
   it("counts a not-assessed objective as missing a target", () => {
     const question = (answerId: string | null, seal: number | null) => ({ answerId, seal, provenance: answerId ? "measured" : "unknown" });
     const stored = OBJECTIVE_IDS.map((id) => ({

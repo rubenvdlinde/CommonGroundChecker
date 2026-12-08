@@ -4,7 +4,7 @@
  * score and carries its SEAL and an answer per question. They are derived on
  * every scan from the other results, the code signals and the declarations.
  */
-import { CSF } from "../frameworks/csf";
+import { CSF, csfLimitsSeal } from "../frameworks/csf";
 import type { CheckResult, CheckStatus, SovereigntyObjectiveResult } from "../types";
 import { assessObjectives, coverageOf, csfDeclarations, objectiveNotApplicable, objectiveScore, scoreToRating, type Coverage } from "./assess";
 import type { MeasuredAnswer } from "../declarations/merge";
@@ -74,7 +74,9 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
   const unknown = count("unknown");
   const coverage = coverageOf(objective.questions);
   const contradictions = objective.questions.filter((question) => question.contradiction).length;
-  const weakest = objective.questions.filter((question) => question.seal !== null && question.seal === objective.seal).map((question) => question.id);
+  const weakest = objective.questions
+    .filter((question) => question.seal !== null && question.seal === objective.seal && csfLimitsSeal(question.id))
+    .map((question) => question.id);
   const weakestText = weakest.length > 0 ? ` (${weakest.join(", ")})` : "";
   const score = objectiveScore(objective);
   const base = {
@@ -97,13 +99,18 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
     };
   }
   if (objective.seal === null) {
+    const answered = objective.questions.filter((question) => question.seal !== null).map((question) => question.id);
     return {
       ...base,
       status: "warn",
       rating,
       message:
-        `Not assessed: none of its ${coverage.applicable} questions is answered, so it has no SEAL and the overall SEAL skips it. ` +
-        `Unanswered questions still count as 0 points: score ${Math.round(score * 100)}%${tail}`,
+        answered.length > 0
+          ? `Not assessed: only ${answered.join(", ")} ${answered.length === 1 ? "is" : "are"} answered, and the CSF calculator gives every answer ` +
+            `to ${answered.length === 1 ? "that question" : "those questions"} SEAL-4, so no SEAL follows and the overall SEAL skips it. ` +
+            `${coverageText(coverage)}, score ${Math.round(score * 100)}%${tail}`
+          : `Not assessed: none of its ${coverage.applicable} questions is answered, so it has no SEAL and the overall SEAL skips it. ` +
+            `Unanswered questions still count as 0 points: score ${Math.round(score * 100)}%${tail}`,
     };
   }
   return {

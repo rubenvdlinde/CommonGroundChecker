@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import yaml from "js-yaml";
-import { CSF, csfMeasurability } from "@/lib/frameworks/csf";
+import { CSF, csfLimitsSeal, csfMeasurability } from "@/lib/frameworks/csf";
 import {
   declaredAnswers,
   getAnswer,
@@ -71,6 +71,59 @@ describe("the CSF question set", () => {
       [0, 2], [50, 2], [100, 3], [150, 4], [200, 4],
     ]);
     expect(CSF.questions.find((question) => question.id === "SOV-2.1")!.answers).toHaveLength(3);
+  });
+
+  it("lists every question's answers worst first: points go up and the SEAL never goes down", () => {
+    for (const question of CSF.questions) {
+      const { answers } = question;
+      for (let index = 1; index < answers.length; index++) {
+        expect(answers[index].points, `${question.id} answer ${index + 1}`).toBeGreaterThan(answers[index - 1].points);
+        expect(answers[index].seal!, `${question.id} answer ${index + 1}`).toBeGreaterThanOrEqual(answers[index - 1].seal!);
+      }
+      expect(answers[answers.length - 1].seal, question.id).toBe(4);
+    }
+  });
+
+  it("marks the nine questions whose every answer allows SEAL-4 as not limiting the SEAL, as the calculator gives them", () => {
+    const open = ["SOV-1.2", "SOV-1.4", "SOV-1.5", "SOV-1.6", "SOV-1.7", "SOV-2.5", "SOV-5.3", "SOV-7.2", "SOV-8.4"];
+    expect(CSF.questions.filter((question) => question.limitsSeal === false).map((question) => question.id)).toEqual(open);
+    for (const id of open) {
+      const question = CSF.questions.find((item) => item.id === id)!;
+      expect(question.answers.every((answer) => answer.seal === 4), id).toBe(true);
+      expect(question.answers[0].points, id).toBe(0);
+      expect(csfLimitsSeal(id)).toBe(false);
+    }
+    expect(CSF.questions.filter((question) => question.limitsSeal === true)).toHaveLength(39);
+    expect(csfLimitsSeal("SOV-6.3")).toBe(true);
+    expect(csfLimitsSeal("SOV-9.9")).toBe(true);
+  });
+
+  it("keeps the worst answers of the reported questions at 0 points, and the SEAL steps of SOV-2.6 and SOV-4.5", () => {
+    const first = (id: string) => CSF.questions.find((question) => question.id === id)!.answers[0];
+    expect(first("SOV-1.2")).toMatchObject({ text: "Very likely", points: 0 });
+    expect(first("SOV-1.4")).toMatchObject({ text: "Almost entirely relying on non-EU funding", points: 0 });
+    expect(first("SOV-1.5")).toMatchObject({ text: "Minimal", points: 0 });
+    expect(first("SOV-1.6")).toMatchObject({ text: "No clear participation", points: 0 });
+    expect(first("SOV-1.7")).toMatchObject({ text: "No evidence exist", points: 0 });
+    expect(first("SOV-2.5")).toMatchObject({ text: "Entirely outside the EU", points: 0 });
+    expect(first("SOV-5.3")).toMatchObject({ text: "No disclosure", points: 0 });
+    expect(first("SOV-7.2")).toMatchObject({ text: "No evident adherence to any EU Regulations", points: 0 });
+    expect(first("SOV-8.4")).toMatchObject({ text: "Non traceable", points: 0 });
+    const steps = (id: string) => CSF.questions.find((question) => question.id === id)!.answers.map((answer) => [answer.text.split(" - ")[0], answer.seal]);
+    expect(steps("SOV-2.6")).toEqual([
+      ["non-EU law, one single country", 3],
+      ["non-EU law, mixed non-EU countries", 3],
+      ["Mixed law, some EU", 3],
+      ["EU law with exceptions", 4],
+      ["fully under EU law", 4],
+    ]);
+    expect(steps("SOV-4.5")).toEqual([
+      ["Global/non-EU exposure", 0],
+      ["EU optional, not enforced", 2],
+      ["EU primary with non-EU fallback", 4],
+      ["EU-only primary repositories", 4],
+      ["EU-only end-to-end", 4],
+    ]);
   });
 
   it("classes 11 questions measurable, 18 partly and 19 declaration only", () => {
@@ -312,6 +365,8 @@ describe("declarationsTemplate", () => {
   it("names every question and every answer", () => {
     for (const question of CSF.questions) expect(template).toContain(`  # ${question.id}:\n`);
     expect(template).toContain("#   3: Mostly within the EU (SEAL-3)");
+    expect(template).toContain("#   1: Very likely\n");
+    expect(template).toContain("# Every answer allows SEAL-4: this question adds points but does not lower the SEAL.");
     expect(template).not.toMatch(/[—]/);
   });
 

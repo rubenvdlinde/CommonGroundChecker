@@ -133,7 +133,7 @@ export interface SovereigntyQuestionResult {
 export interface SovereigntyObjectiveResult {
   /** For example "SOV-6" */
   objectiveId: string;
-  /** The lowest SEAL of its answered questions; null when none is answered (not assessed) or every question is declared not applicable */
+  /** The lowest SEAL of its answered questions that can lower it; null when none is answered (not assessed) or every question is declared not applicable */
   seal: number | null;
   /** Answered questions among the applicable ones; absent on results stored before coverage was kept */
   answered?: number;
