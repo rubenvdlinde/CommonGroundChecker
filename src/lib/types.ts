@@ -2,6 +2,8 @@
 
 import type { ScanRefKind } from "./scanRef";
 import type { CodeSignals } from "./sovereignty/codeSignals";
+import type { Declarations } from "./declarations";
+import type { MeasuredAnswer } from "./declarations/merge";
 
 export type CheckStatus = "pass" | "fail" | "warn" | "info";
 export type RequirementLevel = "mandatory" | "recommended" | "informative";
@@ -62,6 +64,10 @@ export interface CheckResult {
   contributorOrigin?: ContributorOrigin;
   /** For a sovereignty criterion: the CSF objective it rates, with an answer per question */
   sovereignty?: SovereigntyObjectiveResult;
+  /** For the declarations criterion: the files read and the declared answers */
+  declarations?: Declarations;
+  /** Answers to a framework's questions this check measured, such as CSF answers */
+  frameworkAnswers?: MeasuredAnswer[];
 }
 
 /**
@@ -86,11 +92,11 @@ export interface SovereigntyQuestionResult {
   /** For example "SOV-6.3" */
   id: string;
   title: string;
-  /** The answer that counts, "1" to "5", or null when unanswered */
+  /** The answer that counts, "1" to "5" or "not-applicable", or null when unanswered */
   answerId: string | null;
   answerText: string | null;
-  /** SEAL of the answer that counts; 0 when unanswered */
-  seal: number;
+  /** SEAL of the answer that counts; 0 when unanswered, null when declared not applicable */
+  seal: number | null;
   points: number;
   maxPoints: number;
   provenance: AnswerProvenance;

@@ -91,6 +91,8 @@ export interface CriterionDoc {
   publiccodeFields?: string[];
   /** Set only for a criterion that lives in an open change, not in this version */
   planned?: PlannedCriterion;
+  /** A guide page on the site that explains the criterion further */
+  guide?: { href: string; label: string };
 }
 
 /** How maintainability and coupling define components; both use the same definition. */
@@ -199,6 +201,19 @@ export const CRITERION_DOCS: CriterionDoc[] = [
       "Follow the Common Ground profile for the other fields. For Suitable for Common Ground, declare developmentStatus stable and name the organisations that use the component under usedBy: at least 1, and 2 from checklist 2027.1 (our proposal).",
     ],
     publiccodeFields: ["file", "publiccode-yml-version"],
+  },
+  {
+    id: "declarations",
+    title: "Declarations",
+    source: "information",
+    what: "A declarations.yml at the root of the repository, or in .github, or the shorthand sovereignty.yml: dated answers to the questions of a framework the checker cannot measure, such as the EU Cloud Sovereignty Framework. The checker validates the file and flags answers whose valid-until has passed.",
+    why: "Some questions only the supplier can answer, such as where the company is based or who handles support. A dated answer with public evidence in the repository saves every municipality from asking the same questions again.",
+    tool: "the declarations.yml JSON Schema and the framework's question set",
+    howToPass: [
+      "Download the template, answer the questions you can back with evidence, and commit it as declarations.yml.",
+      "Review the answers before their valid-until passes and update last-reviewed.",
+    ],
+    guide: { href: "/docs/declarations", label: "How to write declarations.yml" },
   },
   {
     id: "maintenance",

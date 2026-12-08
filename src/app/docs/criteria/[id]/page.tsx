@@ -185,6 +185,13 @@ export default async function CriterionDocPage({ params }: CriterionDocPageProps
             <li key={step}>{step}</li>
           ))}
         </ul>
+        {doc.guide && (
+          <p className="text-gray-700">
+            <Link href={doc.guide.href} className={LINK}>
+              {doc.guide.label}
+            </Link>
+          </p>
+        )}
       </section>
 
       {doc.fields.length > 0 && (

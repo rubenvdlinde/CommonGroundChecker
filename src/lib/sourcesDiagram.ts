@@ -115,6 +115,12 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
     criteria: ["usage", "projecthealth"],
   },
   {
+    id: "declarations",
+    name: "Declarations",
+    tool: "declarations.yml, checked against its JSON Schema",
+    criteria: ["declarations"],
+  },
+  {
     id: "verdict",
     name: "Verdict and lifecycle",
     tool: "rules over the results, the VNG basisset and GEMMA",

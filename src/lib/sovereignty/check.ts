@@ -6,7 +6,9 @@
  */
 import { CSF } from "../frameworks/csf";
 import type { CheckResult, CheckStatus, SovereigntyObjectiveResult } from "../types";
-import { assessObjectives, objectiveScore, scoreToRating, type DeclaredAnswerLookup, NO_DECLARATIONS } from "./assess";
+import { assessObjectives, csfDeclarations, objectiveScore, scoreToRating } from "./assess";
+import type { MeasuredAnswer } from "../declarations/merge";
+import { CSF_FRAMEWORK_ID } from "../frameworks/csf";
 import type { CodeSignals } from "./codeSignals";
 import { measureCsf } from "./measure";
 import { sovereigntySignals, type SovereigntyContext } from "./signals";
@@ -39,6 +41,24 @@ function plural(count: number, word: string): string {
   return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
+/** The measured answers of an objective, as the CycloneDX export reads them. */
+function measuredAnswers(objective: SovereigntyObjectiveResult): MeasuredAnswer[] {
+  return objective.questions.flatMap((question) =>
+    question.measured
+      ? [
+          {
+            frameworkId: CSF_FRAMEWORK_ID,
+            questionId: question.id,
+            answerId: question.measured.answerId,
+            evidence: [],
+            checkId: sovereigntyCheckId(objective.objectiveId),
+            rationale: `${question.measured.confidence === "measured" ? "Measured" : "Partly measured"}: ${question.measured.evidence.join(" ")}`,
+          },
+        ]
+      : []
+  );
+}
+
 /** The result of one objective. */
 export function objectiveResult(objective: SovereigntyObjectiveResult): CheckResult {
   const definition = CSF.objectives.find((item) => item.id === objective.objectiveId);
@@ -48,6 +68,7 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
   const unknown = count("unknown");
   const contradictions = objective.questions.filter((question) => question.contradiction).length;
   const weakest = objective.questions.filter((question) => question.seal === objective.seal).map((question) => question.id);
+  const weakestText = weakest.length > 0 ? ` (${weakest.join(", ")})` : "";
   const score = objectiveScore(objective);
   return {
     id: sovereigntyCheckId(objective.objectiveId),
@@ -56,12 +77,13 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
     status: statusOf(objective.seal),
     rating: Math.round(scoreToRating(score) * 100) / 100,
     message:
-      `${sealLabel(objective.seal)}: the lowest SEAL of its ${objective.questions.length} questions (${weakest.join(", ")}). ` +
+      `${sealLabel(objective.seal)}: the lowest SEAL of its ${objective.questions.length} questions${weakestText}. ` +
       `Score ${Math.round(score * 100)}% of its points. ${measured} measured, ${declared} declared, ${unknown} unknown` +
       `${unknown > 0 ? "; unknown answers count as SEAL-0" : ""}${contradictions > 0 ? `; ${plural(contradictions, "contradiction")} between declaration and measurement` : ""}.`,
     evidence: [],
     referenceUrl: CSF_REFERENCE_URL,
     sovereignty: objective,
+    frameworkAnswers: measuredAnswers(objective),
   };
 }
 
@@ -71,13 +93,10 @@ export function storedCodeSignals(results: CheckResult[] | null | undefined): Co
 }
 
 /** The eight sovereignty criteria of a scan. */
-export function checkSovereignty(
-  results: CheckResult[],
-  context: SovereigntyContext,
-  declarations: DeclaredAnswerLookup = NO_DECLARATIONS
-): CheckResult[] {
+export function checkSovereignty(results: CheckResult[], context: SovereigntyContext): CheckResult[] {
   const signals = sovereigntySignals(results, context);
-  const objectives = assessObjectives(measureCsf(signals), declarations);
+  const declarations = results.find((result) => result.declarations)?.declarations;
+  const objectives = assessObjectives(measureCsf(signals), csfDeclarations(declarations));
   return objectives.map((objective, index) =>
     objectiveResult(index === 0 && context.code ? { ...objective, codeSignals: context.code } : objective)
   );

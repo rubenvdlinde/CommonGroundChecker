@@ -47,6 +47,8 @@ import { checkOpenSsfScorecard } from "./openssfScorecard";
 import { AI_READINESS_CHECK_IDS, checkAiReadiness } from "./aiReadiness";
 import { checkSovereignty, storedCodeSignals } from "../sovereignty/check";
 import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
+import { checkDeclarations } from "./declarations";
+import { loadDeclarations, readDeclarationFiles } from "../declarations";
 import {
   getActiveScoringConfig,
   type ActiveScoringConfig,
@@ -279,6 +281,10 @@ export async function runChecksOnContext(
       await confirmImageCandidates(findImageCandidates(imageTexts, owner, repo))
     );
   });
+  // Declarations expire by date, so they are read again on every scan.
+  const declarationsPromise = readDeclarationFiles(tree, (filePath) => provider.getFileContent(context, filePath)).then(
+    (reader) => checkDeclarations(loadDeclarations(reader, { today: checkedAt.toISOString().slice(0, 10) }))
+  );
   const helmChartPromise = measure("helmchart", () => checkHelmChart(context, tree, options?.helmChartLocations ?? []));
 
   // Kick off network-dependent and slow checks immediately so they run concurrently.
@@ -391,6 +397,7 @@ export async function runChecksOnContext(
   const codeofconduct = await measure("codeofconduct", () => checkCodeOfConduct(tree));
   const security = await measure("security", () => checkSecurity(tree));
   const semver = await measure("semver", () => checkSemver(version));
+  const declarations = await declarationsPromise;
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
@@ -457,6 +464,7 @@ export async function runChecksOnContext(
     copyrightowner,
     spdxheaders,
     publiccode,
+    declarations,
     maintenance,
     docker,
     dockerimage,
@@ -578,6 +586,7 @@ export async function runChecksOnContext(
     copyrightowner,
     spdxheaders,
     publiccode,
+    declarations,
     maintenance,
     docker,
     dockerimage,
