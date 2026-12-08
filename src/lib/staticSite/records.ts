@@ -9,6 +9,7 @@
  * returns, so pages read both sources the same way. history.json stays small:
  * no check results, no evidence, no aspect ratings.
  */
+import { sovereigntySummaryOf, type SovereigntySummary } from "../sovereignty/summary";
 import { countIssues } from "@/lib/issues";
 import { adoptionFactsOf, withAdoptionConditions } from "@/lib/ratings";
 import { computeMaintained, declaredUsersOf, developmentStatusOf } from "@/lib/maintained";
@@ -145,6 +146,8 @@ export interface IndexLatestAnalysis extends ScannedRef {
   maintained: boolean;
   /** Evidence of the "Supported standards" result; null when the analysis has none */
   standardsEvidence: string[] | null;
+  /** The overall and per-objective SEAL of the Sovereignty (CSF) criteria; null when the analysis has none */
+  sovereignty: SovereigntySummary | null;
 }
 
 /** One repository in index.json: the fields of GET /api/repositories, plus what the static site adds. */
@@ -418,6 +421,7 @@ export function buildIndexEntry(source: IndexSource, now: Date): IndexEntry {
           scannedCommit: analysis.scannedCommit,
           maintained: analysis.maintained,
           standardsEvidence: standardsEvidenceOf(analysis.results),
+          sovereignty: sovereigntySummaryOf(analysis.results),
         }
       : null,
     basisset: config.basisset === true,

@@ -7,6 +7,7 @@ export const USERS_PATH = "/users";
 export const PROVIDERS_PATH = "/providers";
 export const COMPARE_PATH = "/compare";
 export const FUNCTIONALITIES_PATH = "/functionalities";
+export const SOVEREIGNTY_PATH = "/sovereignty";
 /** The static site explains here how to add a component; the server has the check form on About. */
 export const ADD_COMPONENT_PATH = "/add-component";
 

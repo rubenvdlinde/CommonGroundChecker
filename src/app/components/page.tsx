@@ -33,6 +33,7 @@ interface HistoryHomePageProps {
     functionality?: string | string[];
     standard?: string | string[];
     ai?: string | string[];
+    seal?: string | string[];
   }>;
 }
 
@@ -77,7 +78,8 @@ export default async function HistoryHomePage({ searchParams }: HistoryHomePageP
     firstValue(query.basisset),
     firstValue(query.functionality),
     firstValue(query.standard),
-    firstValue(query.ai)
+    firstValue(query.ai),
+    firstValue(query.seal)
   );
 
   let repositories: RepoSummary[] = [];
@@ -105,6 +107,7 @@ export default async function HistoryHomePage({ searchParams }: HistoryHomePageP
       functionality={filter.functionality ?? null}
       standard={filter.standard ?? null}
       aiReady={filter.aiReady === true}
+      minSeal={filter.minSeal ?? null}
       functionalityNames={functionalityNames}
       basisset={basisset}
       today={new Date().toISOString().slice(0, 10)}
