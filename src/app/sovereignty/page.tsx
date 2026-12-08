@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import type { RepoSummary } from "@/generated/openapi-client";
-import SovereigntyMatrix from "@/components/SovereigntyMatrix";
+import SovereigntyMatrix, { SovereigntyMatrixView } from "@/components/SovereigntyMatrix";
 import { dataSource } from "@/lib/dataSource";
 import { IS_STATIC_SITE } from "@/lib/dataSource/mode";
 import { matrixRows } from "@/lib/sovereignty/matrix";
@@ -24,7 +24,7 @@ export default async function SovereigntyPage() {
   const repositories = loaded.repositories;
   const rows = matrixRows(repositories);
   return (
-    <Suspense fallback={<SovereigntyMatrix rows={rows} error={error} />}>
+    <Suspense fallback={<SovereigntyMatrixView rows={rows} error={error} profile={{}} onlyMeeting={false} />}>
       <SovereigntyMatrix rows={rows} error={error} />
     </Suspense>
   );

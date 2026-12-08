@@ -85,15 +85,30 @@ export default function SovereigntyMatrix({ rows, error }: { rows: MatrixRow[]; 
   const router = useRouter();
   const pathname = usePathname();
   const profile = useMemo(() => parseTargetProfile((key) => params.get(key)), [params]);
-  const onlyMeeting = params.get("only") === "1";
-  const hasTarget = Object.keys(profile).length > 0;
-  const meeting = rows.filter((row) => meetsTarget(row.summary, profile));
-  const shown = hasTarget && onlyMeeting ? meeting : rows;
-
   const update = (next: TargetProfile, only: boolean) => {
     const query = targetProfileQuery(next, only ? { only: "1" } : {});
     router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
+  return (
+    <SovereigntyMatrixView rows={rows} error={error} profile={profile} onlyMeeting={params.get("only") === "1"} onChange={update} />
+  );
+}
+
+interface SovereigntyMatrixViewProps {
+  rows: MatrixRow[];
+  error: string | null;
+  profile: TargetProfile;
+  onlyMeeting: boolean;
+  /** Absent while the URL has not been read: the controls then do nothing */
+  onChange?: (profile: TargetProfile, onlyMeeting: boolean) => void;
+}
+
+/** The matrix for a given target profile; the static export renders it without one until the URL is read. */
+export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onChange }: SovereigntyMatrixViewProps) {
+  const update = onChange ?? (() => undefined);
+  const hasTarget = Object.keys(profile).length > 0;
+  const meeting = rows.filter((row) => meetsTarget(row.summary, profile));
+  const shown = hasTarget && onlyMeeting ? meeting : rows;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
