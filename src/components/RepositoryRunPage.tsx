@@ -8,6 +8,8 @@ import FollowControl from "@/components/FollowControl";
 import ScannedRef from "@/components/ScannedRef";
 import SealPill from "@/components/SealPill";
 import { sovereigntySummaryOf } from "@/lib/sovereignty/summary";
+import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
+import { sfpcSummaryOf } from "@/lib/sfpc/summary";
 import ScanModeLine from "@/components/ScanModeLine";
 import IssueBlocks from "@/components/IssueBlocks";
 import LifecycleSection, { type RepositoryLifecycle } from "@/components/LifecycleSection";
@@ -112,6 +114,7 @@ export default function RepositoryRunPage({ owner, repo, result, maintained, lif
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="text-2xl font-bold text-cg-blue">Component rating</h2>
           {selected && <SealPill seal={sovereigntySummaryOf(selected.results)?.seal ?? null} />}
+          {selected && <SfpcPill {...sfpcPillProps(sfpcSummaryOf(selected.results))} />}
         </div>
         <div className="flex flex-wrap items-center gap-x-3 text-sm">
           <Link href="/components" className="inline-flex min-h-[44px] items-center lg:min-h-0 text-cg-lightblue hover:underline">

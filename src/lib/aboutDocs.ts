@@ -7,7 +7,7 @@ import {
   type PathStatus,
   type PathTable,
 } from "./pathDocs";
-import { STANDARD_FOR_PUBLIC_CODE_URL, sfpcNotMeasuredList } from "./standardForPublicCode";
+import { STANDARD_FOR_PUBLIC_CODE_URL, sfpcCoverageText } from "./standardForPublicCode";
 
 /** The Common Ground standard v1.0, put to the VNG autumn ALV of 11 December 2026. */
 export const ALV_STANDARD_URL = "https://vng.nl/sites/default/files/2026-11/08b-bijlage-2-notitie-common-ground-standaard.pdf";
@@ -211,7 +211,7 @@ export const CHECKLIST_SOURCES: ChecklistSource[] = [
   {
     id: "fpc",
     title: "The Standard for Public Code of the Foundation for Public Code",
-    text: `It sets what good public code is: code in the open, an open licence, documentation, open standards, continuous integration and versions. Many criteria of the checklist measure a part of one of its criteria. The checker does not measure ${sfpcNotMeasuredList()}.`,
+    text: `It sets what good public code is: code in the open, an open licence, documentation, open standards, continuous integration and versions. Since checklist 2026.3 it is a category of its own that counts in the rating, one criterion per criterion of the Standard. ${sfpcCoverageText()} A measurement wins over a declaration. A MUST weighs three times a SHOULD, and a MAY does not count.`,
     lines: ["Standard for Public Code", "Foundation for Public Code"],
     links: [{ href: STANDARD_FOR_PUBLIC_CODE_URL, text: "The Standard for Public Code" }],
   },

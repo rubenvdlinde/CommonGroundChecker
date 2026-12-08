@@ -12,6 +12,8 @@ import { PROFILE_FIELDS, PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
 import type { SfpcCriterionId } from "./standardForPublicCode";
 import type { RequirementLevel } from "./types";
 import { CSF } from "./frameworks/csf";
+import { SFPC } from "./frameworks/sfpc";
+import { SFPC_DOC_SLUG } from "./sfpc/docs";
 
 /** Path of the criteria index in the rating guide. */
 export const CRITERIA_DOC_HREF = "/docs/criteria";
@@ -21,9 +23,9 @@ export const CRITERIA_DOC_HREF = "/docs/criteria";
  * no conditions of its own; "information" marks context that never counts, and
  * "agents" the informative AI readiness criteria.
  */
-export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "information" | "agents";
+export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "sfpc" | "information" | "agents";
 
-export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "information", "agents"];
+export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "sfpc", "information", "agents"];
 
 export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: string }> = {
   checklist: {
@@ -45,6 +47,11 @@ export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: 
     label: "EU Cloud Sovereignty Framework",
     explanation:
       "The European Commission's framework to assess how sovereign a digital service is: 48 questions in eight objectives, each answer worth points and a SEAL level from 0 to 4. The checker measures what the repository shows and reads the rest from the supplier's declarations.yml.",
+  },
+  sfpc: {
+    label: "Standard for Public Code",
+    explanation:
+      "The Foundation for Public Code's standard for public code: sixteen criteria, each a list of MUST, SHOULD and MAY requirements. The checker measures what the repository, its forge and the other criteria show, and reads the rest from the supplier's declarations.yml.",
   },
   agents: {
     label: "AI readiness",
@@ -126,6 +133,30 @@ function sovereigntyCriterionDocs(): CriterionDoc[] {
         "An unanswered question counts as SEAL-0 and 0 points, so one missing answer sets the objective to SEAL-0.",
       ],
       guide: { href: "/docs/sovereignty-csf", label: "How the Sovereignty (CSF) category is rated" },
+    };
+  });
+}
+
+/** One criterion page per criterion of the Standard for Public Code, with its requirements and what the checker measures of them. */
+function sfpcCriterionDocs(): CriterionDoc[] {
+  return SFPC.objectives.map((criterion) => {
+    const requirements = SFPC.questions.filter((question) => question.objectiveId === criterion.id);
+    const level = (name: string) => requirements.filter((question) => question.level === name).length;
+    const count = (measurability: string) => requirements.filter((question) => question.measurability === measurability).length;
+    return {
+      id: `sfpc-${criterion.id}`,
+      title: criterion.title,
+      source: "sfpc",
+      standardForPublicCode: criterion.id as SfpcCriterionId,
+      what: `${criterion.description} The criterion has ${requirements.length} requirements: ${level("MUST")} MUST, ${level("SHOULD")} SHOULD and ${level("MAY")} MAY. The checker measures ${count("measurable")}, sees a signal for ${count("partly")} and reads ${count("declaration")} from declarations.yml only. Its rating is its compliance from 0.5 to 5.5: the share of its requirements that is met, a MUST weighing three times a SHOULD.`,
+      why: "The Standard sets what code that a public organisation can reuse, audit and maintain together looks like. A municipality sees per requirement whether a component meets it and who says so.",
+      tool: "the other criteria, the OpenSSF Scorecard checks, the repository files and declarations.yml",
+      howToPass: [
+        "Meet every MUST: a MUST that is not met keeps the criterion from passing.",
+        "Answer the requirements the checker cannot measure in the sfpc section of declarations.yml, with evidence.",
+        "Declare a requirement not-applicable when it does not apply; it then does not count.",
+      ],
+      guide: { href: `/docs/${SFPC_DOC_SLUG}`, label: "How the Standard for Public Code category is rated" },
     };
   });
 }
@@ -687,6 +718,7 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     ],
   },
   ...sovereigntyCriterionDocs(),
+  ...sfpcCriterionDocs(),
 ];
 
 const DOCS_BY_ID = new Map(CRITERION_DOCS.map((doc) => [doc.id, doc]));

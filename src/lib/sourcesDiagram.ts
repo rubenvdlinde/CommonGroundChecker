@@ -1,7 +1,7 @@
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "./checkers/config";
 import { CRITERION_DOCS, findCriterionDoc, resolveCriterionDoc, type CriterionSource } from "./criterionDocs";
 import { BASISSET_PAGE_HREF, COMPARE_PAGE_HREF, FUNCTIONALITIES_PAGE_HREF } from "./measuringStickDocs";
-import { sfpcNotMeasuredList } from "./standardForPublicCode";
+import { SFPC } from "./frameworks/sfpc";
 
 /** The sources the diagram draws on the left, with our own informative additions last. */
 export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "csf" | "own";
@@ -44,6 +44,7 @@ const CRITERION_SOURCE_TO_DIAGRAM: Record<CriterionSource, DiagramSourceId | nul
   information: null,
   agents: null,
   csf: "csf",
+  sfpc: "fpc",
 };
 
 /** A measure that is not a criterion: a level, a page or a count the checker derives from the results. */
@@ -141,6 +142,12 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
     criteria: ["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"],
   },
   {
+    id: "standard-for-public-code",
+    name: "Standard for Public Code",
+    tool: "the requirements of the Standard: the other criteria, the OpenSSF Scorecard checks, repository files and declarations.yml",
+    criteria: SFPC.objectives.map((criterion) => `sfpc-${criterion.id}`),
+  },
+  {
     id: "ai-readiness",
     name: "AI readiness",
     tool: "a look at the file tree, our own addition",
@@ -175,7 +182,9 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
     name: "Foundation for Public Code",
     text: "The Standard for Public Code: code in the open, an open licence, documentation, open standards, continuous integration, versions and a welcome for contributors.",
     items: [
-      `Not measured: ${sfpcNotMeasuredList()}`,
+      `All ${SFPC.questions.length} requirements of version ${SFPC.version}: ${SFPC.questions.filter((question) => question.measurability !== "declaration").length} measured or signalled, the rest declared`,
+      "MUST weighs 3, SHOULD 1, MAY 0",
+      "Counts for 10% of the overall rating (our proposal)",
     ],
   },
   {

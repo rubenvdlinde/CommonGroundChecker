@@ -7,6 +7,8 @@ import UsageTable from "@/components/UsageTable";
 import SizeTable from "@/components/SizeTable";
 import SovereigntySection from "@/components/SovereigntySection";
 import { SOVEREIGNTY_CATEGORY } from "@/lib/sovereignty/check";
+import SfpcSection from "@/components/SfpcSection";
+import { SFPC_CATEGORY } from "@/lib/sfpc/check";
 import { resolveCategory, type AspectDefinition } from "@/lib/aspects";
 import {
   aspectComposition,
@@ -326,6 +328,8 @@ export default function CategoryRatings({ results, categoryRatings, aspectRating
       {CATEGORY_ORDER.filter((category) => aspectsOfCategory(category).length > 0).map((category) =>
         category === SOVEREIGNTY_CATEGORY ? (
           <SovereigntySection key={category} results={results} rating={categoryRatings[category] ?? null} />
+        ) : category === SFPC_CATEGORY ? (
+          <SfpcSection key={category} results={results} rating={categoryRatings[category] ?? null} />
         ) : (
         <CategorySection
           key={category}

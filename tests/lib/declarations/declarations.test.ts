@@ -193,11 +193,11 @@ csf:
 
   it("warns about a framework it does not know and still reads the rest", () => {
     const decl = loadDeclarations(
-      reader({ "declarations.yml": `${VALID}\nsfpc:\n  code-in-the-open:\n    answer: 1\n` }),
+      reader({ "declarations.yml": `${VALID}\niso27001:\n  A.5.1:\n    answer: 1\n` }),
       { today: TODAY }
     );
     expect(decl.files[0].valid).toBe(true);
-    expect(decl.warnings).toEqual(['declarations.yml: the checker does not know the framework "sfpc"; its answers are not read.']);
+    expect(decl.warnings).toEqual(['declarations.yml: the checker does not know the framework "iso27001"; its answers are not read.']);
     expect(declaredAnswers(decl, "csf")).toHaveLength(3);
   });
 
@@ -324,7 +324,12 @@ describe("the docs example", () => {
 
 describe("the published framework files", () => {
   it("names a CycloneDX file and a template per framework", () => {
-    expect(frameworkFileNames()).toEqual(["csf.cdx.json", "csf-declarations-template.yml"]);
+    expect(frameworkFileNames()).toEqual([
+      "csf.cdx.json",
+      "csf-declarations-template.yml",
+      "sfpc.cdx.json",
+      "sfpc-declarations-template.yml",
+    ]);
   });
 
   it("serves the standard as CycloneDX JSON and the template as YAML", () => {

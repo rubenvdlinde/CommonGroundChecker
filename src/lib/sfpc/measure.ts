@@ -112,7 +112,7 @@ function scorecardCheck(
 }
 
 function onPublicForge(signals: SfpcSignals): boolean {
-  return PUBLIC_FORGES.includes(signals.forgeHost.toLowerCase());
+  return PUBLIC_FORGES.includes((signals.forgeHost ?? "").toLowerCase());
 }
 
 function list(items: string[], limit = 3): string {

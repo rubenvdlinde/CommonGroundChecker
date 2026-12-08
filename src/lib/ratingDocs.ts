@@ -1,4 +1,6 @@
 import { CSF } from "./frameworks/csf";
+import { SFPC, SFPC_SOURCE } from "./frameworks/sfpc";
+import { SFPC_DOC_SLUG } from "./sfpc/docs";
 import {
   FAMILY_LABELS,
   HOURS_PER_PERSON_YEAR,
@@ -528,6 +530,46 @@ export const SOVEREIGNTY_DOC: RatingCategoryDoc = {
       rating: CSF_RATING,
       counted: true,
       sources: CSF_SOURCES,
+    };
+  }),
+};
+
+/** The release of the Standard for Public Code the requirements come from. */
+export const SFPC_SOURCES: DocSource[] = SFPC.sources.map((source) => ({
+  title: `${source.title} (${source.publisher}, ${source.published})`,
+  url: source.url,
+}));
+
+const SFPC_RATING = [
+  "Every requirement is met (1), partly met (0.5) or not met (0). An unknown requirement counts as not met. A requirement declared not applicable does not count.",
+  "Compliance: the share that is met, a MUST weighing 3, a SHOULD 1 and a MAY 0. The rating is 0.5 + 5 x compliance.",
+  "Pass: every MUST met and compliance of 75% or more. Warning: 40% or more. Fail: less.",
+];
+
+export const SFPC_DOC: RatingCategoryDoc = {
+  slug: SFPC_DOC_SLUG,
+  title: "Standard for Public Code",
+  summary: `Standard for Public Code rates a component on version ${SFPC.version} of the Foundation for Public Code's standard, released ${SFPC_SOURCE.published}. It has ${SFPC.objectives.length} criteria with ${SFPC.questions.length} requirements: ${SFPC.questions.filter((item) => item.level === "MUST").length} MUST, ${SFPC.questions.filter((item) => item.level === "SHOULD").length} SHOULD and ${SFPC.questions.filter((item) => item.level === "MAY").length} MAY. The checker measures ${SFPC.questions.filter((item) => item.measurability === "measurable").length}, sees a signal for ${SFPC.questions.filter((item) => item.measurability === "partly").length} and reads the other ${SFPC.questions.filter((item) => item.measurability === "declaration").length} from the supplier's declarations.yml. A measurement wins over a declaration; a signal does not. The category rating is the mean of the criteria. It counts for 10% of the overall rating, a proposal that can be changed. Criteria of other categories that measure the same thing keep their own weight; this category scores the Standard's requirements. It adds no condition to Suitable for Common Ground.`,
+  aspects: SFPC.objectives.map((criterion) => {
+    const requirements = SFPC.questions.filter((question) => question.objectiveId === criterion.id);
+    const measured = requirements.filter((question) => question.measurability !== "declaration").map((question) => question.id.split(".")[1]);
+    return {
+      id: `sfpc-${criterion.id}`,
+      title: criterion.title,
+      meaning: `${criterion.description} ${requirements.length} requirements, weight ${Math.round(criterion.weight * 1000) / 10}% of the category.`,
+      criteria: [
+        {
+          checkId: `sfpc-${criterion.id}`,
+          name: criterion.title,
+          tool:
+            measured.length > 0
+              ? `requirements ${measured.join(", ")} measured or signalled; the others from declarations.yml`
+              : "declarations.yml only",
+        },
+      ],
+      rating: SFPC_RATING,
+      counted: true,
+      sources: SFPC_SOURCES,
     };
   }),
 };
@@ -1069,6 +1111,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
     ],
   },
   SOVEREIGNTY_DOC,
+  SFPC_DOC,
   AI_READINESS_DOC,
 ];
 

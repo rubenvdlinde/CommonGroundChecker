@@ -9,7 +9,7 @@ import {
   diagramCriterionIds,
   sourcesDiagramData,
 } from "@/lib/sourcesDiagram";
-import { SFPC_CRITERIA, sfpcCriterionUrl, sfpcNotMeasuredList } from "@/lib/standardForPublicCode";
+import { SFPC_CRITERIA, sfpcCoverageText, sfpcCriterionUrl } from "@/lib/standardForPublicCode";
 
 describe("criterion tools", () => {
   it("names the tool of every criterion", () => {
@@ -27,19 +27,18 @@ describe("Standard for Public Code mapping", () => {
     expect(sfpcCriterionUrl("use-open-standards")).toBe("https://standard.publiccode.net/criteria/use-open-standards.html");
   });
 
-  it("covers every criterion of the standard with a checker criterion, or says why not", () => {
+  it("covers every criterion of the standard with a checker criterion of its own", () => {
     const covered = new Set(CRITERION_DOCS.flatMap((doc) => (doc.standardForPublicCode ? [doc.standardForPublicCode] : [])));
     for (const criterion of SFPC_CRITERIA) {
-      expect(covered.has(criterion.id) !== Boolean(criterion.notMeasured), criterion.id).toBe(true);
+      expect(covered.has(criterion.id), criterion.id).toBe(true);
+      expect(CRITERION_DOCS.some((doc) => doc.id === `sfpc-${criterion.id}`), criterion.id).toBe(true);
     }
   });
 
-  it("does not measure bundle policy, review of contributions, plain English and a coherent style", () => {
-    const notMeasured = SFPC_CRITERIA.filter((criterion) => criterion.notMeasured).map((criterion) => criterion.id);
-    for (const id of ["bundle-policy-and-source-code", "require-review-of-contributions", "use-plain-english", "use-a-coherent-style"]) {
-      expect(notMeasured, id).toContain(id);
-    }
-    expect(sfpcNotMeasuredList()).toMatch(/^"Bundle policy and source code", .* and "Use a coherent style"$/);
+  it("says how every requirement is covered: measured, signalled or declared", () => {
+    expect(sfpcCoverageText()).toBe(
+      "The checker covers all 112 requirements of version 0.8.0: it measures 36, sees a signal for 37 and reads 39 from the supplier's declarations.yml."
+    );
   });
 });
 
