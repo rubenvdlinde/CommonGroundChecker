@@ -15,6 +15,7 @@
  */
 import type { SovereigntySignals } from "./signals";
 import type { HostInfo } from "./regions";
+import { splitServiceHosts } from "./codeSignals";
 
 export interface Measurement {
   answerId: string;
@@ -67,7 +68,7 @@ function ownerEvidence(signals: SovereigntySignals): string | null {
   return `Owner ${owner.name ?? ""}${where} is in ${owner.region === "eu" ? "the EU/EEA" : "a non-EU country"}, from ${owner.source}.`.replace("Owner  ", "The owner ");
 }
 
-/** Non-EU services the code depends on at run time: cloud SDKs, AI APIs and telemetry. */
+/** Non-EU services the code depends on at run time: required cloud, AI and telemetry SDKs and hard-wired endpoints. */
 function nonEuServices(signals: SovereigntySignals): string[] {
   const code = signals.code;
   if (!code) return [];
@@ -75,8 +76,16 @@ function nonEuServices(signals: SovereigntySignals): string[] {
     ...code.cloudSdks.map((item) => `Cloud SDK: ${item}`),
     ...code.aiSdks.nonEu.map((item) => `AI service SDK: ${item}`),
     ...code.telemetrySdks.map((item) => `Telemetry SDK: ${item}`),
-    ...code.telemetryHosts.map((item) => `Non-EU service host: ${item}`),
+    ...splitServiceHosts(code).hardWired.map((item) => `Non-EU service host: ${item}`),
   ];
+}
+
+/** Non-EU services a user can choose to configure, as an information line; empty when there are none. */
+function optionalIntegrationNote(signals: SovereigntySignals): string[] {
+  const optional = signals.code ? splitServiceHosts(signals.code).optional : [];
+  return optional.length > 0
+    ? [`Optional integrations a user can configure (information, not a dependency): ${optional.join("; ")}.`]
+    : [];
 }
 
 const isOpen = (signals: SovereigntySignals) => signals.openSourceLicence === true;
@@ -110,7 +119,7 @@ export const CSF_DERIVATIONS: Record<string, Derivation> = {
   },
   // SOV-2 Legal & Jurisdictional
   "SOV-2.3": (signals) => {
-    const hosts = signals.code?.telemetryHosts ?? [];
+    const hosts = signals.code ? splitServiceHosts(signals.code).hardWired : [];
     const sdks = [...(signals.code?.telemetrySdks ?? []), ...(signals.code?.aiSdks.nonEu ?? [])];
     if (hosts.length + sdks.length === 0) return null;
     return partial("2", [
@@ -177,9 +186,14 @@ export const CSF_DERIVATIONS: Record<string, Derivation> = {
   },
   "SOV-4.2": (signals) => {
     const services = nonEuServices(signals);
-    if (services.length > 0) return partial("2", ["Running it relies on services run from outside the EU.", ...services], "4");
+    if (services.length > 0) {
+      return partial("2", ["Running it relies on services run from outside the EU.", ...services, ...optionalIntegrationNote(signals)], "4");
+    }
     if (!isOpen(signals) || signals.selfHostable.length === 0 || !signals.code) return null;
-    return partial("3", [`Open source and self-hostable (${signals.selfHostable.join(", ")}) without non-EU services in the code: EU teams can run it.`]);
+    return partial("3", [
+      `Open source and self-hostable (${signals.selfHostable.join(", ")}) without non-EU services in the code: EU teams can run it.`,
+      ...optionalIntegrationNote(signals),
+    ]);
   },
   "SOV-4.3": (signals) => {
     const origin = euCommitShare(signals);
@@ -239,15 +253,16 @@ export const CSF_DERIVATIONS: Record<string, Derivation> = {
     if (!signals.code) return null;
     const services = nonEuServices(signals);
     const documented = signals.proprietaryDependencies;
+    const note = optionalIntegrationNote(signals);
     if (services.length > 0 || documented.length > 0) {
-      const evidence = [...documented.map((name) => `Declared proprietary dependency: ${name}`), ...services];
+      const evidence = [...documented.map((name) => `Declared proprietary dependency: ${name}`), ...services, ...note];
       return measured(documented.length > 0 ? "3" : "2", evidence, "3");
     }
     const outside = [signals.repositoryHost, ...signals.imageRegistries].filter((host) => host.region === "non-eu");
     if (outside.length > 0) {
-      return measured("4", ["No non-EU services in the code.", ...outside.map((host) => `Distribution: ${hostText(host)}`)], "4");
+      return measured("4", ["No non-EU services in the code.", ...outside.map((host) => `Distribution: ${hostText(host)}`), ...note], "4");
     }
-    return partial("4", ["No non-EU services in the code or its distribution; the dependencies were not traced to their suppliers."]);
+    return partial("4", ["No non-EU services in the code or its distribution; the dependencies were not traced to their suppliers.", ...note]);
   },
   "SOV-5.7": (signals) => {
     const lockfiles = signals.code?.lockfiles ?? [];

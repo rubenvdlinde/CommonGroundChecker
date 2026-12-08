@@ -21,6 +21,12 @@ export interface CodeSignals {
   telemetrySdks: string[];
   /** Hard-coded hosts of non-EU telemetry, analytics, font, map or AI services, "host in path" */
   telemetryHosts: string[];
+  /**
+   * Non-EU services a user can choose to configure: hosts named in settings,
+   * provider lists or environment examples, and optional SDKs. Information
+   * only, not a dependency. Absent on signals stored before it was kept.
+   */
+  optionalIntegrations?: string[];
   /** Support for customer-held keys: HSM, KMS or vault integrations */
   keyManagement: string[];
   /** Audit trail or audit logging, from dependencies and paths */
@@ -110,6 +116,35 @@ const OPEN_TELEMETRY = [
   "prometheus_client", "prometheus-client", "promphp/*", "github.com/prometheus/client_golang*",
 ];
 
+/**
+ * Files a user fills in or picks from rather than code that runs as is:
+ * environment examples, configuration and data files, and settings, provider
+ * or integration folders. An endpoint named there is an optional integration.
+ */
+const OPTIONAL_CONFIG_FILE = /(^|\/)\.env(\.[^/]+)?$|(^|\/)[^/]+\.env\.(example|sample|dist)$|\.(json|ya?ml|toml|ini|neon|xml|properties|conf|cfg|dist|example|sample)$/i;
+const OPTIONAL_CONFIG_DIR = /(^|\/)(settings|providers|integrations|connectors)\//i;
+
+/** Whether a host named in this file is an optional, user-configured integration rather than a hard-wired endpoint. */
+export function isOptionalIntegrationFile(filePath: string): boolean {
+  return OPTIONAL_CONFIG_FILE.test(filePath) || OPTIONAL_CONFIG_DIR.test(filePath);
+}
+
+/** The file of a "host in path" entry. */
+function fileOfHost(entry: string): string {
+  const at = entry.indexOf(" in ");
+  return at >= 0 ? entry.slice(at + 4) : "";
+}
+
+/** Hard-wired hosts and optional integrations, also for signals stored before the two were told apart. */
+export function splitServiceHosts(code: Pick<CodeSignals, "telemetryHosts" | "optionalIntegrations">): {
+  hardWired: string[];
+  optional: string[];
+} {
+  const hardWired = code.telemetryHosts.filter((entry) => !isOptionalIntegrationFile(fileOfHost(entry)));
+  const optional = code.telemetryHosts.filter((entry) => isOptionalIntegrationFile(fileOfHost(entry)));
+  return { hardWired, optional: [...new Set([...(code.optionalIntegrations ?? []), ...optional])] };
+}
+
 /** Hosts that receive data from a browser or server and are run from outside the EU. */
 export const NON_EU_SERVICE_HOSTS = [
   "google-analytics.com", "googletagmanager.com", "analytics.google.com", "sentry.io", "api.segment.io",
@@ -157,20 +192,52 @@ function isSourceFile(filePath: string): boolean {
   return SOURCE_FILE.test(filePath) && !DOCUMENTATION.test(filePath);
 }
 
-/** Runtime dependency names a manifest declares; development dependencies are left out where the format tells them apart. */
+function jsonSections(content: string, sections: string[]): { parsed: Record<string, unknown>; names: string[] } | null {
+  try {
+    const parsed = JSON.parse(content) as Record<string, unknown>;
+    const names = sections.flatMap((section) => {
+      const value = parsed[section];
+      return value && typeof value === "object" ? Object.keys(value as Record<string, unknown>) : [];
+    });
+    return { parsed, names };
+  } catch {
+    return null;
+  }
+}
+
+/** Peer dependencies package.json marks optional in peerDependenciesMeta. */
+function optionalPeers(parsed: Record<string, unknown>): Set<string> {
+  const meta = parsed.peerDependenciesMeta;
+  if (!meta || typeof meta !== "object") return new Set();
+  return new Set(
+    Object.entries(meta as Record<string, unknown>).flatMap(([name, value]) =>
+      value && typeof value === "object" && (value as Record<string, unknown>).optional === true ? [name] : []
+    )
+  );
+}
+
+/**
+ * Dependencies a user can leave out: package.json optionalDependencies and
+ * optional peers, composer.json suggest. Other formats do not tell them apart.
+ */
+export function optionalDependencyNames(manifestPath: string, content: string): string[] {
+  const file = manifestPath.split("/").pop() ?? manifestPath;
+  if (file === "package.json") {
+    const read = jsonSections(content, ["optionalDependencies"]);
+    return read ? [...new Set([...read.names, ...optionalPeers(read.parsed)])] : [];
+  }
+  if (file === "composer.json") return jsonSections(content, ["suggest"])?.names ?? [];
+  return [];
+}
+
+/** Runtime dependency names a manifest declares; development and optional dependencies are left out where the format tells them apart. */
 export function dependencyNames(manifestPath: string, content: string): string[] {
   const file = manifestPath.split("/").pop() ?? manifestPath;
   if (file === "package.json" || file === "composer.json") {
-    try {
-      const parsed = JSON.parse(content) as Record<string, unknown>;
-      const sections = file === "package.json" ? ["dependencies", "optionalDependencies", "peerDependencies"] : ["require"];
-      return sections.flatMap((section) => {
-        const value = parsed[section];
-        return value && typeof value === "object" ? Object.keys(value as Record<string, unknown>) : [];
-      });
-    } catch {
-      return [];
-    }
+    const read = jsonSections(content, file === "package.json" ? ["dependencies", "peerDependencies"] : ["require"]);
+    if (!read) return [];
+    const optional = file === "package.json" ? optionalPeers(read.parsed) : new Set<string>();
+    return read.names.filter((name) => !optional.has(name));
   }
   if (/^requirements[^/]*\.txt$/.test(file)) {
     if (/dev|test|lint|doc/i.test(file)) return [];
@@ -247,9 +314,14 @@ export function collectCodeSignals(
   const readme = tree.find((file) => README.test(file));
   const readmeText = readme ? (files[readme] ?? "") : "";
   const policy = tree.find((file) => SECURITY_POLICY.test(file));
+  const optionalNames = manifests.flatMap((manifest) =>
+    optionalDependencyNames(manifest, files[manifest]).map((name) => ({ name, manifest }))
+  );
   const fileHosts = Object.entries(files).flatMap(([file, content]) =>
     MANIFEST.test(file) || LOCKFILE.test(file) || DOCUMENTATION.test(file) || file === "publiccode.yml" ? [] : serviceHostsIn(file, content)
   );
+  const hosts = splitServiceHosts({ telemetryHosts: [...new Set([...fileHosts, ...extraHosts])] });
+  const optionalSdks = matching(optionalNames, [...AI_NON_EU, ...CLOUD_SDKS, ...TELEMETRY_SDKS]).map((item) => `${item}, optional`);
   const mirrorText = `${readmeText}\n${files["publiccode.yml"] ?? ""}`;
 
   return {
@@ -258,7 +330,8 @@ export function collectCodeSignals(
     cloudSdks: matching(names, CLOUD_SDKS),
     aiSdks: { nonEu: matching(names, AI_NON_EU), open: matching(names, AI_OPEN), eu: matching(names, AI_EU) },
     telemetrySdks: matching(names, TELEMETRY_SDKS),
-    telemetryHosts: [...new Set([...fileHosts, ...extraHosts])].sort().slice(0, 30),
+    telemetryHosts: hosts.hardWired.sort().slice(0, 30),
+    optionalIntegrations: [...hosts.optional.sort(), ...optionalSdks].slice(0, 30),
     keyManagement: matching(names, KEY_MANAGEMENT),
     auditLogging: [
       ...matching(names, AUDIT_PACKAGES),

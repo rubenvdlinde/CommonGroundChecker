@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { codeSignalFiles, collectCodeSignals, dependencyNames, hostsFromGrep } from "@/lib/sovereignty/codeSignals";
+import {
+  codeSignalFiles,
+  collectCodeSignals,
+  dependencyNames,
+  hostsFromGrep,
+  isOptionalIntegrationFile,
+  optionalDependencyNames,
+  splitServiceHosts,
+} from "@/lib/sovereignty/codeSignals";
+import { CSF_DERIVATIONS } from "@/lib/sovereignty/measure";
+import { codeSignals, signals as sovereigntySignals } from "./fixtures";
 
 const TREE = [
   "package.json",
@@ -87,5 +97,55 @@ describe("code signals", () => {
       "openspec/specs/x/spec.md:api.anthropic.com",
     ].join("\n");
     expect(hostsFromGrep(output).sort()).toEqual(["o123.ingest.sentry.io in src/a.js", "sentry.io in src/a.js"]);
+  });
+
+  it("tells optional, user-configured integrations from hard-wired endpoints and required SDKs", () => {
+    expect(isOptionalIntegrationFile("lib/Settings/credential-providers.json")).toBe(true);
+    expect(isOptionalIntegrationFile(".env.example")).toBe(true);
+    expect(isOptionalIntegrationFile("config/app.env.sample")).toBe(true);
+    expect(isOptionalIntegrationFile("src/providers/OpenAi.ts")).toBe(true);
+    expect(isOptionalIntegrationFile("src/analytics.js")).toBe(false);
+    expect(isOptionalIntegrationFile("public/index.html")).toBe(false);
+
+    const manifest = JSON.stringify({
+      dependencies: { react: "^18" },
+      optionalDependencies: { openai: "^4" },
+      peerDependencies: { "@anthropic-ai/sdk": "^0.30", vue: "^3" },
+      peerDependenciesMeta: { "@anthropic-ai/sdk": { optional: true } },
+    });
+    expect(dependencyNames("package.json", manifest)).toEqual(["react", "vue"]);
+    expect(optionalDependencyNames("package.json", manifest)).toEqual(["openai", "@anthropic-ai/sdk"]);
+    expect(optionalDependencyNames("composer.json", JSON.stringify({ suggest: { "openai-php/client": "For AI features" } }))).toEqual([
+      "openai-php/client",
+    ]);
+
+    const tree = ["package.json", "lib/Settings/credential-providers.json", "src/analytics.js"];
+    const signals = collectCodeSignals(
+      tree,
+      {
+        "package.json": manifest,
+        "lib/Settings/credential-providers.json": JSON.stringify({ openai: { url: "https://api.openai.com/v1" } }),
+        "src/analytics.js": "fetch('https://www.google-analytics.com/collect')",
+      },
+      ["api.anthropic.com in lib/Settings/credential-providers.json"]
+    );
+    expect(signals.telemetryHosts).toEqual(["www.google-analytics.com in src/analytics.js"]);
+    expect(signals.aiSdks.nonEu).toEqual([]);
+    expect(signals.optionalIntegrations).toEqual([
+      "api.anthropic.com in lib/Settings/credential-providers.json",
+      "api.openai.com in lib/Settings/credential-providers.json",
+      "openai (package.json), optional",
+      "@anthropic-ai/sdk (package.json), optional",
+    ]);
+  });
+
+  it("does not count optional integrations as a non-EU dependency, also in signals stored before they were told apart", () => {
+    const stored = codeSignals({ telemetryHosts: ["api.openai.com in lib/Settings/credential-providers.json"] });
+    expect(splitServiceHosts(stored)).toEqual({ hardWired: [], optional: ["api.openai.com in lib/Settings/credential-providers.json"] });
+    const signals = sovereigntySignals({ code: stored });
+    expect(CSF_DERIVATIONS["SOV-2.3"](signals)).toBeNull();
+    const supply = CSF_DERIVATIONS["SOV-5.6"](signals)!;
+    expect(supply.answerId).toBe("4");
+    expect(supply.evidence.join(" ")).toContain("Optional integrations a user can configure (information, not a dependency): api.openai.com");
   });
 });
