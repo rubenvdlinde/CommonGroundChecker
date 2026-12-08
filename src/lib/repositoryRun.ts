@@ -8,6 +8,7 @@ import { loadStoredRatings } from "@/lib/storedRatings";
 import { parseSla } from "@/lib/sla";
 import { USAGE_CHECK_ID, readUsageData } from "@/lib/usage";
 import { readPublicCodeData } from "@/lib/checkers/publiccode";
+import { readDeclarations, readFrameworkAnswers } from "@/lib/declarations/read";
 import { isMandatoryFromDate } from "@/lib/criteria";
 import { componentHref } from "@/lib/routes";
 import { developmentStatusOf, type MaintainedDecision, type MaintainedSla } from "@/lib/maintained";
@@ -138,6 +139,8 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         usage: item.id === USAGE_CHECK_ID ? readUsageData(item.usage) : undefined,
         sla: parseSla(item.sla),
         reusedFrom: readReusedFrom(item.reusedFrom),
+        declarations: item.id === "declarations" ? readDeclarations(item.declarations) : undefined,
+        frameworkAnswers: readFrameworkAnswers(item.frameworkAnswers),
       } satisfies CheckResult;
 
       // The open-track measures of duplication and coupling, read by shape as openTrackExtras reads them.
