@@ -1,0 +1,324 @@
+/**
+ * What the scanned commit says about sovereignty: dependencies on cloud, AI and
+ * telemetry services, calls to non-EU endpoints, how releases are built and
+ * signed, and which policy documents exist. Read from the tree, a bounded set
+ * of manifest, CI and policy files, and one `git grep` for known endpoints.
+ * It depends on the code only, so a scan of an unchanged commit reuses it.
+ */
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { spawn } from "node:child_process";
+
+export interface CodeSignals {
+  /** Dependency manifests that were read */
+  manifests: string[];
+  lockfiles: string[];
+  /** Runtime dependencies on a cloud provider's SDK, "name (manifest)" */
+  cloudSdks: string[];
+  /** Runtime dependencies on an AI service or model runtime, by where it is controlled */
+  aiSdks: { nonEu: string[]; open: string[]; eu: string[] };
+  /** Runtime dependencies on telemetry, analytics or error-reporting services */
+  telemetrySdks: string[];
+  /** Hard-coded hosts of non-EU telemetry, analytics, font, map or AI services, "host in path" */
+  telemetryHosts: string[];
+  /** Support for customer-held keys: HSM, KMS or vault integrations */
+  keyManagement: string[];
+  /** Audit trail or audit logging, from dependencies and paths */
+  auditLogging: string[];
+  /** Erasure, anonymisation or purge features, from paths */
+  erasure: string[];
+  /** Logs and metrics in open formats an operator can collect (OpenTelemetry, Prometheus) */
+  openTelemetry: string[];
+  /** CI systems, for example "GitHub Actions" */
+  ciSystems: string[];
+  /** CI jobs that run on the repository's own runners */
+  selfHostedRunners: boolean;
+  /** Release signing in CI: cosign, Sigstore, GPG */
+  releaseSigning: string[];
+  /** Build provenance or SBOM attestations in CI */
+  provenance: string[];
+  governanceFiles: string[];
+  privacyDocuments: string[];
+  dpiaDocuments: string[];
+  securityTxt: string[];
+  /** True when the security policy names response or fix times */
+  securityTimelines: boolean;
+  exportControlNotices: string[];
+  /** Mentions of EU programmes or funding in the README */
+  euFunding: string[];
+  /** Links to the repository on EU forges, from the README or publiccode.yml */
+  euMirrors: string[];
+}
+
+/** The files read, at most this many manifests. */
+const MAX_MANIFESTS = 40;
+const MAX_FILE_BYTES = 512 * 1024;
+
+const FOREIGN = /(^|\/)(node_modules|vendor|third_party|bower_components|\.git|dist|build)\//;
+const TESTS = /(^|\/)(tests?|__tests__|fixtures?|spec|testdata|examples?)\//i;
+
+const MANIFEST = /(^|\/)(package\.json|composer\.json|requirements[^/]*\.txt|pyproject\.toml|setup\.cfg|Pipfile|go\.mod|pom\.xml|build\.gradle(\.kts)?|Gemfile|[^/]+\.csproj|Cargo\.toml)$/;
+const LOCKFILE = /(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|composer\.lock|poetry\.lock|Pipfile\.lock|uv\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|packages\.lock\.json)$/;
+const CI_FILE = /^(\.github\/workflows\/[^/]+\.ya?ml|\.gitlab-ci\.ya?ml|\.woodpecker\.ya?ml|\.woodpecker\/[^/]+\.ya?ml|\.forgejo\/workflows\/[^/]+\.ya?ml|\.gitea\/workflows\/[^/]+\.ya?ml|Jenkinsfile|azure-pipelines\.ya?ml|\.circleci\/config\.ya?ml|bitbucket-pipelines\.ya?ml)$/i;
+const README = /^readme(\.[a-z]+)?$/i;
+const SECURITY_POLICY = /^(\.github\/)?security(\.[a-z]+)?$/i;
+
+const CI_SYSTEMS: Array<[RegExp, string]> = [
+  [/^\.github\/workflows\//, "GitHub Actions"],
+  [/^\.gitlab-ci\.ya?ml$/, "GitLab CI"],
+  [/^\.woodpecker(\.ya?ml$|\/)/, "Woodpecker CI"],
+  [/^\.forgejo\/workflows\//, "Forgejo Actions"],
+  [/^\.gitea\/workflows\//, "Gitea Actions"],
+  [/^Jenkinsfile$/, "Jenkins"],
+  [/^azure-pipelines\.ya?ml$/, "Azure Pipelines"],
+  [/^\.circleci\//, "CircleCI"],
+  [/^bitbucket-pipelines\.ya?ml$/, "Bitbucket Pipelines"],
+];
+
+/** Dependency names by what they tie the component to. A trailing "*" matches a prefix. */
+const CLOUD_SDKS = [
+  "aws-sdk", "@aws-sdk/*", "aws-amplify", "@aws-amplify/*", "@google-cloud/*", "firebase", "firebase-admin",
+  "@azure/*", "aws/aws-sdk-php", "google/cloud*", "microsoft/azure-*", "kreait/firebase-php", "boto3", "botocore",
+  "google-cloud-*", "azure-*", "github.com/aws/aws-sdk-go*", "cloud.google.com/go*", "github.com/Azure/azure-sdk-for-go*",
+  "software.amazon.awssdk*", "com.amazonaws*", "com.google.cloud*", "com.azure*",
+];
+const AI_NON_EU = [
+  "openai", "@anthropic-ai/sdk", "anthropic", "@google/generative-ai", "@google/genai", "google-generativeai",
+  "google-genai", "cohere", "cohere-ai", "openai-php/client", "openai-php/laravel", "langchain-openai",
+  "@langchain/openai", "@langchain/anthropic", "@azure/openai", "groq-sdk", "groq",
+];
+const AI_OPEN = ["ollama", "transformers", "llama-cpp-python", "vllm", "sentence-transformers", "llama-index-llms-ollama", "@langchain/ollama"];
+const AI_EU = ["mistralai", "@mistralai/mistralai", "aleph-alpha-client", "partitech/php-mistral"];
+const TELEMETRY_SDKS = [
+  "@sentry/*", "sentry-sdk", "sentry/sentry", "sentry/sentry-laravel", "sentry/sentry-symfony", "raven", "@segment/*",
+  "analytics-node", "mixpanel", "mixpanel-browser", "@amplitude/*", "amplitude", "posthog-js", "posthog-node",
+  "newrelic", "dd-trace", "@datadog/*", "datadog", "bugsnag", "@bugsnag/*", "react-ga", "react-ga4", "vue-gtag",
+  "@vercel/analytics", "logrocket", "@hotjar/*", "rollbar", "honeybadger",
+];
+const KEY_MANAGEMENT = [
+  "pkcs11js", "graphene-pk11", "python-pkcs11", "pykmip", "kmip", "node-vault", "hvac", "csharpru/vault-php",
+  "libsodium-wrappers", "sodium-native", "pynacl", "paragonie/halite", "defuse/php-encryption", "tink",
+  "github.com/hashicorp/vault/api*",
+];
+const AUDIT_PACKAGES = ["owen-it/laravel-auditing", "django-auditlog", "django-simple-history", "paper_trail", "audited"];
+const OPEN_TELEMETRY = [
+  "@opentelemetry/*", "opentelemetry-*", "open-telemetry/*", "go.opentelemetry.io/*", "prom-client",
+  "prometheus_client", "prometheus-client", "promphp/*", "github.com/prometheus/client_golang*",
+];
+
+/** Hosts that receive data from a browser or server and are run from outside the EU. */
+export const NON_EU_SERVICE_HOSTS = [
+  "google-analytics.com", "googletagmanager.com", "analytics.google.com", "sentry.io", "api.segment.io",
+  "cdn.segment.com", "api.mixpanel.com", "api.amplitude.com", "app.posthog.com", "us.i.posthog.com",
+  "bam.nr-data.net", "js-agent.newrelic.com", "browser-intake-datadoghq.com", "static.hotjar.com",
+  "fonts.googleapis.com", "fonts.gstatic.com", "maps.googleapis.com", "api.openai.com", "api.anthropic.com",
+  "generativelanguage.googleapis.com",
+];
+const SERVICE_HOST = new RegExp(
+  `(?:^|[^a-z0-9.-])((?:[a-z0-9-]+\\.)*(?:${NON_EU_SERVICE_HOSTS.map((host) => host.replace(/\./g, "\\.")).join("|")}))(?![a-z0-9.-])`,
+  "gi"
+);
+
+const AUDIT_PATH = /audit[-_ ]?(trail|log)/i;
+const ERASURE_PATH = /(gdpr|anonymi[sz]|erasure|purge|right[-_]?to[-_]?be[-_]?forgotten|data[-_]?deletion|retention)/i;
+const GOVERNANCE_PATH = /(^|\/)(GOVERNANCE(\.[a-z]+)?|MAINTAINERS(\.[a-z]+)?|CODEOWNERS|docs\/governance[^/]*)$/i;
+const PRIVACY_PATH = /(privacy|privacyverklaring|privacystatement|verwerkingsregister|processing[-_]register|gdpr|(^|\/)avg[^/]*\.(md|pdf|html))/i;
+const DPIA_PATH = /(dpia|data[-_ ]protection[-_ ]impact)/i;
+const DOCUMENT = /\.(md|mdx|rst|adoc|txt|pdf|html)$/i;
+const SECURITY_TXT = /(^|\/)security\.txt$/i;
+
+const SIGNING = /\b(cosign|sigstore|gpg\s+--(?:detach-sign|sign|clearsign)|--detach-sign|minisign|notation sign)\b/i;
+const PROVENANCE = /(attest-build-provenance|slsa-github-generator|slsa-framework|provenance:\s*(?:true|mode=max)|attest-sbom|in-toto)/i;
+const SELF_HOSTED = /runs-on:\s*\[?\s*["']?self-hosted/i;
+const TIMELINES = /\b\d+\s*(?:working\s+|business\s+|werk)?(?:days?|hours?|dagen|uur|uren)\b/i;
+const EXPORT_CONTROL = /\b(export control|export administration regulations|ITAR|EAR99|ECCN)\b/;
+const EU_FUNDING = /\b(horizon europe|horizon 2020|ipcei|gaia-x|next generation internet|ngi zero|ngi0|nlnet|digital europe programme|co-funded by the european union|funded by the european union|european commission|interreg)\b/gi;
+const EU_FORGE_LINK = /https?:\/\/(?:[a-z0-9-]+\.)*(code\.overheid\.nl|codeberg\.org|opencode\.de|framagit\.org)\/[^\s)"'<>]+/gi;
+
+/** A dependency pattern as a test on one name. */
+function nameTest(pattern: string): (name: string) => boolean {
+  const lower = pattern.toLowerCase();
+  if (lower.endsWith("*")) {
+    const prefix = lower.slice(0, -1);
+    return (name) => name.toLowerCase().startsWith(prefix);
+  }
+  return (name) => name.toLowerCase() === lower;
+}
+
+function isScanned(filePath: string): boolean {
+  return !FOREIGN.test(filePath) && !TESTS.test(filePath);
+}
+
+/** Runtime dependency names a manifest declares; development dependencies are left out where the format tells them apart. */
+export function dependencyNames(manifestPath: string, content: string): string[] {
+  const file = manifestPath.split("/").pop() ?? manifestPath;
+  if (file === "package.json" || file === "composer.json") {
+    try {
+      const parsed = JSON.parse(content) as Record<string, unknown>;
+      const sections = file === "package.json" ? ["dependencies", "optionalDependencies", "peerDependencies"] : ["require"];
+      return sections.flatMap((section) => {
+        const value = parsed[section];
+        return value && typeof value === "object" ? Object.keys(value as Record<string, unknown>) : [];
+      });
+    } catch {
+      return [];
+    }
+  }
+  if (/^requirements[^/]*\.txt$/.test(file)) {
+    if (/dev|test|lint|doc/i.test(file)) return [];
+    return content
+      .split(/\r?\n/)
+      .map((line) => line.replace(/#.*/, "").trim())
+      .flatMap((line) => {
+        const match = /^([A-Za-z0-9][A-Za-z0-9._-]*)/.exec(line);
+        return match && !line.startsWith("-") ? [match[1]] : [];
+      });
+  }
+  if (file === "go.mod") {
+    return [...content.matchAll(/^\s*(?:require\s+)?([a-z0-9.-]+\.[a-z]{2,}\/[^\s]+)\s+v/gm)].map((match) => match[1]);
+  }
+  if (file === "pom.xml") {
+    return [...content.matchAll(/<groupId>([^<]+)<\/groupId>\s*<artifactId>([^<]+)<\/artifactId>/g)].map(
+      (match) => `${match[1]}.${match[2]}`
+    );
+  }
+  // pyproject.toml, setup.cfg, Pipfile, Gemfile, Gradle, .csproj and Cargo.toml: quoted names and keys.
+  const names = new Set<string>();
+  for (const match of content.matchAll(/["']([A-Za-z0-9@][A-Za-z0-9@/._-]*?)(?:\[[^\]]*\])?\s*(?:[<>=!~^ ;:]|["'])/g)) {
+    names.add(match[1]);
+  }
+  for (const match of content.matchAll(/^\s*([A-Za-z0-9][A-Za-z0-9._-]*)\s*=/gm)) names.add(match[1]);
+  for (const match of content.matchAll(/Include="([^"]+)"/g)) names.add(match[1]);
+  return [...names];
+}
+
+function matching(names: Array<{ name: string; manifest: string }>, patterns: string[]): string[] {
+  const tests = patterns.map(nameTest);
+  return [
+    ...new Set(
+      names.filter(({ name }) => tests.some((test) => test(name))).map(({ name, manifest }) => `${name} (${manifest})`)
+    ),
+  ];
+}
+
+/** Non-EU service hosts named in one file, "host in path". */
+export function serviceHostsIn(filePath: string, content: string): string[] {
+  const hosts = new Set<string>();
+  for (const match of content.matchAll(SERVICE_HOST)) hosts.add(match[1].toLowerCase());
+  return [...hosts].map((host) => `${host} in ${filePath}`);
+}
+
+/** The files collectCodeSignals reads, besides the hosts that `git grep` finds. */
+export function codeSignalFiles(tree: string[]): string[] {
+  const manifests = tree.filter((file) => MANIFEST.test(file) && isScanned(file));
+  const depth = (file: string) => file.split("/").length;
+  manifests.sort((a, b) => depth(a) - depth(b) || a.localeCompare(b));
+  return [
+    ...manifests.slice(0, MAX_MANIFESTS),
+    ...tree.filter((file) => CI_FILE.test(file)).slice(0, 40),
+    ...tree.filter((file) => README.test(file) || SECURITY_POLICY.test(file) || file === "publiccode.yml"),
+  ];
+}
+
+/**
+ * The code signals of a commit from its tree and the contents of the files
+ * codeSignalFiles names; `extraHosts` are hosts found elsewhere in the code.
+ */
+export function collectCodeSignals(
+  tree: string[],
+  files: Record<string, string>,
+  extraHosts: string[] = []
+): CodeSignals {
+  const scanned = tree.filter(isScanned);
+  const manifests = codeSignalFiles(tree).filter((file) => MANIFEST.test(file) && typeof files[file] === "string");
+  const names = manifests.flatMap((manifest) =>
+    dependencyNames(manifest, files[manifest]).map((name) => ({ name, manifest }))
+  );
+  const ciFiles = tree.filter((file) => CI_FILE.test(file));
+  const ciText = ciFiles.map((file) => files[file] ?? "").join("\n");
+  const readme = tree.find((file) => README.test(file));
+  const readmeText = readme ? (files[readme] ?? "") : "";
+  const policy = tree.find((file) => SECURITY_POLICY.test(file));
+  const fileHosts = Object.entries(files).flatMap(([file, content]) =>
+    MANIFEST.test(file) || LOCKFILE.test(file) ? [] : serviceHostsIn(file, content)
+  );
+  const mirrorText = `${readmeText}\n${files["publiccode.yml"] ?? ""}`;
+
+  return {
+    manifests,
+    lockfiles: scanned.filter((file) => LOCKFILE.test(file)).slice(0, 20),
+    cloudSdks: matching(names, CLOUD_SDKS),
+    aiSdks: { nonEu: matching(names, AI_NON_EU), open: matching(names, AI_OPEN), eu: matching(names, AI_EU) },
+    telemetrySdks: matching(names, TELEMETRY_SDKS),
+    telemetryHosts: [...new Set([...fileHosts, ...extraHosts])].sort().slice(0, 30),
+    keyManagement: matching(names, KEY_MANAGEMENT),
+    auditLogging: [
+      ...matching(names, AUDIT_PACKAGES),
+      ...scanned.filter((file) => AUDIT_PATH.test(file.split("/").pop() ?? "")).slice(0, 5),
+    ],
+    erasure: scanned.filter((file) => ERASURE_PATH.test(file.split("/").pop() ?? "") && !DOCUMENT.test(file)).slice(0, 5),
+    openTelemetry: matching(names, OPEN_TELEMETRY),
+    ciSystems: [...new Set(ciFiles.flatMap((file) => CI_SYSTEMS.filter(([test]) => test.test(file)).map(([, name]) => name)))],
+    selfHostedRunners: SELF_HOSTED.test(ciText),
+    releaseSigning: ciFiles.filter((file) => SIGNING.test(files[file] ?? "")),
+    provenance: ciFiles.filter((file) => PROVENANCE.test(files[file] ?? "")),
+    governanceFiles: scanned.filter((file) => GOVERNANCE_PATH.test(file)).slice(0, 5),
+    privacyDocuments: scanned.filter((file) => DOCUMENT.test(file) && PRIVACY_PATH.test(file) && !DPIA_PATH.test(file)).slice(0, 5),
+    dpiaDocuments: scanned.filter((file) => DOCUMENT.test(file) && DPIA_PATH.test(file)).slice(0, 5),
+    securityTxt: tree.filter((file) => SECURITY_TXT.test(file) && !FOREIGN.test(file)).slice(0, 3),
+    securityTimelines: policy ? TIMELINES.test(files[policy] ?? "") : false,
+    exportControlNotices: readme && EXPORT_CONTROL.test(readmeText) ? [readme] : [],
+    euFunding: [...new Set([...readmeText.matchAll(EU_FUNDING)].map((match) => match[1].toLowerCase()))],
+    euMirrors: [...new Set([...mirrorText.matchAll(EU_FORGE_LINK)].map((match) => match[0].replace(/[.,]+$/, "")))].slice(0, 5),
+  };
+}
+
+function gitGrep(root: string): Promise<string> {
+  return new Promise((resolve) => {
+    const pattern = NON_EU_SERVICE_HOSTS.map((host) => host.replace(/\./g, "\\.")).join("|");
+    const child = spawn(
+      "git",
+      ["-C", root, "grep", "-I", "-o", "-i", "-E", pattern, "--", ".", ":!*node_modules*", ":!*vendor/*", ":!*.lock", ":!*lock.json", ":!*.min.js", ":!*.map", ":!*test*"],
+      { stdio: ["ignore", "pipe", "ignore"] }
+    );
+    let output = "";
+    child.stdout.on("data", (chunk) => {
+      if (output.length < 200_000) output += String(chunk);
+    });
+    const timer = setTimeout(() => child.kill("SIGKILL"), 60_000);
+    child.on("error", () => resolve(""));
+    child.on("close", () => {
+      clearTimeout(timer);
+      resolve(output);
+    });
+  });
+}
+
+/** "host in path" for each line of `git grep -o` output, one per host and file. */
+export function hostsFromGrep(output: string): string[] {
+  const found = new Set<string>();
+  for (const line of output.split(/\r?\n/)) {
+    const separator = line.indexOf(":");
+    if (separator <= 0) continue;
+    const file = line.slice(0, separator);
+    if (!isScanned(file)) continue;
+    for (const hit of serviceHostsIn(file, ` ${line.slice(separator + 1)} `)) found.add(hit);
+  }
+  return [...found];
+}
+
+/** Reads the code signals from a checkout. Unreadable files are skipped. */
+export async function readCodeSignals(root: string, tree: string[]): Promise<CodeSignals> {
+  const files: Record<string, string> = {};
+  await Promise.all(
+    codeSignalFiles(tree).map(async (file) => {
+      try {
+        const content = await readFile(path.join(root, file), "utf8");
+        if (content.length <= MAX_FILE_BYTES) files[file] = content;
+      } catch {
+        // A file that cannot be read gives no signal.
+      }
+    })
+  );
+  return collectCodeSignals(tree, files, hostsFromGrep(await gitGrep(root)));
+}
