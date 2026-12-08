@@ -12,6 +12,7 @@ import { PROFILE_FIELDS, PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
 import type { SfpcCriterionId } from "./standardForPublicCode";
 import type { RequirementLevel } from "./types";
 import { CSF } from "./frameworks/csf";
+import { EU_FORGES } from "./sovereignty/regions";
 import { SFPC } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
 
@@ -112,6 +113,9 @@ export interface CriterionDoc {
 const COMPONENTS_DOC =
   "Components are the ones the repository declares: the components: block of the analysis scope file (sigrid.yaml), else the components: block of sigrid.components.yaml, else the scope file's component_base_dirs or component_depth. Without a declaration they are directories. Maintainability and coupling always use the same definition. When the repository declares components, the result also shows the figures with directory components and says that the declared ones are used. An app that lists its functional areas bottom to top in tools/sig/area-order.json also gets a count of the file references that go against that order, with the files most of them start in; a contract under lib/Kernel/Contracts/<Area>/ belongs to that area. That count is informative and changes no rating.";
 
+/** How a public EU mirror raises SOV-4.5, and which forges count as EU forges. */
+const SOV_45_MIRROR_TEXT = `SOV-4.5 Documentation & Knowledge Transfer follows the primary host: a repository on GitHub gets answer 1, on an EU forge answer 4. A public mirror on an EU forge raises a non-EU primary host to answer 2, EU storage available but not enforced. The checker finds the mirror in links in the README and in publiccode.yml (url, landingURL, a mirror field or any other link), or in the evidence of a declared SOV-4.5 answer in declarations.yml. It treats these as EU forges: ${EU_FORGES.map((forge) => `${forge.host} (${forge.reason})`).join("; ")}; and a self-hosted GitLab, Gitea or Forgejo on an EU country-code domain, such as gitlab.example.nl. gitlab.com, github.com and bitbucket.org do not count: their operators are outside the EU.`;
+
 /** One criterion page per CSF objective, from the framework data and what the checker measures of it. */
 function sovereigntyCriterionDocs(): CriterionDoc[] {
   return CSF.objectives.map((objective) => {
@@ -124,13 +128,16 @@ function sovereigntyCriterionDocs(): CriterionDoc[] {
       id: objective.id.toLowerCase(),
       title: `${objective.id} ${objective.title}`,
       source: "csf",
-      what: `${objective.description} The objective has ${questions.length} questions: ${questions.map((question) => `${question.id} ${question.title}`).join("; ")}. The checker measures ${measurable}, measures ${partly} in part and reads ${declaration} from declarations.yml only. Its SEAL is the lowest SEAL of its questions; its rating is its share of the points, from 0.5 to 5.5.`,
+      what: `${objective.description} The objective has ${questions.length} questions: ${questions.map((question) => `${question.id} ${question.title}`).join("; ")}. The checker measures ${measurable}, measures ${partly} in part and reads ${declaration} from declarations.yml only. Its SEAL is the lowest SEAL of its answered questions; its rating is its share of the points, from 0.5 to 5.5.${objective.id === "SOV-4" ? ` ${SOV_45_MIRROR_TEXT}` : ""}`,
       why: "A municipality that buys or reuses software has to know who can switch it off, read its data or stop its development. The objective shows that per question, with its source.",
       tool: "signals in the repository, its hosting, contributors and releases, and declarations.yml",
       howToPass: [
         "Answer the questions the checker cannot measure in declarations.yml, with evidence and a valid-until date.",
         "Raise the measured answers: for example host the repository and images in the EU, sign releases, publish an SBOM.",
-        "An unanswered question counts as SEAL-0 and 0 points, so one missing answer sets the objective to SEAL-0.",
+        "The Commission's calculator leaves an unanswered question out of the SEAL, and so does the checker: the SEAL shows how many questions it rests on, for example 3 of 6 answered. An objective without answers is not assessed. An unanswered question still counts as 0 points in the rating, so answering pays off.",
+        ...(objective.id === "SOV-4"
+          ? ["On a non-EU forge, publish a public mirror on an EU forge and link it from the README or publiccode.yml, or name it as evidence of SOV-4.5 in declarations.yml."]
+          : []),
       ],
       guide: { href: "/docs/sovereignty-csf", label: "How the Sovereignty (CSF) category is rated" },
     };

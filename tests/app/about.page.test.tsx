@@ -221,7 +221,7 @@ describe("about docs data", () => {
     expect(source("fpc").title).toBe("The Standard for Public Code of the Foundation for Public Code");
     expect(source("fpc").links!.map((link) => link.href)).toEqual([STANDARD_FOR_PUBLIC_CODE_URL]);
     expect(source("fpc").text).toContain("The checker covers all 112 requirements of version 0.8.0");
-    expect(source("fpc").text).toContain("A measurement wins over a declaration.");
+    expect(source("fpc").text).toContain("A measurement wins over a declaration, and a declaration wins over a signal");
     expect(CHECKLIST_OUTCOMES.map((outcome) => outcome.name)).toEqual(["Suitable for Common Ground", "Maintained"]);
   });
 

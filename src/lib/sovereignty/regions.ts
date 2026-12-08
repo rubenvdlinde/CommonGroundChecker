@@ -139,3 +139,35 @@ export function hostOf(reference: string): string | null {
   }
   return "docker.io";
 }
+
+/**
+ * The forges the checker treats as EU hosts for a public mirror (SOV-4.5), with the reason.
+ * gitlab.com, github.com and bitbucket.org are not on it: their operators are
+ * outside the EU.
+ */
+export const EU_FORGES: Array<{ host: string; reason: string }> = [
+  { host: "code.overheid.nl", reason: "run by the Dutch government" },
+  { host: "codeberg.org", reason: "run by Codeberg e.V., a German non-profit, on servers in Germany" },
+  { host: "opencode.de", reason: "run for the German public sector by ZenDiS" },
+  { host: "framagit.org", reason: "run by Framasoft, a French non-profit" },
+  { host: "git.fsfe.org", reason: "run by the Free Software Foundation Europe, Germany" },
+];
+
+/** Prefixes of a self-hosted forge, such as gitlab.example.nl. */
+const SELF_HOSTED_FORGE = /^(git|gitlab|gitea|forgejo|code)\./;
+
+/**
+ * Whether a host is a forge in the EU, and why: a known EU forge, or a
+ * self-hosted GitLab, Gitea or Forgejo on an EU country-code domain. Null
+ * otherwise, also for an EU-hosted service on a generic domain the checker cannot place.
+ */
+export function euForgeReason(host: string | null | undefined): string | null {
+  const name = (host ?? "").trim().toLowerCase().replace(/^www\./, "");
+  if (!name) return null;
+  const known = EU_FORGES.find((forge) => name === forge.host || name.endsWith(`.${forge.host}`));
+  if (known) return `${known.host}, ${known.reason}`;
+  if (SELF_HOSTED_FORGE.test(name) && hostInfo(name).region === "eu" && !hostInfo(name).known) {
+    return `${name}, a self-hosted forge on an EU country-code domain`;
+  }
+  return null;
+}

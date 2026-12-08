@@ -63,6 +63,25 @@ describe("Sovereignty (CSF) criteria", () => {
     expect(storedCodeSignals([])).toBeNull();
   });
 
+  it("raise SOV-4.5 for a mirror declared in declarations.yml, without a contradiction", () => {
+    const file = [
+      'schema-version: "1.0"',
+      'last-reviewed: "2026-12-01"',
+      'declared-by: "Example B.V."',
+      "csf:",
+      "  SOV-4.5:",
+      "    answer: 2",
+      "    evidence:",
+      "      - https://codeberg.org/example/app",
+    ].join("\n");
+    const declarations = checkDeclarations(
+      loadDeclarations((path) => (path === "declarations.yml" ? file : null), { today: "2026-12-08" })
+    );
+    const results = checkSovereignty([...RESULTS, declarations], { ...CONTEXT, forgeHost: "github.com" });
+    const hosting = results.find((result) => result.id === "sov-4")!.sovereignty!.questions.find((item) => item.id === "SOV-4.5")!;
+    expect(hosting).toMatchObject({ answerId: "2", provenance: "measured", contradiction: null });
+  });
+
   it("read the supplier's answers from the declarations result", () => {
     const file = [
       'schema-version: "1.0"',

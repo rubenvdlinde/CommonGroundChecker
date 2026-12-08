@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CSF } from "@/lib/frameworks/csf";
 import { CSF_DERIVATIONS, euCommitShare, measureCsf } from "@/lib/sovereignty/measure";
-import { hostInfo } from "@/lib/sovereignty/regions";
+import { EU_FORGES, euForgeReason, hostInfo } from "@/lib/sovereignty/regions";
+import { euMirrorLinks } from "@/lib/sovereignty/codeSignals";
 import { codeSignals, signals } from "./fixtures";
 
 const answer = (id: string, overrides = {}) => CSF_DERIVATIONS[id](signals(overrides));
@@ -29,6 +30,29 @@ describe("CSF measurements", () => {
     expect(answer("SOV-4.5", { code: codeSignals({ euMirrors: ["https://codeberg.org/x/y"] }) })).toMatchObject({ answerId: "2" });
     expect(answer("SOV-4.5", { repositoryHost: hostInfo("code.overheid.nl") })).toMatchObject({ answerId: "4", confidence: "measured" });
     expect(answer("SOV-4.5", { repositoryHost: hostInfo("git.example.com") })).toBeNull();
+  });
+
+  it("raise SOV-4.5 for a public mirror on an EU forge, found in the README or publiccode.yml or declared, but not on gitlab.com", () => {
+    const linked = answer("SOV-4.5", { code: codeSignals({ euMirrors: ["https://code.overheid.nl/org/app"] }) })!;
+    expect(linked).toMatchObject({ answerId: "2", confidence: "measured" });
+    expect(linked.evidence.join(" ")).toContain("https://code.overheid.nl/org/app (code.overheid.nl, run by the Dutch government)");
+    const declared = answer("SOV-4.5", { declaredMirrors: ["https://codeberg.org/org/app"] })!;
+    expect(declared.answerId).toBe("2");
+    expect(declared.evidence.join(" ")).toContain("named in declarations.yml");
+    expect(answer("SOV-4.5", { code: codeSignals({ euMirrors: ["https://gitlab.com/org/app"] }) })).toMatchObject({ answerId: "1" });
+  });
+
+  it("name the EU forges with their reason and accept a self-hosted forge on an EU country-code domain", () => {
+    expect(euForgeReason("codeberg.org")).toContain("Codeberg e.V.");
+    expect(euForgeReason("gitlab.opencode.de")).toContain("ZenDiS");
+    expect(euForgeReason("gitlab.example.nl")).toBe("gitlab.example.nl, a self-hosted forge on an EU country-code domain");
+    expect(euForgeReason("gitlab.com")).toBeNull();
+    expect(euForgeReason("github.com")).toBeNull();
+    expect(euForgeReason("docs.example.nl")).toBeNull();
+    expect(EU_FORGES.map((forge) => forge.host)).toContain("code.overheid.nl");
+    expect(
+      euMirrorLinks("Mirror: https://codeberg.org/org/app. Also https://gitlab.com/org/app and https://code.overheid.nl/org")
+    ).toEqual(["https://codeberg.org/org/app"]);
   });
 
   it("give open source with mostly EU contributors answer 4 on open source availability, and closed source answer 2", () => {

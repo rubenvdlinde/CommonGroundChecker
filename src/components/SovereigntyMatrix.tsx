@@ -124,9 +124,11 @@ export function SovereigntyMatrixView({ rows, error, profile, onlyMeeting, onCha
           the objective, from 0 to 4. The overall SEAL is the lowest objective.
         </p>
         <p className="text-sm text-gray-700">
-          M means the checker measured at least one answer. D means the supplier declared at least one. A question
-          nobody answered counts as SEAL-0, so most components start low on the objectives only a supplier can answer.
-          An objective the supplier declared not applicable is left out of the overall SEAL and meets any target.{" "}
+          M means the checker measured at least one answer. D means the supplier declared at least one. The small
+          number under a cell is its coverage: answered of applicable questions. As in the Commission&apos;s
+          calculator, a question nobody answered is left out of the SEAL. An objective without answers is not
+          assessed, has no SEAL and misses any target. An objective the supplier declared not applicable is left out
+          of the overall SEAL and meets any target.{" "}
           <Link href="/about#sovereignty" className={LINK}>
             How sovereignty is rated
           </Link>

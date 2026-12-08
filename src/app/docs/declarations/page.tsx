@@ -111,7 +111,9 @@ export default function DeclarationsPage() {
         <p className={p}>
           The European Commission&apos;s Cloud Sovereignty Framework asks {CSF.questions.length} questions in{" "}
           {CSF.objectives.length} objectives. Every question has fixed answers, and every answer is worth points and
-          a SEAL level from 0 to 4. The overall SEAL level of an offer is the lowest level of any objective.
+          a SEAL level from 0 to 4. The overall SEAL level of an offer is the lowest level of any objective. The
+          Commission&apos;s calculator leaves an unanswered question out of that minimum, and so does the checker. It
+          shows how many questions each SEAL rests on. An unanswered question still counts as 0 points in the rating.
         </p>
         <ul className="list-disc pl-5 space-y-1 text-gray-700">
           {SEAL_LEVELS.map((level) => (
@@ -128,6 +130,22 @@ export default function DeclarationsPage() {
           {MEASURABILITY_COUNTS.partly} more, and leaves {MEASURABILITY_COUNTS.declaration} to you. The questions
           come from the calculator of 1 June 2026. {CSF.idNote}
         </p>
+        <p className={p}>
+          Is your repository on a forge outside the EU, with a public mirror on an EU forge? Link the mirror from the
+          README or publiccode.yml, or answer SOV-4.5 with the mirror URL as evidence. The checker then raises SOV-4.5
+          from answer 1 to answer 2.{" "}
+          <Link href={criterionDocHref("sov-4")} className={link}>
+            Which forges count as EU forges
+          </Link>
+          .
+        </p>
+        <pre className="overflow-x-auto rounded-lg bg-gray-100 p-3 text-xs">
+          {`csf:
+  SOV-4.5:
+    answer: 2
+    evidence:
+      - https://codeberg.org/example/app`}
+        </pre>
         <p className={p}>
           Sources:{" "}
           {CSF.sources.map((source, index) => (
@@ -216,8 +234,11 @@ export default function DeclarationsPage() {
         <h2 id="shown" className={h2}>How answers are shown</h2>
         <p className={p}>
           Each answer shows where it comes from: <strong>measured</strong> by the checker, or{" "}
-          <strong>declared</strong> by you. When the checker measures a question you also answered, the measurement
-          counts and your answer shows next to it. If they differ, both stay visible, so a reader can judge.
+          <strong>declared</strong> by you. When the checker fully measures a question you also answered, the
+          measurement counts and your answer shows next to it. If they differ, both stay visible as a contradiction,
+          so a reader can judge. When the checker only has a signal, such as contributor origin from email domains,
+          your answer counts and the signal shows next to it. The same rule holds for the CSF and the Standard for
+          Public Code, on the page and in CycloneDX.
         </p>
         <p className={p}>
           A file that does not match the format shows as a warning that lists every error. None of its answers count
@@ -256,7 +277,8 @@ export default function DeclarationsPage() {
           Every component page has its answers as a CycloneDX attestation at{" "}
           <code>/components/&lt;owner&gt;/&lt;repo&gt;/csf.cdx.json</code> and{" "}
           <code>/components/&lt;owner&gt;/&lt;repo&gt;/sfpc.cdx.json</code>. The checker attests what it measured, you
-          attest what you declared, and a declaration that contradicts a measurement is a counter claim. Neither file
+          attest what you declared, and a declaration that contradicts a measurement is a counter claim. A signal the
+          checker measured next to your winning declaration is listed as a claim with it. Neither file
           is signed.
         </p>
       </section>

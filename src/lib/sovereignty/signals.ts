@@ -5,7 +5,9 @@
  */
 import type { CheckResult, ContributorOrigin, PublicCodeData } from "../types";
 import type { CodeSignals } from "./codeSignals";
-import { hostInfo, hostOf, regionOfDomain, type HostInfo, type Region } from "./regions";
+import { euForgeReason, hostInfo, hostOf, regionOfDomain, type HostInfo, type Region } from "./regions";
+import { getAnswer } from "../declarations";
+import { CSF_FRAMEWORK_ID } from "../frameworks/csf";
 import { domainOf } from "../contributorOrganisations";
 import { standardsFromEvidence } from "../componentStandards";
 
@@ -40,6 +42,8 @@ export interface SovereigntySignals {
   tests: boolean;
   buildFiles: boolean;
   releasesInYear: number | null;
+  /** Mirrors on EU forges named as evidence of a declared SOV-4.5 answer that has not expired */
+  declaredMirrors: string[];
 }
 
 /** The facts a scan has besides its check results. */
@@ -141,5 +145,14 @@ export function sovereigntySignals(results: CheckResult[], context: SovereigntyC
     tests: passes(byId(results, "tests")),
     buildFiles: passes(docker) || passes(byId(results, "cicd")),
     releasesInYear: releasesInYear(projectHealth),
+    declaredMirrors: declaredMirrors(results),
   };
+}
+
+/** EU forge links among the evidence of the declared SOV-4.5 answer. */
+function declaredMirrors(results: CheckResult[]): string[] {
+  const declarations = results.find((result) => result.declarations)?.declarations;
+  const answer = declarations ? getAnswer(declarations, CSF_FRAMEWORK_ID, "SOV-4.5") : undefined;
+  if (!answer || answer.expired) return [];
+  return answer.evidence.flatMap((item) => (euForgeReason(hostOf(item.url)) ? [item.url] : []));
 }

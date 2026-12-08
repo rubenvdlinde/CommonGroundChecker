@@ -84,9 +84,9 @@ export default function AboutSovereignty() {
           ))}
         </ul>
         <p className={TEXT}>
-          An objective gets the lowest SEAL of its questions. The component gets the lowest SEAL of its objectives. That
-          is the weakest-link rule of the framework: one weak answer sets the level. The checker shows this overall SEAL
-          as a pill on every component.
+          An objective gets the lowest SEAL of its answered questions. The component gets the lowest SEAL of its
+          objectives. That is the weakest-link rule of the framework: one weak answer sets the level. The checker shows
+          this overall SEAL as a pill on every component.
         </p>
         <p className={TEXT}>
           Next to the SEAL the framework has a score. Each objective earns its points as a share of its maximum. The
@@ -136,9 +136,10 @@ export default function AboutSovereignty() {
           <Link href="/docs/declarations" className={LINK}>
             declarations.yml
           </Link>{" "}
-          in their repository: one dated answer per question, with evidence and a valid-until date. A declaration sets
-          the answer, also above what was measured. When it claims more than the evidence allows, the component page
-          shows the contradiction. An expired answer does not count.
+          in their repository: one dated answer per question, with evidence and a valid-until date. Where the checker
+          fully measures a question, the measurement counts. A declaration that says otherwise stays visible as a
+          contradiction. Where the checker only has a signal, the declaration counts and the signal shows next to it.
+          The Standard for Public Code follows the same rule. An expired answer does not count.
         </p>
         <p className={TEXT}>
           The checker can write the framework as a CycloneDX standard, and a component&apos;s measured and declared
@@ -156,9 +157,12 @@ export default function AboutSovereignty() {
           Suitable for Common Ground.
         </p>
         <p className={TEXT}>
-          An unanswered question counts as SEAL-0 and 0 points. SOV-1, SOV-2, SOV-3 and SOV-8 depend mostly on what a
-          supplier declares. So a component without a declarations.yml scores low there, and its overall SEAL is 0,
-          until its supplier answers.
+          The Commission&apos;s calculator leaves an unanswered question out of the SEAL, and so does the checker. Every
+          SEAL says how many questions it rests on, for example SEAL-2, 20 of 48 answered. An objective without answers
+          is not assessed and the weakest-link rule skips it. Without any assessed objective the pill shows SEAL ?. In
+          the rating an unanswered question still counts as 0 points, so answering pays off. SOV-1, SOV-2, SOV-3 and
+          SOV-8 depend mostly on what a supplier declares, so a component without a declarations.yml has a SEAL on
+          little coverage there until its supplier answers.
         </p>
       </div>
 

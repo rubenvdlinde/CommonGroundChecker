@@ -8,6 +8,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { euForgeReason } from "./regions";
 
 export interface CodeSignals {
   /** Dependency manifests that were read */
@@ -52,7 +53,7 @@ export interface CodeSignals {
   exportControlNotices: string[];
   /** Mentions of EU programmes or funding in the README */
   euFunding: string[];
-  /** Links to the repository on EU forges, from the README or publiccode.yml */
+  /** Links to repositories on EU forges, from the README or publiccode.yml (url, landingURL, a mirror field or any other link) */
   euMirrors: string[];
 }
 
@@ -172,7 +173,17 @@ const SELF_HOSTED = /runs-on:\s*\[?\s*["']?self-hosted/i;
 const TIMELINES = /\b\d+\s*(?:working\s+|business\s+|werk)?(?:days?|hours?|dagen|uur|uren)\b/i;
 const EXPORT_CONTROL = /\b(export control|export administration regulations|ITAR|EAR99|ECCN)\b/;
 const EU_FUNDING = /\b(horizon europe|horizon 2020|ipcei|gaia-x|next generation internet|ngi zero|ngi0|nlnet|digital europe programme|co-funded by the european union|funded by the european union|european commission|interreg)\b/gi;
-const EU_FORGE_LINK = /https?:\/\/(?:[a-z0-9-]+\.)*(code\.overheid\.nl|codeberg\.org|opencode\.de|framagit\.org)\/[^\s)"'<>]+/gi;
+/** A link to a repository: a host and at least two path segments. */
+const REPOSITORY_LINK = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,})(?::\d+)?\/[^\s/)"'<>]+\/[^\s)"'<>]+/gi;
+
+/** Links to repositories on EU forges (see euForgeReason) in a text, without trailing punctuation. */
+export function euMirrorLinks(text: string): string[] {
+  return [
+    ...new Set(
+      [...text.matchAll(REPOSITORY_LINK)].flatMap((match) => (euForgeReason(match[1]) ? [match[0].replace(/[.,;:]+$/, "")] : []))
+    ),
+  ];
+}
 
 /** A dependency pattern as a test on one name. */
 function nameTest(pattern: string): (name: string) => boolean {
@@ -350,7 +361,7 @@ export function collectCodeSignals(
     securityTimelines: policy ? TIMELINES.test(files[policy] ?? "") : false,
     exportControlNotices: readme && EXPORT_CONTROL.test(readmeText) ? [readme] : [],
     euFunding: [...new Set([...readmeText.matchAll(EU_FUNDING)].map((match) => match[1].toLowerCase()))],
-    euMirrors: [...new Set([...mirrorText.matchAll(EU_FORGE_LINK)].map((match) => match[0].replace(/[.,]+$/, "")))].slice(0, 5),
+    euMirrors: euMirrorLinks(mirrorText).slice(0, 5),
   };
 }
 

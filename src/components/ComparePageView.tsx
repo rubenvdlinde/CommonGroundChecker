@@ -407,7 +407,8 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
       <Panel title="Sovereignty (CSF)">
         <p className="text-sm text-gray-700">
           The SEAL of each objective of the EU Cloud Sovereignty Framework, from 0 to 4; higher is better. The overall
-          SEAL is the lowest objective. An answer nobody measured or declared counts as SEAL-0.{" "}
+          SEAL is the lowest assessed objective. A question nobody measured or declared is left out of the SEAL, so
+          each SEAL shows how many questions it rests on.{" "}
           <Link href={SOVEREIGNTY_PATH} className="text-cg-lightblue hover:underline">
             See every component in the sovereignty matrix
           </Link>

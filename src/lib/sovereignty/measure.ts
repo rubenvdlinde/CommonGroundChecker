@@ -14,7 +14,7 @@
  * usable signal gets no answer here; it stays unknown unless declared.
  */
 import type { SovereigntySignals } from "./signals";
-import type { HostInfo } from "./regions";
+import { euForgeReason, hostOf, type HostInfo } from "./regions";
 import { splitServiceHosts } from "./codeSignals";
 
 export interface Measurement {
@@ -205,9 +205,17 @@ export const CSF_DERIVATIONS: Record<string, Derivation> = {
     const repository = signals.repositoryHost;
     const docs = signals.documentationHosts;
     const evidence = [`Repository: ${hostText(repository)}`, ...docs.map((host) => `Documentation: ${hostText(host)}`)];
-    const mirrors = signals.code?.euMirrors ?? [];
+    const found = (signals.code?.euMirrors ?? []).filter((url) => euForgeReason(hostOf(url)));
+    const declared = signals.declaredMirrors.filter((url) => !found.includes(url));
+    const mirrorText = (url: string) => `${url} (${euForgeReason(hostOf(url))})`;
+    const mirrors = [
+      ...(found.length > 0 ? [`Public mirror on an EU forge, linked from the README or publiccode.yml: ${found.map(mirrorText).join("; ")}`] : []),
+      ...(declared.length > 0 ? [`Public mirror on an EU forge, named in declarations.yml: ${declared.map(mirrorText).join("; ")}`] : []),
+    ];
     if (repository.region === "non-eu") {
-      if (mirrors.length > 0) return measured("2", [...evidence, `Also on an EU forge: ${mirrors.join(", ")}`], "2");
+      if (mirrors.length > 0) {
+        return measured("2", [...evidence, ...mirrors, "The primary host is outside the EU; the EU mirror keeps the code available in the EU."], "2");
+      }
       return measured("1", evidence, "1");
     }
     if (repository.region === "eu") {

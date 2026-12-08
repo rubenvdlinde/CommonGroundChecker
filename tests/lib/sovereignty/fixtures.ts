@@ -57,6 +57,7 @@ export function signals(overrides: Partial<SovereigntySignals> = {}): Sovereignt
     tests: true,
     buildFiles: true,
     releasesInYear: 12,
+    declaredMirrors: [],
     ...overrides,
   };
 }

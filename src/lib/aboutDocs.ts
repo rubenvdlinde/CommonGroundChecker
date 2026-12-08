@@ -211,7 +211,7 @@ export const CHECKLIST_SOURCES: ChecklistSource[] = [
   {
     id: "fpc",
     title: "The Standard for Public Code of the Foundation for Public Code",
-    text: `It sets what good public code is: code in the open, an open licence, documentation, open standards, continuous integration and versions. Since checklist 2026.3 it is a category of its own that counts in the rating, one criterion per criterion of the Standard. ${sfpcCoverageText()} A measurement wins over a declaration. A MUST weighs three times a SHOULD, and a MAY does not count.`,
+    text: `It sets what good public code is: code in the open, an open licence, documentation, open standards, continuous integration and versions. Since checklist 2026.3 it is a category of its own that counts in the rating, one criterion per criterion of the Standard. ${sfpcCoverageText()} A measurement wins over a declaration, and a declaration wins over a signal, as for the CSF. A MUST weighs three times a SHOULD, and a MAY does not count.`,
     lines: ["Standard for Public Code", "Foundation for Public Code"],
     links: [{ href: STANDARD_FOR_PUBLIC_CODE_URL, text: "The Standard for Public Code" }],
   },
