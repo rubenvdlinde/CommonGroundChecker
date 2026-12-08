@@ -126,8 +126,8 @@ export interface SovereigntyQuestionResult {
 export interface SovereigntyObjectiveResult {
   /** For example "SOV-6" */
   objectiveId: string;
-  /** The objective's SEAL: the lowest SEAL of its questions */
-  seal: number;
+  /** The objective's SEAL: the lowest SEAL of its questions; null when every question is declared not applicable */
+  seal: number | null;
   points: number;
   maxPoints: number;
   /** The objective's weight in the CSF score, 0 to 1 */

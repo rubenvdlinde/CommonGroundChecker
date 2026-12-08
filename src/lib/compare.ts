@@ -84,7 +84,8 @@ export function compareAspectRatings(a: ComparedAnalysis, b: ComparedAnalysis): 
 }
 
 export interface SealSide {
-  seal: number;
+  /** Null for an objective declared not applicable */
+  seal: number | null;
   marker: CellMarker | null;
 }
 
@@ -99,7 +100,7 @@ export interface SealRow {
 /** The overall SEAL, then the SEAL of each CSF objective; a higher SEAL is better. */
 export function compareSeals(a: SovereigntySummary | null, b: SovereigntySummary | null): SealRow[] {
   const winner = (x: SealSide | null, y: SealSide | null): Winner =>
-    !x || !y ? "not-comparable" : x.seal === y.seal ? "equal" : x.seal > y.seal ? "a" : "b";
+    !x || !y || x.seal === null || y.seal === null ? "not-comparable" : x.seal === y.seal ? "equal" : x.seal > y.seal ? "a" : "b";
   const overall = (summary: SovereigntySummary | null): SealSide | null =>
     summary && summary.seal !== null ? { seal: summary.seal, marker: null } : null;
   const objective = (summary: SovereigntySummary | null, id: string): SealSide | null => {

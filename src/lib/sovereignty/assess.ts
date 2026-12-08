@@ -8,8 +8,9 @@
  *   claims more than the evidence allows, or less than a measured answer, the
  *   contradiction is shown. An expired declaration does not count.
  * - A question declared not applicable is left out of its objective: it sets
- *   no SEAL and adds no points or maximum points, as an unanswered row of the
- *   Commission's calculator does.
+ *   no SEAL and adds no points or maximum points. An objective whose questions
+ *   are all not applicable has no SEAL and no score, and is skipped by the
+ *   weakest-link rule and the Sovereignty Score.
  * - The objective SEAL is the lowest SEAL of its questions; its score is its
  *   points over its maximum points.
  * - The category rating is the CSF Sovereignty Score (the weighted objective
@@ -102,10 +103,10 @@ export function assessQuestion(
   };
 }
 
-/** The lowest of the SEALs that count; SEAL-4 when every question is not applicable. */
-function lowest(seals: Array<number | null>): number {
+/** The lowest of the SEALs that count; null when every question is not applicable. */
+function lowest(seals: Array<number | null>): number | null {
   const counted = seals.filter((seal): seal is number => seal !== null);
-  return counted.length > 0 ? Math.min(...counted) : 4;
+  return counted.length > 0 ? Math.min(...counted) : null;
 }
 
 /** Every objective of the framework, assessed from the measurements and declarations. */
@@ -142,14 +143,15 @@ export function scoreToRating(score: number): number {
 
 /** The CSF Sovereignty Score: the weighted objective scores, 0 to 1. */
 export function sovereigntyScore(objectives: SovereigntyObjectiveResult[]): number {
-  const weight = objectives.reduce((sum, objective) => sum + objective.weight, 0);
+  const applicable = objectives.filter((objective) => objective.seal !== null);
+  const weight = applicable.reduce((sum, objective) => sum + objective.weight, 0);
   if (weight <= 0) return 0;
-  return objectives.reduce((sum, objective) => sum + objectiveScore(objective) * objective.weight, 0) / weight;
+  return applicable.reduce((sum, objective) => sum + objectiveScore(objective) * objective.weight, 0) / weight;
 }
 
-/** The overall SEAL: the lowest objective SEAL. Null without objectives. */
+/** The overall SEAL: the lowest SEAL of the applicable objectives. Null when none applies. */
 export function overallSeal(objectives: Array<Pick<SovereigntyObjectiveResult, "seal">>): number | null {
-  return objectives.length > 0 ? Math.min(...objectives.map((objective) => objective.seal)) : null;
+  return lowest(objectives.map((objective) => objective.seal));
 }
 
 export interface ProvenanceCounts {

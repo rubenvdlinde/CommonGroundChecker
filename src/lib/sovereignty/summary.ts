@@ -11,7 +11,8 @@ import { CSF } from "../frameworks/csf";
 export type CellMarker = "declared" | "measured" | "unknown";
 
 export interface ObjectiveSummary {
-  seal: number;
+  /** Null when the objective does not apply: every question was declared not applicable */
+  seal: number | null;
   marker: CellMarker;
   measured: number;
   declared: number;
@@ -45,13 +46,13 @@ export function sovereigntySummaryOf(results: unknown): SovereigntySummary | nul
   for (const item of results) {
     if (!isObject(item) || !isObject(item.sovereignty)) continue;
     const objective = item.sovereignty;
-    if (typeof objective.objectiveId !== "string" || !isSeal(objective.seal)) continue;
+    if (typeof objective.objectiveId !== "string" || !(isSeal(objective.seal) || objective.seal === null)) continue;
     const questions = Array.isArray(objective.questions) ? objective.questions.filter(isObject) : [];
     const count = (...kinds: string[]) => questions.filter((question) => kinds.includes(String(question.provenance))).length;
     const measured = count("measured", "partial");
     const declared = count("declared");
     objectives[objective.objectiveId] = {
-      seal: objective.seal,
+      seal: isSeal(objective.seal) ? objective.seal : null,
       marker: declared > 0 ? "declared" : measured > 0 ? "measured" : "unknown",
       measured,
       declared,
@@ -61,8 +62,9 @@ export function sovereigntySummaryOf(results: unknown): SovereigntySummary | nul
   const found = Object.values(objectives);
   if (found.length === 0) return null;
   const complete = OBJECTIVE_IDS.every((id) => objectives[id]);
+  const applicable = found.flatMap((objective) => (objective.seal === null ? [] : [objective.seal]));
   return {
-    seal: complete ? Math.min(...found.map((objective) => objective.seal)) : null,
+    seal: complete && applicable.length > 0 ? Math.min(...applicable) : null,
     objectives,
     measured: found.reduce((sum, objective) => sum + objective.measured, 0),
     declared: found.reduce((sum, objective) => sum + objective.declared, 0),
@@ -75,10 +77,10 @@ export function parseSovereigntySummary(value: unknown): SovereigntySummary | nu
   if (!isObject(value) || !isObject(value.objectives)) return null;
   const objectives: Record<string, ObjectiveSummary> = {};
   for (const [id, raw] of Object.entries(value.objectives)) {
-    if (!isObject(raw) || !isSeal(raw.seal)) continue;
+    if (!isObject(raw) || !(isSeal(raw.seal) || raw.seal === null)) continue;
     const marker = raw.marker === "declared" || raw.marker === "measured" ? raw.marker : "unknown";
     const number = (key: string) => (typeof raw[key] === "number" ? (raw[key] as number) : 0);
-    objectives[id] = { seal: raw.seal, marker, measured: number("measured"), declared: number("declared"), unknown: number("unknown") };
+    objectives[id] = { seal: isSeal(raw.seal) ? raw.seal : null, marker, measured: number("measured"), declared: number("declared"), unknown: number("unknown") };
   }
   const number = (key: string) => (typeof value[key] === "number" ? (value[key] as number) : 0);
   return {
@@ -113,7 +115,12 @@ export function targetProfileQuery(profile: TargetProfile, extra: Record<string,
 
 /** The objectives where a component falls short of the target; empty when it meets it. Without a summary every target is missed. */
 export function shortfalls(summary: SovereigntySummary | null, profile: TargetProfile): string[] {
-  return OBJECTIVE_IDS.filter((id) => (profile[id] ?? 0) > 0 && (summary?.objectives[id]?.seal ?? -1) < profile[id]);
+  return OBJECTIVE_IDS.filter((id) => {
+    if ((profile[id] ?? 0) <= 0) return false;
+    const objective = summary?.objectives[id];
+    if (objective && objective.seal === null) return false;
+    return (objective?.seal ?? -1) < profile[id];
+  });
 }
 
 /** Whether a component meets every target of the profile. */

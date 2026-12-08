@@ -70,6 +70,20 @@ export function objectiveResult(objective: SovereigntyObjectiveResult): CheckRes
   const weakest = objective.questions.filter((question) => question.seal === objective.seal).map((question) => question.id);
   const weakestText = weakest.length > 0 ? ` (${weakest.join(", ")})` : "";
   const score = objectiveScore(objective);
+  if (objective.seal === null) {
+    return {
+      id: sovereigntyCheckId(objective.objectiveId),
+      title: `${objective.objectiveId} ${definition?.title ?? ""}`.trim(),
+      description: definition?.description ?? "",
+      status: "info",
+      notApplicable: true,
+      message: `Not applicable: the supplier declared all ${objective.questions.length} questions not applicable. The objective is left out of the overall SEAL and the score.`,
+      evidence: [],
+      referenceUrl: CSF_REFERENCE_URL,
+      sovereignty: objective,
+      frameworkAnswers: measuredAnswers(objective),
+    };
+  }
   return {
     id: sovereigntyCheckId(objective.objectiveId),
     title: `${objective.objectiveId} ${definition?.title ?? ""}`.trim(),
