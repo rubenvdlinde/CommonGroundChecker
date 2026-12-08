@@ -1,6 +1,8 @@
 // Shared types across checkers and UI
 
 import type { ScanRefKind } from "./scanRef";
+import type { Declarations } from "./declarations";
+import type { MeasuredAnswer } from "./declarations/merge";
 
 export type CheckStatus = "pass" | "fail" | "warn" | "info";
 export type RequirementLevel = "mandatory" | "recommended" | "informative";
@@ -57,6 +59,10 @@ export interface CheckResult {
   size?: SizeMeasurement;
   /** Raw measures of the open track, for a scorer to band once open thresholds exist */
   openTrack?: OpenTrackMeasures;
+  /** For the declarations criterion: the files read and the declared answers */
+  declarations?: Declarations;
+  /** Answers to a framework's questions this check measured, such as CSF answers */
+  frameworkAnswers?: MeasuredAnswer[];
 }
 
 /** The analysis a reused result was measured in. */

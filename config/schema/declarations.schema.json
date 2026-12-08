@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Declarations of a component",
+  "description": "declarations.yml at the root of a repository (or .github/declarations.yml): dated answers to the questions of a framework that the Common Ground Checker cannot measure. One section per framework, keyed by its id, for example csf for the EU Cloud Sovereignty Framework.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema-version", "last-reviewed"],
+  "properties": {
+    "schema-version": {
+      "description": "Version of this file format. Quote it: \"1.0\".",
+      "type": "string",
+      "pattern": "^1\\.\\d+$"
+    },
+    "last-reviewed": {
+      "description": "The day someone last checked every answer in the file, YYYY-MM-DD. Answers without declared-at take this day.",
+      "$ref": "#/definitions/date"
+    },
+    "declared-by": {
+      "description": "Who declares the answers: an organisation, optionally with a role. Answers without their own declared-by take this one.",
+      "$ref": "#/definitions/text"
+    },
+    "csf": {
+      "description": "Answers to the EU Cloud Sovereignty Framework (June 2026 calculator), keyed by question id SOV-<objective>.<row>.",
+      "type": ["object", "null"],
+      "propertyNames": { "pattern": "^SOV-[1-8]\\.[1-9]$" },
+      "additionalProperties": { "$ref": "#/definitions/answer" }
+    }
+  },
+  "patternProperties": {
+    "^(?!csf$)[a-z][a-z0-9]*$": {
+      "description": "Answers to another framework, keyed by its question ids.",
+      "type": ["object", "null"],
+      "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+      "additionalProperties": { "$ref": "#/definitions/answer" }
+    }
+  },
+  "definitions": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "text": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://\\S+$" },
+    "evidence": {
+      "oneOf": [
+        { "$ref": "#/definitions/url" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["url"],
+          "properties": {
+            "url": { "$ref": "#/definitions/url" },
+            "title": { "$ref": "#/definitions/text" }
+          }
+        }
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer"],
+      "properties": {
+        "answer": {
+          "description": "Id of the chosen answer: its number in the framework's scale (1 to 5), or not-applicable when the question does not apply to the software.",
+          "oneOf": [
+            { "type": "string", "pattern": "^([1-9]|not-applicable)$" },
+            { "type": "integer", "minimum": 1, "maximum": 9 }
+          ]
+        },
+        "evidence": {
+          "description": "Public https links that support the answer, as a URL or as url and title.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        },
+        "declared-by": { "$ref": "#/definitions/text" },
+        "declared-at": { "$ref": "#/definitions/date" },
+        "valid-until": {
+          "description": "After this day the answer counts as unanswered until it is reviewed again.",
+          "$ref": "#/definitions/date"
+        },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
