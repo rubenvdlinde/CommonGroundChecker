@@ -506,7 +506,8 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(45);
+    expect(report.results).toHaveLength(46);
+    expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
     expect(report.results.find((result) => result.id === "opensourcehealth")?.starRating).toBe(4);

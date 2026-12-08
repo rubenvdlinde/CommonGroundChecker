@@ -16,6 +16,7 @@ import {
   type SlasConfig,
 } from "./config";
 import { readTaxonomy, taxonomyProblems } from "../functionalities/taxonomy";
+import { loadDeclarations } from "../declarations";
 
 export interface Finding {
   level: "error" | "warning";
@@ -128,6 +129,23 @@ export interface RemoteChecks {
   isPublic(url: string): Promise<boolean>;
   /** The publiccode file found at the top of the default branch, null when there is none, undefined when not checked */
   publiccodeFile(url: string): Promise<string | null | undefined>;
+  /** The declaration files at the top of the default branch by path; undefined when not checked */
+  declarationFiles?(url: string): Promise<Record<string, string> | undefined>;
+}
+
+/** A repository's declaration files that do not validate, as warnings: the scan then ignores their answers. */
+export function declarationFindings(url: string, files: Record<string, string>, today?: string): Finding[] {
+  const declarations = loadDeclarations((path) => files[path], { today });
+  return [
+    ...declarations.files.flatMap((file) =>
+      file.errors.map((error) => ({
+        level: "warning" as const,
+        subject: url,
+        message: `${file.path} is invalid, so the scan ignores its answers: ${error}`,
+      }))
+    ),
+    ...declarations.warnings.map((warning) => ({ level: "warning" as const, subject: url, message: warning })),
+  ];
 }
 
 /** Findings for entries that need the network: public and reachable (error), publiccode.yml present (warning). */
@@ -148,6 +166,8 @@ export async function checkRemote(entries: FollowedRepository[], remote: RemoteC
     } else if (file === undefined) {
       findings.push({ level: "warning", subject: entry.url, message: "publiccode.yml not checked on this host." });
     }
+    const declarations = await remote.declarationFiles?.(entry.url);
+    if (declarations) findings.push(...declarationFindings(entry.url, declarations));
   }
   return findings;
 }

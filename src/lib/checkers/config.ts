@@ -101,6 +101,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   artifacthub: { weight: 1, requirementLevel: "mandatory" },
   coverage: { weight: 1, requirementLevel: "mandatory" },
   fivelayer: { weight: 1, requirementLevel: "mandatory" },
+  declarations: { weight: 0, requirementLevel: "informative" },
   agentinstructions: { weight: 0, requirementLevel: "informative" },
   specifications: { weight: 0, requirementLevel: "informative" },
   architecturedecisions: { weight: 0, requirementLevel: "informative" },
@@ -148,6 +149,8 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   testcoderatio: "per-commit",
   duplication: "per-commit",
   sonarqube: "per-run",
+  // Declared answers expire by date.
+  declarations: "per-run",
   coupling: "per-commit",
   size: "per-commit",
   standards: "per-commit",

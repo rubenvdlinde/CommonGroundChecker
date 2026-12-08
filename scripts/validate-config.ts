@@ -15,6 +15,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { parseYaml, repositoryPath, type RepositoriesConfig } from "../src/lib/staticSite/config";
+import { DECLARATIONS_FILES, SOVEREIGNTY_FILES } from "../src/lib/declarations";
 import { changedEntries, checkConfig, checkRemote, type Finding, type RemoteChecks } from "../src/lib/staticSite/validate";
 
 const run = promisify(execFile);
@@ -59,7 +60,19 @@ async function publiccodeFile(url: string): Promise<string | null | undefined> {
   return undefined;
 }
 
-export const remoteChecks: RemoteChecks = { isPublic, publiccodeFile };
+/** The declaration files at the top of the default branch, read from GitHub's raw host; undefined on other hosts. */
+async function declarationFiles(url: string): Promise<Record<string, string> | undefined> {
+  const { host, owner, repo } = repositoryPath(url);
+  if (host !== "github.com") return undefined;
+  const files: Record<string, string> = {};
+  for (const file of [...DECLARATIONS_FILES, ...SOVEREIGNTY_FILES]) {
+    const response = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/HEAD/${file}`);
+    if (response.ok) files[file] = await response.text();
+  }
+  return files;
+}
+
+export const remoteChecks: RemoteChecks = { isPublic, publiccodeFile, declarationFiles };
 
 function readYaml(file: string): unknown {
   return parseYaml(readFileSync(file, "utf-8"));
