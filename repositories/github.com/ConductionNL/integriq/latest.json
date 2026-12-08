@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-07T10:58:39.150Z",
+  "lastCheckedAt": "2026-12-08T12:49:31.378Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:54:13.624Z",
-  "updatedAt": "2026-12-07T10:58:39.150Z",
+  "updatedAt": "2026-12-08T12:49:31.378Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,16 +44,16 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-07T10-58-39-150Z",
+  "id": "2026-12-08T12-49-31-378Z",
   "repoId": "github.com/ConductionNL/integriq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-07T10:58:39.150Z",
-  "createdAt": "2026-12-07T10:58:39.150Z",
+  "checkedAt": "2026-12-08T12:49:31.378Z",
+  "createdAt": "2026-12-08T12:49:31.378Z",
   "version": "v0.4.4",
   "checklistVersion": "2026.2",
   "scannedRef": "development",
   "scannedRefKind": "branch",
-  "scannedCommit": "581052cb5b34a910fd3317a445cd525d89813260",
+  "scannedCommit": "9af11eefe8c8eaa2765ac64ec7a8499c1ee23932",
   "score": 93,
   "rating": 4.4,
   "categoryRatings": {
@@ -183,7 +183,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 16,155 lines of code, 2,136 functions, 2,135 files analyzed.",
+    "message": "Code metrics: 1,618 lines of code, 238 functions, 238 files analyzed.",
     "evidence": [
      ".php-cs-fixer.dist.php",
      "appinfo/routes.php",
@@ -196,9 +196,9 @@
      "eslint.config.mjs",
      "examples/connector-extension/lib/AppInfo/Application.php",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 16,155",
-     "Function count: 2,136",
-     "Files analyzed: 2,135"
+     "Total lines of code (NLOC): 1,618",
+     "Function count: 238",
+     "Files analyzed: 238"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -279,15 +279,19 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "pass",
     "starRating": 4,
-    "message": "99.8% of 4633 source files carry an SPDX header (4 of 5 stars). 7 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+    "message": "99.7% of 4757 source files carry an SPDX header (4 of 5 stars). 11 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "lib/Controller/OutlookAddinController.php",
      "lib/Event/SourceRequestedEvent.php",
+     "lib/Repair/MigrateSourceLoginToConfiguration.php",
      "lib/Service/Event/RequestedSourceRoute.php",
      "lib/Service/ObjectRightsService.php",
+     "tests/Unit/Repair/MigrateSourceLoginToConfigurationTest.php",
+     "tests/Unit/Service/CallServiceCallerInputTest.php",
      "tests/Unit/Service/SynchronizationRefusedFetchTest.php",
      "tests/e2e/support/mock-mastodon-oauth.py",
-     "tests/mocks/oidc-issuer/router.php"
+     "tests/mocks/oidc-issuer/router.php",
+     "tests/stubs/OCA/OpenRegister/Service/Flow/IFlowEndNode.php"
     ],
     "requirementLevel": "recommended"
    },
@@ -645,18 +649,18 @@
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
     "status": "pass",
-    "message": "Lizard analysis executed successfully. Avg CCN 2.50 <= 15 and Max CCN 30.00 <= 30.",
+    "message": "Lizard analysis executed successfully. Avg CCN 2.24 <= 15 and Max CCN 10.00 <= 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 2.50 (threshold: 15)",
-     "Max CCN: 30.00 (threshold: 30)",
-     "6      3     33      0       6 bodyError@82-87@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/CallLog/CallFireModal.vue",
-     "3      2     17      2       3 serverError@108-110@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/CallLog/callLogApi.js",
-     "3      1     17      1       3 replayError@118-120@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/CallLog/callLogApi.js",
-     "3      1     17      1       3 fireError@128-130@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/CallLog/callLogApi.js",
-     "3      1     11      0       3 onErrorSelectId@74-76@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/v2/SynchronizationNodeEditor.vue",
-     "13      1     54      0      13 onErrorOptions@79-91@/tmp/cgchecker-repo-OjSBl8/repo/src/modals/v2/SynchronizationNodeEditor.vue"
+     "Average CCN: 2.24 (threshold: 15)",
+     "Max CCN: 10.00 (threshold: 30)",
+     "2      1      9      0       2 script.onerror@148-149@/tmp/cgchecker-repo-cUir8G/repo/src/outlook/pane.js",
+     "12      5     88      0      22 validationErrorRows@165-186@/tmp/cgchecker-repo-cUir8G/repo/src/components/mapping/MappingResultPanel.vue",
+     "4      4     29      1       4 formatValidationError@587-590@/tmp/cgchecker-repo-cUir8G/repo/src/components/mapping/MappingResultPanel.vue",
+     "Error: Fail to parse file '/tmp/cgchecker-repo-cUir8G/repo/src/components/LtiPlatformDetails.vue'",
+     "warning_count = printer(result, options, schema, AllResult)",
+     "IndexError: list index out of range"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -668,12 +672,12 @@
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md",
     "status": "pass",
     "starRating": 4,
-    "rating": 3.86,
+    "rating": 3.85,
     "aspectRatings": {
-     "analysability": 3.75,
-     "modifiability": 4.27,
-     "testability": 3.73,
-     "modularity": 5.17,
+     "analysability": 3.76,
+     "modifiability": 4.26,
+     "testability": 3.68,
+     "modularity": 5.16,
      "reusability": 2.77
     },
     "measurements": [
@@ -687,7 +691,7 @@
       "rows": [
        {
         "label": "JavaScript",
-        "value": "0.2%",
+        "value": "0.9%",
         "thresholds": {
          "4": "≤ 5.8%"
         },
@@ -695,7 +699,7 @@
        },
        {
         "label": "PHP",
-        "value": "4.7%",
+        "value": "4.6%",
         "thresholds": {
          "4": "≤ 5.8%"
         },
@@ -721,7 +725,7 @@
       "rows": [
        {
         "label": "JavaScript, more than 15 lines",
-        "value": "22.8%",
+        "value": "24.3%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -729,7 +733,7 @@
        },
        {
         "label": "JavaScript, more than 30 lines",
-        "value": "3.8%",
+        "value": "4.7%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -745,7 +749,7 @@
        },
        {
         "label": "PHP, more than 15 lines",
-        "value": "49.2%",
+        "value": "49.4%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -753,7 +757,7 @@
        },
        {
         "label": "PHP, more than 30 lines",
-        "value": "14.8%",
+        "value": "14.9%",
         "thresholds": {
          "4": "≤ 24.2%"
         },
@@ -761,7 +765,7 @@
        },
        {
         "label": "PHP, more than 60 lines",
-        "value": "1.3%",
+        "value": "1.4%",
         "thresholds": {
          "4": "≤ 9.1%"
         },
@@ -803,11 +807,11 @@
       "rows": [
        {
         "label": "JavaScript, complexity above 5",
-        "value": "14.0%",
+        "value": "16.2%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
-        "stars": 5
+        "stars": 4
        },
        {
         "label": "JavaScript, complexity above 10",
@@ -827,7 +831,7 @@
        },
        {
         "label": "PHP, complexity above 5",
-        "value": "20.4%",
+        "value": "20.6%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -835,7 +839,7 @@
        },
        {
         "label": "PHP, complexity above 10",
-        "value": "1.9%",
+        "value": "1.8%",
         "thresholds": {
          "4": "≤ 7.5%"
         },
@@ -851,7 +855,7 @@
        },
        {
         "label": "Vue, complexity above 5",
-        "value": "6.5%",
+        "value": "6.6%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -884,7 +888,7 @@
       "rows": [
        {
         "label": "JavaScript, 3 or more parameters",
-        "value": "4.2%",
+        "value": "4.4%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -908,7 +912,7 @@
        },
        {
         "label": "PHP, 3 or more parameters",
-        "value": "21.1%",
+        "value": "21.3%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -924,7 +928,7 @@
        },
        {
         "label": "PHP, 7 or more parameters",
-        "value": "2.6%",
+        "value": "2.5%",
         "thresholds": {
          "4": "≤ 0.9%"
         },
@@ -966,7 +970,7 @@
       "rows": [
        {
         "label": "PHP, fan-in above 10",
-        "value": "3.1%",
+        "value": "3.2%",
         "thresholds": {
          "4": "≤ 9.7%"
         },
@@ -1066,21 +1070,21 @@
       ]
      }
     ],
-    "message": "Estimated maintainability rating 3.78 to 3.94 (4 of 5 stars) over 2249 file(s). 4 stars or more passes, 3 stars warns.",
+    "message": "Estimated maintainability rating 3.77 to 3.93 (4 of 5 stars) over 2266 file(s). 4 stars or more passes, 3 stars warns.",
     "evidence": [
-     "Duplication: ★★★★☆ 3.9 (javascript 5.4, php 4.0, vue 3.3)",
-     "Unit size: ★★★★☆ 3.6 (javascript 4.9, php 3.4, vue 4.8)",
-     "Unit complexity: ★★★★☆ 3.7 (javascript 4.6, php 3.6, vue 5.1)",
-     "Unit interfacing: ★★☆☆☆ 1.9 (javascript 5.2, php 1.5, vue 5.5)",
+     "Duplication: ★★★★☆ 3.9 (javascript 5.3, php 4.0, vue 3.3)",
+     "Unit size: ★★★★☆ 3.6 (javascript 4.8, php 3.4, vue 4.8)",
+     "Unit complexity: ★★★★☆ 3.7 (javascript 4.4, php 3.5, vue 5.1)",
+     "Unit interfacing: ★★☆☆☆ 2.0 (javascript 5.2, php 1.5, vue 5.5)",
      "Module coupling: ★★★★★ 5.2 (php 5.1, js/ts/vue 5.5)",
-     "Not rated (php): all 1994 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
-     "Not rated (js/ts/vue): all 246 modules fall into one component (src, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
-     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 3.78 to 3.94, modularity 5.17 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 1 components, exposed 0.0%, violation degree 0). The score uses this one.",
-     "Rating with directory components: 3.43 to 3.52, modularity 3.80 (php 37 components, exposed 10.0%, violation degree 0.0396; js/ts/vue 11 components, exposed 65.3%, violation degree 0.2029).",
-     "Lever: unit interfacing in php, about 1137 lines to fix for half a star",
-     "Lever: unit complexity in php, about 3497 lines to fix for half a star",
-     "Lever: duplication in php, about 2607 lines to fix for half a star",
-     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.2% against 0.2%, php 3.4% against 4.7%, vue not measured (Simian has no support for this language) against 6.9%",
+     "Not rated (php): all 2004 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
+     "Not rated (js/ts/vue): all 252 modules fall into one component (src, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
+     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 3.77 to 3.93, modularity 5.16 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 1 components, exposed 0.0%, violation degree 0). The score uses this one.",
+     "Rating with directory components: 3.43 to 3.52, modularity 3.81 (php 37 components, exposed 9.9%, violation degree 0.0388; js/ts/vue 12 components, exposed 64.2%, violation degree 0.201).",
+     "Lever: unit interfacing in php, about 1075 lines to fix for half a star",
+     "Lever: unit complexity in php, about 3542 lines to fix for half a star",
+     "Lever: duplication in php, about 2694 lines to fix for half a star",
+     "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.9% against 0.9%, php 3.4% against 4.6%, vue not measured (Simian has no support for this language) against 6.9%",
      "Skipped 1 file(s) the analyser could not read"
     ],
     "requirementLevel": "recommended"
@@ -1101,7 +1105,7 @@
       "rows": [
        {
         "label": "All languages, more than 29 lines",
-        "value": "14.5%",
+        "value": "14.6%",
         "thresholds": {
          "2": "≤ 60.2%",
          "3": "≤ 37.0%",
@@ -1112,7 +1116,7 @@
        },
        {
         "label": "All languages, more than 42 lines",
-        "value": "5.5%",
+        "value": "5.4%",
         "thresholds": {
          "2": "≤ 46.7%",
          "3": "≤ 24.3%",
@@ -1141,7 +1145,7 @@
       "rows": [
        {
         "label": "All languages, complexity above 5",
-        "value": "19.0%",
+        "value": "19.3%",
         "thresholds": {
          "2": "≤ 45.1%",
          "3": "≤ 34.4%",
@@ -1163,7 +1167,7 @@
        },
        {
         "label": "All languages, complexity above 10",
-        "value": "1.7%",
+        "value": "1.6%",
         "thresholds": {
          "2": "≤ 32.2%",
          "3": "≤ 13.1%",
@@ -1181,7 +1185,7 @@
       "rows": [
        {
         "label": "All languages, 3 or more parameters",
-        "value": "18.8%",
+        "value": "18.9%",
         "thresholds": {
          "2": "≤ 31.4%",
          "3": "≤ 21.6%",
@@ -1203,7 +1207,7 @@
        },
        {
         "label": "All languages, 5 or more parameters",
-        "value": "5.6%",
+        "value": "5.5%",
         "thresholds": {
          "2": "≤ 12.3%",
          "3": "≤ 6.6%",
@@ -1221,7 +1225,7 @@
       "rows": [
        {
         "label": "All languages",
-        "value": "8.0%",
+        "value": "7.9%",
         "thresholds": {
          "2": "≤ 34.8%",
          "3": "≤ 8.6%",
@@ -1239,7 +1243,7 @@
       "rows": [
        {
         "label": "All languages, fan-in above 2",
-        "value": "17.5%",
+        "value": "17.4%",
         "thresholds": {
          "2": "≤ 54.0%",
          "3": "≤ 29.1%",
@@ -1250,7 +1254,7 @@
        },
        {
         "label": "All languages, fan-in above 3",
-        "value": "12.2%",
+        "value": "12.3%",
         "thresholds": {
          "2": "≤ 43.9%",
          "3": "≤ 22.7%",
@@ -1261,7 +1265,7 @@
        },
        {
         "label": "All languages, fan-in above 5",
-        "value": "8.6%",
+        "value": "8.5%",
         "thresholds": {
          "2": "≤ 30.4%",
          "3": "≤ 13.8%",
@@ -1311,11 +1315,11 @@
     ],
     "message": "Open-track rating 3.7 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
     "evidence": [
-     "Unit size: ★★★★☆ 14.5% / 5.5% / 0.6% of the code above 29 / 42 / 71 lines",
-     "Unit complexity: ★★★★☆ 19.0% / 7.6% / 1.7% of the code above 5 / 7 / 10 complexity",
-     "Unit interfacing: ★★☆☆☆ 18.8% / 10.5% / 5.6% of the code above 2 / 3 / 4 parameters",
-     "Duplication: ★★★☆☆ 8.0% duplicated lines",
-     "Module coupling: ★★★☆☆ 17.5% / 12.2% / 8.6% of the code above 2 / 3 / 5 fan-in",
+     "Unit size: ★★★★☆ 14.6% / 5.4% / 0.6% of the code above 29 / 42 / 71 lines",
+     "Unit complexity: ★★★★☆ 19.3% / 7.6% / 1.6% of the code above 5 / 7 / 10 complexity",
+     "Unit interfacing: ★★☆☆☆ 18.9% / 10.5% / 5.5% of the code above 2 / 3 / 4 parameters",
+     "Duplication: ★★★☆☆ 7.9% duplicated lines",
+     "Module coupling: ★★★☆☆ 17.4% / 12.3% / 8.5% of the code above 2 / 3 / 5 fan-in",
      "Component independence: ★★★★★ 100.0% of the code hidden from other components",
      "Component entanglement: ★★★★★ 0.000 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)",
@@ -1329,11 +1333,11 @@
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "pass",
     "starRating": 5,
-    "message": "Test code ratio 125.2% (5 of 5 stars).",
+    "message": "Test code ratio 131.5% (5 of 5 stars).",
     "evidence": [
-     "Test code ratio: 125.2%",
-     "Test code: 286,968 lines in 2,275 files",
-     "Production code: 229,257 lines in 2,350 files",
+     "Test code ratio: 131.5%",
+     "Test code: 305,169 lines in 2,382 files",
+     "Production code: 232,037 lines in 2,367 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -1612,43 +1616,43 @@
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
-     "files": 2254,
-     "loc": 196538,
+     "files": 2271,
+     "loc": 199214,
      "languages": [
       {
        "language": "PHP",
        "family": "php",
-       "files": 2003,
-       "loc": 152196
+       "files": 2014,
+       "loc": 153573
       },
       {
        "language": "Vue",
        "family": "vue",
-       "files": 155,
-       "loc": 36627
+       "files": 159,
+       "loc": 37421
       },
       {
        "language": "JavaScript",
        "family": "javascript",
-       "files": 91,
-       "loc": 6560
+       "files": 93,
+       "loc": 7059
       },
       {
        "language": "CSS",
        "family": "css",
        "files": 5,
-       "loc": 1155
+       "loc": 1161
       }
      ]
     },
-    "message": "196,538 lines of production code in 2,254 file(s), counted with scc 4.1.0. Rebuild effort about 17.6 person-years (open estimate).",
+    "message": "199,214 lines of production code in 2,271 file(s), counted with scc 4.1.0. Rebuild effort about 17.8 person-years (open estimate).",
     "evidence": [
-     "PHP: 152,196 lines in 2,003 file(s)",
-     "Vue: 36,627 lines in 155 file(s)",
-     "JavaScript: 6,560 lines in 91 file(s)",
-     "CSS: 1,155 lines in 5 file(s)",
-     "Rebuild effort, open estimate: 4,191 function points, 17.6 person-years (proxies: PHP and Vue use the JavaScript factor; CSS uses the HTML factor)",
-     "SIG-style volume, context, not part of the 2026 rating: 21.1 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
+     "PHP: 153,573 lines in 2,014 file(s)",
+     "Vue: 37,421 lines in 159 file(s)",
+     "JavaScript: 7,059 lines in 93 file(s)",
+     "CSS: 1,161 lines in 5 file(s)",
+     "Rebuild effort, open estimate: 4,248 function points, 17.8 person-years (proxies: PHP and Vue use the JavaScript factor; CSS uses the HTML factor)",
+     "SIG-style volume, context, not part of the 2026 rating: 21.4 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
     ]
    },
    {
@@ -1657,11 +1661,11 @@
     "description": "Duplicated lines per language as jscpd reports them, over the production code the maintainability estimate rates. Informative: the raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "referenceUrl": "https://github.com/kucherenko/jscpd",
     "status": "info",
-    "message": "jscpd 5.4.2 duplicated lines: 8.0% overall (javascript 0.4%, php 9.3%, vue 2.6%) over 2249 file(s). Shown for information; it does not count towards the score.",
+    "message": "jscpd 5.4.2 duplicated lines: 7.9% overall (javascript 0.8%, php 9.3%, vue 2.6%) over 2266 file(s). Shown for information; it does not count towards the score.",
     "evidence": [
-     "javascript: 0.4% (51 of 13463 lines, 3 clone(s) in 91 file(s))",
-     "php: 9.3% (37076 of 396465 lines, 2145 clone(s) in 2003 file(s))",
-     "vue: 2.6% (2199 of 84270 lines, 254 clone(s) in 155 file(s))",
+     "javascript: 0.8% (118 of 14401 lines, 8 clone(s) in 93 file(s))",
+     "php: 9.3% (37246 of 399979 lines, 2152 clone(s) in 2014 file(s))",
+     "vue: 2.6% (2243 of 86160 lines, 257 clone(s) in 159 file(s))",
      "Clone of 93 lines: lib/Flow/ApplyMappingNodeInterface.php:43-135 and lib/Flow/ContractCommitNodeInterface.php:43-136",
      "Clone of 93 lines: lib/Flow/ApplyMappingNodeInterface.php:43-135 and lib/Flow/ContractMatchNodeInterface.php:43-135",
      "Clone of 93 lines: lib/Flow/ApplyMappingNodeInterface.php:43-135 and lib/Flow/ContractSweepNodeInterface.php:43-135",
@@ -1671,11 +1675,11 @@
     "openTrack": {
      "duplication": {
       "tool": "jscpd 5.4.2",
-      "percentage": 7.96,
+      "percentage": 7.91,
       "languages": {
-       "javascript": 0.38,
-       "php": 9.35,
-       "vue": 2.61
+       "javascript": 0.82,
+       "php": 9.31,
+       "vue": 2.6
       },
       "largestClones": [
        {
@@ -1750,16 +1754,6 @@
        },
        {
         "language": "php",
-        "file": "lib/Flow/ContractSweepNode.php",
-        "startLine": 1,
-        "endLine": 77,
-        "otherFile": "lib/Flow/FetchFileNode.php",
-        "otherStartLine": 1,
-        "otherEndLine": 90,
-        "lines": 77
-       },
-       {
-        "language": "php",
         "file": "lib/Repair/MigrateEolSchemaSlugs.php",
         "startLine": 1,
         "endLine": 70,
@@ -1777,6 +1771,16 @@
         "otherStartLine": 1,
         "otherEndLine": 77,
         "lines": 70
+       },
+       {
+        "language": "php",
+        "file": "lib/Controller/EventsController.php",
+        "startLine": 958,
+        "endLine": 1023,
+        "otherFile": "lib/Controller/SyncDeadLetterController.php",
+        "otherStartLine": 206,
+        "otherEndLine": 273,
+        "lines": 66
        }
       ]
      }
@@ -1791,12 +1795,12 @@
     "status": "info",
     "message": "Measured the module structure of PHP, JavaScript, TypeScript and Vue. The raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "evidence": [
-     "PHP (pdepend 3.0.0): 1,994 modules, 4,256 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 97.7% / 1.1% / 1.2% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 62 modules in 21 cycles, largest component cycle 0",
-     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 1994 files under lib/ (composer.json PSR-4)",
-     "PHP with directory components (directories below lib/ (a level is descended while one directory holds more than 80% of the modules)): 37 components; independence 90.0%, entanglement 0.043 (density 3.73), largest component cycle 17. The figures above use the declared components.",
-     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 246 modules, 394 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 99.9% / 0.1% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 0 modules in 0 cycles, largest component cycle 0",
+     "PHP (pdepend 3.0.0): 2,004 modules, 4,277 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 97.7% / 1.1% / 1.2% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 66 modules in 23 cycles, largest component cycle 0",
+     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 2004 files under lib/ (composer.json PSR-4)",
+     "PHP with directory components (directories below lib/ (a level is descended while one directory holds more than 80% of the modules)): 37 components; independence 90.1%, entanglement 0.042 (density 3.70), largest component cycle 17. The figures above use the declared components.",
+     "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 252 modules, 405 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 99.9% / 0.1% / 0.0% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 0 modules in 0 cycles, largest component cycle 0",
      "JavaScript, TypeScript and Vue components: sigrid.yaml component_base_dirs [\"\"]",
-     "JavaScript, TypeScript and Vue with directory components (directories below src/ (a level is descended while one directory holds more than 80% of the modules)): 11 components; independence 34.7%, entanglement 0.203 (density 3.50), largest component cycle 7. The figures above use the declared components."
+     "JavaScript, TypeScript and Vue with directory components (directories below src/ (a level is descended while one directory holds more than 80% of the modules)): 12 components; independence 35.8%, entanglement 0.201 (density 3.00), largest component cycle 7. The figures above use the declared components."
     ],
     "openTrack": {
      "coupling": {
@@ -1805,10 +1809,10 @@
        "php": {
         "measured": true,
         "tool": "pdepend 3.0.0",
-        "scope": "1994 files under lib/ (composer.json PSR-4)",
-        "modules": 1994,
-        "edges": 4256,
-        "loc": 152332,
+        "scope": "2004 files under lib/ (composer.json PSR-4)",
+        "modules": 2004,
+        "edges": 4277,
+        "loc": 153697,
         "componentDefinition": "sigrid.yaml component_base_dirs [\"\"]",
         "componentDefinitionKind": "declared",
         "components": 1,
@@ -1826,60 +1830,61 @@
           50
          ],
          "riskProfile": {
-          "low": 0.9767,
-          "moderate": 0.0112,
-          "high": 0.0118,
+          "low": 0.9765,
+          "moderate": 0.0113,
+          "high": 0.012,
           "veryHigh": 0.0002
          },
          "above": [
-          0.0233,
-          0.012,
+          0.0235,
+          0.0122,
           0.0002
          ],
          "fanInHistogram": {
-          "0": 38095,
-          "1": 54600,
-          "2": 27911,
-          "3": 9250,
-          "4": 2994,
-          "5": 2966,
-          "6": 1984,
-          "7": 8459,
-          "8": 999,
-          "9": 775,
-          "10": 752,
-          "11": 278,
-          "12": 133,
+          "0": 38458,
+          "1": 54929,
+          "2": 28381,
+          "3": 9114,
+          "4": 2951,
+          "5": 3411,
+          "6": 1690,
+          "7": 804,
+          "8": 8772,
+          "9": 753,
+          "10": 824,
+          "11": 180,
+          "12": 263,
           "13": 56,
-          "14": 144,
-          "15": 232,
-          "16": 329,
-          "17": 123,
+          "14": 152,
+          "15": 478,
+          "16": 46,
+          "17": 161,
           "18": 20,
-          "19": 370,
+          "19": 355,
           "20": 27,
-          "22": 1794,
-          "49": 6,
-          "55": 13,
-          "69": 6,
-          "109": 16
+          "21": 15,
+          "22": 1816,
+          "50": 6,
+          "56": 13,
+          "70": 6,
+          "108": 16
          },
          "highestFanIn": [
           {
            "module": "lib/Service/Helper/RegisterSave.php",
-           "fanIn": 109
+           "fanIn": 108
           },
           {
            "module": "lib/Kernel/AppIdentity.php",
-           "fanIn": 69
+           "fanIn": 70
           },
           {
            "module": "lib/Service/ActionAuthServiceInterface.php",
-           "fanIn": 55
+           "fanIn": 56
           },
           {
            "module": "lib/Settings/IntegriqAdmin.php",
-           "fanIn": 49
+           "fanIn": 50
           },
           {
            "module": "lib/Exception/IdpAssertionException.php",
@@ -1888,9 +1893,9 @@
          ]
         },
         "cycles": {
-         "moduleCycles": 21,
-         "modulesInCycles": 62,
-         "locShareInCycles": 0.1455,
+         "moduleCycles": 23,
+         "modulesInCycles": 66,
+         "locShareInCycles": 0.1489,
          "largestModuleCycle": 12,
          "componentCycles": 0,
          "largestComponentCycle": 0
@@ -1898,28 +1903,28 @@
         "directoryView": {
          "componentDefinition": "directories below lib/ (a level is descended while one directory holds more than 80% of the modules)",
          "components": 37,
-         "componentIndependence": 0.9003,
+         "componentIndependence": 0.9014,
          "componentEntanglement": {
-          "violationDegree": 0.0432,
-          "density": 3.73,
-          "communicationLines": 138,
+          "violationDegree": 0.0423,
+          "density": 3.7,
+          "communicationLines": 137,
           "violations": {
            "cyclic": 13,
            "indirect-cyclic": 1,
-           "transitive": 19
+           "transitive": 18
           }
          },
          "componentCycles": 1,
          "largestComponentCycle": 17
         },
-        "batches": 2
+        "batches": 3
        },
        "javascript": {
         "measured": true,
         "tool": "dependency-cruiser 17.4.3",
-        "modules": 246,
-        "edges": 394,
-        "loc": 42789,
+        "modules": 252,
+        "edges": 405,
+        "loc": 44082,
         "componentDefinition": "sigrid.yaml component_base_dirs [\"\"]",
         "componentDefinitionKind": "declared",
         "components": 1,
@@ -1948,11 +1953,11 @@
           0
          ],
          "fanInHistogram": {
-          "0": 426,
-          "1": 34396,
-          "2": 5638,
-          "3": 1005,
-          "4": 917,
+          "0": 359,
+          "1": 34676,
+          "2": 6521,
+          "3": 1089,
+          "4": 1030,
           "5": 135,
           "6": 145,
           "7": 53,
@@ -1992,12 +1997,12 @@
         },
         "directoryView": {
          "componentDefinition": "directories below src/ (a level is descended while one directory holds more than 80% of the modules)",
-         "components": 11,
-         "componentIndependence": 0.3467,
+         "components": 12,
+         "componentIndependence": 0.3578,
          "componentEntanglement": {
-          "violationDegree": 0.2029,
-          "density": 3.5,
-          "communicationLines": 35,
+          "violationDegree": 0.201,
+          "density": 3,
+          "communicationLines": 36,
           "violations": {
            "cyclic": 12,
            "indirect-cyclic": 2
@@ -2018,7 +2023,7 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "pass",
-    "message": "No obvious OWASP-style risky coding patterns were detected in 2351 scanned source files.",
+    "message": "No obvious OWASP-style risky coding patterns were detected in 2368 scanned source files.",
     "evidence": [
      ".php-cs-fixer.dist.php",
      "appinfo/routes.php",
@@ -2042,39 +2047,39 @@
     "status": "fail",
     "message": "API Design Rules violations found across 1 specification(s): 1 error(s), 29 warning(s), 0 info, 0 hint(s).",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json",
+     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./catalogi/woo-starter-set.post.responses.404.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./catalogi/woo-starter-set.post.responses.409.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials/{credentialId}.delete.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./gateway/authorize.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.get.responses.401.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.get.responses.429.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./gateway/authorize.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.post.responses.401.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.post.responses.429.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/products.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/subscriptions.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./portal/applications/{consumerId}/subscriptions.post.responses.202 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys/{credentialId}.delete.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./admin/developer-portal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./admin/developer-portal.put.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/host-key.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.get.responses.400.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.get.responses.502.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/host-key.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.400.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.409.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.502.content (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/database/schema.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/database/statements/{name}/test.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/581052cb5b34a910fd3317a445cd525d89813260/openapi.json)"
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./catalogi/woo-starter-set.post.responses.404.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./catalogi/woo-starter-set.post.responses.409.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./consumers/{id}/credentials/{credentialId}.delete.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./gateway/authorize.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.get.responses.401.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.get.responses.429.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./gateway/authorize.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.post.responses.401.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./gateway/authorize.post.responses.429.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/products.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/subscriptions.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./portal/applications/{consumerId}/subscriptions.post.responses.202 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/applications/{consumerId}/keys/{credentialId}.delete.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./admin/developer-portal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./admin/developer-portal.put.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/host-key.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.get.responses.400.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.get.responses.502.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/host-key.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.400.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.409.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./sources/{id}/host-key.post.responses.502.content (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/database/schema.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./sources/{id}/database/statements/{name}/test.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/integriq/9af11eefe8c8eaa2765ac64ec7a8499c1ee23932/openapi.json)"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
     "requirementLevel": "mandatory",
@@ -2124,9 +2129,10 @@
     "title": "No committed secrets",
     "description": "The repository's working tree is scanned with gitleaks for committed secrets such as API keys, tokens and private keys. Findings in test paths such as tests/ and fixtures/ are left out, unless the project has its own .gitleaks.toml. A project's own .gitleaks.toml and .gitleaksignore are honoured.",
     "status": "fail",
-    "message": "Gitleaks found 6 potential secrets in the working tree. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml.",
+    "message": "Gitleaks found 7 potential secrets in the working tree. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml.",
     "evidence": [
      "generic-api-key: tests/Unit/Auth/Idp/YiviStartTest.php:74",
+     "private-key: tests/Unit/Auth/Idp/Adapter/OidcRelyingPartyAdapterTest.php:462",
      "generic-api-key: tests/Unit/Auth/Idp/YiviEnvelopeTest.php:80",
      "generic-api-key: tests/Unit/Service/AuthenticationServiceJwtTest.php:131",
      "generic-api-key: tests/Unit/Service/BrokeredCallServiceTest.php:169",
@@ -2197,11 +2203,11 @@
     "status": "info",
     "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store integriq: 0 ratings given (2026-12-07)",
-     "GitHub releases: 1,781 release file downloads, 500 most recent releases with files (2026-12-07)",
-     "GitHub Container Registry conductionnl/integriq: not measured: GitHub publishes no pull count for container images through its API (2026-12-07)",
-     "GitHub ConductionNL/integriq: 9 stars, 6 forks, 3 watchers (2026-12-07)",
-     "GitHub commits ConductionNL/integriq: 9 contributors, 9 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-07)"
+     "Nextcloud App Store integriq: 0 ratings given (2026-12-08)",
+     "GitHub releases: 1,786 release file downloads, 500 most recent releases with files (2026-12-08)",
+     "GitHub Container Registry conductionnl/integriq: not measured: GitHub publishes no pull count for container images through its API (2026-12-08)",
+     "GitHub ConductionNL/integriq: 9 stars, 6 forks, 3 watchers (2026-12-08)",
+     "GitHub commits ConductionNL/integriq: 9 contributors, 9 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-08)"
     ],
     "usage": {
      "sources": [
@@ -2212,7 +2218,7 @@
        "subject": "integriq",
        "url": "https://apps.nextcloud.com/apps/integriq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-07",
+       "measuredAt": "2026-12-08",
        "figures": [
         {
          "label": "ratings given",
@@ -2227,11 +2233,11 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/integriq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-07",
+       "measuredAt": "2026-12-08",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 1781
+         "value": 1786
         },
         {
          "label": "most recent releases with files",
@@ -2245,7 +2251,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/integriq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/integriq",
-       "measuredAt": "2026-12-07",
+       "measuredAt": "2026-12-08",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -2256,7 +2262,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/integriq",
        "url": "https://github.com/ConductionNL/integriq",
-       "measuredAt": "2026-12-07",
+       "measuredAt": "2026-12-08",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2280,7 +2286,7 @@
        "subject": "ConductionNL/integriq",
        "url": "https://github.com/ConductionNL/integriq/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-07",
+       "measuredAt": "2026-12-08",
        "figures": [
         {
          "label": "contributors",
@@ -2339,7 +2345,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.99",
-      "explanation": "2,172 change requests were closed (merged or not) and 2,197 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "2,204 change requests were closed (merged or not) and 2,229 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2350,7 +2356,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-08 and 2026-11-30 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-09 and 2026-12-01 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -2361,7 +2367,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-08 and 2026-11-30.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-09 and 2026-12-01.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -2372,7 +2378,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "25 in 12 months",
-      "explanation": "25 final releases were published in the last 12 months, about one every 15 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 763 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "25 final releases were published in the last 12 months, about one every 15 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 764 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -2381,28 +2387,28 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-08",
-     "to": "2026-12-07",
+     "from": "2026-09-09",
+     "to": "2026-12-08",
      "categories": [
       {
        "category": "bug",
        "label": "Other bug",
        "respondDays": 5,
        "fixDays": "next-release",
-       "count": 48,
+       "count": 49,
        "response": {
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 43,
-        "waiting": 43
+        "breaches": 44,
+        "waiting": 44
        },
        "fix": {
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 0,
-        "waiting": 48
+        "breaches": 1,
+        "waiting": 49
        }
       },
       {
@@ -2415,7 +2421,7 @@
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 11,
+        "breaches": 12,
         "waiting": 12
        },
        "fix": null
@@ -2425,18 +2431,18 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 326,
+       "count": 335,
        "response": {
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 226,
+        "breaches": 227,
         "waiting": 314
        },
        "fix": null
       }
      ],
-     "openBreachCount": 175,
+     "openBreachCount": 168,
      "openBreaches": [
       {
        "title": "Scholiq education-data adapters: BRON/ROD (DUO), OSO (PO→VO), leerplicht-Digikoppeling, SURFconext attributes, generic HR sync",
@@ -2446,137 +2452,137 @@
        "due": "2026-05-28T06:02:21.000Z"
       },
       {
-       "title": "e2e: 4 catalog/config-import-export describe.skip blocks are untracked — reason says \"tracked outside this PR\" but no issue exists",
-       "url": "https://github.com/ConductionNL/integriq/issues/1187",
+       "title": "Fleet coverage retrofit: bring openconnector to 100% spec coverage",
+       "url": "https://github.com/ConductionNL/integriq/issues/936",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-08-21T22:00:00.000Z"
+       "due": "2026-06-08T22:00:00.000Z"
       },
       {
-       "title": "[OpenSpec] api-product-gateway",
-       "url": "https://github.com/ConductionNL/integriq/issues/1340",
+       "title": "[LOW] Add defensive guard before deleteInvalidObjects to prevent mass-deletion cascade if cleanup is repaired (#1000/#1001/#1002)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1017",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:40:55.000Z"
+       "due": "2026-06-10T09:09:06.000Z"
       },
       {
-       "title": "[OpenSpec] beta-surface-alignment",
-       "url": "https://github.com/ConductionNL/integriq/issues/1341",
+       "title": "[LOW] 3 pre-existing test/impl drifts surfaced by #1015 unblock (ConfigurationService::exportConfiguration shape + SynchronizationContractProvider::list count)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1024",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:40:56.000Z"
+       "due": "2026-06-10T11:36:07.000Z"
       },
       {
-       "title": "[OpenSpec] cdc-incremental-sync",
-       "url": "https://github.com/ConductionNL/integriq/issues/1342",
+       "title": "[LOW] 4 additional pre-existing test/impl drifts in Service suite (EndpointService array_combine, IBabsConnector message text, JobService scheduleJob skip path) — separate from #1024",
+       "url": "https://github.com/ConductionNL/integriq/issues/1025",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:40:58.000Z"
+       "due": "2026-06-10T12:22:31.000Z"
       },
       {
-       "title": "[OpenSpec] connector-adapter-e2e-traceability",
-       "url": "https://github.com/ConductionNL/integriq/issues/1343",
+       "title": "[LOW] RuleService::processCustomRule emits PHP warning + deprecation (Undefined array key 'path', explode null)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1028",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:00.000Z"
+       "due": "2026-06-10T12:48:53.000Z"
       },
       {
-       "title": "[OpenSpec] connector-catalog-ui",
-       "url": "https://github.com/ConductionNL/integriq/issues/1344",
+       "title": "Implement PKIoverheid HMAC/RSA verifier for DSO STAM webhook (REQ-DSO-050)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1041",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:01.000Z"
+       "due": "2026-06-11T10:51:25.000Z"
       },
       {
-       "title": "[OpenSpec] connector-category-adapter-scaffolding",
-       "url": "https://github.com/ConductionNL/integriq/issues/1345",
+       "title": "synchronization-engine: bare-scalar-array source items dead-letter the per-item pipeline",
+       "url": "https://github.com/ConductionNL/integriq/issues/1050",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:03.000Z"
+       "due": "2026-08-06T17:59:18.000Z"
       },
       {
-       "title": "[OpenSpec] decidesk-ris-import-go-investigation",
-       "url": "https://github.com/ConductionNL/integriq/issues/1346",
+       "title": "synchronization-engine: sourceType 'array' is spec'd but has no dispatch case (spec drift)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1051",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:05.000Z"
+       "due": "2026-08-06T17:59:33.000Z"
       },
       {
-       "title": "[OpenSpec] environments-and-promotion",
-       "url": "https://github.com/ConductionNL/integriq/issues/1347",
+       "title": "Endpoint.isPublic missing from schema + auth rule with empty config is a silent no-op on the public dispatch route",
+       "url": "https://github.com/ConductionNL/integriq/issues/1065",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:06.000Z"
+       "due": "2026-08-10T08:22:09.000Z"
       },
       {
-       "title": "[OpenSpec] execution-trace-observability",
-       "url": "https://github.com/ConductionNL/integriq/issues/1348",
+       "title": "Endpoints cannot authenticate a Nextcloud session — no in-app frontend can call a protected endpoint",
+       "url": "https://github.com/ConductionNL/integriq/issues/1068",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:08.000Z"
+       "due": "2026-08-10T11:17:54.000Z"
       },
       {
-       "title": "[OpenSpec] flow-workflowengine-integration",
-       "url": "https://github.com/ConductionNL/integriq/issues/1349",
+       "title": "targetType:api endpoints cannot parameterise the upstream path — placeholders are sent literally",
+       "url": "https://github.com/ConductionNL/integriq/issues/1069",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:10.000Z"
+       "due": "2026-08-10T11:17:55.000Z"
       },
       {
-       "title": "[OpenSpec] frontend-bundle-dead-deps-cleanup",
-       "url": "https://github.com/ConductionNL/integriq/issues/1350",
+       "title": "register/schema endpoint never returns — GET hangs indefinitely while the equivalent OpenRegister read answers in ~10s",
+       "url": "https://github.com/ConductionNL/integriq/issues/1075",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:11.000Z"
+       "due": "2026-08-11T06:15:44.000Z"
       },
       {
-       "title": "[OpenSpec] hermiq-ai-tooling",
-       "url": "https://github.com/ConductionNL/integriq/issues/1351",
+       "title": "Tests workflow returns startup_failure on development — blocks Newman + Playwright on every PR",
+       "url": "https://github.com/ConductionNL/integriq/issues/1109",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:13.000Z"
+       "due": "2026-08-13T19:21:35.000Z"
       },
       {
-       "title": "[OpenSpec] hitl-approval-rule-action",
-       "url": "https://github.com/ConductionNL/integriq/issues/1352",
-       "category": "unclassified",
+       "title": "LTI Tool-role score publish is implemented, spec'd and tested — and unreachable",
+       "url": "https://github.com/ConductionNL/integriq/issues/1176",
+       "category": "bug",
        "kind": "response",
-       "due": "2026-09-04T17:41:16.000Z"
+       "due": "2026-08-14T09:05:38.000Z"
       },
       {
-       "title": "[OpenSpec] job-logs-filtering-and-columns",
-       "url": "https://github.com/ConductionNL/integriq/issues/1353",
+       "title": "phpstan: retire the 24 baselined findings (2 look like real defects)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1117",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:18.000Z"
+       "due": "2026-08-14T22:00:00.000Z"
       },
       {
-       "title": "[OpenSpec] leaf-integrations",
-       "url": "https://github.com/ConductionNL/integriq/issues/1354",
+       "title": "security: roave/security-advisories guard cannot be refreshed — blocked by web-token/jwt-framework ^3 (over-broad conflict rule)",
+       "url": "https://github.com/ConductionNL/integriq/issues/1123",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:19.000Z"
+       "due": "2026-08-17T09:14:59.000Z"
       },
       {
-       "title": "[OpenSpec] nextcloud-event-hub",
-       "url": "https://github.com/ConductionNL/integriq/issues/1355",
+       "title": "e2e: Source CRUD 'newly-created row must appear in the list' — shipped demo Sources are imported despite ci-seed stripping them, pushing the list past one page",
+       "url": "https://github.com/ConductionNL/integriq/issues/1127",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:21.000Z"
+       "due": "2026-08-17T14:18:27.000Z"
       },
       {
-       "title": "[OpenSpec] nextcloud-forms-connector",
-       "url": "https://github.com/ConductionNL/integriq/issues/1356",
+       "title": "'Synced from' leaf is permanently disabled on every fresh install — isEnabled() gates on storage_migrated, which only an upgrade ever sets",
+       "url": "https://github.com/ConductionNL/integriq/issues/1128",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:23.000Z"
+       "due": "2026-08-17T14:18:54.000Z"
       },
       {
-       "title": "[OpenSpec] notificaties-api-subscriber",
-       "url": "https://github.com/ConductionNL/integriq/issues/1357",
+       "title": "Mappings index has no create path: \"Add Mapping\" opens no modal",
+       "url": "https://github.com/ConductionNL/integriq/issues/1129",
        "category": "unclassified",
        "kind": "response",
-       "due": "2026-09-04T17:41:25.000Z"
+       "due": "2026-08-17T16:43:38.000Z"
       }
      ],
      "fixesByRelease": 0,
@@ -2585,7 +2591,7 @@
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
       "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "17 of 386 issues were opened by the maintainers themselves; they have a fix term but no response term.",
+      "26 of 396 issues were opened by the maintainers themselves; they have a fix term but no response term.",
       "No issue carries a blocking label (such as blocker or critical), so every bug counts as an other bug."
      ]
     },
@@ -2621,7 +2627,7 @@
     "description": "Specifications in a known layout (OpenSpec, Spec Kit or Kiro) tell a coding agent what the code must do and which changes are under way.",
     "status": "pass",
     "rating": 5.5,
-    "message": "165 specifications and 325 changes found.",
+    "message": "166 specifications and 327 changes found.",
     "evidence": [
      "openspec/specs/action-authorization/spec.md",
      "openspec/specs/adapter-configuration/spec.md",
@@ -2673,7 +2679,7 @@
      "openspec/specs/execution-trace/spec.md",
      "openspec/specs/expression-value-sources/spec.md",
      "openspec/specs/federated-api-inventory/spec.md",
-     "... and 115 more"
+     "... and 116 more"
     ],
     "referenceUrl": "https://agents.md/",
     "requirementLevel": "informative"
@@ -2762,7 +2768,7 @@
     "requirementLevel": "informative"
    }
   ],
-  "durationSeconds": 70.3,
+  "durationSeconds": 70.9,
   "scanMode": "full",
   "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:896b0fc2a6006ca949ae54860a3fdfcf",
