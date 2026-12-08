@@ -1,0 +1,201 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { criterionDocHref } from "@/lib/criteria";
+import { EXAMPLE_DECLARATIONS } from "@/lib/declarations/example";
+import { CSF, SEAL_LEVELS } from "@/lib/frameworks/csf";
+
+export const metadata: Metadata = {
+  title: "Declarations | Common Ground Component Checker",
+  description: "Answer in your own repository what the checker cannot measure, with a small, dated YAML file.",
+};
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const TEMPLATE_HREF = `${BASE_PATH}/frameworks/csf-declarations-template.yml`;
+const STANDARD_HREF = `${BASE_PATH}/frameworks/csf.cdx.json`;
+
+const h2 = "text-2xl font-bold text-cg-blue";
+const p = "text-gray-700";
+const link = "text-cg-lightblue hover:underline";
+const code = "overflow-x-auto rounded-lg bg-gray-50 border border-gray-200 p-3 text-xs text-gray-800";
+
+const MEASURABILITY_COUNTS = CSF.questions.reduce(
+  (counts, question) => ({ ...counts, [question.measurability]: counts[question.measurability] + 1 }),
+  { measurable: 0, partly: 0, declaration: 0 }
+);
+
+/** How a supplier answers, in its own repository, the questions the checker cannot measure. */
+export default function DeclarationsPage() {
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <section className="space-y-3">
+        <Link href="/docs" className="inline-flex items-center min-h-[44px] text-sm text-cg-lightblue hover:underline">
+          ← Rating guide
+        </Link>
+        <h1 className="text-3xl font-bold text-cg-blue">Declarations</h1>
+        <p className={p}>
+          Some questions only you can answer. Where is your company based? Who handles support, and from where?
+          Who decides on a release? The checker cannot read that from your code.
+        </p>
+        <p className={p}>
+          Answer them once, in a file called <code>declarations.yml</code> in your repository. Every municipality
+          then reads the same dated answers, with your evidence next to them, and nobody has to send you the same
+          questionnaire again.
+        </p>
+      </section>
+
+      <section aria-labelledby="file" className="space-y-3">
+        <h2 id="file" className={h2}>The file</h2>
+        <p className={p}>
+          Put <code>declarations.yml</code> at the root of the repository, or in <code>.github</code>. The checker
+          reads it on every scan of the branch or tag it scans.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-gray-700">
+          <li>
+            <code>schema-version</code>: the version of the format, now <code>&quot;1.0&quot;</code>.
+          </li>
+          <li>
+            <code>last-reviewed</code>: the day you last checked every answer, as YYYY-MM-DD.
+          </li>
+          <li>
+            <code>declared-by</code>: your organisation. Each answer can name its own instead.
+          </li>
+          <li>
+            One section per framework, keyed by its id. <code>csf</code> holds the answers to the EU Cloud
+            Sovereignty Framework. Other frameworks, such as the criteria of the Standard for Public Code the
+            checker cannot measure, get their own section later.
+          </li>
+        </ul>
+        <p className={p}>Per question you give:</p>
+        <ul className="list-disc pl-5 space-y-1 text-gray-700">
+          <li>
+            <code>answer</code>: the number of the answer you choose, 1 to 5, or <code>not-applicable</code> when
+            the question does not apply to software, such as the questions about hardware.
+          </li>
+          <li>
+            <code>evidence</code>: public https links that back the answer, each as a URL or with a{" "}
+            <code>title</code>.
+          </li>
+          <li>
+            <code>declared-by</code> and <code>declared-at</code>: who answered, and on which day. They default to
+            the file&apos;s <code>declared-by</code> and <code>last-reviewed</code>.
+          </li>
+          <li>
+            <code>valid-until</code>: the last day the answer holds.
+          </li>
+          <li>
+            <code>note</code>: anything a reader should know.
+          </li>
+        </ul>
+        <p className={p}>
+          A file with only the CSF answers can also be called <code>sovereignty.yml</code>. It has the same header,
+          with the question ids at the top level instead of under <code>csf</code>. When both files answer a
+          question, <code>declarations.yml</code> counts.
+        </p>
+      </section>
+
+      <section aria-labelledby="csf" className="space-y-3">
+        <h2 id="csf" className={h2}>The CSF section</h2>
+        <p className={p}>
+          The European Commission&apos;s Cloud Sovereignty Framework asks {CSF.questions.length} questions in{" "}
+          {CSF.objectives.length} objectives. Every question has fixed answers, and every answer is worth points and
+          a SEAL level from 0 to 4. The overall SEAL level of an offer is the lowest level of any objective.
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-gray-700">
+          {SEAL_LEVELS.map((level) => (
+            <li key={level.id}>
+              <strong>
+                {level.id} {level.title}
+              </strong>
+              : {level.description}
+            </li>
+          ))}
+        </ul>
+        <p className={p}>
+          The checker measures {MEASURABILITY_COUNTS.measurable} questions, sees a signal for{" "}
+          {MEASURABILITY_COUNTS.partly} more, and leaves {MEASURABILITY_COUNTS.declaration} to you. The questions
+          come from the calculator of 1 June 2026. {CSF.idNote}
+        </p>
+        <p className={p}>
+          Sources:{" "}
+          {CSF.sources.map((source, index) => (
+            <span key={source.url}>
+              {index > 0 && ", "}
+              <a href={source.url} className={link} rel="noopener noreferrer">
+                {source.title}
+              </a>{" "}
+              ({source.published})
+            </span>
+          ))}
+          .
+        </p>
+      </section>
+
+      <section aria-labelledby="example" className="space-y-3">
+        <h2 id="example" className={h2}>A full example</h2>
+        <pre className={code}>
+          <code>{EXAMPLE_DECLARATIONS}</code>
+        </pre>
+        <p className={p}>
+          The template lists every question with its answers and SEAL levels as comments. Uncomment the ones you
+          answer. As downloaded, it is valid and declares nothing.
+        </p>
+        <p className={p}>
+          <a href={TEMPLATE_HREF} className={link} download>
+            Download the CSF template
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="shown" className="space-y-3">
+        <h2 id="shown" className={h2}>How answers are shown</h2>
+        <p className={p}>
+          Each answer shows where it comes from: <strong>measured</strong> by the checker, or{" "}
+          <strong>declared</strong> by you. When the checker measures a question you also answered, the measurement
+          counts and your answer shows next to it. If they differ, both stay visible, so a reader can judge.
+        </p>
+        <p className={p}>
+          A file that does not match the format shows as a warning that lists every error. None of its answers count
+          until you fix it. The{" "}
+          <Link href={criterionDocHref("declarations")} className={link}>
+            declarations criterion
+          </Link>{" "}
+          is informative: it never changes a rating on its own.
+        </p>
+      </section>
+
+      <section aria-labelledby="expiry" className="space-y-3">
+        <h2 id="expiry" className={h2}>Expiry</h2>
+        <p className={p}>
+          An answer past its <code>valid-until</code> counts as unanswered, and the checker flags it. Review your
+          answers before then: check each one, move <code>valid-until</code> on, and set <code>last-reviewed</code>{" "}
+          to that day.
+        </p>
+      </section>
+
+      <section aria-labelledby="cyclonedx" className="space-y-3">
+        <h2 id="cyclonedx" className={h2}>CycloneDX</h2>
+        <p className={p}>
+          The checker publishes the framework as a CycloneDX 1.7 standard:{" "}
+          <a href={STANDARD_HREF} className={link}>
+            csf.cdx.json
+          </a>
+          . Each requirement is an objective or a question, and the levels are SEAL-0 to SEAL-4.
+        </p>
+        <p className={p}>
+          Every component page has its answers as a CycloneDX attestation at{" "}
+          <code>/components/&lt;owner&gt;/&lt;repo&gt;/csf.cdx.json</code>. The checker attests what it measured, you
+          attest what you declared, and a declaration that contradicts a measurement is a counter claim. Neither file
+          is signed.
+        </p>
+      </section>
+
+      <section aria-labelledby="next" className="space-y-3">
+        <h2 id="next" className={h2}>Start</h2>
+        <p className={p}>
+          Download the template, answer the questions you can back with a public link, and commit it as{" "}
+          <code>declarations.yml</code>. The next scan shows your answers.
+        </p>
+      </section>
+    </div>
+  );
+}

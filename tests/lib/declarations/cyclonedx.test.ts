@@ -6,7 +6,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import Ajv from "ajv";
-import addFormats from "ajv-formats";
 import { describe, expect, it } from "vitest";
 import { CSF } from "@/lib/frameworks/csf";
 import { declaredAnswers, loadDeclarations, withExpiry } from "@/lib/declarations";
@@ -18,7 +17,11 @@ const SCHEMA_DIR = path.join(__dirname, "../../fixtures/cyclonedx-1.7");
 function schemaValidator() {
   const read = (file: string) => JSON.parse(readFileSync(path.join(SCHEMA_DIR, file), "utf-8"));
   const ajv = new Ajv({ allErrors: true, strict: false });
-  addFormats(ajv);
+  ajv.addFormat("date-time", /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/);
+  ajv.addFormat("date", /^\d{4}-\d{2}-\d{2}$/);
+  ajv.addFormat("iri-reference", /^\S+$/);
+  ajv.addFormat("uri", /^[a-z][a-z0-9+.-]*:\S+$/i);
+  ajv.addFormat("idn-email", /^\S+@\S+$/);
   ajv.addSchema(read("spdx.schema.json"), "spdx.schema.json");
   ajv.addSchema(read("jsf-0.82.schema.json"), "jsf-0.82.schema.json");
   ajv.addSchema(read("cryptography-defs.schema.json"), "cryptography-defs.schema.json");
