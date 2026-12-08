@@ -19,6 +19,7 @@ const TREE = [
   ".well-known/security.txt",
   "lib/Service/AuditTrailService.php",
   "lib/Service/GdprEraseService.php",
+  "docs/static/screenshots/audit-trail.png",
   "src/analytics.js",
 ];
 
@@ -82,6 +83,8 @@ describe("code signals", () => {
       "src/a.js:o123.ingest.sentry.io",
       "vendor/x/y.php:api.openai.com",
       "tests/a.test.js:sentry.io",
+      "docs/src/css/custom.css:fonts.googleapis.com",
+      "openspec/specs/x/spec.md:api.anthropic.com",
     ].join("\n");
     expect(hostsFromGrep(output).sort()).toEqual(["o123.ingest.sentry.io in src/a.js", "sentry.io in src/a.js"]);
   });
