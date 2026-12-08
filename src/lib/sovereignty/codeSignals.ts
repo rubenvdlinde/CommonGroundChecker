@@ -9,6 +9,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { euForgeReason } from "./regions";
+import { splitServiceHosts } from "./serviceHosts";
+
+export { isOptionalIntegrationFile, splitServiceHosts } from "./serviceHosts";
 
 export interface CodeSignals {
   /** Dependency manifests that were read */
@@ -116,35 +119,6 @@ const OPEN_TELEMETRY = [
   "@opentelemetry/*", "opentelemetry-*", "open-telemetry/*", "go.opentelemetry.io/*", "prom-client",
   "prometheus_client", "prometheus-client", "promphp/*", "github.com/prometheus/client_golang*",
 ];
-
-/**
- * Files a user fills in or picks from rather than code that runs as is:
- * environment examples, configuration and data files, and settings, provider
- * or integration folders. An endpoint named there is an optional integration.
- */
-const OPTIONAL_CONFIG_FILE = /(^|\/)\.env(\.[^/]+)?$|(^|\/)[^/]+\.env\.(example|sample|dist)$|\.(json|ya?ml|toml|ini|neon|xml|properties|conf|cfg|dist|example|sample)$/i;
-const OPTIONAL_CONFIG_DIR = /(^|\/)(settings|providers|integrations|connectors)\//i;
-
-/** Whether a host named in this file is an optional, user-configured integration rather than a hard-wired endpoint. */
-export function isOptionalIntegrationFile(filePath: string): boolean {
-  return OPTIONAL_CONFIG_FILE.test(filePath) || OPTIONAL_CONFIG_DIR.test(filePath);
-}
-
-/** The file of a "host in path" entry. */
-function fileOfHost(entry: string): string {
-  const at = entry.indexOf(" in ");
-  return at >= 0 ? entry.slice(at + 4) : "";
-}
-
-/** Hard-wired hosts and optional integrations, also for signals stored before the two were told apart. */
-export function splitServiceHosts(code: Pick<CodeSignals, "telemetryHosts" | "optionalIntegrations">): {
-  hardWired: string[];
-  optional: string[];
-} {
-  const hardWired = code.telemetryHosts.filter((entry) => !isOptionalIntegrationFile(fileOfHost(entry)));
-  const optional = code.telemetryHosts.filter((entry) => isOptionalIntegrationFile(fileOfHost(entry)));
-  return { hardWired, optional: [...new Set([...(code.optionalIntegrations ?? []), ...optional])] };
-}
 
 /** Hosts that receive data from a browser or server and are run from outside the EU. */
 export const NON_EU_SERVICE_HOSTS = [

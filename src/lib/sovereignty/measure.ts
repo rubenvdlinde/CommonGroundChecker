@@ -15,7 +15,7 @@
  */
 import type { SovereigntySignals } from "./signals";
 import { euForgeReason, hostOf, type HostInfo } from "./regions";
-import { splitServiceHosts } from "./codeSignals";
+import { splitServiceHosts } from "./serviceHosts";
 
 export interface Measurement {
   answerId: string;
