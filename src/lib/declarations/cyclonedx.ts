@@ -237,6 +237,8 @@ export function componentAttestationBom(input: AttestationInput): Json {
   }
 
   const expiredCount = input.expired?.length ?? 0;
+  // The checker first, then each declarer in the order of their first answer.
+  assessors.sort((a, b) => Number(b.thirdParty) - Number(a.thirdParty));
   const attestations = assessors.map((assessor) => {
     const thirdParty = assessor.thirdParty as boolean;
     const map = mapsByAssessor.get(assessor["bom-ref"] as string)!;
