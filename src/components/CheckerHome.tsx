@@ -521,7 +521,7 @@ const CRITERIA_OVERVIEW = [
     category: "Security" as CriteriaCategory,
     desc: "Gitleaks scan of the working tree",
     tooltip:
-      "Scans the cloned repository with gitleaks for committed secrets such as API keys, tokens and private keys. The project's own .gitleaks.toml allowlist is honoured. Findings show the rule and location only, never the secret.",
+      "Scans the cloned repository with gitleaks for committed secrets such as API keys, tokens and private keys. Findings in test code, example data and documentation are listed but not counted. The project's own .gitleaks.toml allowlist is honoured. Findings show the rule and location only, never the secret.",
     },
     {
     icon: "⭐",

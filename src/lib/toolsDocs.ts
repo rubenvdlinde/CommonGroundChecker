@@ -318,7 +318,8 @@ export const TOOL_GROUPS: ToolGroup[] = [
         tool: "gitleaks over the files of the repository",
         version: "8.30.1",
         licence: "MIT",
-        proves: "That no file in the checked tree matches one of gitleaks' secret patterns.",
+        proves:
+          "That no file in the checked tree, outside test code, example data and documentation, matches one of gitleaks' secret patterns. Matches in those paths are listed, not counted.",
         doesNotProve:
           "That the git history is clean, or that a secret in a format gitleaks does not know is absent.",
         inReview: false,

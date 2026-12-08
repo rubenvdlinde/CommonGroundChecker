@@ -52,7 +52,7 @@ A component declares a standard and its version the same way, with the official 
 |---|-----------|-------|----------|
 | 10 | **Security policy** — SECURITY file with responsible disclosure info | Mandatory | [GitHub docs](https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository) |
 | 11 | **OWASP Secure Coding** — heuristic static analysis checks for common insecure patterns | Mandatory | [OWASP Secure Coding Practices](https://owasp.org/www-project-secure-coding-practices/) |
-| 30 | **No committed secrets** — gitleaks scans the working tree for API keys, tokens and private keys, honouring the project's `.gitleaks.toml`. Findings in test paths (`tests/`, `test/`, `__tests__/`, `spec/`, `fixtures/`, `__fixtures__/`, `testdata/`, `*.test.*`, `*.spec.*`, `*_test.*`, `test_*.py`) are left out and counted in the message, unless the repository has its own `.gitleaks.toml` | Recommended | [gitleaks](https://github.com/gitleaks/gitleaks) |
+| 30 | **No committed secrets** — gitleaks scans the working tree for API keys, tokens and private keys, honouring the project's `.gitleaks.toml`. Only findings outside test code (`tests/`, `test/`, `__tests__/`, `spec/`, `*.test.*`, `*.spec.*`, `*Test.php`, `*_test.*`, `test_*.py`, `conftest.py`), example data (`fixtures/`, `__fixtures__/`, `testdata/`, `example(s)/`, `example-sets/`, `sample(s)/`, `seed(s)/`, `mock(s)/`, `*.example`, `*.sample`) and documentation (`docs/`, `doc/`, `*.md`, `*.rst`, `*.adoc`) count; the others are listed in the evidence as not counted. `SECRET_SCAN_TIMEOUT_SECONDS` (default 300) caps the scan | Recommended | [gitleaks](https://github.com/gitleaks/gitleaks) |
 | 31 | **OpenSSF Scorecard** — the public OpenSSF Scorecard (0 to 10) rated 1 to 5 stars with this checker's own bands; GitHub repositories only | Recommended | [OpenSSF Scorecard](https://scorecard.dev) |
 | 26 | **Open Source Health** — production dependencies from the lockfiles rated from 0.5 to 5.5 (1 to 5 stars) on known vulnerabilities ([OSV.dev](https://osv.dev)), freshness, activity, licence risk and dependency management | Recommended | [Open Source Health model](https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/quality-model-documents/open-source-health.md) |
 
@@ -131,6 +131,7 @@ Environment variables of the web container:
 | `GITHUB_TOKEN` | none | GitHub token, raises the API rate limit |
 | `GITLAB_TOKEN` | none | GitLab token for GitLab repositories |
 | `MAINTAINABILITY_TIMEOUT_SECONDS` | 600 | Time limit of one maintainability analysis |
+| `SECRET_SCAN_TIMEOUT_SECONDS` | 300 | Time limit of one gitleaks scan |
 | `SONARQUBE_URL` | none | Base URL of a SonarQube server to compare with, for example `https://sonar.example.org`; the comparison needs both SonarQube variables |
 | `SONARQUBE_TOKEN` | none | SonarQube user token with Browse permission on the projects; sent only as a bearer header, never stored in results or logs |
 

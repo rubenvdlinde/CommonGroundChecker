@@ -742,7 +742,8 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
         criteria: [{ checkId: "secretscanning", name: "No committed secrets", tool: "gitleaks 8.30.1" }],
         rating: [
           "gitleaks scans the files of the repository, honouring the project's own .gitleaks.toml and .gitleaksignore. Findings are reported by rule and location, never with the secret itself.",
-          "No finding passes, a finding fails. When gitleaks cannot run, the criterion warns. A pass rates 5.5, a warning 3 and a fail 0.5.",
+          "Only findings outside test code, example data and documentation count. Those are listed as not counted, so a reader can still check them.",
+          "No counted finding passes, a counted finding fails. When gitleaks cannot run, the criterion warns. A pass rates 5.5, a warning 3 and a fail 0.5.",
         ],
         counted: true,
         sources: [SOURCES.gitleaks, SOURCES.cwe798, SOURCES.owaspSecrets],

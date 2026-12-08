@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkSecretScanning,
+  classifyFindingPath,
   findingsToEvidence,
   isTestPath,
   parseGitleaksReport,
@@ -110,62 +111,124 @@ describe("secretScanResult", () => {
     const result = secretScanResult({ ran: false, timedOut: true });
     expect(result.status).toBe("warn");
     expect(result.message).toContain("Secret scanning could not run");
-    expect(result.message).toContain("120 seconds");
+    expect(result.message).toContain("300 seconds");
+  });
+});
+
+describe("classifyFindingPath", () => {
+  it.each([
+    "tests/config.ts",
+    "tests/Unit/Service/TokenServiceTest.php",
+    "src/test/resources/app.properties",
+    "web/__tests__/api.ts",
+    "spec/models/user_spec.rb",
+    "src/api.test.ts",
+    "src/components/Login.spec.js",
+    "lib/Service/AuthServiceTest.php",
+    "pkg/client_test.go",
+    "zaken/api_test.py",
+    "src/zaken/test_api.py",
+    "conftest.py",
+  ])("treats %s as test code", (filePath) => {
+    expect(classifyFindingPath(filePath)).toBe("test");
+  });
+
+  it.each([
+    "src/fixtures/keys.json",
+    "app/__fixtures__/token.txt",
+    "pkg/testdata/cert.pem",
+    "examples/docker-compose.yml",
+    "example/config.yml",
+    "lib/Settings/example-sets/kvk.json",
+    "samples/request.json",
+    "database/seeds/users.sql",
+    "src/mocks/handlers.ts",
+    "src/__mocks__/api.ts",
+    "config/app.example",
+    ".env.example",
+    "config/settings.sample",
+    "config/config.example.php",
+  ])("treats %s as example data", (filePath) => {
+    expect(classifyFindingPath(filePath)).toBe("example");
+  });
+
+  it.each(["docs/api/authentication.md", "doc/setup.txt", "README.md", "guide/install.rst", "manual/admin.adoc"])(
+    "treats %s as documentation",
+    (filePath) => {
+      expect(classifyFindingPath(filePath)).toBe("docs");
+    }
+  );
+
+  it.each([
+    "src/config.ts",
+    "src/testing.ts",
+    "src/contest_api.py",
+    "lib/Service/Latest.php",
+    "lib/Service/Contest.php",
+    "lib/Service/ExampleService.php",
+    "keys/id_rsa",
+    "src/documents/index.ts",
+  ])("counts %s as production code", (filePath) => {
+    expect(classifyFindingPath(filePath)).toBeNull();
+  });
+
+  it("reads Windows separators", () => {
+    expect(classifyFindingPath("tests\\Unit\\FooTest.php")).toBe("test");
   });
 });
 
 describe("isTestPath", () => {
-  it.each([
-    "tests/config.ts",
-    "src/test/resources/app.properties",
-    "web/__tests__/api.ts",
-    "spec/models/user_spec.rb",
-    "src/fixtures/keys.json",
-    "app/__fixtures__/token.txt",
-    "pkg/testdata/cert.pem",
-    "src/api.test.ts",
-    "src/api.spec.js",
-    "pkg/client_test.go",
-    "src/zaken/test_api.py",
-  ])("treats %s as a test path", (filePath) => {
-    expect(isTestPath(filePath)).toBe(true);
+  it("is true for test code only", () => {
+    expect(isTestPath("tests/config.ts")).toBe(true);
+    expect(isTestPath("src/fixtures/keys.json")).toBe(false);
+    expect(isTestPath("docs/latest.md")).toBe(false);
   });
-
-  it.each(["src/config.ts", "src/testing.ts", "docs/latest.md", "src/contest_api.py", "keys/id_rsa"])(
-    "treats %s as production code",
-    (filePath) => {
-      expect(isTestPath(filePath)).toBe(false);
-    }
-  );
 });
 
-describe("test path findings", () => {
+describe("findings outside the counted scope", () => {
   const findings = [
-    { RuleID: "generic-api-key", File: "/tmp/repo/src/config.ts", StartLine: 3 },
-    { RuleID: "generic-api-key", File: "/tmp/repo/tests/fixtures/settings.json", StartLine: 7 },
-    { RuleID: "private-key", File: "/tmp/repo/src/zaken/test_api.py", StartLine: 1 },
+    { RuleID: "generic-api-key", File: "/tmp/repo/tests/Unit/Service/TokenServiceTest.php", StartLine: 7 },
+    { RuleID: "generic-api-key", File: "/tmp/repo/src/components/Login.spec.js", StartLine: 12 },
+    { RuleID: "generic-api-key", File: "/tmp/repo/lib/Settings/example-sets/kvk.json", StartLine: 40 },
+    { RuleID: "curl-auth-user", File: "/tmp/repo/docs/api/objects.md", StartLine: 3 },
   ];
+  const realLooking = { RuleID: "aws-access-token", File: "/tmp/repo/lib/Service/StorageService.php", StartLine: 21 };
 
-  it("leaves findings in test paths out by default and says how many", () => {
+  it("passes when every finding is in tests, example data or documentation, and lists them", () => {
     const result = secretScanResult({ ran: true, findings }, "/tmp/repo");
-    expect(result.status).toBe("fail");
-    expect(result.message).toContain("1 potential secret in");
-    expect(result.message).toContain("2 findings in test paths");
-    expect(result.evidence).toEqual(["generic-api-key: src/config.ts:3"]);
-  });
-
-  it("passes when every finding is in a test path, and still reports the count", () => {
-    const result = secretScanResult({ ran: true, findings: findings.slice(1) }, "/tmp/repo");
     expect(result.status).toBe("pass");
-    expect(result.message).toContain("2 findings in test paths (tests, fixtures and test files) were left out");
+    expect(result.message).toContain("Not counted: 2 in tests, 1 in example data, 1 in documentation");
+    expect(result.evidence).toEqual([
+      "Not counted: 2 in tests, 1 in example data, 1 in documentation.",
+      "generic-api-key: tests/Unit/Service/TokenServiceTest.php:7 (tests, not counted)",
+      "generic-api-key: src/components/Login.spec.js:12 (tests, not counted)",
+      "generic-api-key: lib/Settings/example-sets/kvk.json:40 (example data, not counted)",
+      "curl-auth-user: docs/api/objects.md:3 (documentation, not counted)",
+    ]);
   });
 
-  it("keeps findings in test paths when the repository has its own .gitleaks.toml", () => {
-    const result = secretScanResult({ ran: true, findings, projectConfig: true }, "/tmp/repo");
+  it("still fails on a finding in production code, listed before the ones that do not count", () => {
+    const result = secretScanResult({ ran: true, findings: [...findings, realLooking] }, "/tmp/repo");
     expect(result.status).toBe("fail");
-    expect(result.message).toContain("3 potential secrets");
-    expect(result.message).not.toContain("left out");
-    expect(result.evidence).toHaveLength(3);
+    expect(result.message).toContain("1 potential secret outside tests");
+    expect(result.message).toContain("Not counted: 2 in tests, 1 in example data, 1 in documentation");
+    expect(result.evidence?.[0]).toBe("aws-access-token: lib/Service/StorageService.php:21");
+    expect(result.evidence?.[1]).toBe("Not counted: 2 in tests, 1 in example data, 1 in documentation.");
+    expect(result.evidence).toHaveLength(6);
+  });
+
+  it("says nothing about uncounted findings when there are none", () => {
+    const result = secretScanResult({ ran: true, findings: [realLooking] }, "/tmp/repo");
+    expect(result.message).not.toContain("Not counted");
+    expect(result.evidence).toEqual(["aws-access-token: lib/Service/StorageService.php:21"]);
+  });
+
+  it("caps the uncounted list and reports the remainder", () => {
+    const many = Array.from({ length: 53 }, (_, index) => ({ RuleID: "generic-api-key", File: `tests/t${index}.ts` }));
+    const result = secretScanResult({ ran: true, findings: many });
+    expect(result.status).toBe("pass");
+    expect(result.evidence).toHaveLength(52);
+    expect(result.evidence?.[51]).toBe("... and 3 more not counted");
   });
 });
 

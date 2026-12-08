@@ -7,12 +7,29 @@ import type { CheckResult, CheckStatus } from "../types";
 const CHECK_ID = "secretscanning";
 const TITLE = "No committed secrets";
 const DESCRIPTION =
-  "The repository's working tree is scanned with gitleaks for committed secrets such as API keys, tokens and private keys. Findings in test paths such as tests/ and fixtures/ are left out, unless the project has its own .gitleaks.toml. A project's own .gitleaks.toml and .gitleaksignore are honoured.";
+  "The repository's working tree is scanned with gitleaks for committed secrets such as API keys, tokens and private keys. Only findings outside test code, example data and documentation count; those are listed but not counted. A project's own .gitleaks.toml and .gitleaksignore are honoured.";
 const REFERENCE_URL = "https://github.com/gitleaks/gitleaks";
-const SCAN_TIMEOUT_MS = 120_000;
+const SCAN_TIMEOUT_MS = (Number(process.env.SECRET_SCAN_TIMEOUT_SECONDS) || 300) * 1000;
 const MAX_EVIDENCE_LINES = 10;
+const MAX_NOT_COUNTED_LINES = 50;
+
+/** Where a finding that does not count lives. */
+export type NotCountedClass = "test" | "example" | "docs";
+
+const NOT_COUNTED_ORDER: NotCountedClass[] = ["test", "example", "docs"];
+const NOT_COUNTED_LABELS: Record<NotCountedClass, string> = {
+  test: "tests",
+  example: "example data",
+  docs: "documentation",
+};
+
 const TEST_PATH_PATTERN =
-  /(^|\/)(tests?|__tests__|spec|fixtures|__fixtures__|testdata)(\/|$)|\.(test|spec)\.[^/]+$|_test\.[^/]+$|(^|\/)test_[^/]*\.py$/i;
+  /(^|\/)(tests?|__tests__|spec)(\/|$)|\.(test|spec)\.[^/]+$|_test\.[^/]+$|(^|\/)(test_[^/]*|conftest)\.py$/i;
+// Case-sensitive, so Latest.php and Contest.php stay production code.
+const PHP_TEST_PATTERN = /[^/]Test\.php$/;
+const EXAMPLE_PATH_PATTERN =
+  /(^|\/)(fixtures|__fixtures__|testdata|examples?|example-sets|samples?|seeds?|mocks?|__mocks__)(\/|$)|\.(example|sample)(\.[^/]+)?$/i;
+const DOCS_PATH_PATTERN = /(^|\/)docs?\/|\.(md|rst|adoc)$/i;
 
 interface CommandResult {
   code: number;
@@ -33,8 +50,6 @@ export interface SecretScanOutcome {
   ran: boolean;
   timedOut?: boolean;
   findings?: GitleaksFinding[];
-  /** The repository has its own .gitleaks.toml, so no default test path exclusion applies. */
-  projectConfig?: boolean;
   /** Diagnostic output shown when the scan could not run. */
   stderr?: string;
 }
@@ -114,9 +129,22 @@ function findingPath(finding: GitleaksFinding, repoPath?: string): string {
   return repoPath && path.isAbsolute(file) ? path.relative(repoPath, file) : file;
 }
 
-/** True for paths of tests and test data: test directories, fixtures and test file names. */
+/**
+ * Says whether a path is test code, example or seed data, or documentation,
+ * in that order, and null for every other path. Findings there are listed but
+ * not counted.
+ */
+export function classifyFindingPath(filePath: string): NotCountedClass | null {
+  const normalised = filePath.replace(/\\/g, "/");
+  if (TEST_PATH_PATTERN.test(normalised) || PHP_TEST_PATTERN.test(normalised)) return "test";
+  if (EXAMPLE_PATH_PATTERN.test(normalised)) return "example";
+  if (DOCS_PATH_PATTERN.test(normalised)) return "docs";
+  return null;
+}
+
+/** True for paths of test code: test directories and test file names. */
 export function isTestPath(filePath: string): boolean {
-  return TEST_PATH_PATTERN.test(filePath.replace(/\\/g, "/"));
+  return classifyFindingPath(filePath) === "test";
 }
 
 /**
@@ -166,21 +194,41 @@ export function secretScanResult(outcome: SecretScanOutcome, repoPath?: string):
     return result("warn", "Secret scanning could not run.", firstLines(outcome.stderr ?? "", 5));
   }
 
-  const findings = outcome.projectConfig
-    ? outcome.findings
-    : outcome.findings.filter((finding) => !isTestPath(findingPath(finding, repoPath)));
-  const excluded = outcome.findings.length - findings.length;
-  const excludedNote =
-    excluded > 0
-      ? ` ${excluded} finding${excluded === 1 ? "" : "s"} in test paths (tests, fixtures and test files) ${excluded === 1 ? "was" : "were"} left out; add a .gitleaks.toml to the repository to decide this yourself.`
-      : "";
-
-  const count = findings.length;
-  if (count === 0) {
-    return result("pass", `Gitleaks found no committed secrets in the working tree.${excludedNote}`, []);
+  const counted: GitleaksFinding[] = [];
+  const notCounted: Record<NotCountedClass, GitleaksFinding[]> = { test: [], example: [], docs: [] };
+  for (const finding of outcome.findings) {
+    const scope = classifyFindingPath(findingPath(finding, repoPath));
+    if (scope) notCounted[scope].push(finding);
+    else counted.push(finding);
   }
 
-  const evidence = findingsToEvidence(findings, repoPath);
+  const notCountedTotal = NOT_COUNTED_ORDER.reduce((sum, scope) => sum + notCounted[scope].length, 0);
+  const notCountedSummary =
+    notCountedTotal > 0
+      ? `Not counted: ${NOT_COUNTED_ORDER.map((scope) => `${notCounted[scope].length} in ${NOT_COUNTED_LABELS[scope]}`).join(", ")}`
+      : "";
+  const notCountedNote = notCountedTotal > 0 ? ` ${notCountedSummary}; they are listed so you can check them.` : "";
+  const notCountedEvidence: string[] = [];
+  if (notCountedTotal > 0) {
+    const lines = NOT_COUNTED_ORDER.flatMap((scope) =>
+      findingsToEvidence(notCounted[scope], repoPath).map((line) => `${line} (${NOT_COUNTED_LABELS[scope]}, not counted)`)
+    );
+    notCountedEvidence.push(`${notCountedSummary}.`, ...lines.slice(0, MAX_NOT_COUNTED_LINES));
+    if (lines.length > MAX_NOT_COUNTED_LINES) {
+      notCountedEvidence.push(`... and ${lines.length - MAX_NOT_COUNTED_LINES} more not counted`);
+    }
+  }
+
+  const count = counted.length;
+  if (count === 0) {
+    return result(
+      "pass",
+      `Gitleaks found no committed secrets outside tests, example data and documentation.${notCountedNote}`,
+      notCountedEvidence
+    );
+  }
+
+  const evidence = findingsToEvidence(counted, repoPath);
   const shown = evidence.slice(0, MAX_EVIDENCE_LINES);
   if (evidence.length > shown.length) {
     shown.push(`... and ${evidence.length - shown.length} more`);
@@ -188,8 +236,8 @@ export function secretScanResult(outcome: SecretScanOutcome, repoPath?: string):
 
   return result(
     "fail",
-    `Gitleaks found ${count} potential secret${count === 1 ? "" : "s"} in the working tree. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml.${excludedNote}`,
-    shown
+    `Gitleaks found ${count} potential secret${count === 1 ? "" : "s"} outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml.${notCountedNote}`,
+    [...shown, ...notCountedEvidence]
   );
 }
 
@@ -239,7 +287,7 @@ export async function checkSecretScanning(localRepoPath?: string): Promise<Check
       return secretScanResult({ ran: false, stderr: scan.stderr || `gitleaks exited with code ${scan.code}` });
     }
 
-    return secretScanResult({ ran: true, findings: report, projectConfig: hasProjectConfig }, localRepoPath);
+    return secretScanResult({ ran: true, findings: report }, localRepoPath);
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }

@@ -589,12 +589,13 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     title: "No committed secrets",
     source: "checklist",
     sourceNote: "A measurement for the security criteria: committed secrets are a hardcoded-credentials weakness (CWE-798).",
-    what: "The working tree, scanned for committed secrets such as API keys, tokens and private keys. Test paths are left out.",
-    why: "A secret in a public repository can be used by anyone who finds it.",
+    what: "The working tree, scanned for committed secrets such as API keys, tokens and private keys. Only findings outside test code, example data and documentation count for the result. Test code is tests/, test/, __tests__/ and spec/, and files named *.spec.*, *.test.*, *Test.php, *_test.go, *_test.py or conftest.py. Example data is fixtures/, __fixtures__/, testdata/, example(s)/, example-sets/, sample(s)/, seed(s)/ and mock(s)/, and files ending in .example or .sample, such as .env.example. Documentation is docs/ and doc/, and files ending in .md, .rst or .adoc. Findings there are listed in the evidence as not counted, with their paths, and change nothing in the result. The project's own .gitleaks.toml and .gitleaksignore are honoured for every path.",
+    why: "A secret in a public repository can be used by anyone who finds it. Tests, example data and documentation are full of fake tokens and passwords made to look real, so counting them would fail most projects for nothing. A real key in a test is still visible: it is in the not counted list, where a reader can check it.",
     howToPass: [
       "Remove the secret and revoke it: it is public already.",
       "Load secrets from the environment or a secret store.",
       "Mark a known false positive in .gitleaksignore.",
+      "Check the findings listed as not counted: a real secret there is just as public.",
     ],
   },
   {
