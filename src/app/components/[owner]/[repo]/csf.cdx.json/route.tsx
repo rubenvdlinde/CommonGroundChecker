@@ -5,7 +5,6 @@ import { CSF } from "@/lib/frameworks/csf";
 import { loadRepositoryRun } from "@/lib/repositoryRun";
 
 /** The static export writes one file per component; the server answers on request. */
-export const dynamic = IS_STATIC_SITE ? "force-static" : "force-dynamic";
 export const generateStaticParams = IS_STATIC_SITE ? staticRepositoryParams : undefined;
 
 /** The component's measured and declared CSF answers of its latest run, as a CycloneDX 1.7 attestation. */

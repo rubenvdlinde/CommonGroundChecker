@@ -152,7 +152,7 @@ describe("checkRemote with declaration files", () => {
     const remote: RemoteChecks = {
       isPublic: async () => true,
       publiccodeFile: async () => "publiccode.yml",
-      declarationFiles: async (url) =>
+      declarationFiles: async (url): Promise<Record<string, string>> =>
         url.endsWith("/bad")
           ? { "declarations.yml": valid.replace("answer: 4", "answer: 7") }
           : url.endsWith("/good")
