@@ -10,6 +10,7 @@
  * no check results, no evidence, no aspect ratings.
  */
 import { sovereigntySummaryOf, type SovereigntySummary } from "../sovereignty/summary";
+import { sfpcSummaryOf, type SfpcSummary } from "../sfpc/summary";
 import { countIssues } from "@/lib/issues";
 import { adoptionFactsOf, withAdoptionConditions } from "@/lib/ratings";
 import { computeMaintained, declaredUsersOf, developmentStatusOf } from "@/lib/maintained";
@@ -148,6 +149,8 @@ export interface IndexLatestAnalysis extends ScannedRef {
   standardsEvidence: string[] | null;
   /** The overall and per-objective SEAL of the Sovereignty (CSF) criteria; null when the analysis has none */
   sovereignty: SovereigntySummary | null;
+  /** The Standard for Public Code compliance per criterion; null when the analysis has none */
+  sfpc: SfpcSummary | null;
 }
 
 /** One repository in index.json: the fields of GET /api/repositories, plus what the static site adds. */
@@ -422,6 +425,7 @@ export function buildIndexEntry(source: IndexSource, now: Date): IndexEntry {
           maintained: analysis.maintained,
           standardsEvidence: standardsEvidenceOf(analysis.results),
           sovereignty: sovereigntySummaryOf(analysis.results),
+          sfpc: sfpcSummaryOf(analysis.results),
         }
       : null,
     basisset: config.basisset === true,

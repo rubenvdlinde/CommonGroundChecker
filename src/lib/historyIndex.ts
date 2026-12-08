@@ -13,6 +13,7 @@ import { isRating, storedCategoryRatings, summaryAdoptionFacts, withAdoptionCond
 import { minimumRatingFor } from "./stars";
 import type { Endorsement } from "./types";
 import { parseSovereigntySummary, type SovereigntySummary } from "./sovereignty/summary";
+import { parseSfpcSummary, type SfpcSummary } from "./sfpc/summary";
 
 /**
  * One repository on the Components index, in a JSON-serialisable shape: the
@@ -34,6 +35,8 @@ export interface HistoryIndexEntry extends RepoSummary {
   aiReadiness: number | null;
   /** The Sovereignty (CSF) SEALs of the latest analysis; null when it has none */
   sovereignty: SovereigntySummary | null;
+  /** The Standard for Public Code compliance of the latest analysis; null when it has none */
+  sfpc: SfpcSummary | null;
 }
 
 /** The informative category the AI readiness filter reads. */
@@ -127,6 +130,7 @@ export function toHistoryIndexEntry(repository: RepoSummary, options: HistoryInd
       return isRating(value) ? value : null;
     })(),
     sovereignty: parseSovereigntySummary(latest?.sovereignty),
+    sfpc: parseSfpcSummary(latest?.sfpc),
     lifecycle,
     basisset: matchBasisset(options.basisset, repository.repoUrl, version),
     rating: isRating(latest?.rating) ? (latest.rating as number) : null,

@@ -9,6 +9,7 @@ import type { RepoSummary } from "@/generated/openapi-client";
 import AddComponentPanel from "@/components/AddComponentPanel";
 import LifecycleChip, { BasissetChip } from "@/components/LifecycleChip";
 import SealPill from "@/components/SealPill";
+import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
 import RatingBadge from "@/components/RatingBadge";
 import RepoLogo from "@/components/RepoLogo";
 import RunStatus, { runStatus } from "@/components/RunStatus";
@@ -543,6 +544,7 @@ export default function HistoryPageClient({
                           <p className="mt-1 flex flex-wrap items-center gap-2">
                             <LifecycleChip status={repository.lifecycle.status} />
                             <SealPill seal={repository.sovereignty?.seal ?? null} />
+                            <SfpcPill {...sfpcPillProps(repository.sfpc ?? null)} />
                             {repository.basisset.entries.length > 0 && (
                               <BasissetChip inBasisset={repository.basisset.entries.some((entry) => entry.inBasisset)} />
                             )}

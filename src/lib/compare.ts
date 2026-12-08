@@ -10,6 +10,8 @@ import { COMPARE_PATH } from "./routes";
 import type { CheckResult, CheckStatus } from "./types";
 import { CSF } from "./frameworks/csf";
 import type { CellMarker, SovereigntySummary } from "./sovereignty/summary";
+import { SFPC } from "./frameworks/sfpc";
+import type { SfpcSummary } from "./sfpc/summary";
 
 export type Winner = "a" | "b" | "equal" | "not-comparable";
 
@@ -114,6 +116,41 @@ export function compareSeals(a: SovereigntySummary | null, b: SovereigntySummary
       a: objective(a, item.id),
       b: objective(b, item.id),
     })),
+  ].map((row) => ({ ...row, winner: winner(row.a, row.b) }));
+}
+
+export interface SfpcSide {
+  /** 0 to 1 */
+  compliance: number;
+  /** Every MUST met; null for the overall row */
+  mustsMet: boolean | null;
+}
+
+export interface SfpcRow {
+  id: string;
+  title: string;
+  a: SfpcSide | null;
+  b: SfpcSide | null;
+  winner: Winner;
+}
+
+/** The overall compliance with the Standard for Public Code, then each criterion's; a higher share is better. */
+export function compareSfpc(a: SfpcSummary | null, b: SfpcSummary | null): SfpcRow[] {
+  const winner = (x: SfpcSide | null, y: SfpcSide | null): Winner => {
+    if (!x || !y) return "not-comparable";
+    const dx = Math.round(x.compliance * 100);
+    const dy = Math.round(y.compliance * 100);
+    return dx === dy ? "equal" : dx > dy ? "a" : "b";
+  };
+  const overall = (summary: SfpcSummary | null): SfpcSide | null =>
+    summary && summary.compliance !== null ? { compliance: summary.compliance, mustsMet: null } : null;
+  const criterion = (summary: SfpcSummary | null, id: string): SfpcSide | null => {
+    const found = summary?.criteria[id];
+    return found && found.compliance !== null ? { compliance: found.compliance, mustsMet: found.mustsMet } : null;
+  };
+  return [
+    { id: "overall", title: "Overall (mean of the criteria)", a: overall(a), b: overall(b) },
+    ...SFPC.objectives.map((item) => ({ id: item.id, title: item.title, a: criterion(a, item.id), b: criterion(b, item.id) })),
   ].map((row) => ({ ...row, winner: winner(row.a, row.b) }));
 }
 

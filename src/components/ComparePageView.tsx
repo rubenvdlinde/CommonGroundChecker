@@ -4,11 +4,13 @@ import {
   compareCategoryRatings,
   compareCriteria,
   compareSeals,
+  compareSfpc,
   componentKeyText,
   tallyWinners,
   type CriterionSide,
   type RatingRow,
   type SealSide,
+  type SfpcSide,
   type Winner,
 } from "@/lib/compare";
 import type { CompareSide } from "@/lib/compareSide";
@@ -19,6 +21,9 @@ import { describeOverlap, functionalityOverlap } from "@/lib/functionalities/ove
 import { FUNCTIONALITIES_PATH, COMPARE_PATH, functionalityHref, providerHref } from "@/lib/routes";
 import { SERVICE_LABELS } from "@/lib/staticSite/config";
 import SealPill from "@/components/SealPill";
+import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
+import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
+import { compliancePercent } from "@/lib/sfpc/summary";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
 
 export interface CompareOption {
@@ -232,6 +237,12 @@ export default function ComparePageView({
   );
 }
 
+function sfpcText(side: SfpcSide | null): string {
+  if (!side) return "Not measured";
+  const musts = side.mustsMet === null ? "" : side.mustsMet ? ", every MUST met" : ", a MUST not met";
+  return `${compliancePercent(side.compliance)}${musts}`;
+}
+
 function SideHeading({ side }: { side: CompareSide }) {
   return (
     <div className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3">
@@ -242,7 +253,7 @@ function SideHeading({ side }: { side: CompareSide }) {
       </p>
       <p className="break-words text-xs text-gray-500">{componentKeyText(side.key)}</p>
       <p className="pt-1">
-        <SealPill seal={side.sovereignty?.seal ?? null} />
+        <SealPill seal={side.sovereignty?.seal ?? null} /> <SfpcPill {...sfpcPillProps(side.sfpc)} />
       </p>
       <p className="text-xs text-gray-500">
         {side.checkedAt ? `Checked ${formatDate(side.checkedAt)}` : "Not checked yet"}
@@ -408,6 +419,33 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
                 </th>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{sealText(row.a)}</td>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{sealText(row.b)}</td>
+                <WinnerCell winner={row.winner} a={a.name} b={b.name} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="Standard for Public Code">
+        <p className="text-sm text-gray-700">
+          The compliance with each criterion of the Standard for Public Code; higher is better. A MUST weighs three
+          times a SHOULD, and an unknown requirement counts as not met.{" "}
+          <Link href={SFPC_DOC_HREF} className="text-cg-lightblue hover:underline">
+            How the Standard is rated
+          </Link>
+          .
+        </p>
+        <table className="w-full table-fixed text-xs sm:text-sm">
+          <caption className="sr-only">The compliance of each component, overall and per criterion</caption>
+          <TableHead a={a.name} b={b.name} first="Criterion" />
+          <tbody>
+            {compareSfpc(a.sfpc, b.sfpc).map((row) => (
+              <tr key={row.id} className="border-b border-gray-100 align-top">
+                <th scope="row" className="break-words px-2 py-2 text-left font-normal text-gray-800">
+                  {row.title}
+                </th>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{sfpcText(row.a)}</td>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{sfpcText(row.b)}</td>
                 <WinnerCell winner={row.winner} a={a.name} b={b.name} />
               </tr>
             ))}

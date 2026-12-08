@@ -3,6 +3,8 @@ import Link from "next/link";
 import { criterionDocHref } from "@/lib/criteria";
 import { EXAMPLE_DECLARATIONS } from "@/lib/declarations/example";
 import { CSF, SEAL_LEVELS } from "@/lib/frameworks/csf";
+import { SFPC, SFPC_LEVEL_WEIGHTS, SFPC_SOURCE } from "@/lib/frameworks/sfpc";
+import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
 
 export const metadata: Metadata = {
   title: "Declarations | Common Ground Component Checker",
@@ -12,15 +14,25 @@ export const metadata: Metadata = {
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TEMPLATE_HREF = `${BASE_PATH}/frameworks/csf-declarations-template.yml`;
 const STANDARD_HREF = `${BASE_PATH}/frameworks/csf.cdx.json`;
+const SFPC_TEMPLATE_HREF = `${BASE_PATH}/frameworks/sfpc-declarations-template.yml`;
+const SFPC_STANDARD_HREF = `${BASE_PATH}/frameworks/sfpc.cdx.json`;
 
 const h2 = "text-2xl font-bold text-cg-blue";
 const p = "text-gray-700";
 const link = "text-cg-lightblue hover:underline";
 const code = "overflow-x-auto rounded-lg bg-gray-50 border border-gray-200 p-3 text-xs text-gray-800";
 
-const MEASURABILITY_COUNTS = CSF.questions.reduce(
-  (counts, question) => ({ ...counts, [question.measurability]: counts[question.measurability] + 1 }),
-  { measurable: 0, partly: 0, declaration: 0 }
+function measurabilityCounts(questions: typeof CSF.questions) {
+  return questions.reduce(
+    (counts, question) => ({ ...counts, [question.measurability]: counts[question.measurability] + 1 }),
+    { measurable: 0, partly: 0, declaration: 0 }
+  );
+}
+
+const MEASURABILITY_COUNTS = measurabilityCounts(CSF.questions);
+const SFPC_COUNTS = measurabilityCounts(SFPC.questions);
+const SFPC_LEVEL_COUNTS = (["MUST", "SHOULD", "MAY"] as const).map(
+  (level) => [level, SFPC.questions.filter((question) => question.level === level).length] as const
 );
 
 /** How a supplier answers, in its own repository, the questions the checker cannot measure. */
@@ -61,15 +73,16 @@ export default function DeclarationsPage() {
           </li>
           <li>
             One section per framework, keyed by its id. <code>csf</code> holds the answers to the EU Cloud
-            Sovereignty Framework. Other frameworks, such as the criteria of the Standard for Public Code the
-            checker cannot measure, get their own section later.
+            Sovereignty Framework, <code>sfpc</code> the answers to the Standard for Public Code.
           </li>
         </ul>
         <p className={p}>Per question you give:</p>
         <ul className="list-disc pl-5 space-y-1 text-gray-700">
           <li>
-            <code>answer</code>: the number of the answer you choose, 1 to 5, or <code>not-applicable</code> when
-            the question does not apply to software, such as the questions about hardware.
+            <code>answer</code>: in <code>csf</code> the number of the answer you choose, 1 to 5; in{" "}
+            <code>sfpc</code> one of <code>met</code>, <code>partly</code> or <code>not-met</code>. Or{" "}
+            <code>not-applicable</code> when the question does not apply to the software, such as the questions
+            about hardware.
           </li>
           <li>
             <code>evidence</code>: public https links that back the answer, each as a URL or with a{" "}
@@ -130,6 +143,59 @@ export default function DeclarationsPage() {
         </p>
       </section>
 
+      <section aria-labelledby="sfpc" className="space-y-3">
+        <h2 id="sfpc" className={h2}>The Standard for Public Code section</h2>
+        <p className={p}>
+          The Foundation for Public Code&apos;s Standard for Public Code, version {SFPC.version} of{" "}
+          {SFPC_SOURCE.published}, has {SFPC.objectives.length} criteria with {SFPC.questions.length} requirements:{" "}
+          {SFPC_LEVEL_COUNTS.map(([level, count]) => `${count} ${level}`).join(", ")}. You answer a requirement with{" "}
+          <code>met</code>, <code>partly</code>, <code>not-met</code> or <code>not-applicable</code>. A requirement id
+          is the criterion and the place of the requirement in its list, for example{" "}
+          <code>require-review-of-contributions.2</code>.
+        </p>
+        <p className={p}>
+          The checker measures {SFPC_COUNTS.measurable} requirements, sees a signal for {SFPC_COUNTS.partly} more, and
+          leaves {SFPC_COUNTS.declaration} to you. A measurement counts over your answer. A signal does not: your answer
+          replaces it. Leave an answer out and the requirement counts as not met.
+        </p>
+        <p className={p}>
+          A MUST weighs {SFPC_LEVEL_WEIGHTS.MUST}, a SHOULD {SFPC_LEVEL_WEIGHTS.SHOULD} and a MAY{" "}
+          {SFPC_LEVEL_WEIGHTS.MAY}: a MAY shows, but never counts. A requirement you declare not applicable is left out of
+          the score. See{" "}
+          <Link href={SFPC_DOC_HREF} className={link}>
+            how the Standard for Public Code is rated
+          </Link>
+          .
+        </p>
+        <pre className={code}>
+          <code>{`sfpc:
+  require-review-of-contributions.2:
+    answer: met
+    evidence:
+      - url: https://github.com/example/component/blob/main/CONTRIBUTING.md#review
+        title: Review checklist
+  bundle-policy-and-source-code.1:
+    answer: not-applicable
+    note: A generic register; no policy is executed in the code.`}</code>
+        </pre>
+        <p className={p}>
+          Source:{" "}
+          <a href={SFPC_SOURCE.url} className={link} rel="noopener noreferrer">
+            {SFPC_SOURCE.title}
+          </a>
+          , extracted from release tag {SFPC_SOURCE.tag} of the{" "}
+          <a href={SFPC_SOURCE.repository} className={link} rel="noopener noreferrer">
+            Standard&apos;s repository
+          </a>
+          . {SFPC.idNote}
+        </p>
+        <p className={p}>
+          <a href={SFPC_TEMPLATE_HREF} className={link} download>
+            Download the Standard for Public Code template
+          </a>
+        </p>
+      </section>
+
       <section aria-labelledby="example" className="space-y-3">
         <h2 id="example" className={h2}>A full example</h2>
         <pre className={code}>
@@ -179,11 +245,17 @@ export default function DeclarationsPage() {
           <a href={STANDARD_HREF} className={link}>
             csf.cdx.json
           </a>
-          . Each requirement is an objective or a question, and the levels are SEAL-0 to SEAL-4.
+          . Each requirement is an objective or a question, and the levels are SEAL-0 to SEAL-4. The Standard for
+          Public Code is published the same way:{" "}
+          <a href={SFPC_STANDARD_HREF} className={link}>
+            sfpc.cdx.json
+          </a>
+          , with each criterion and requirement as a requirement and its MUST, SHOULD or MAY level as a property.
         </p>
         <p className={p}>
           Every component page has its answers as a CycloneDX attestation at{" "}
-          <code>/components/&lt;owner&gt;/&lt;repo&gt;/csf.cdx.json</code>. The checker attests what it measured, you
+          <code>/components/&lt;owner&gt;/&lt;repo&gt;/csf.cdx.json</code> and{" "}
+          <code>/components/&lt;owner&gt;/&lt;repo&gt;/sfpc.cdx.json</code>. The checker attests what it measured, you
           attest what you declared, and a declaration that contradicts a measurement is a counter claim. Neither file
           is signed.
         </p>
