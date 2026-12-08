@@ -8,6 +8,8 @@ import { CATEGORY_ORDER, RESULT_CATEGORY_BY_ID, RESULT_ORDER_BY_ID, isInformativ
 import { criterionRating, isRating } from "./ratings";
 import { COMPARE_PATH } from "./routes";
 import type { CheckResult, CheckStatus } from "./types";
+import { CSF } from "./frameworks/csf";
+import type { CellMarker, SovereigntySummary } from "./sovereignty/summary";
 
 export type Winner = "a" | "b" | "equal" | "not-comparable";
 
@@ -79,6 +81,40 @@ export function compareAspectRatings(a: ComparedAnalysis, b: ComparedAnalysis): 
       return { id: aspect.id, title: aspect.title, a: ratingA, b: ratingB, winner: compareRatings(ratingA, ratingB) };
     }),
   }));
+}
+
+export interface SealSide {
+  seal: number;
+  marker: CellMarker | null;
+}
+
+export interface SealRow {
+  id: string;
+  title: string;
+  a: SealSide | null;
+  b: SealSide | null;
+  winner: Winner;
+}
+
+/** The overall SEAL, then the SEAL of each CSF objective; a higher SEAL is better. */
+export function compareSeals(a: SovereigntySummary | null, b: SovereigntySummary | null): SealRow[] {
+  const winner = (x: SealSide | null, y: SealSide | null): Winner =>
+    !x || !y ? "not-comparable" : x.seal === y.seal ? "equal" : x.seal > y.seal ? "a" : "b";
+  const overall = (summary: SovereigntySummary | null): SealSide | null =>
+    summary && summary.seal !== null ? { seal: summary.seal, marker: null } : null;
+  const objective = (summary: SovereigntySummary | null, id: string): SealSide | null => {
+    const found = summary?.objectives[id];
+    return found ? { seal: found.seal, marker: found.marker } : null;
+  };
+  return [
+    { id: "overall", title: "Overall SEAL (weakest objective)", a: overall(a), b: overall(b) },
+    ...CSF.objectives.map((item) => ({
+      id: item.id,
+      title: `${item.id} ${item.title}`,
+      a: objective(a, item.id),
+      b: objective(b, item.id),
+    })),
+  ].map((row) => ({ ...row, winner: winner(row.a, row.b) }));
 }
 
 function side(result: ComparedAnalysis["results"][number] | undefined): CriterionSide | null {

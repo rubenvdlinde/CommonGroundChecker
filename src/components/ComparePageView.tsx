@@ -3,10 +3,12 @@ import {
   compareAspectRatings,
   compareCategoryRatings,
   compareCriteria,
+  compareSeals,
   componentKeyText,
   tallyWinners,
   type CriterionSide,
   type RatingRow,
+  type SealSide,
   type Winner,
 } from "@/lib/compare";
 import type { CompareSide } from "@/lib/compareSide";
@@ -16,6 +18,8 @@ import { describeComponentStandard, type ComponentStandard } from "@/lib/compone
 import { describeOverlap, functionalityOverlap } from "@/lib/functionalities/overlap";
 import { FUNCTIONALITIES_PATH, COMPARE_PATH, functionalityHref, providerHref } from "@/lib/routes";
 import { SERVICE_LABELS } from "@/lib/staticSite/config";
+import SealPill from "@/components/SealPill";
+import { SOVEREIGNTY_PATH } from "@/lib/routes";
 
 export interface CompareOption {
   /** owner/repo */
@@ -106,6 +110,11 @@ function RatingTable({ caption, rows, a, b }: { caption: string; rows: RatingRow
       </tbody>
     </table>
   );
+}
+
+function sealText(side: SealSide | null): string {
+  if (!side) return "Not measured";
+  return side.marker ? `SEAL-${side.seal}, ${side.marker}` : `SEAL-${side.seal}`;
 }
 
 function criterionText(side: CriterionSide | null): string {
@@ -232,6 +241,9 @@ function SideHeading({ side }: { side: CompareSide }) {
         </Link>
       </p>
       <p className="break-words text-xs text-gray-500">{componentKeyText(side.key)}</p>
+      <p className="pt-1">
+        <SealPill seal={side.sovereignty?.seal ?? null} />
+      </p>
       <p className="text-xs text-gray-500">
         {side.checkedAt ? `Checked ${formatDate(side.checkedAt)}` : "Not checked yet"}
         {side.version ? `, version ${side.version}` : ""}
@@ -374,6 +386,33 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
             </details>
           </>
         )}
+      </Panel>
+
+      <Panel title="Sovereignty (CSF)">
+        <p className="text-sm text-gray-700">
+          The SEAL of each objective of the EU Cloud Sovereignty Framework, from 0 to 4; higher is better. The overall
+          SEAL is the lowest objective. An answer nobody measured or declared counts as SEAL-0.{" "}
+          <Link href={SOVEREIGNTY_PATH} className="text-cg-lightblue hover:underline">
+            See every component in the sovereignty matrix
+          </Link>
+          .
+        </p>
+        <table className="w-full table-fixed text-xs sm:text-sm">
+          <caption className="sr-only">The SEAL of each component, overall and per objective</caption>
+          <TableHead a={a.name} b={b.name} first="SEAL" />
+          <tbody>
+            {compareSeals(a.sovereignty, b.sovereignty).map((row) => (
+              <tr key={row.id} className="border-b border-gray-100 align-top">
+                <th scope="row" className="break-words px-2 py-2 text-left font-normal text-gray-800">
+                  {row.title}
+                </th>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{sealText(row.a)}</td>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{sealText(row.b)}</td>
+                <WinnerCell winner={row.winner} a={a.name} b={b.name} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Panel>
 
       {both && (

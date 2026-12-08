@@ -1,5 +1,7 @@
 import type { RepoContext, RepositoryMeta } from "../providers/types";
-import type { CheckResult, InformativeMetric } from "../types";
+import type { CheckResult, ContributorOrigin, InformativeMetric } from "../types";
+import { domainOf } from "../contributorOrganisations";
+import { regionOfDomain, regionOfLocation } from "../sovereignty/regions";
 import { fetchGitHubActivity } from "../projectActivity/github";
 import { fetchGitLabActivity } from "../projectActivity/gitlab";
 import { profileLookupLimit } from "../contributorOrganisations";
@@ -241,6 +243,35 @@ function releaseMetric(data: Measured<Releases>, now: Date): InformativeMetric {
   };
 }
 
+/**
+ * Where the sampled commits come from: by the country-code domain of their
+ * organisation, and for the owner's own website domain by the owner's profile
+ * location. Null when the commits were not measured.
+ */
+export function contributorOrigin(domains: Measured<CommitDomains>): ContributorOrigin | null {
+  if (!domains.measured) return null;
+  const profile = domains.value.owner;
+  const ownerDomain = domainOf(profile?.website) ?? domainOf(profile?.email);
+  const ownerRegion = regionOfLocation(profile?.location) ?? regionOfDomain(ownerDomain);
+  const origin: ContributorOrigin = {
+    eu: 0,
+    nonEu: 0,
+    unknown: 0,
+    scope: domains.value.scope,
+    owner: profile ? { name: profile.name, location: profile.location, region: ownerRegion } : null,
+  };
+  for (const { organisation } of domains.value.commits) {
+    const domain = organisation && !organisation.startsWith("company:") ? organisation : null;
+    const region =
+      regionOfDomain(domain) ??
+      (domain && ownerDomain && (domain === ownerDomain || domain.endsWith(`.${ownerDomain}`)) ? ownerRegion : null);
+    if (region === "eu") origin.eu += 1;
+    else if (region === "non-eu") origin.nonEu += 1;
+    else origin.unknown += 1;
+  }
+  return origin;
+}
+
 /** The six CHAOSS metrics of the light project health set, from the activity a forge reports. */
 export function projectHealthMetrics(activity: ProjectActivity, now: Date): InformativeMetric[] {
   return [
@@ -263,7 +294,11 @@ export function projectHealthMetrics(activity: ProjectActivity, now: Date): Info
   ];
 }
 
-export function projectHealthResult(metrics: InformativeMetric[], sla?: SlaSummary): CheckResult {
+export function projectHealthResult(
+  metrics: InformativeMetric[],
+  sla?: SlaSummary,
+  origin?: ContributorOrigin | null
+): CheckResult {
   const measured = metrics.filter((metric) => metric.value !== null).length;
   return {
     id: PROJECT_HEALTH_CHECK_ID,
@@ -276,6 +311,7 @@ export function projectHealthResult(metrics: InformativeMetric[], sla?: SlaSumma
     referenceUrl: CHAOSS_METRICS,
     metrics,
     ...(sla ? { sla } : {}),
+    ...(origin ? { contributorOrigin: origin } : {}),
   };
 }
 
@@ -324,5 +360,9 @@ export async function checkProjectHealth(
     };
     sla = slaNotMeasured(reason, now);
   }
-  return projectHealthResult(withKpiTargets(projectHealthMetrics(activity, now), options.kpiTargets ?? DEFAULT_KPI_TARGETS), sla);
+  return projectHealthResult(
+    withKpiTargets(projectHealthMetrics(activity, now), options.kpiTargets ?? DEFAULT_KPI_TARGETS),
+    sla,
+    contributorOrigin(activity.commitDomains)
+  );
 }

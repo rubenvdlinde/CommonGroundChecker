@@ -10,6 +10,7 @@ import {
   type CommitCounts,
   type CommitDomains,
   type Measured,
+  type OwnerProfile,
   type ProjectActivity,
   type Releases,
   type ResponseSet,
@@ -98,11 +99,13 @@ async function readMailmap(fullName: string): Promise<Map<string, string>> {
   }
 }
 
-async function ownerName(owner: string): Promise<string | null> {
+/** The public profile of the owning organisation; null for a personal account or when it cannot be read. */
+async function ownerProfile(owner: string): Promise<OwnerProfile | null> {
   try {
     const { data } = await ghGet(`/orgs/${owner}`);
-    const name = (data as { name?: unknown } | null)?.name;
-    return typeof name === "string" ? name : null;
+    const profile = (data ?? {}) as { name?: unknown; location?: unknown; blog?: unknown; email?: unknown };
+    const text = (value: unknown) => (typeof value === "string" && value.trim() ? value.trim() : null);
+    return { name: text(profile.name), location: text(profile.location), website: text(profile.blog), email: text(profile.email) };
   } catch {
     return null;
   }
@@ -110,7 +113,8 @@ async function ownerName(owner: string): Promise<string | null> {
 
 async function commitDomains(fullName: string, since: Date): Promise<Measured<CommitDomains>> {
   const owner = fullName.split("/")[0];
-  const [mailmap, name] = await Promise.all([readMailmap(fullName), ownerName(owner)]);
+  const [mailmap, profile] = await Promise.all([readMailmap(fullName), ownerProfile(owner)]);
+  const name = profile?.name ?? null;
   const authorNumber = authorNumbering();
   const identities: ContributorIdentity[] = [];
   const sampledAuthors: number[] = [];
@@ -144,7 +148,10 @@ async function commitDomains(fullName: string, since: Date): Promise<Measured<Co
   });
   const commits = sampledAuthors.map((author) => ({ organisation: resolution.contributors[author].organisation, author }));
   const scope = complete ? "the commits of the last 12 months" : `the latest ${sampled} commits of the last 12 months`;
-  return { measured: true, value: { commits, scope, notLookedUp: resolution.notLookedUp, lookupAvailable: true } };
+  return {
+    measured: true,
+    value: { commits, scope, notLookedUp: resolution.notLookedUp, lookupAvailable: true, ...(profile ? { owner: profile } : {}) },
+  };
 }
 
 async function firstResponse(

@@ -1,6 +1,7 @@
 // Shared types across checkers and UI
 
 import type { ScanRefKind } from "./scanRef";
+import type { CodeSignals } from "./sovereignty/codeSignals";
 import type { Declarations } from "./declarations";
 import type { MeasuredAnswer } from "./declarations/merge";
 
@@ -59,10 +60,83 @@ export interface CheckResult {
   size?: SizeMeasurement;
   /** Raw measures of the open track, for a scorer to band once open thresholds exist */
   openTrack?: OpenTrackMeasures;
+  /** For the project health criterion: where the sampled commits come from, by the domain of their organisation */
+  contributorOrigin?: ContributorOrigin;
+  /** For a sovereignty criterion: the CSF objective it rates, with an answer per question */
+  sovereignty?: SovereigntyObjectiveResult;
   /** For the declarations criterion: the files read and the declared answers */
   declarations?: Declarations;
   /** Answers to a framework's questions this check measured, such as CSF answers */
   frameworkAnswers?: MeasuredAnswer[];
+}
+
+/**
+ * Sampled human commits counted by the region of their organisation's domain
+ * (an EU/EEA or other country-code domain); generic domains such as .com and
+ * unknown organisations count as unknown. Counts only.
+ */
+export interface ContributorOrigin {
+  eu: number;
+  nonEu: number;
+  unknown: number;
+  scope: string;
+  /** The owning organisation's public profile location and the region read from it or from its website */
+  owner: { name: string | null; location: string | null; region: "eu" | "non-eu" | null } | null;
+}
+
+/** Where an answer to a framework question comes from. */
+export type AnswerProvenance = "measured" | "partial" | "declared" | "unknown";
+
+/** One CSF question as a scan answered it. */
+export interface SovereigntyQuestionResult {
+  /** For example "SOV-6.3" */
+  id: string;
+  title: string;
+  /** The answer that counts, "1" to "5" or "not-applicable", or null when unanswered */
+  answerId: string | null;
+  answerText: string | null;
+  /** SEAL of the answer that counts; 0 when unanswered, null when declared not applicable */
+  seal: number | null;
+  points: number;
+  maxPoints: number;
+  provenance: AnswerProvenance;
+  /** What the scan measured, also when a declaration overrides it */
+  measured: {
+    answerId: string;
+    confidence: "measured" | "partial";
+    evidence: string[];
+    /** The highest answer the evidence does not contradict */
+    maxAnswerId: string;
+  } | null;
+  /** What the supplier declared, also when it expired */
+  declared: {
+    answerId: string;
+    evidence: string[];
+    declaredBy: string;
+    declaredAt: string;
+    validUntil?: string;
+    note?: string;
+    expired: boolean;
+  } | null;
+  /** Set when the declaration and the measurement disagree */
+  contradiction: string | null;
+}
+
+/** One CSF objective as a scan rated it. */
+export interface SovereigntyObjectiveResult {
+  /** For example "SOV-6" */
+  objectiveId: string;
+  /** The objective's SEAL: the lowest SEAL of its questions */
+  seal: number;
+  points: number;
+  maxPoints: number;
+  /** The objective's weight in the CSF score, 0 to 1 */
+  weight: number;
+  questions: SovereigntyQuestionResult[];
+  /** The framework version the questions come from, for example "2026-06" */
+  frameworkVersion: string;
+  /** On the first objective only: the code signals of the commit, so a scan of an unchanged commit can reuse them */
+  codeSignals?: CodeSignals;
 }
 
 /** The analysis a reused result was measured in. */

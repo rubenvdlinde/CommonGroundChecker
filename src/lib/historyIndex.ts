@@ -12,6 +12,7 @@ import { standardsFromEvidence } from "./componentStandards";
 import { isRating, storedCategoryRatings, summaryAdoptionFacts, withAdoptionConditions } from "./ratings";
 import { minimumRatingFor } from "./stars";
 import type { Endorsement } from "./types";
+import { parseSovereigntySummary, type SovereigntySummary } from "./sovereignty/summary";
 
 /**
  * One repository on the Components index, in a JSON-serialisable shape: the
@@ -31,6 +32,8 @@ export interface HistoryIndexEntry extends RepoSummary {
   standards: string[] | null;
   /** The informative AI readiness rating of the latest analysis; null when it was not rated */
   aiReadiness: number | null;
+  /** The Sovereignty (CSF) SEALs of the latest analysis; null when it has none */
+  sovereignty: SovereigntySummary | null;
 }
 
 /** The informative category the AI readiness filter reads. */
@@ -123,6 +126,7 @@ export function toHistoryIndexEntry(repository: RepoSummary, options: HistoryInd
       const value = storedCategoryRatings(latest?.categoryRatings)[AI_READINESS_CATEGORY];
       return isRating(value) ? value : null;
     })(),
+    sovereignty: parseSovereigntySummary(latest?.sovereignty),
     lifecycle,
     basisset: matchBasisset(options.basisset, repository.repoUrl, version),
     rating: isRating(latest?.rating) ? (latest.rating as number) : null,
@@ -148,6 +152,8 @@ export interface HistoryFilter {
   standard?: string | null;
   /** Only components whose AI readiness earns at least AI_READY_STARS stars */
   aiReady?: boolean;
+  /** Only components whose overall CSF SEAL is at least this level, 1 to 4 */
+  minSeal?: number | null;
 }
 
 const FILTER_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -157,13 +163,20 @@ function filterId(value: string | undefined): string | null {
   return id && FILTER_ID.test(id) ? id : null;
 }
 
-/** Reads `?status=`, `?basisset=1`, `?functionality=`, `?standard=` and `?ai=1`; an unknown status shows every status. */
+/** A minimum SEAL from the URL: a whole number from 1 to 4, else null. */
+export function parseMinSeal(value: string | undefined | null): number | null {
+  const seal = Number(value);
+  return value && Number.isInteger(seal) && seal >= 1 && seal <= 4 ? seal : null;
+}
+
+/** Reads `?status=`, `?basisset=1`, `?functionality=`, `?standard=`, `?ai=1` and `?seal=`; an unknown status shows every status. */
 export function parseHistoryFilter(
   status: string | undefined,
   basisset: string | undefined,
   functionality?: string,
   standard?: string,
-  ai?: string
+  ai?: string,
+  seal?: string
 ): HistoryFilter {
   const value = status?.trim().toLowerCase();
   return {
@@ -172,13 +185,14 @@ export function parseHistoryFilter(
     functionality: filterId(functionality),
     standard: filterId(standard),
     aiReady: ai === "1" || ai === "true",
+    minSeal: parseMinSeal(seal),
   };
 }
 
 /** Whether an entry shows under the filter. */
 export function matchesFilter(
   entry: Pick<HistoryIndexEntry, "lifecycle" | "basisset"> &
-    Partial<Pick<HistoryIndexEntry, "functionalities" | "standards" | "aiReadiness">>,
+    Partial<Pick<HistoryIndexEntry, "functionalities" | "standards" | "aiReadiness" | "sovereignty">>,
   filter: HistoryFilter
 ): boolean {
   if (filter.status && entry.lifecycle?.status !== filter.status) return false;
@@ -186,6 +200,7 @@ export function matchesFilter(
   if (filter.functionality && !(entry.functionalities ?? []).includes(filter.functionality)) return false;
   if (filter.standard && !(entry.standards ?? []).includes(filter.standard)) return false;
   if (filter.aiReady && !isAiReady(entry.aiReadiness)) return false;
+  if (filter.minSeal && (entry.sovereignty?.seal ?? -1) < filter.minSeal) return false;
   return true;
 }
 

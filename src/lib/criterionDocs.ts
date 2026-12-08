@@ -11,6 +11,7 @@ import { RATING_DOCS, aspectDocHref } from "./ratingDocs";
 import { PROFILE_FIELDS, PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
 import type { SfpcCriterionId } from "./standardForPublicCode";
 import type { RequirementLevel } from "./types";
+import { CSF } from "./frameworks/csf";
 
 /** Path of the criteria index in the rating guide. */
 export const CRITERIA_DOC_HREF = "/docs/criteria";
@@ -20,9 +21,9 @@ export const CRITERIA_DOC_HREF = "/docs/criteria";
  * no conditions of its own; "information" marks context that never counts, and
  * "agents" the informative AI readiness criteria.
  */
-export type CriterionSource = "checklist" | "sig" | "alv" | "information" | "agents";
+export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "information" | "agents";
 
-export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "information", "agents"];
+export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "information", "agents"];
 
 export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: string }> = {
   checklist: {
@@ -39,6 +40,11 @@ export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: 
     label: "Common Ground standard v1.0",
     explanation:
       "The Common Ground standard v1.0 is the standard VNG puts to its general assembly (ALV) of 11 December 2026. It asks that a component meets the agreed standards and is proven in use by one or more municipalities.",
+  },
+  csf: {
+    label: "EU Cloud Sovereignty Framework",
+    explanation:
+      "The European Commission's framework to assess how sovereign a digital service is: 48 questions in eight objectives, each answer worth points and a SEAL level from 0 to 4. The checker measures what the repository shows and reads the rest from the supplier's declarations.yml.",
   },
   agents: {
     label: "AI readiness",
@@ -98,6 +104,31 @@ export interface CriterionDoc {
 /** How maintainability and coupling define components; both use the same definition. */
 const COMPONENTS_DOC =
   "Components are the ones the repository declares: the components: block of the analysis scope file (sigrid.yaml), else the components: block of sigrid.components.yaml, else the scope file's component_base_dirs or component_depth. Without a declaration they are directories. Maintainability and coupling always use the same definition. When the repository declares components, the result also shows the figures with directory components and says that the declared ones are used. An app that lists its functional areas bottom to top in tools/sig/area-order.json also gets a count of the file references that go against that order, with the files most of them start in; a contract under lib/Kernel/Contracts/<Area>/ belongs to that area. That count is informative and changes no rating.";
+
+/** One criterion page per CSF objective, from the framework data and what the checker measures of it. */
+function sovereigntyCriterionDocs(): CriterionDoc[] {
+  return CSF.objectives.map((objective) => {
+    const questions = CSF.questions.filter((question) => question.objectiveId === objective.id);
+    const count = (measurability: string) => questions.filter((question) => question.measurability === measurability).length;
+    const measurable = count("measurable");
+    const partly = count("partly");
+    const declaration = count("declaration");
+    return {
+      id: objective.id.toLowerCase(),
+      title: `${objective.id} ${objective.title}`,
+      source: "csf",
+      what: `${objective.description} The objective has ${questions.length} questions: ${questions.map((question) => `${question.id} ${question.title}`).join("; ")}. The checker measures ${measurable}, measures ${partly} in part and reads ${declaration} from declarations.yml only. Its SEAL is the lowest SEAL of its questions; its rating is its share of the points, from 0.5 to 5.5.`,
+      why: "A municipality that buys or reuses software has to know who can switch it off, read its data or stop its development. The objective shows that per question, with its source.",
+      tool: "signals in the repository, its hosting, contributors and releases, and declarations.yml",
+      howToPass: [
+        "Answer the questions the checker cannot measure in declarations.yml, with evidence and a valid-until date.",
+        "Raise the measured answers: for example host the repository and images in the EU, sign releases, publish an SBOM.",
+        "An unanswered question counts as SEAL-0 and 0 points, so one missing answer sets the objective to SEAL-0.",
+      ],
+      guide: { href: "/docs/sovereignty-csf", label: "How the Sovereignty (CSF) category is rated" },
+    };
+  });
+}
 
 export const CRITERION_DOCS: CriterionDoc[] = [
   {
@@ -655,6 +686,7 @@ export const CRITERION_DOCS: CriterionDoc[] = [
       "Write the team's recurring tasks as skills or prompts; ten or more give the most points.",
     ],
   },
+  ...sovereigntyCriterionDocs(),
 ];
 
 const DOCS_BY_ID = new Map(CRITERION_DOCS.map((doc) => [doc.id, doc]));

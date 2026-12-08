@@ -45,6 +45,8 @@ import { checkSpdxHeaders } from "./spdxHeaders";
 import { checkSecretScanning } from "./secretScanning";
 import { checkOpenSsfScorecard } from "./openssfScorecard";
 import { AI_READINESS_CHECK_IDS, checkAiReadiness } from "./aiReadiness";
+import { checkSovereignty, storedCodeSignals } from "../sovereignty/check";
+import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
 import { checkDeclarations } from "./declarations";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
 import {
@@ -359,6 +361,11 @@ export async function runChecksOnContext(
   const aiReadinessPromise: Promise<CheckResult[]> = AI_READINESS_CHECK_IDS.every((id) => reused.has(id))
     ? Promise.resolve(AI_READINESS_CHECK_IDS.map((id) => reused.get(id)!))
     : checkAiReadiness(context, tree);
+  // The sovereignty code signals depend on the commit only: an unchanged commit reuses those of the previous analysis.
+  const reusedCodeSignals = decision.mode === "partial" ? storedCodeSignals(options?.previousAnalysis?.results) : null;
+  const codeSignalsPromise: Promise<CodeSignals | null> = reusedCodeSignals
+    ? Promise.resolve(reusedCodeSignals)
+    : checkout().then((root) => (root ? readCodeSignals(root, tree) : null));
   const adrValidatorPromise = measure("adrvalidator", () =>
     checkAdrValidator(
       owner,
@@ -414,6 +421,7 @@ export async function runChecksOnContext(
     openTrackPromise,
     aiReadinessPromise,
   ]);
+  const codeSignals = await codeSignalsPromise;
   const publiccode = reused.get("publiccode") ?? publiccodeAnalysis.result;
 
   // Always merge code metrics into Actual Source Code result if available
@@ -569,7 +577,7 @@ export async function runChecksOnContext(
     )
     .map((result) => result.title);
 
-  const resultsWithRequirementLevels = [
+  const measuredResults: CheckResult[] = [
     sourcecode,
     openapi,
     license,
@@ -613,7 +621,13 @@ export async function runChecksOnContext(
     projecthealth,
     standards,
     ...aiReadiness,
-  ].map((result) =>
+  ];
+  const sovereignty = checkSovereignty(measuredResults, {
+    forgeHost: context.provider.hostname,
+    hasIssues: typeof meta.has_issues === "boolean" ? meta.has_issues : null,
+    code: codeSignals,
+  });
+  const resultsWithRequirementLevels = [...measuredResults, ...sovereignty].map((result) =>
     withTransition(
       {
         ...result,

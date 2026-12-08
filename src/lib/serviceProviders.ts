@@ -45,6 +45,8 @@ export interface OwnedComponent {
   analysed: boolean;
   rating: number | null;
   status: LifecycleStatus | null;
+  /** The overall CSF SEAL of its latest analysis; null when it has none */
+  seal: number | null;
   /** Null when the basisset does not list it; false when it is listed next to the basisset */
   basisset: boolean | null;
   /** Services the owner itself listed for this component */
@@ -70,6 +72,7 @@ export interface ComponentInput {
   analysed: boolean;
   rating?: number | null;
   status?: LifecycleStatus | null;
+  seal?: number | null;
   basisset?: boolean | null;
 }
 
@@ -184,6 +187,7 @@ export function collectProviders(components: ComponentInput[], config: Repositor
       analysed: input.analysed,
       rating,
       status: input.status ?? null,
+      seal: input.seal ?? null,
       basisset: input.basisset ?? null,
       services,
     });
@@ -207,6 +211,7 @@ export function componentInputOf(repository: RepoSummary, basisset: Basisset | n
     analysed: Boolean(repository.latestAnalysis),
     rating: entry.rating,
     status: entry.lifecycle.status,
+    seal: entry.sovereignty?.seal ?? null,
     basisset: entry.basisset.entries.length > 0 ? isInBasisset(entry.basisset) : null,
   };
 }

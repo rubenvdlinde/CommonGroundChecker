@@ -16,6 +16,8 @@ interface HistoryHrefOptions {
   standard?: string | null;
   /** Only components whose AI readiness earns 4 stars or more */
   ai?: boolean;
+  /** Only components whose overall CSF SEAL is at least this level */
+  seal?: number | null;
 }
 
 /** Trims a search term taken from the URL or the search input. */
@@ -25,7 +27,7 @@ export function normalizeSearchQuery(value: string | string[] | undefined): stri
 }
 
 /** Builds the Components index URL, keeping the sort options, the search term and the filters together. */
-export function buildHistoryHref({ q, sort, direction, status, basisset, functionality, standard, ai }: HistoryHrefOptions): string {
+export function buildHistoryHref({ q, sort, direction, status, basisset, functionality, standard, ai, seal }: HistoryHrefOptions): string {
   const params = new URLSearchParams({ sort, direction });
   const term = normalizeSearchQuery(q);
   if (term) params.set("q", term);
@@ -34,6 +36,7 @@ export function buildHistoryHref({ q, sort, direction, status, basisset, functio
   if (functionality) params.set("functionality", functionality);
   if (standard) params.set("standard", standard);
   if (ai) params.set("ai", "1");
+  if (seal) params.set("seal", String(seal));
   return `${COMPONENTS_PATH}?${params.toString()}`;
 }
 

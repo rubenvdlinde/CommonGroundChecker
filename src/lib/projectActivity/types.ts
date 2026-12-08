@@ -36,6 +36,16 @@ export interface CommitDomains {
   notLookedUp: number;
   /** False when the forge does not say which account made a commit, so no profile can be looked up */
   lookupAvailable: boolean;
+  /** The public profile of the owning organisation, when the forge gives one */
+  owner?: OwnerProfile;
+}
+
+/** What an organisation's public profile says about it; read while fetching, kept for the sovereignty criteria. */
+export interface OwnerProfile {
+  name: string | null;
+  location: string | null;
+  website: string | null;
+  email: string | null;
 }
 
 /** The releases of a project. */

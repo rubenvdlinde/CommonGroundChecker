@@ -1,6 +1,8 @@
 import Link from "next/link";
 import EndorsementChip from "@/components/EndorsementChip";
 import LifecycleChip from "@/components/LifecycleChip";
+import SealPill from "@/components/SealPill";
+import { sovereigntySummaryOf } from "@/lib/sovereignty/summary";
 import OrganisationsSourceNote from "@/components/OrganisationsSourceNote";
 import RatingBadge from "@/components/RatingBadge";
 import { dataSource } from "@/lib/dataSource";
@@ -118,6 +120,7 @@ export default async function OrganisationPage({ params }: OrganisationPageProps
                 <RatingBadge rating={rating} />
                 <EndorsementChip endorsement={endorsement} />
                 <LifecycleChip status={lifecycle.status} />
+                <SealPill seal={sovereigntySummaryOf(analysis.results)?.seal ?? null} />
               </div>
             </li>
           );

@@ -6,6 +6,7 @@ export type CriteriaCategory =
   | "Architecture"
   | "Software Quality"
   | "Deployment & Operations"
+  | "Sovereignty (CSF)"
   | "AI readiness";
 
 export const CATEGORY_ORDER: CriteriaCategory[] = [
@@ -14,6 +15,7 @@ export const CATEGORY_ORDER: CriteriaCategory[] = [
   "Architecture",
   "Software Quality",
   "Deployment & Operations",
+  "Sovereignty (CSF)",
   "AI readiness",
 ];
 
@@ -33,12 +35,18 @@ export type CountedCategory = Exclude<CriteriaCategory, "AI readiness">;
 
 export type CategoryWeights = Record<CountedCategory, number>;
 
+/**
+ * Sovereignty (CSF) counts for 10%, a proposal that can be adjusted; the other
+ * categories keep their proportions in the remaining 90%, rounded to whole
+ * percents as the admin form stores them.
+ */
 export const CATEGORY_WEIGHTS: CategoryWeights = {
-  Governance: 0.2,
-  Architecture: 0.2,
-  Security: 0.25,
-  "Deployment & Operations": 0.2,
-  "Software Quality": 0.15,
+  Governance: 0.18,
+  Architecture: 0.18,
+  Security: 0.23,
+  "Deployment & Operations": 0.18,
+  "Software Quality": 0.13,
+  "Sovereignty (CSF)": 0.1,
 };
 
 export const RESULT_ORDER_BY_ID: string[] = [
@@ -90,6 +98,14 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "devenvironment",
   "machineinterfaces",
   "agenttooling",
+  "sov-1",
+  "sov-2",
+  "sov-3",
+  "sov-4",
+  "sov-5",
+  "sov-6",
+  "sov-7",
+  "sov-8",
 ];
 
 export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
@@ -141,6 +157,14 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   devenvironment: "AI readiness",
   machineinterfaces: "AI readiness",
   agenttooling: "AI readiness",
+  "sov-1": "Sovereignty (CSF)",
+  "sov-2": "Sovereignty (CSF)",
+  "sov-3": "Sovereignty (CSF)",
+  "sov-4": "Sovereignty (CSF)",
+  "sov-5": "Sovereignty (CSF)",
+  "sov-6": "Sovereignty (CSF)",
+  "sov-7": "Sovereignty (CSF)",
+  "sov-8": "Sovereignty (CSF)",
 };
 
 /** DOM id of a criterion's result card, used as the target of links to it. */
@@ -158,7 +182,7 @@ export function criterionDocHref(id: string): string {
  * and weights. A change accepted through the change process gets a new
  * version, and every analysis records the version it was measured against.
  */
-export const CHECKLIST_VERSION = "2026.2";
+export const CHECKLIST_VERSION = "2026.3";
 
 /** The issue form for a proposal to change the checklist. */
 export const CHECKLIST_CHANGE_PROPOSAL_URL =
@@ -251,6 +275,14 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   devenvironment: { introducedIn: "2026.2" },
   machineinterfaces: { introducedIn: "2026.2" },
   agenttooling: { introducedIn: "2026.2" },
+  "sov-1": { introducedIn: "2026.3" },
+  "sov-2": { introducedIn: "2026.3" },
+  "sov-3": { introducedIn: "2026.3" },
+  "sov-4": { introducedIn: "2026.3" },
+  "sov-5": { introducedIn: "2026.3" },
+  "sov-6": { introducedIn: "2026.3" },
+  "sov-7": { introducedIn: "2026.3" },
+  "sov-8": { introducedIn: "2026.3" },
 };
 
 /** The start of a YYYY-MM-DD date in UTC, or null for anything else. */

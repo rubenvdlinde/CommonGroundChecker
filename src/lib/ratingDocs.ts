@@ -1,3 +1,4 @@
+import { CSF } from "./frameworks/csf";
 import {
   FAMILY_LABELS,
   HOURS_PER_PERSON_YEAR,
@@ -487,6 +488,50 @@ const AI_READINESS_RATING =
   "The rating is 0.5 plus the points found, at most 5.5. 4 or more passes, 2 or more is a warning, less fails. The category is informative: it never counts in the overall rating or the verdict.";
 
 /** The AI readiness category: informative, rated but never counted in the overall rating. */
+/** The documents of the EU Cloud Sovereignty Framework and the Dutch app that sets targets with it. */
+export const CSF_SOURCES: DocSource[] = [
+  ...CSF.sources.map((source) => ({ title: `${source.title} (${source.publisher}, ${source.published})`, url: source.url })),
+  {
+    title: "Soeverein, the Dutch government app to set required SEAL levels (Digitale Overheid, 7 December 2026)",
+    url: "https://www.digitaleoverheid.nl/nieuws/nieuwe-app-helpt-vergroten-digitale-autonomie/",
+  },
+];
+
+/** The two lines every objective rates with: its SEAL and its rating. */
+const CSF_RATING = [
+  "SEAL: the lowest SEAL of the objective's questions. An unanswered question is SEAL-0, so one missing answer sets the objective to SEAL-0. A question declared not applicable does not count.",
+  "Rating: the objective's points as a share of its maximum, mapped onto the scale: 0.5 + 5 x share. No points rate 0.5, all points rate 5.5.",
+];
+
+export const SOVEREIGNTY_DOC: RatingCategoryDoc = {
+  slug: "sovereignty-csf",
+  title: "Sovereignty (CSF)",
+  summary:
+    "Sovereignty (CSF) rates a component on the EU Cloud Sovereignty Framework: 48 questions in eight objectives. Every answer has points and a SEAL level from SEAL-0 to SEAL-4. The checker measures what the repository, its hosting and its contributors show. The supplier declares the rest in declarations.yml. The overall SEAL is the lowest objective, the weakest-link rule of the framework. The category rating is the weighted share of points with the 2026 weights, from 0.5 to 5.5. It counts for 10% of the overall rating, a proposal that can be changed. It adds no condition to Suitable for Common Ground.",
+  aspects: CSF.objectives.map((objective) => {
+    const questions = CSF.questions.filter((question) => question.objectiveId === objective.id);
+    const measured = questions.filter((question) => question.measurability !== "declaration").map((question) => question.id);
+    return {
+      id: objective.id.toLowerCase(),
+      title: `${objective.id} ${objective.title}`,
+      meaning: `${objective.description} Weight ${Math.round(objective.weight * 100)}% of the category.`,
+      criteria: [
+        {
+          checkId: objective.id.toLowerCase(),
+          name: `${objective.id} ${objective.title}`,
+          tool:
+            measured.length > 0
+              ? `measured or partly measured: ${measured.join(", ")}; the other questions from declarations.yml`
+              : "declarations.yml only",
+        },
+      ],
+      rating: CSF_RATING,
+      counted: true,
+      sources: CSF_SOURCES,
+    };
+  }),
+};
+
 export const AI_READINESS_DOC: RatingCategoryDoc = {
   slug: "ai-readiness",
   title: "AI readiness",
@@ -1023,6 +1068,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
       },
     ],
   },
+  SOVEREIGNTY_DOC,
   AI_READINESS_DOC,
 ];
 

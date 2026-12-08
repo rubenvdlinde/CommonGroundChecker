@@ -3,6 +3,7 @@
  * functionalities and standards, its provider and the services listed for it. Both modes
  * build it from the same fields, so the page renders them the same way.
  */
+import { sovereigntySummaryOf, type SovereigntySummary } from "./sovereignty/summary";
 import type { ComparedAnalysis, ComponentKey } from "./compare";
 import { standardsOfResults, type ComponentStandard } from "./componentStandards";
 import { storedCategoryRatings } from "./ratings";
@@ -33,6 +34,8 @@ export interface CompareSide {
   features: string[];
   /** Null when the analysis did not measure standards */
   standards: ComponentStandard[] | null;
+  /** The CSF SEALs of the analysis; null when it has none */
+  sovereignty: SovereigntySummary | null;
   /** The owner of the repository; null for a URL that names no repository */
   provider: RepositoryOwner | null;
   providers: CompareProvider[];
@@ -99,6 +102,7 @@ export function compareSideFrom(input: CompareSideInput): CompareSide {
     functionalitiesDraft: input.functionalitiesDraft === true,
     features: publiccodeFeatures(results),
     standards: analysis ? standardsOfResults(results) : null,
+    sovereignty: sovereigntySummaryOf(results),
     provider: ownerOfRepository(input.repoUrl),
     providers: input.providers ?? [],
   };

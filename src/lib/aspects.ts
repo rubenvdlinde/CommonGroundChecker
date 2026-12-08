@@ -1,4 +1,5 @@
 import { CATEGORY_ORDER, type CriteriaCategory } from "./criteria";
+import { CSF } from "./frameworks/csf";
 
 /** How an aspect is rated from the check results. */
 export type AspectSource =
@@ -141,6 +142,15 @@ export const ASPECT_MODEL: CategoryAspects[] = [
         source: { type: "criteria", checkIds: ["cicd", "semver"] },
       },
     ],
+  },
+  {
+    category: "Sovereignty (CSF)",
+    aspects: CSF.objectives.map((objective) => ({
+      id: objective.id.toLowerCase(),
+      title: `${objective.id} ${objective.title}`,
+      source: { type: "criteria", checkIds: [objective.id.toLowerCase()] },
+      weight: objective.weight,
+    })),
   },
   {
     category: "AI readiness",

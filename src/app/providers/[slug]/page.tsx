@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SealPill from "@/components/SealPill";
 import LifecycleChip, { BasissetChip } from "@/components/LifecycleChip";
 import ProviderAvatar from "@/components/ProviderAvatar";
 import RatingBadge from "@/components/RatingBadge";
@@ -124,6 +125,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
               </p>
               <p className="flex flex-wrap items-center gap-2">
                 {component.status && <LifecycleChip status={component.status} />}
+                {component.analysed && <SealPill seal={component.seal} />}
                 {component.basisset !== null && <BasissetChip inBasisset={component.basisset} />}
                 {!component.analysed && <span className="text-xs text-gray-500">Not rated yet</span>}
               </p>

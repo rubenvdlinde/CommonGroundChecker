@@ -108,6 +108,14 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   devenvironment: { weight: 0, requirementLevel: "informative" },
   machineinterfaces: { weight: 0, requirementLevel: "informative" },
   agenttooling: { weight: 0, requirementLevel: "informative" },
+  "sov-1": { weight: 1, requirementLevel: "recommended" },
+  "sov-2": { weight: 1, requirementLevel: "recommended" },
+  "sov-3": { weight: 1, requirementLevel: "recommended" },
+  "sov-4": { weight: 1, requirementLevel: "recommended" },
+  "sov-5": { weight: 1, requirementLevel: "recommended" },
+  "sov-6": { weight: 1, requirementLevel: "recommended" },
+  "sov-7": { weight: 1, requirementLevel: "recommended" },
+  "sov-8": { weight: 1, requirementLevel: "recommended" },
 };
 
 /**
@@ -181,6 +189,16 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   adrvalidator: "per-run",
   // The version comes from the release and tag resolution.
   semver: "per-run",
+  // Derived on every scan from the other results, the hosting, the contributors and the declarations;
+  // the code signals they read are reused for an unchanged commit.
+  "sov-1": "per-run",
+  "sov-2": "per-run",
+  "sov-3": "per-run",
+  "sov-4": "per-run",
+  "sov-5": "per-run",
+  "sov-6": "per-run",
+  "sov-7": "per-run",
+  "sov-8": "per-run",
 };
 
 /** The class of a criterion; per-run when it has none. */
