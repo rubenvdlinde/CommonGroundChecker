@@ -390,6 +390,20 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     publiccodeFields: ["standards"],
   },
   {
+    id: "features",
+    title: "Features, declared and verified",
+    source: "information",
+    what: "The GEMMA application services and the standards the component provides, from the features section of declarations.yml, then publiccode.yml, then the OpenAPI files themselves. The checker verifies each one: a standard by comparing the repository's OpenAPI file with the official specification of the declared version, on operations and required fields; a function by its evidence link or by a verified standard it goes through.",
+    why: "Components can only be compared on what they do when that is stated the same way and checked. A declared feature tells you what the supplier promises; a verified one tells you what the checker could confirm.",
+    tool: "the official OpenAPI files of VNG Realisatie at a pinned commit, and the GEMMA application services",
+    howToPass: [
+      "There is nothing to pass: the criterion is informative and does not count in any rating.",
+      "List your GEMMA functions and standards with versions and evidence in the features section of declarations.yml.",
+      "Keep the OpenAPI file of each standard in the repository, or name it under openapi, so the checker can compare it.",
+    ],
+    guide: { href: "/docs/declarations#features", label: "How to declare features" },
+  },
+  {
     id: "helmchart",
     title: "Helm chart (Kubernetes)",
     source: "checklist",

@@ -28,4 +28,21 @@ csf:
     evidence:
       - url: https://example.org/governance
         title: Governance and who decides on releases
+
+features:
+  functions:
+    - id: registreren-en-delen-van-zaken
+      standards: [zgw-zaken]
+    - id: beheren-van-zaken
+      evidence:
+        - url: https://example.org/docs/case-handling
+          title: Handling cases
+  standards:
+    - id: zgw-zaken
+      version: "1.5.1"
+      openapi: src/zaken/openapi.yaml
+      evidence:
+        - url: https://example.org/docs/zaken-api
+    - id: objects-api
+      version: "2.x"
 `;

@@ -87,6 +87,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   usage: { weight: 0, requirementLevel: "informative" },
   projecthealth: { weight: 0, requirementLevel: "informative" },
   standards: { weight: 0, requirementLevel: "informative" },
+  features: { weight: 0, requirementLevel: "informative" },
   size: { weight: 0, requirementLevel: "informative" },
   owaspsecurecoding: { weight: 1, requirementLevel: "mandatory" },
   adrvalidator: { weight: 1, requirementLevel: "mandatory" },
@@ -178,6 +179,8 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   coupling: "per-commit",
   size: "per-commit",
   standards: "per-commit",
+  // Evidence links and declarations can change without a commit.
+  features: "per-run",
   secretscanning: "per-commit",
   // AI readiness reads the tree and a few root files of the scanned commit.
   agentinstructions: "per-commit",

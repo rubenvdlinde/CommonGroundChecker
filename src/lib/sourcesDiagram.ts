@@ -120,7 +120,7 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
     id: "declarations",
     name: "Declarations",
     tool: "declarations.yml, checked against its JSON Schema",
-    criteria: ["declarations"],
+    criteria: ["declarations", "features"],
   },
   {
     id: "verdict",

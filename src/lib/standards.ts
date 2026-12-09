@@ -135,6 +135,21 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     openApiTitles: ["Objecttypes API"],
     source: { title: "Maykin Media, Objecttypes API", url: "https://github.com/maykinmedia/objecttypes-api" },
   },
+  {
+    id: "klantinteracties-api",
+    name: "Klantinteracties API",
+    uriTemplate: null,
+    versions: [],
+    openApiTitles: ["Klantinteracties API", "klantinteracties"],
+    source: { title: "VNG Realisatie, Klantinteracties API", url: "https://github.com/maykinmedia/open-klant" },
+  },
+  {
+    id: "diwoo",
+    name: "DiWoo metadata",
+    uriTemplate: null,
+    versions: [],
+    source: { title: "KOOP, DiWoo metadata standard", url: "https://standaarden.overheid.nl/diwoo/metadata" },
+  },
 ];
 
 /** The aliases of the publiccode.yml standard's alias list that the reference parser accepts. */

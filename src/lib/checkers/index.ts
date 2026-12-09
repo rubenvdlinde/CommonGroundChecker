@@ -51,6 +51,7 @@ import { readRepoSignals, type RepoSignals } from "../sfpc/repoSignals";
 import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
 import { hostOf } from "../sovereignty/regions";
 import { checkDeclarations } from "./declarations";
+import { checkFeatures } from "./features";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
 import {
   getActiveScoringConfig,
@@ -288,6 +289,15 @@ export async function runChecksOnContext(
   const declarationsPromise = readDeclarationFiles(tree, (filePath) => provider.getFileContent(context, filePath)).then(
     (reader) => checkDeclarations(loadDeclarations(reader, { today: checkedAt.toISOString().slice(0, 10) }))
   );
+  const featuresPromise = declarationsPromise.then(async (declarations) =>
+    measure("features", async () =>
+      checkFeatures(context, tree, declarations.declarations, {
+        // A partial scan does not clone; the few files are then read through the provider.
+        localRepoPath: decision.mode === "partial" ? undefined : await checkout(),
+        apiSpecificationLocations: options?.apiSpecificationLocations ?? [],
+      })
+    )
+  );
   const helmChartPromise = measure("helmchart", () => checkHelmChart(context, tree, options?.helmChartLocations ?? []));
 
   // Kick off network-dependent and slow checks immediately so they run concurrently.
@@ -406,6 +416,7 @@ export async function runChecksOnContext(
   const security = await measure("security", () => checkSecurity(tree));
   const semver = await measure("semver", () => checkSemver(version));
   const declarations = await declarationsPromise;
+  const features = await featuresPromise;
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
@@ -506,6 +517,7 @@ export async function runChecksOnContext(
     helmchart,
     projecthealth,
     standards,
+    features,
     ...aiReadiness,
   ];
   // The open track is rated again with the measures other checks report, such as duplication.
@@ -629,6 +641,7 @@ export async function runChecksOnContext(
     usage,
     projecthealth,
     standards,
+    features,
     ...aiReadiness,
   ];
   const sovereignty = checkSovereignty(measuredResults, {

@@ -5,6 +5,7 @@ import type { CodeSignals } from "./sovereignty/codeSignals";
 import type { RepoSignals } from "./sfpc/repoSignals";
 import type { Declarations } from "./declarations";
 import type { MeasuredAnswer } from "./declarations/merge";
+import type { FeatureReport } from "./features/verify";
 
 export type CheckStatus = "pass" | "fail" | "warn" | "info";
 export type RequirementLevel = "mandatory" | "recommended" | "informative";
@@ -73,6 +74,8 @@ export interface CheckResult {
   declarations?: Declarations;
   /** Answers to a framework's questions this check measured, such as CSF answers */
   frameworkAnswers?: MeasuredAnswer[];
+  /** For the features criterion: the declared features and how each was verified */
+  features?: FeatureReport;
 }
 
 /**
