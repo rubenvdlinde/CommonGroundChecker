@@ -52,7 +52,6 @@ const EVIDENCE_PER_KIND = 5;
 const FOREIGN = /(^|\/)(node_modules|vendor|third_party|bower_components|\.git|dist|build|\.venv|site-packages)\//i;
 const TEST_DATA = /(^|\/)(tests?|__tests__|spec|fixtures|__fixtures__|testdata|example-sets)\//i;
 const DOC_EXTENSION = /\.(md|mdx|markdown|rst|adoc|asciidoc)$/i;
-const DOC_DIR = /(^|\/)(docs?|documentation|website|handbook|manual|wiki|guides?)\//i;
 const README = /^readme(\.[a-z-]+)?\.(md|markdown|rst|txt|adoc)$|^readme$/i;
 const ROOT_DOCS = /^(readme|contributing|changelog|changes|history|news|release[-_]?notes|install|installation|security|governance|support)(\.[a-z-]+)?(\.(md|markdown|rst|txt|adoc))?$/i;
 const API_SPEC = /(^|\/)[^/]*(openapi|swagger)[^/]*\.(ya?ml|json)$/i;
