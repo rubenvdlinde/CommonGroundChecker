@@ -6,9 +6,9 @@ import { loadDeclarations } from "@/lib/declarations";
 import { applyConformanceRuns, conformancePlan, conformanceSuitesFor } from "@/lib/features/conformance";
 import { evidenceChecker, repositoryPathOf } from "@/lib/features/evidence";
 import { featureReportOf, readFeatureReport } from "@/lib/features/read";
+import { fetchReference } from "@/lib/features/fetchReference";
 import {
   REFERENCE_SPECS,
-  fetchReference,
   findReference,
   referenceEntryOf,
   referenceVersions,
@@ -251,7 +251,7 @@ features:
     const result = featuresResult(report);
     expect(result.status).toBe("info");
     expect(result.message).toContain("4 standards");
-    expect(result.evidence[0]).toMatch(/^Verified: Zaken API 1.5.1 \(declared in declarations.yml\)/);
+    expect(result.evidence?.[0]).toMatch(/^Verified: Zaken API 1.5.1 \(declared in declarations.yml\)/);
   });
 
   it("uses the curated functions only when the supplier declares none", () => {
@@ -322,7 +322,7 @@ describe("conformance", () => {
     expect(passed.standards[0].reason).toContain("10 of 10 assertions passed");
     const failed = applyConformanceRuns(report, [{ suiteId: "vng-zgw-oas", ranAt: TODAY, assertions: 10, failed: 2 }]);
     expect(failed.standards.map((item) => item.status)).toEqual(["partly", "partly", "partly"]);
-    expect(failed.standards[2].conformanceRuns).toBeUndefined();
+    expect((failed.standards[2] as { conformanceRuns?: unknown }).conformanceRuns).toBeUndefined();
   });
 });
 

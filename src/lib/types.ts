@@ -5,7 +5,7 @@ import type { CodeSignals } from "./sovereignty/codeSignals";
 import type { RepoSignals } from "./sfpc/repoSignals";
 import type { Declarations } from "./declarations";
 import type { MeasuredAnswer } from "./declarations/merge";
-import type { FeatureReport } from "./features/verify";
+import type { FeatureReport } from "./features/claims";
 
 export type CheckStatus = "pass" | "fail" | "warn" | "info";
 export type RequirementLevel = "mandatory" | "recommended" | "informative";

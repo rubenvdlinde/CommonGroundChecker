@@ -1,5 +1,5 @@
 /** Reads a feature report back from a stored result, by shape, as the scan wrote it. */
-import type { FeatureReport, FeatureStatus, FunctionClaim, StandardClaim } from "./verify";
+import type { FeatureReport, FeatureStatus, FunctionClaim, StandardClaim } from "./claims";
 
 export const FEATURES_CHECK_ID = "features";
 

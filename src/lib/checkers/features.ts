@@ -5,7 +5,7 @@ import type { CheckResult } from "../types";
 import type { RepoContext } from "../providers/types";
 import type { Declarations } from "../declarations";
 import { evidenceChecker } from "../features/evidence";
-import { fetchReference } from "../features/references";
+import { fetchReference } from "../features/fetchReference";
 import {
   CLAIM_SOURCE_LABEL,
   FEATURE_STATUS_LABEL,

@@ -69,8 +69,8 @@ export const ABOUT_SECTIONS: AboutSection[] = [
   { id: "maintenance", title: "Maintenance and SLA", blocks: [stick("maintenance"), setup("maintenance")] },
   {
     id: "comparing",
-    title: "Comparing, functionalities and overlap",
-    blocks: [stick("mapping"), stick("comparing"), stick("development"), setup("organisations")],
+    title: "Comparing components on features",
+    blocks: [stick("mapping"), page("features-method"), stick("comparing"), stick("development"), setup("organisations")],
   },
   {
     id: "setup",
@@ -110,6 +110,54 @@ export const WHAT_IT_IS: string[] = [
   "The Common Ground Component Checker helps teams quickly assess whether a public GitHub repository aligns with key Common Ground practices. It runs automated checks (such as open standards, governance files, deployability, documentation, and versioning) and produces a transparent score with evidence per criterion.",
   "The goal is to support better decision-making, highlight improvement areas, and make reusable public-sector software easier to evaluate over time.",
   "The checker is not a certificate, not a catalogue and not a decision. It estimates what SIG and TÜViT certify, but it does not certify. It measures, and a register such as developer.overheid.nl can show the measurements. VNG, as regievoerder, decides which component enters the Common Ground standard.",
+];
+
+export interface FeaturesMethodStep {
+  /** The anchor of the step on the About page */
+  id: string;
+  title: string;
+  paragraphs: string[];
+}
+
+/** How components become comparable on what they do: declared by the supplier, verified by the checker. */
+export const FEATURES_METHOD: FeaturesMethodStep[] = [
+  {
+    id: "features-declare",
+    title: "1. The supplier declares its features",
+    paragraphs: [
+      "A supplier lists what its component provides in the features section of declarations.yml, in its own repository.",
+      "Functions are GEMMA application services, the list municipalities already use to describe their landscape. Standards are API standards with a version, such as Zaken API 1.5.1 or Objecten API 2.x.",
+      "Each entry is dated and can carry evidence: a link to documentation, code or a test report.",
+      "Without a declaration the checker uses its own list from the component list, marked curated by the checker. A declaration replaces it. Standards also come from supports in publiccode.yml, and from the version an OpenAPI file states.",
+    ],
+  },
+  {
+    id: "features-verify",
+    title: "2. The checker verifies each feature",
+    paragraphs: [
+      "A standard is verified against the official specification of the declared version, as VNG Realisatie publishes it. The checker compares the repository's OpenAPI file with it: which operations it has, and which required fields.",
+      "Each claim gets a status: verified, partly verified, contradicted, or not verifiable. Not verifiable means there is nothing to compare: no official file of that version, no OpenAPI file in the repository, or a standard without one, such as StUF.",
+      "A function is verified when an evidence link resolves, or when it goes through a verified standard. Otherwise it shows as declared only.",
+      "VNG also publishes conformance tests for the ZGW APIs. The checker lists them with each claim. The benchmark runs them against a working instance, because a scan does not start the component.",
+    ],
+  },
+  {
+    id: "features-informative",
+    title: "3. Why features do not count in the rating",
+    paragraphs: [
+      "A feature says what a component does, not how well it is built. More features is not better: a small component that does one thing well is what Common Ground asks for.",
+      "So features are informative. They are shown next to the rating, never in it.",
+    ],
+  },
+  {
+    id: "features-overlap",
+    title: "4. How overlap and removing duplication use them",
+    paragraphs: [
+      "Two components overlap on the functions they share. The checker measures the overlap on verified functions, and shows the overlap on declared ones next to it.",
+      "The ALV asked to remove duplication between components. Verified overlap is the ground for that conversation. Declared overlap is a reason to look closer, not a verdict.",
+      "Overlap is rarely complete. The part only one component does can give it its own reason to exist. The decision stays with VNG, as regievoerder.",
+    ],
+  },
 ];
 
 export const ABOUT_COMMON_GROUND =

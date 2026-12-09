@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import LandscapeComponentLinks from "@/components/LandscapeComponentLinks";
+import VerifiedOnlyToggle from "@/components/VerifiedOnlyToggle";
 import { IS_STATIC_SITE, STATIC_SITE_LINKS } from "@/lib/dataSource/mode";
 import { loadFunctionalityLandscape } from "@/lib/functionalities/landscapeData";
 import { landscapeCounts, type LandscapeEntry } from "@/lib/functionalities/overlap";
+import type { FunctionalityTaxonomy } from "@/lib/functionalities/taxonomy";
 import { functionalityHref } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ function EntryList({ entries, analysed }: { entries: LandscapeEntry[]; analysed:
               {entry.referenceComponents.map((component) => component.name).join(", ")}
             </span>
           </p>
-          <LandscapeComponentLinks components={entry.components} analysed={analysed} />
+          <LandscapeComponentLinks components={entry.components} analysed={analysed} functionality={entry.functionality.id} />
         </li>
       ))}
     </ul>
@@ -38,16 +40,7 @@ function EntryList({ entries, analysed }: { entries: LandscapeEntry[]; analysed:
 export default async function FunctionalitiesPage() {
   // The server reads the component names from the API on each request; the static export at build time.
   if (!IS_STATIC_SITE) await connection();
-  const { taxonomy, entries, analysed, mapped, drafts } = await loadFunctionalityLandscape();
-  const counts = landscapeCounts(entries);
-  const overlap = entries.filter((entry) => entry.kind === "overlap");
-  const single = entries.filter((entry) => entry.kind === "single");
-  const gapsByReference = taxonomy.referenceComponents
-    .map((reference) => ({
-      reference,
-      gaps: entries.filter((entry) => entry.kind === "gap" && entry.referenceComponents.some((item) => item.id === reference.id)),
-    }))
-    .filter((group) => group.gaps.length > 0);
+  const { taxonomy, entries, verifiedEntries, analysed, mapped, drafts, declared } = await loadFunctionalityLandscape();
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
@@ -79,25 +72,70 @@ export default async function FunctionalitiesPage() {
             : ""}
           .
         </p>
+        <p className="text-sm text-gray-700">
+          A supplier can also declare its functionalities in declarations.yml. That declaration takes the place of the
+          list, which stays as a fallback marked curated. The checker verifies each functionality: by an evidence link
+          that resolves, or by a standard whose OpenAPI file matches the official one.{" "}
+          {plural(declared, "component declares", "components declare")} its functionalities now.{" "}
+          <Link href="/docs/declarations#features" className="text-cg-lightblue hover:underline">
+            How to declare features
+          </Link>
+        </p>
       </section>
 
+      <VerifiedOnlyToggle
+        description="Count a component for a functionality only when the checker verified it."
+        declared={<LandscapeView taxonomy={taxonomy} entries={entries} analysed={analysed} verifiedOnly={false} />}
+        verified={<LandscapeView taxonomy={taxonomy} entries={verifiedEntries} analysed={analysed} verifiedOnly />}
+      />
+    </div>
+  );
+}
+
+
+function LandscapeView({
+  taxonomy,
+  entries,
+  analysed,
+  verifiedOnly,
+}: {
+  taxonomy: FunctionalityTaxonomy;
+  entries: LandscapeEntry[];
+  analysed: Set<string>;
+  verifiedOnly: boolean;
+}) {
+  const counts = landscapeCounts(entries);
+  const overlap = entries.filter((entry) => entry.kind === "overlap");
+  const single = entries.filter((entry) => entry.kind === "single");
+  const gapsByReference = taxonomy.referenceComponents
+    .map((reference) => ({
+      reference,
+      gaps: entries.filter((entry) => entry.kind === "gap" && entry.referenceComponents.some((item) => item.id === reference.id)),
+    }))
+    .filter((group) => group.gaps.length > 0);
+  const anchor = (id: string) => (verifiedOnly ? `${id}-verified` : id);
+
+  return (
+    <div className="space-y-6">
       <section aria-label="Summary" className="grid gap-3 sm:grid-cols-3">
-        <a href="#overlap" className="rounded-2xl border border-amber-200 bg-amber-50 p-4 hover:border-amber-400">
+        <a href={`#${anchor("overlap")}`} className="rounded-2xl border border-amber-200 bg-amber-50 p-4 hover:border-amber-400">
           <p className="text-2xl font-bold text-amber-900">{counts.overlap}</p>
-          <p className="text-sm text-amber-900">provided by more than one component: candidate overlap</p>
+          <p className="text-sm text-amber-900">
+            provided by more than one component{verifiedOnly ? ", verified" : ""}: candidate overlap
+          </p>
         </a>
-        <a href="#single" className="rounded-2xl border border-gray-200 bg-white p-4 hover:border-cg-lightblue">
+        <a href={`#${anchor("single")}`} className="rounded-2xl border border-gray-200 bg-white p-4 hover:border-cg-lightblue">
           <p className="text-2xl font-bold text-cg-blue">{counts.single}</p>
           <p className="text-sm text-gray-700">provided by one component</p>
         </a>
-        <a href="#gaps" className="rounded-2xl border border-gray-200 bg-white p-4 hover:border-cg-lightblue">
+        <a href={`#${anchor("gaps")}`} className="rounded-2xl border border-gray-200 bg-white p-4 hover:border-cg-lightblue">
           <p className="text-2xl font-bold text-gray-700">{counts.gap}</p>
           <p className="text-sm text-gray-700">provided by no listed component: a gap</p>
         </a>
       </section>
 
-      <section id="overlap" aria-labelledby="overlap-heading" className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-        <h3 id="overlap-heading" className="text-lg font-semibold text-cg-blue">
+      <section id={anchor("overlap")} aria-labelledby={anchor("overlap-heading")} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <h3 id={anchor("overlap-heading")} className="text-lg font-semibold text-cg-blue">
           Candidate overlap
         </h3>
         <p className="text-sm text-gray-600">
@@ -111,8 +149,8 @@ export default async function FunctionalitiesPage() {
         )}
       </section>
 
-      <section id="single" aria-labelledby="single-heading" className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-        <h3 id="single-heading" className="text-lg font-semibold text-cg-blue">
+      <section id={anchor("single")} aria-labelledby={anchor("single-heading")} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <h3 id={anchor("single-heading")} className="text-lg font-semibold text-cg-blue">
           Provided by one component
         </h3>
         {single.length === 0 ? (
@@ -122,8 +160,8 @@ export default async function FunctionalitiesPage() {
         )}
       </section>
 
-      <section id="gaps" aria-labelledby="gaps-heading" className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 space-y-2">
-        <h3 id="gaps-heading" className="text-lg font-semibold text-cg-blue">
+      <section id={anchor("gaps")} aria-labelledby={anchor("gaps-heading")} className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6 space-y-2">
+        <h3 id={anchor("gaps-heading")} className="text-lg font-semibold text-cg-blue">
           Gaps
         </h3>
         <p className="text-sm text-gray-600">
