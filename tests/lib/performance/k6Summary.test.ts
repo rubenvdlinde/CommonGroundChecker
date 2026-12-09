@@ -25,6 +25,17 @@ describe("parseK6Summary", () => {
     expect(parsed.seedErrorRate).toBe(0.02);
   });
 
+  it("reads the --summary-export shape, which has no values wrapper", () => {
+    const exported = {
+      metrics: {
+        "http_req_duration{phase:vus10,op:read}": { "p(50)": 5, "p(95)": 9, "p(99)": 12 },
+        "http_reqs{phase:vus10,op:read}": { count: 60 },
+        "http_req_failed{phase:vus10,op:read}": { value: 0 },
+      },
+    };
+    expect(parseK6Summary(exported, [10], 60).operations[0]).toMatchObject({ operation: "read", p95Ms: 9, requests: 60, throughput: 1 });
+  });
+
   it("returns nothing for an empty summary", () => {
     expect(parseK6Summary(null, [10])).toEqual({ operations: [], setupData: null, seedErrorRate: null });
   });

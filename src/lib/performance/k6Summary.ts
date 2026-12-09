@@ -38,7 +38,8 @@ export function parseK6Summary(raw: unknown, vus: number[], durationSeconds = 0)
         Object.keys(tags).length === Object.keys(parsed.tags).length &&
         Object.entries(tags).every(([key, value]) => parsed.tags[key] === value)
       ) {
-        return entry.values ?? null;
+        // handleSummary nests the figures under `values`; --summary-export puts them on the metric itself.
+        return entry.values ?? (entry as unknown as MetricValues);
       }
     }
     return null;

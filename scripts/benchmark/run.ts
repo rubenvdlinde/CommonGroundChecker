@@ -31,6 +31,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { findOpenApiFiles } from "../../src/lib/checkers/openapi";
 import { addRun, checkPerformance } from "../../src/lib/performance/check";
+import { overallErrorRate } from "../../src/lib/performance/rating";
 import {
   DEFAULT_LIMITS,
   NEXTCLOUD_IMAGE,
@@ -205,9 +206,15 @@ function parseDocument(text: string | null): unknown {
 }
 
 /** Credentials from the repository's own development configuration (django-setup-configuration files). */
-async function credentialsFor(choice: ScenarioChoice, read: (file: string) => Promise<string | null>, tree: string[]): Promise<ScenarioAuth | null> {
+async function credentialsFor(
+  choice: ScenarioChoice,
+  read: (file: string) => Promise<string | null>,
+  tree: string[],
+  nextcloud: boolean
+): Promise<ScenarioAuth | null> {
   const id = choice.scenario.id;
-  if (id === "openregister-objects") return { type: "basic", user: "admin", password: "admin" };
+  // The runner installs Nextcloud with this admin login itself.
+  if (nextcloud) return { type: "basic", user: "admin", password: "admin" };
   if (id === "generic-openapi-get") return { type: "none" };
   const files = tree.filter((file) => /setup_configuration\/[^/]+\.ya?ml$/.test(file) && !/oidc/i.test(file));
   for (const file of files) {
@@ -432,12 +439,13 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
     "-u", `${process.getuid?.() ?? 0}`,
     "-v", `${path.join(HERE, "k6")}:/scripts:ro`, "-v", `${outDir}:/out`,
     ...Object.entries({ ...env, BASE_URL: started.baseUrl, SEED: DATASET_SEED }).flatMap(([key, value]) => ["-e", `${key}=${value}`]),
-    K6_IMAGE, "run", "--quiet", "--no-color", "/scripts/main.js",
+    K6_IMAGE, "run", "--quiet", "--no-color", "--summary-export=/out/export.json", "/scripts/main.js",
   ]);
   sampling = false;
   await sampler;
   await writeFile(path.join(workDir, `k6-${label}.log`), `${result.stdout}\n${result.stderr}`);
-  const summary = await readText(path.join(outDir, "summary.json"));
+  // k6 can fail to run handleSummary on a loaded host; the summary export then still has the figures.
+  const summary = (await readText(path.join(outDir, "summary.json"))) ?? (await readText(path.join(outDir, "export.json")));
   if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${result.stderr.trim().slice(-600)}`);
   return { summary: JSON.parse(summary), peakMb };
 }
@@ -460,7 +468,7 @@ async function planFor(tree: string[], read: (file: string) => Promise<string | 
   if (deployment.path === null) return { notMeasured: deployment.reason };
   if (!choice) return { notMeasured: "the repository has no OpenAPI file to derive a scenario from." };
   const scenario = { id: choice.scenario.id, version: choice.scenario.version, title: choice.scenario.title, generic: choice.scenario.generic };
-  const auth = await credentialsFor(choice, read, tree);
+  const auth = await credentialsFor(choice, read, tree, deployment.path === "nextcloud-app");
   if (!auth) {
     return { scenario, notMeasured: `no API credentials for the ${choice.scenario.title} scenario in the repository's development configuration.` };
   }
@@ -577,6 +585,11 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       "load"
     );
     const measured = parseK6Summary(load.summary, args.load.vus, args.load.durationSeconds);
+    if (choice.scenario.generic && measured.operations.length > 0 && overallErrorRate(measured.operations) >= 0.99) {
+      throw new NotMeasured(
+        "every request of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log."
+      );
+    }
     return {
       ...base,
       scenario,
