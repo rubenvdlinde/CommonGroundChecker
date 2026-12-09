@@ -32,7 +32,7 @@ const RESULTS: CheckResult[] = [
 const CONTEXT = { forgeHost: "github.com", hasIssues: true, code: codeSignals() };
 
 describe("Sovereignty (CSF) criteria", () => {
-  it("are eight recommended, per-run criteria in a counted category of 10%, introduced in 2026.3", () => {
+  it("are eight recommended, per-run criteria in a counted category of 9%, introduced in 2026.3", () => {
     expect(SOVEREIGNTY_CHECK_IDS).toEqual(["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"]);
     for (const id of SOVEREIGNTY_CHECK_IDS) {
       expect(RESULT_CATEGORY_BY_ID[id]).toBe(SOVEREIGNTY_CATEGORY);
@@ -40,7 +40,7 @@ describe("Sovereignty (CSF) criteria", () => {
       expect(criterionFreshness(id)).toBe("per-run");
       expect(CRITERION_VERSIONS[id]).toEqual({ introducedIn: "2026.3" });
     }
-    expect(CATEGORY_WEIGHTS[SOVEREIGNTY_CATEGORY]).toBe(0.1);
+    expect(CATEGORY_WEIGHTS[SOVEREIGNTY_CATEGORY]).toBe(0.09);
     expect(Object.values(CATEGORY_WEIGHTS).reduce((sum, weight) => sum + weight, 0)).toBeCloseTo(1);
   });
 
