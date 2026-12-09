@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:16:44.194Z",
+  "lastCheckedAt": "2026-12-09T14:46:31.452Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:45.329Z",
-  "updatedAt": "2026-12-08T19:16:44.194Z",
+  "updatedAt": "2026-12-09T14:46:31.452Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,26 +42,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-16-44-194Z",
+  "id": "2026-12-09T14-46-31-452Z",
   "repoId": "github.com/open-zaak/vng-selectielijst",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:16:44.194Z",
-  "createdAt": "2026-12-08T19:16:44.194Z",
+  "checkedAt": "2026-12-09T14:46:31.452Z",
+  "createdAt": "2026-12-09T14:46:31.452Z",
   "version": "v1.0.6",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "1.0.6",
   "scannedRefKind": "tag",
   "scannedCommit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b",
   "score": 63,
   "rating": 3.1,
   "categoryRatings": {
-   "Governance": 2.2,
+   "Governance": 1.9,
    "Security": 4.9,
    "Architecture": 3,
    "Software Quality": 4.2,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 0.9,
    "Standard for Public Code": 1.9,
+   "Performance": null,
    "AI readiness": 1.9
   },
   "aspectRatings": {
@@ -75,9 +76,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 5
+    "rating": 1,
+    "found": 1,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -138,6 +139,9 @@
    },
    "testing": {
     "rating": 4
+   },
+   "documentation": {
+    "rating": 4.1
    },
    "size": {
     "rating": null
@@ -222,6 +226,15 @@
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
    },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
+   },
    "agent-instructions": {
     "rating": 0.5
    },
@@ -249,7 +262,7 @@
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 34
+   "warnings": 35
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -396,7 +409,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -484,16 +497,635 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 3.36,
+    "message": "4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, API reference, changelog. Missing: user guide, architecture and design, contributing. 8 documentation files.",
     "evidence": [
-     "README.rst",
-     "log/README.rst"
+     "Installation and deployment: INSTALL.rst",
+     "Installation and deployment: INSTALL.rst: Installation",
+     "Installation and deployment: INSTALL.rst: Getting started",
+     "Installation and deployment: INSTALL.rst: Update installation",
+     "Administration and configuration: INSTALL.rst: Configuration via environment variables",
+     "Administration and configuration: INSTALL.rst: Settings",
+     "User guide: No user guide found in the repository.",
+     "API reference: src/openapi.yaml",
+     "API reference: src/swagger2.0.json",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: No contributing found in the repository.",
+     "Changelog: CHANGELOG.rst"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst",
+         "INSTALL.rst: Installation",
+         "INSTALL.rst: Getting started",
+         "INSTALL.rst: Update installation"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst: Configuration via environment variables",
+         "INSTALL.rst: Settings"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No user guide found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "src/openapi.yaml",
+         "src/swagger2.0.json"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No contributing found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 8,
+      "kinds": {
+       "install": [
+        "INSTALL.rst",
+        "INSTALL.rst: Installation",
+        "INSTALL.rst: Getting started",
+        "INSTALL.rst: Update installation"
+       ],
+       "administration": [
+        "INSTALL.rst: Configuration via environment variables",
+        "INSTALL.rst: Settings"
+       ],
+       "user": [],
+       "api": [
+        "src/openapi.yaml",
+        "src/swagger2.0.json"
+       ],
+       "architecture": [],
+       "contributing": [],
+       "changelog": [
+        "CHANGELOG.rst"
+       ]
+      },
+      "generators": [],
+      "siteUrls": [],
+      "externalLinks": [
+       "https://github.com/VNG-Realisatie/vng-referentielijsten",
+       "https://selectielijst.open-zaak.nl",
+       "https://www.maykinmedia.nl",
+       "https://github.com/open-zaak/vng-selectielijst/issues",
+       "https://github.com/open-zaak/vng-selectielijst",
+       "https://selectielijst.openzaak.nl",
+       "https://vng.nl/nieuws/selectielijst-gemeenten-en-intergemeentelijke-organen-2017",
+       "https://travis-ci.org/open-zaak/vng-selectielijst.svg?branch=master",
+       "https://travis-ci.org/open-zaak/vng-selectielijst",
+       "https://codecov.io/github/open-zaak/vng-selectielijst/branch/master/graphs/badge.svg?branch=master",
+       "https://codecov.io/gh/open-zaak/vng-selectielijst",
+       "https://github.com/psf/black",
+       "https://images.microbadger.com/badges/image/openzaak/vng-selectielijst.svg",
+       "https://microbadger.com/images/openzaak/vng-selectielijst",
+       "https://www.djangoproject.com",
+       "https://www.python.org",
+       "https://virtualenv.pypa.io/en/stable",
+       "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+       "https://www.postgresql.org",
+       "http://nodejs.org",
+       "https://www.npmjs.com",
+       "https://ecma-international.org",
+       "https://sass-lang.com",
+       "https://gulpjs.com",
+       "https://docs.docker.com/compose/install",
+       "https://github.com/maykinmedia/vrl",
+       "https://www.debian.org",
+       "https://pypi.org/project/ansible",
+       "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+       "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/procestype",
+       "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaattypeomschrijvinggeneriek",
+       "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaat"
+      ],
+      "internalLinks": 0,
+      "brokenInternalLinks": [],
+      "languages": {
+       "nl": [
+        "README.rst (Dutch text)",
+        "src/resources.md (Dutch text)"
+       ],
+       "en": [
+        "CHANGELOG.rst (English text)",
+        "INSTALL.rst (English text)"
+       ]
+      },
+      "sampled": 8,
+      "history": {
+       "lastDocsChange": "2026-11-03T13:54:28+01:00",
+       "lastCodeChange": "2026-11-03T15:02:32+01:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst INSTALL.rst: Installation INSTALL.rst: Getting started INSTALL.rst: Update installation",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst: Configuration via environment variables INSTALL.rst: Settings",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No user guide found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: src/openapi.yaml src/swagger2.0.json",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No contributing found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "warn",
+    "rating": 2,
+    "message": "No documentation site; the documentation is readable in the repository only. 8 of 31 links broken (26%): 32 external links checked, 0 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: No documentation site found; the documentation is readable in the repository only.",
+     "Broken link: https://github.com/VNG-Realisatie/vng-referentielijsten (404)",
+     "Broken link: https://selectielijst.open-zaak.nl (host not found)",
+     "Broken link: https://vng.nl/nieuws/selectielijst-gemeenten-en-intergemeentelijke-organen-2017 (404)",
+     "Broken link: https://images.microbadger.com/badges/image/openzaak/vng-selectielijst.svg (host not found)",
+     "Broken link: https://github.com/maykinmedia/vrl (404)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/procestype (404)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaattypeomschrijvinggeneriek (404)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaat (404)"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "partly",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "partly",
+        "confidence": "partial",
+        "evidence": [
+         "No documentation site found; the documentation is readable in the repository only."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [],
+      "links": [
+       {
+        "url": "https://github.com/VNG-Realisatie/vng-referentielijsten",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://selectielijst.open-zaak.nl",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://www.maykinmedia.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/vng-selectielijst/issues",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/vng-selectielijst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://selectielijst.openzaak.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng.nl/nieuws/selectielijst-gemeenten-en-intergemeentelijke-organen-2017",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://travis-ci.org/open-zaak/vng-selectielijst.svg?branch=master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://travis-ci.org/open-zaak/vng-selectielijst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/open-zaak/vng-selectielijst/branch/master/graphs/badge.svg?branch=master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/open-zaak/vng-selectielijst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/psf/black",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://images.microbadger.com/badges/image/openzaak/vng-selectielijst.svg",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://microbadger.com/images/openzaak/vng-selectielijst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.djangoproject.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.python.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://virtualenv.pypa.io/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.postgresql.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://nodejs.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.npmjs.com",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://ecma-international.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://sass-lang.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gulpjs.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.docker.com/compose/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/vrl",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.debian.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pypi.org/project/ansible",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/procestype",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaattypeomschrijvinggeneriek",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_2.0/doc/objecttype/resultaat",
+        "outcome": "broken",
+        "detail": "404"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:47:31.685Z"
+     },
+     "linkHealth": {
+      "counted": 31,
+      "broken": 8,
+      "share": 0.25806451612903225
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "partly",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Partly measured: No documentation site found; the documentation is readable in the repository only.",
+      "confidence": "partial"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-11-03, code 2026-11-03 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-11-03, code 2026-11-03 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-11-03, code 2026-11-03 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-11-03T13:54:28+01:00",
+      "lastCodeChange": "2026-11-03T15:02:32+01:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-11-03, code 2026-11-03 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.rst (Dutch text)",
+     "Dutch: src/resources.md (Dutch text)",
+     "English: CHANGELOG.rst (English text)",
+     "English: INSTALL.rst (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (Dutch text)",
+         "src/resources.md (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst (English text)",
+         "INSTALL.rst (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (Dutch text) src/resources.md (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: CHANGELOG.rst (English text) INSTALL.rst (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -554,7 +1186,7 @@
      "Analyzer: lizard",
      "Average CCN: 2.14 (threshold: 15)",
      "Max CCN: 7.00 (threshold: 30)",
-     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-W4rOCf/repo/src/selectielijst/utils/views.py",
+     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-edrJVa/repo/src/selectielijst/utils/views.py",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
@@ -1681,8 +2313,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub open-zaak/vng-selectielijst: 0 stars, 1 forks, 3 watchers (2026-12-08)",
-     "GitHub commits open-zaak/vng-selectielijst: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-08)"
+     "GitHub open-zaak/vng-selectielijst: 0 stars, 1 forks, 3 watchers (2026-12-09)",
+     "GitHub commits open-zaak/vng-selectielijst: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1692,7 +2324,7 @@
        "source": "GitHub",
        "subject": "open-zaak/vng-selectielijst",
        "url": "https://github.com/open-zaak/vng-selectielijst",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1716,7 +2348,7 @@
        "subject": "open-zaak/vng-selectielijst",
        "url": "https://github.com/open-zaak/vng-selectielijst/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -1786,7 +2418,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 4.0 hours",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 8 latest change requests opened by people between 2026-09-09 and 2026-12-01. 5 got a response; 3 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 8 latest change requests opened by people between 2026-09-10 and 2026-12-02. 5 got a response; 3 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -1797,7 +2429,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "no response",
-      "explanation": "None of the 4 latest issues opened by people between 2026-09-09 and 2026-12-01 got a comment from anyone but its author.",
+      "explanation": "None of the 4 latest issues opened by people between 2026-09-10 and 2026-12-02 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -1817,8 +2449,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "unclassified",
@@ -1867,6 +2499,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4106,7 +4753,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, API reference, changelog. Missing: user guide, architecture and design, contributing. 8 documentation files."
         ]
        },
        "declared": null,
@@ -4232,7 +4879,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, API reference, changelog. Missing: user guide, architecture and design, contributing. 8 documentation files.",
       "confidence": "partial"
      },
      {
@@ -5322,12 +5969,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 60.1,
+  "durationSeconds": 62.6,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

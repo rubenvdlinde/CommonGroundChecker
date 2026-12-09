@@ -36,10 +36,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:22:04.395Z",
+  "lastCheckedAt": "2026-12-09T14:51:58.547Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:02:54.638Z",
-  "updatedAt": "2026-12-08T19:22:04.395Z",
+  "updatedAt": "2026-12-09T14:51:58.547Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -50,26 +50,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-22-04-395Z",
+  "id": "2026-12-09T14-51-58-547Z",
   "repoId": "github.com/wearefrank/zaakbrug",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:22:04.395Z",
-  "createdAt": "2026-12-08T19:22:04.395Z",
+  "checkedAt": "2026-12-09T14:51:58.547Z",
+  "createdAt": "2026-12-09T14:51:58.547Z",
   "version": "v1.27.4",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "v1.27.4",
   "scannedRefKind": "release",
   "scannedCommit": "ebcc5b0842d1d528c373bed494a5e5a6d531e67a",
   "score": 78,
-  "rating": 3.5,
+  "rating": 3.4,
   "categoryRatings": {
-   "Governance": 2.9,
+   "Governance": 2.6,
    "Security": 3.5,
    "Architecture": 3,
-   "Software Quality": 4,
+   "Software Quality": 4.1,
    "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 1.8,
    "Standard for Public Code": 2.8,
+   "Performance": null,
    "AI readiness": 1.9
   },
   "aspectRatings": {
@@ -83,9 +84,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 3,
-    "found": 3,
-    "expected": 5
+    "rating": 2,
+    "found": 2,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -146,6 +147,9 @@
    },
    "testing": {
     "rating": 3.2
+   },
+   "documentation": {
+    "rating": 4.6
    },
    "size": {
     "rating": null
@@ -230,6 +234,15 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
+   },
    "agent-instructions": {
     "rating": 0.5
    },
@@ -253,7 +266,7 @@
   },
   "issueCounts": {
    "errors": 1,
-   "warnings": 34
+   "warnings": 35
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -497,7 +510,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -603,23 +616,650 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.79,
+    "message": "6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 43 documentation files, built with Docusaurus.",
     "evidence": [
-     "README.md",
-     "charts/zaakbrug/README.md",
-     "docs/.gitignore",
-     "docs/CREATE ZgwStatusPost.ods",
-     "docs/Conversion Cheatsheet.ods",
-     "docs/CreateZgwResultaatPost.ods",
-     "docs/CreeerZaak_Lk01 - Tests.md",
-     "docs/Frank2zgw - Adapter Design.drawio"
+     "Installation and deployment: docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+     "Installation and deployment: docusaurus/docs/zaakbrug/_introduction/getting-started.md",
+     "Installation and deployment: docusaurus/docs/zaakbrug/quick-start-guides/index.md",
+     "Installation and deployment: docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-on-kubernetes.mdx",
+     "Installation and deployment: docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-with-docker.mdx",
+     "Administration and configuration: docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx",
+     "Administration and configuration: docusaurus/docs/zaakbrug/configuring-zaakbrug/_ladybug-settings.md",
+     "Administration and configuration: docusaurus/docs/zaakbrug/configuring-zaakbrug/_logging-settings.md",
+     "Administration and configuration: docusaurus/docs/zaakbrug/configuring-zaakbrug/_secrets-management.md",
+     "Administration and configuration: docusaurus/docs/zaakbrug/configuring-zaakbrug/_security-settings.md",
+     "User guide: docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx",
+     "API reference: docs/zgw/zaken/openapi.json",
+     "API reference: CONTRIBUTING.md: Api's",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: docusaurus/docs/zaakbrug/_developer-guide/contributing.md",
+     "Contributing: docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+     "Contributing: docusaurus/docs/zaakbrug/_developer-guide/index.md",
+     "Contributing: docusaurus/docs/zaakbrug/_developer-guide/testing/end-to-end-testing.md",
+     "Changelog: CHANGELOG.md"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+         "docusaurus/docs/zaakbrug/_introduction/getting-started.md",
+         "docusaurus/docs/zaakbrug/quick-start-guides/index.md",
+         "docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-on-kubernetes.mdx",
+         "docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-with-docker.mdx"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx",
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_ladybug-settings.md",
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_logging-settings.md",
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_secrets-management.md",
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_security-settings.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/zgw/zaken/openapi.json",
+         "CONTRIBUTING.md: Api's"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "docusaurus/docs/zaakbrug/_developer-guide/contributing.md",
+         "docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+         "docusaurus/docs/zaakbrug/_developer-guide/index.md",
+         "docusaurus/docs/zaakbrug/_developer-guide/testing/end-to-end-testing.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 43,
+      "kinds": {
+       "install": [
+        "docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+        "docusaurus/docs/zaakbrug/_introduction/getting-started.md",
+        "docusaurus/docs/zaakbrug/quick-start-guides/index.md",
+        "docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-on-kubernetes.mdx",
+        "docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-with-docker.mdx"
+       ],
+       "administration": [
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx",
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_ladybug-settings.md",
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_logging-settings.md",
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_secrets-management.md",
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_security-settings.md"
+       ],
+       "user": [
+        "docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx"
+       ],
+       "api": [
+        "docs/zgw/zaken/openapi.json",
+        "CONTRIBUTING.md: Api's"
+       ],
+       "architecture": [],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "docusaurus/docs/zaakbrug/_developer-guide/contributing.md",
+        "docusaurus/docs/zaakbrug/_developer-guide/getting-started.md",
+        "docusaurus/docs/zaakbrug/_developer-guide/index.md",
+        "docusaurus/docs/zaakbrug/_developer-guide/testing/end-to-end-testing.md"
+       ],
+       "changelog": [
+        "CHANGELOG.md"
+       ]
+      },
+      "generators": [
+       "docusaurus/docusaurus.config.ts (Docusaurus)"
+      ],
+      "siteUrls": [
+       "https://sudwest-fryslan.github.io/OpenZaakBrug",
+       "https://docs.zaakbrug.nl",
+       "https://wearefrank.github.io/charts/zaakbrug",
+       "https://docs.zaakbrug.nl/docs/zaakbrug/configuring-zaakbrug/jdbc-drivers",
+       "https://wearefrank.github.io/charts"
+      ],
+      "externalLinks": [
+       "https://sudwest-fryslan.github.io/OpenZaakBrug",
+       "https://vng.nl/artikelen/common-ground",
+       "https://github.com/Sudwest-Fryslan/OpenZaakBrug",
+       "https://vng.nl/sites/default/files/2022-03/20200703%20-%20Vergelijking%20ZGW%20APIs%20en%20ZDS_v1.0.pdf#:~:text=De%20Zaak-%20en%20Documentservices%20%28ZDS%29-standaard%20beschrijft%20hoe%20een,vakapplicatie%20en%20deze%20worden%20gekopieerd%20naar%20het%20zaaksysteem",
+       "https://wearefrank.nl/en/framework",
+       "https://openzaak.org/en",
+       "https://docs.zaakbrug.nl",
+       "https://wearefrank.github.io/charts/zaakbrug",
+       "https://docs.zaakbrug.nl/docs/zaakbrug/configuring-zaakbrug/jdbc-drivers",
+       "https://www.oreilly.com/library/view/xslt-2nd-edition/9780596527211/ch04s05.html",
+       "https://github.com/wearefrank/zaakbrug",
+       "http://zaakbrug.localtest.me:8080",
+       "http://frank.localtest.me:8080",
+       "http://frank-flow.localtest.me:8090",
+       "https://github.com/wearefrank/zaakbrug/compare/v1.27.3...v1.27.4",
+       "https://github.com/wearefrank/zaakbrug/commit/c0eaa420a7db81ee6e9fb6d329dd3ec60d575a47",
+       "https://github.com/wearefrank/zaakbrug/commit/1883f90769a3ec416dc98a77f00fe0ddfc149906",
+       "https://hub.docker.com/r/frankframework/frankframework/tags",
+       "https://wearefrank.github.io/charts",
+       "https://docusaurus.io",
+       "https://vng-realisatie.github.io/gemma-zaken/standaard/zaken/index#zrc-021",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/vng-Realisatie/zaken-api/1.5.1/src/openapi.yaml",
+       "https://raw.githubusercontent.com/vng-Realisatie/zaken-api/1.5.1/src/openapi.yaml",
+       "https://helm.sh/docs/intro/install",
+       "https://helm.sh/docs/intro/using_helm",
+       "https://hub.docker.com/r/wearefrank/zaakbrug",
+       "https://docs.docker.com/get-docker"
+      ],
+      "internalLinks": 13,
+      "brokenInternalLinks": [],
+      "languages": {
+       "nl": [],
+       "en": [
+        "README.md (English text)",
+        "CHANGELOG.md (English text)",
+        "CONTRIBUTING.md (English text)",
+        "LICENSE.md (English text)",
+        "charts/zaakbrug/README.md (English text)"
+       ]
+      },
+      "sampled": 43,
+      "history": {
+       "lastDocsChange": "2026-11-19T13:31:52+01:00",
+       "lastCodeChange": "2026-11-25T15:51:50+00:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docusaurus/docs/zaakbrug/_developer-guide/getting-started.md docusaurus/docs/zaakbrug/_introduction/getting-started.md docusaurus/docs/zaakbrug/quick-start-guides/index.md docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-on-kubernetes.mdx docusaurus/docs/zaakbrug/quick-start-guides/install-zaakbrug-with-docker.mdx",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx docusaurus/docs/zaakbrug/configuring-zaakbrug/_ladybug-settings.md docusaurus/docs/zaakbrug/configuring-zaakbrug/_logging-settings.md docusaurus/docs/zaakbrug/configuring-zaakbrug/_secrets-management.md docusaurus/docs/zaakbrug/configuring-zaakbrug/_security-settings.md",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docusaurus/docs/zaakbrug/configuring-zaakbrug/_how-to-set-or-override-properties.mdx",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/zgw/zaken/openapi.json CONTRIBUTING.md: Api's",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md docusaurus/docs/zaakbrug/_developer-guide/contributing.md docusaurus/docs/zaakbrug/_developer-guide/getting-started.md docusaurus/docs/zaakbrug/_developer-guide/index.md docusaurus/docs/zaakbrug/_developer-guide/testing/end-to-end-testing.md",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.md",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
     "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 4.91,
+    "message": "Documentation site answers: https://sudwest-fryslan.github.io/OpenZaakBrug, https://docs.zaakbrug.nl, https://wearefrank.github.io/charts/zaakbrug. 2 of 34 links broken (6%): 24 external links checked, 13 links within the repository. 3 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://sudwest-fryslan.github.io/OpenZaakBrug answers (200)",
+     "Documentation site: https://docs.zaakbrug.nl answers (200)",
+     "Documentation site: https://wearefrank.github.io/charts/zaakbrug answers (200)",
+     "Broken link: https://wearefrank.nl/en/framework (404)",
+     "Broken link: https://raw.githubusercontent.com/vng-Realisatie/zaken-api/1.5.1/src/openapi.yaml (404)"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://sudwest-fryslan.github.io/OpenZaakBrug answers (200)",
+         "https://docs.zaakbrug.nl answers (200)",
+         "https://wearefrank.github.io/charts/zaakbrug answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://sudwest-fryslan.github.io/OpenZaakBrug",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.zaakbrug.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://wearefrank.github.io/charts/zaakbrug",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://vng.nl/artikelen/common-ground",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/Sudwest-Fryslan/OpenZaakBrug",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng.nl/sites/default/files/2022-03/20200703%20-%20Vergelijking%20ZGW%20APIs%20en%20ZDS_v1.0.pdf#:~:text=De%20Zaak-%20en%20Documentservices%20%28ZDS%29-standaard%20beschrijft%20hoe%20een,vakapplicatie%20en%20deze%20worden%20gekopieerd%20naar%20het%20zaaksysteem",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://wearefrank.nl/en/framework",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://openzaak.org/en",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.zaakbrug.nl/docs/zaakbrug/configuring-zaakbrug/jdbc-drivers",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.oreilly.com/library/view/xslt-2nd-edition/9780596527211/ch04s05.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/wearefrank/zaakbrug",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://zaakbrug.localtest.me:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://frank.localtest.me:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://frank-flow.localtest.me:8090",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "https://github.com/wearefrank/zaakbrug/compare/v1.27.3...v1.27.4",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/wearefrank/zaakbrug/commit/c0eaa420a7db81ee6e9fb6d329dd3ec60d575a47",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/wearefrank/zaakbrug/commit/1883f90769a3ec416dc98a77f00fe0ddfc149906",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/frankframework/frankframework/tags",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://wearefrank.github.io/charts",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docusaurus.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/gemma-zaken/standaard/zaken/index#zrc-021",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/vng-Realisatie/zaken-api/1.5.1/src/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/vng-Realisatie/zaken-api/1.5.1/src/openapi.yaml",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://helm.sh/docs/intro/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://helm.sh/docs/intro/using_helm",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/wearefrank/zaakbrug",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.docker.com/get-docker",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:52:55.848Z"
+     },
+     "linkHealth": {
+      "counted": 34,
+      "broken": 2,
+      "share": 0.058823529411764705
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://sudwest-fryslan.github.io/OpenZaakBrug answers (200) https://docs.zaakbrug.nl answers (200) https://wearefrank.github.io/charts/zaakbrug answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-11-19, code 2026-11-25 (6 days apart). Last release v1.27.4 on 2026-11-25.",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-11-19, code 2026-11-25 (6 days apart).",
+     "Up to date: Last release v1.27.4 on 2026-11-25."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-11-19, code 2026-11-25 (6 days apart).",
+         "Last release v1.27.4 on 2026-11-25."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-11-19T13:31:52+01:00",
+      "lastCodeChange": "2026-11-25T15:51:50+00:00",
+      "lastRelease": {
+       "tag": "v1.27.4",
+       "publishedAt": "2026-11-25T15:51:56Z"
+      },
+      "lagDays": 6
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-11-19, code 2026-11-25 (6 days apart). Last release v1.27.4 on 2026-11-25.",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "warn",
+    "rating": 3,
+    "message": "Dutch: a description only. English: available.",
+    "evidence": [
+     "Dutch: No Dutch documentation found; publiccode.yml has a Dutch description.",
+     "English: README.md (English text)",
+     "English: CHANGELOG.md (English text)",
+     "English: CONTRIBUTING.md (English text)",
+     "English: LICENSE.md (English text)",
+     "English: charts/zaakbrug/README.md (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "partly",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "partly",
+        "confidence": "partial",
+        "evidence": [
+         "No Dutch documentation found; publiccode.yml has a Dutch description."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md (English text)",
+         "CHANGELOG.md (English text)",
+         "CONTRIBUTING.md (English text)",
+         "LICENSE.md (English text)",
+         "charts/zaakbrug/README.md (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "partly",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Partly measured: No Dutch documentation found; publiccode.yml has a Dutch description.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.md (English text) CHANGELOG.md (English text) CONTRIBUTING.md (English text) LICENSE.md (English text) charts/zaakbrug/README.md (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "changelog",
@@ -1750,8 +2390,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub wearefrank/zaakbrug: 8 stars, 6 forks, 4 watchers (2026-12-08)",
-     "GitHub commits wearefrank/zaakbrug: 11 contributors, 3 from the owning organisation, 3 from other organisations, 5 unknown (2026-12-08)"
+     "GitHub wearefrank/zaakbrug: 8 stars, 6 forks, 4 watchers (2026-12-09)",
+     "GitHub commits wearefrank/zaakbrug: 11 contributors, 3 from the owning organisation, 3 from other organisations, 5 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1761,7 +2401,7 @@
        "source": "GitHub",
        "subject": "wearefrank/zaakbrug",
        "url": "https://github.com/wearefrank/zaakbrug",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1785,7 +2425,7 @@
        "subject": "wearefrank/zaakbrug",
        "url": "https://github.com/wearefrank/zaakbrug/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (wearefrank.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -1855,7 +2495,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 3.4 days",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 11 latest change requests opened by people between 2026-09-09 and 2026-12-01. 6 got a response; 5 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 11 latest change requests opened by people between 2026-09-10 and 2026-12-02. 6 got a response; 5 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -1866,7 +2506,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 23.3 hours",
-      "explanation": "The median time to the first comment by someone other than the author, over the 12 latest issues opened by people between 2026-09-09 and 2026-12-01. 1 got a response; 11 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 12 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 11 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": true
@@ -1886,8 +2526,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "bug",
@@ -2019,6 +2659,45 @@
     "evidence": [
      "Found in the repository, not declared: Zaken API 1.0.3 in docs/zgw/zaken/openapi.json (by title)"
     ],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "1 standard: 1 not verifiable. No GEMMA function is declared in declarations.yml.",
+    "evidence": [
+     "Not verifiable: Zaken API 1.0.3 (stated by the OpenAPI file). The checker has no official specification of Zaken API 1.0.3; it has 1.0.2, 1.1.0, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.4.1, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.7.0, 1.8.0."
+    ],
+    "features": {
+     "functions": [],
+     "standards": [
+      {
+       "id": "zgw-zaken",
+       "name": "Zaken API",
+       "version": "1.0.3",
+       "source": "openapi",
+       "evidence": [],
+       "conformance": [
+        {
+         "id": "vng-zgw-oas",
+         "name": "ZGW OAS tests",
+         "collectionUrl": "https://raw.githubusercontent.com/ConductionNL/dossiq/development/data/ZGW%20OAS%20tests.postman_collection.json"
+        },
+        {
+         "id": "vng-zgw-business-rules",
+         "name": "ZGW business rules",
+         "collectionUrl": "https://raw.githubusercontent.com/ConductionNL/dossiq/development/data/ZGW%20business%20rules.postman_collection.json"
+        }
+       ],
+       "status": "not-verifiable",
+       "reason": "The checker has no official specification of Zaken API 1.0.3; it has 1.0.2, 1.1.0, 1.2.0, 1.3.0, 1.3.1, 1.4.0, 1.4.1, 1.5.0, 1.5.1, 1.5.2, 1.6.0, 1.7.0, 1.8.0."
+      }
+     ],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4459,7 +5138,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository. publiccode.yml lists the features."
+         "Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 43 documentation files, built with Docusaurus. publiccode.yml lists the features."
         ]
        },
        "declared": null,
@@ -4585,7 +5264,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository. publiccode.yml lists the features.",
+      "rationale": "Partly measured: Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 43 documentation files, built with Docusaurus. publiccode.yml lists the features.",
       "confidence": "partial"
      },
      {
@@ -5705,12 +6384,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 3
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 67,
+  "durationSeconds": 61.7,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

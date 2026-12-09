@@ -35,10 +35,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:14:36.123Z",
+  "lastCheckedAt": "2026-12-09T14:44:28.035Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:09.221Z",
-  "updatedAt": "2026-12-08T19:14:36.123Z",
+  "updatedAt": "2026-12-09T14:44:28.035Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -51,26 +51,27 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-08T19-14-36-123Z",
+  "id": "2026-12-09T14-44-28-035Z",
   "repoId": "github.com/open-zaak/open-notificaties",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:14:36.123Z",
-  "createdAt": "2026-12-08T19:14:36.123Z",
+  "checkedAt": "2026-12-09T14:44:28.035Z",
+  "createdAt": "2026-12-09T14:44:28.035Z",
   "version": "v1.17.0",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "1.17.0",
   "scannedRefKind": "declared-version",
   "scannedCommit": "e119155f5353a982a1948ea839f2c26f8e1f32e4",
   "score": 73,
   "rating": 3.2,
   "categoryRatings": {
-   "Governance": 3,
+   "Governance": 2.8,
    "Security": 3.8,
    "Architecture": 3,
-   "Software Quality": 3.5,
+   "Software Quality": 3.7,
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.1,
    "Standard for Public Code": 2.8,
+   "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -84,9 +85,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 3,
-    "found": 3,
-    "expected": 5
+    "rating": 2,
+    "found": 2,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -147,6 +148,9 @@
    },
    "testing": {
     "rating": 5.3
+   },
+   "documentation": {
+    "rating": 5
    },
    "size": {
     "rating": null
@@ -230,6 +234,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 3.7
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -556,7 +569,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -659,22 +672,834 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 5.5,
+    "message": "7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 50 documentation files, built with Read the Docs, Sphinx.",
     "evidence": [
-     "README.rst",
-     "certs/README.md",
-     "docker/observability/README.md",
-     "docs/Makefile",
-     "docs/_static",
-     "docs/_static/theme_overrides.css",
-     "docs/_static/uml",
-     "docs/_static/uml/.gitkeep"
+     "Installation and deployment: docs/installation/configuration/cloud_events_mijn_overheid.rst",
+     "Installation and deployment: docs/installation/configuration/env_config.rst",
+     "Installation and deployment: docs/installation/configuration/index.rst",
+     "Installation and deployment: docs/installation/configuration/opennotifs_config.rst",
+     "Installation and deployment: docs/installation/configuration/opennotifs_config_cli.rst",
+     "Administration and configuration: docs/installation/configuration/cloud_events_mijn_overheid.rst",
+     "Administration and configuration: docs/installation/configuration/env_config.rst",
+     "Administration and configuration: docs/installation/configuration/index.rst",
+     "Administration and configuration: docs/installation/configuration/opennotifs_config.rst",
+     "Administration and configuration: docs/installation/configuration/opennotifs_config_cli.rst",
+     "User guide: docs/manual/adfs.rst",
+     "User guide: docs/manual/index.rst",
+     "User guide: docs/manual/notifications.rst",
+     "User guide: docs/manual/oidc.rst",
+     "User guide: docs/manual/subscriptions.rst",
+     "API reference: docs/api/experimental.rst",
+     "API reference: docs/api/index.rst",
+     "API reference: src/consumer-openapi.yaml",
+     "API reference: src/openapi.yaml",
+     "API reference: src/swagger2.0.json",
+     "API reference: publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken",
+     "API reference: publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken",
+     "Architecture and design: docs/introduction/architecture.rst",
+     "Architecture and design: docs/introduction/architecture.rst: Architecture",
+     "Contributing: docs/development/contributing.rst",
+     "Contributing: docs/development/development-environment.rst",
+     "Contributing: docs/development/index.rst",
+     "Contributing: docs/development/performance/index.rst",
+     "Contributing: docs/development/performance/scenarios.rst",
+     "Changelog: CHANGELOG.rst",
+     "Changelog: docs/changelog.rst"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/installation/configuration/cloud_events_mijn_overheid.rst",
+         "docs/installation/configuration/env_config.rst",
+         "docs/installation/configuration/index.rst",
+         "docs/installation/configuration/opennotifs_config.rst",
+         "docs/installation/configuration/opennotifs_config_cli.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/installation/configuration/cloud_events_mijn_overheid.rst",
+         "docs/installation/configuration/env_config.rst",
+         "docs/installation/configuration/index.rst",
+         "docs/installation/configuration/opennotifs_config.rst",
+         "docs/installation/configuration/opennotifs_config_cli.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/manual/adfs.rst",
+         "docs/manual/index.rst",
+         "docs/manual/notifications.rst",
+         "docs/manual/oidc.rst",
+         "docs/manual/subscriptions.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/api/experimental.rst",
+         "docs/api/index.rst",
+         "src/consumer-openapi.yaml",
+         "src/openapi.yaml",
+         "src/swagger2.0.json",
+         "publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken",
+         "publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/introduction/architecture.rst",
+         "docs/introduction/architecture.rst: Architecture"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/development/contributing.rst",
+         "docs/development/development-environment.rst",
+         "docs/development/index.rst",
+         "docs/development/performance/index.rst",
+         "docs/development/performance/scenarios.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst",
+         "docs/changelog.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 50,
+      "kinds": {
+       "install": [
+        "docs/installation/configuration/cloud_events_mijn_overheid.rst",
+        "docs/installation/configuration/env_config.rst",
+        "docs/installation/configuration/index.rst",
+        "docs/installation/configuration/opennotifs_config.rst",
+        "docs/installation/configuration/opennotifs_config_cli.rst"
+       ],
+       "administration": [
+        "docs/installation/configuration/cloud_events_mijn_overheid.rst",
+        "docs/installation/configuration/env_config.rst",
+        "docs/installation/configuration/index.rst",
+        "docs/installation/configuration/opennotifs_config.rst",
+        "docs/installation/configuration/opennotifs_config_cli.rst"
+       ],
+       "user": [
+        "docs/manual/adfs.rst",
+        "docs/manual/index.rst",
+        "docs/manual/notifications.rst",
+        "docs/manual/oidc.rst",
+        "docs/manual/subscriptions.rst"
+       ],
+       "api": [
+        "docs/api/experimental.rst",
+        "docs/api/index.rst",
+        "src/consumer-openapi.yaml",
+        "src/openapi.yaml",
+        "src/swagger2.0.json"
+       ],
+       "architecture": [
+        "docs/introduction/architecture.rst",
+        "docs/introduction/architecture.rst: Architecture"
+       ],
+       "contributing": [
+        "docs/development/contributing.rst",
+        "docs/development/development-environment.rst",
+        "docs/development/index.rst",
+        "docs/development/performance/index.rst",
+        "docs/development/performance/scenarios.rst"
+       ],
+       "changelog": [
+        "CHANGELOG.rst",
+        "docs/changelog.rst"
+       ]
+      },
+      "generators": [
+       ".readthedocs.yaml (Read the Docs)",
+       "docs/conf.py (Sphinx)"
+      ],
+      "siteUrls": [
+       "https://open-notificaties.readthedocs.io/en/latest"
+      ],
+      "externalLinks": [
+       "https://raw.githubusercontent.com/open-zaak/open-notificaties/refs/heads/main/.github/assets/open-notificaties-logo.svg",
+       "https://github.com/open-zaak/open-notificaties",
+       "https://vng-realisatie.github.io/gemma-zaken/standaard/notificaties",
+       "https://vng-realisatie.github.io/gemma-zaken",
+       "https://github.com/open-zaak/open-zaak",
+       "https://vng-realisatie.github.io/gemma-zaken/standaard/autorisaties",
+       "https://github.com/VNG-Realisatie/gemma-zaken",
+       "https://open-notificaties.readthedocs.io/en/latest",
+       "https://hub.docker.com/u/openzaak",
+       "https://www.maykin.nl",
+       "https://github.com/open-zaak/open-notificaties/workflows/Run%20CI/badge.svg",
+       "https://github.com/open-zaak/open-notificaties/actions?query=workflow%3A%22Run+CI%22",
+       "https://readthedocs.org/projects/open-notificaties/badge/?version=latest",
+       "https://open-notificaties.readthedocs.io/en/latest/?badge=latest",
+       "https://codecov.io/github/open-zaak/open-notificaties/branch/main/graphs/badge.svg?branch=main",
+       "https://codecov.io/gh/open-zaak/open-notificaties",
+       "https://hub.docker.com/r/openzaak/open-notificaties",
+       "https://www.structlog.org/en/stable",
+       "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+       "https://open-notificaties.gemeente.nl/adfs/callback",
+       "https://open-notificaties.gemeente.nl/oidc/callback",
+       "https://open-notificaties.readthedocs.io",
+       "https://pypi.org/project/certifi",
+       "https://docs.microsoft.com/en-us/azure/application-gateway/self-signed-certificates",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/open-zaak/open-notificaties/1.0.0/src/openapi.yaml",
+       "https://raw.githubusercontent.com/open-zaak/open-notificaties/1.0.0/src/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/open-zaak/open-notificaties/main/src/consumer-openapi.yaml",
+       "https://commonground.nl",
+       "https://vng-realisatie.github.io/gemma-zaken/standaard",
+       "https://open-notificaties.gemeente.nl/view-config",
+       "https://maykin-django-common.readthedocs.io/en/latest/otel.html#architecture",
+       "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#successful_responses",
+       "https://en.wikipedia.org/wiki/Webhook",
+       "https://redis.io",
+       "https://notificaties-api.vng.cloud/api/v1/schema",
+       "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/filtergroup",
+       "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/abonnement",
+       "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/kanaal",
+       "https://docs.maykin.nl/en/docs/management/product-management/release-process",
+       "http://web:8000/_health/readyz",
+       "https://www.postgresql.org/support/versioning",
+       "https://www.vngrealisatie.nl",
+       "https://www.vngrealisatie.nl/ondersteuningsmiddelen/zaakgericht-werken",
+       "https://www.dimpact.nl",
+       "https://login.gemeente.nl/auth/realms/{realm}/.well-known/openid-configuration",
+       "https://open-notificaties.gemeente.nl/admin",
+       "https://login.gemeente.nl/adfs/.well-known/openid-configuration",
+       "https://login.microsoftonline.com/${tenantId}/v2.0",
+       "https://keycloak.gemeente.nl/auth/realms/${realm}/.well-known/openid-configuration",
+       "https://open-zaak.readthedocs.io/en/stable/installation/config/openzaak_config.html#open-zaak"
+      ],
+      "internalLinks": 0,
+      "brokenInternalLinks": [],
+      "languages": {
+       "nl": [
+        "README.rst (Dutch text)",
+        "src/autorisaties.md (Dutch text)",
+        "src/notificaties.md (Dutch text)",
+        "src/resources.md (Dutch text)",
+        "docs/manual/notifications.rst (Dutch text)"
+       ],
+       "en": [
+        "CHANGELOG.rst (English text)",
+        "certs/README.md (English text)",
+        "docker/observability/README.md (English text)",
+        "docs/api/index.rst (English text)",
+        "docs/index.rst (English text)"
+       ]
+      },
+      "sampled": 50,
+      "history": {
+       "lastDocsChange": "2026-10-02T16:22:52+02:00",
+       "lastCodeChange": "2026-10-02T16:22:52+02:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/installation/configuration/cloud_events_mijn_overheid.rst docs/installation/configuration/env_config.rst docs/installation/configuration/index.rst docs/installation/configuration/opennotifs_config.rst docs/installation/configuration/opennotifs_config_cli.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/installation/configuration/cloud_events_mijn_overheid.rst docs/installation/configuration/env_config.rst docs/installation/configuration/index.rst docs/installation/configuration/opennotifs_config.rst docs/installation/configuration/opennotifs_config_cli.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/manual/adfs.rst docs/manual/index.rst docs/manual/notifications.rst docs/manual/oidc.rst docs/manual/subscriptions.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/api/experimental.rst docs/api/index.rst src/consumer-openapi.yaml src/openapi.yaml src/swagger2.0.json publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken publiccode.yml apiDocumentation: https://www.vngrealisatie.nl/producten/api-standaarden-zaakgericht-werken",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/introduction/architecture.rst docs/introduction/architecture.rst: Architecture",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/development/contributing.rst docs/development/development-environment.rst docs/development/index.rst docs/development/performance/index.rst docs/development/performance/scenarios.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst docs/changelog.rst",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 3.5,
+    "message": "Documentation site answers: https://open-notificaties.readthedocs.io, https://open-notificaties.readthedocs.io/en/latest. 12 of 47 links broken (26%): 48 external links checked, 0 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://open-notificaties.readthedocs.io answers (200)",
+     "Documentation site: https://open-notificaties.readthedocs.io/en/latest answers (200)",
+     "Broken link: https://open-notificaties.gemeente.nl/adfs/callback (host not found)",
+     "Broken link: https://open-notificaties.gemeente.nl/oidc/callback (host not found)",
+     "Broken link: https://open-notificaties.gemeente.nl/view-config (host not found)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/filtergroup (404)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/abonnement (404)",
+     "Broken link: https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/kanaal (404)",
+     "Broken link: http://web:8000/_health/readyz (host not found)",
+     "Broken link: https://login.gemeente.nl/auth/realms/{realm}/.well-known/openid-configuration (host not found)",
+     "Broken link: https://open-notificaties.gemeente.nl/admin (host not found)",
+     "Broken link: https://login.gemeente.nl/adfs/.well-known/openid-configuration (host not found)",
+     "Broken link: https://login.microsoftonline.com/${tenantId}/v2.0 (404)",
+     "Broken link: https://keycloak.gemeente.nl/auth/realms/${realm}/.well-known/openid-configuration (host not found)"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://open-notificaties.readthedocs.io answers (200)",
+         "https://open-notificaties.readthedocs.io/en/latest answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://open-notificaties.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-notificaties.readthedocs.io/en/latest",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://raw.githubusercontent.com/open-zaak/open-notificaties/refs/heads/main/.github/assets/open-notificaties-logo.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/open-notificaties",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/gemma-zaken/standaard/notificaties",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/gemma-zaken",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/open-zaak",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/gemma-zaken/standaard/autorisaties",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/VNG-Realisatie/gemma-zaken",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/u/openzaak",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.maykin.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/open-notificaties/workflows/Run%20CI/badge.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-zaak/open-notificaties/actions?query=workflow%3A%22Run+CI%22",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://readthedocs.org/projects/open-notificaties/badge/?version=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-notificaties.readthedocs.io/en/latest/?badge=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/open-zaak/open-notificaties/branch/main/graphs/badge.svg?branch=main",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/open-zaak/open-notificaties",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/openzaak/open-notificaties",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.structlog.org/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-notificaties.gemeente.nl/adfs/callback",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://open-notificaties.gemeente.nl/oidc/callback",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://pypi.org/project/certifi",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.microsoft.com/en-us/azure/application-gateway/self-signed-certificates",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/open-zaak/open-notificaties/1.0.0/src/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/open-zaak/open-notificaties/1.0.0/src/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/open-zaak/open-notificaties/main/src/consumer-openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/gemma-zaken/standaard",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-notificaties.gemeente.nl/view-config",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://maykin-django-common.readthedocs.io/en/latest/otel.html#architecture",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status#successful_responses",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://en.wikipedia.org/wiki/Webhook",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redis.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://notificaties-api.vng.cloud/api/v1/schema",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/filtergroup",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/abonnement",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.gemmaonline.nl/index.php/Rgbz_1.0/doc/objecttype/kanaal",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://docs.maykin.nl/en/docs/management/product-management/release-process",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "http://web:8000/_health/readyz",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://www.postgresql.org/support/versioning",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.vngrealisatie.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.vngrealisatie.nl/ondersteuningsmiddelen/zaakgericht-werken",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.dimpact.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://login.gemeente.nl/auth/realms/{realm}/.well-known/openid-configuration",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://open-notificaties.gemeente.nl/admin",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://login.gemeente.nl/adfs/.well-known/openid-configuration",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://login.microsoftonline.com/${tenantId}/v2.0",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://keycloak.gemeente.nl/auth/realms/${realm}/.well-known/openid-configuration",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://open-zaak.readthedocs.io/en/stable/installation/config/openzaak_config.html#open-zaak",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:45:22.440Z"
+     },
+     "linkHealth": {
+      "counted": 47,
+      "broken": 12,
+      "share": 0.2553191489361702
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://open-notificaties.readthedocs.io answers (200) https://open-notificaties.readthedocs.io/en/latest answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-10-02, code 2026-10-02 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-10-02, code 2026-10-02 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-10-02, code 2026-10-02 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-10-02T16:22:52+02:00",
+      "lastCodeChange": "2026-10-02T16:22:52+02:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-10-02, code 2026-10-02 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.rst (Dutch text)",
+     "Dutch: src/autorisaties.md (Dutch text)",
+     "Dutch: src/notificaties.md (Dutch text)",
+     "Dutch: src/resources.md (Dutch text)",
+     "Dutch: docs/manual/notifications.rst (Dutch text)",
+     "English: CHANGELOG.rst (English text)",
+     "English: certs/README.md (English text)",
+     "English: docker/observability/README.md (English text)",
+     "English: docs/api/index.rst (English text)",
+     "English: docs/index.rst (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (Dutch text)",
+         "src/autorisaties.md (Dutch text)",
+         "src/notificaties.md (Dutch text)",
+         "src/resources.md (Dutch text)",
+         "docs/manual/notifications.rst (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst (English text)",
+         "certs/README.md (English text)",
+         "docker/observability/README.md (English text)",
+         "docs/api/index.rst (English text)",
+         "docs/index.rst (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (Dutch text) src/autorisaties.md (Dutch text) src/notificaties.md (Dutch text) src/resources.md (Dutch text) docs/manual/notifications.rst (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: CHANGELOG.rst (English text) certs/README.md (English text) docker/observability/README.md (English text) docs/api/index.rst (English text) docs/index.rst (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -736,7 +1561,7 @@
      "Analyzer: lizard",
      "Average CCN: 2.32 (threshold: 15)",
      "Max CCN: 13.00 (threshold: 30)",
-     "24      9    145      1      40 get_error_responses@57-96@/tmp/cgchecker-repo-Hx3a4W/repo/src/nrc/utils/schema.py",
+     "24      9    145      1      40 get_error_responses@57-96@/tmp/cgchecker-repo-3F07S2/repo/src/nrc/utils/schema.py",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
@@ -2024,8 +2849,8 @@
     "status": "fail",
     "message": "Gitleaks found 10 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 38 in tests, 0 in example data, 0 in documentation; they are listed so you can check them.",
     "evidence": [
-     "private-key: certs/mocks.key:4",
      "private-key: certs/openzaak.key:4",
+     "private-key: certs/mocks.key:4",
      "generic-api-key: docker/setup_configuration/data.yaml:17",
      "generic-api-key: docker/setup_configuration/data.yaml:54",
      "generic-api-key: docker/setup_configuration/data.yaml:63",
@@ -2036,19 +2861,9 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 38 in tests, 0 in example data, 0 in documentation.",
      "generic-api-key: src/nrc/accounts/tests/factories.py:78 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:10 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:48 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:108 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:146 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
@@ -2058,9 +2873,10 @@
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:10 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:48 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:108 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:146 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -2072,7 +2888,16 @@
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
      "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
      "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)"
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -2154,10 +2979,10 @@
     "status": "info",
     "message": "Usage from 4 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "publiccode.yml usedBy: 3 organisations named (2026-12-08)",
-     "Docker Hub openzaak/open-notificaties: 778,586 pulls in total (2026-12-08)",
-     "GitHub open-zaak/open-notificaties: 3 stars, 10 forks, 0 watchers (2026-12-08)",
-     "GitHub commits open-zaak/open-notificaties: 8 contributors, 8 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-08)"
+     "publiccode.yml usedBy: 3 organisations named (2026-12-09)",
+     "Docker Hub openzaak/open-notificaties: 779,717 pulls in total (2026-12-09)",
+     "GitHub open-zaak/open-notificaties: 3 stars, 10 forks, 0 watchers (2026-12-09)",
+     "GitHub commits open-zaak/open-notificaties: 8 contributors, 8 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -2167,7 +2992,7 @@
        "source": "publiccode.yml usedBy",
        "subject": null,
        "url": null,
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Self-declared by the maintainers and not verified.",
        "figures": [
         {
@@ -2188,11 +3013,11 @@
        "subject": "openzaak/open-notificaties",
        "url": "https://hub.docker.com/r/openzaak/open-notificaties",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 778586
+         "value": 779717
         }
        ]
       },
@@ -2202,7 +3027,7 @@
        "source": "GitHub",
        "subject": "open-zaak/open-notificaties",
        "url": "https://github.com/open-zaak/open-notificaties",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2226,7 +3051,7 @@
        "subject": "open-zaak/open-notificaties",
        "url": "https://github.com/open-zaak/open-notificaties/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykin.nl, maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -2296,7 +3121,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 2.0 hours",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-09 and 2026-12-01. 13 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 13 got a response; 2 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2307,7 +3132,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 8.9 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 4 latest issues opened by people between 2026-09-09 and 2026-12-01. 2 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 4 latest issues opened by people between 2026-09-10 and 2026-12-02. 2 got a response; 2 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -2327,8 +3152,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "bug",
@@ -2466,6 +3291,55 @@
     "evidence": [
      "Found in the repository, not declared: Notificaties API 1.0.0 in src/openapi.yaml (by paths)"
     ],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "1 standard: 1 verified. No GEMMA function is declared in declarations.yml.",
+    "evidence": [
+     "Verified: Notificaties API 1.0.0 (stated by the OpenAPI file). src/openapi.yaml has 10 of the 10 operations of Notificaties API 1.0.0 (100%), and 7 of the 7 fields they require in a request body (100%)."
+    ],
+    "features": {
+     "functions": [],
+     "standards": [
+      {
+       "id": "zgw-notificaties",
+       "name": "Notificaties API",
+       "version": "1.0.0",
+       "source": "openapi",
+       "evidence": [],
+       "conformance": [],
+       "reference": {
+        "version": "1.0.0",
+        "url": "https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/api-specificatie/nrc/openapi.yaml",
+        "repository": "VNG-Realisatie/gemma-zaken",
+        "commit": "ab62b315fc901a04b5806b47131757de3cf74ea7",
+        "publisher": "VNG Realisatie"
+       },
+       "implementation": {
+        "file": "src/openapi.yaml",
+        "version": "1.0.0"
+       },
+       "operations": {
+        "total": 10,
+        "present": 10,
+        "missing": []
+       },
+       "requiredFields": {
+        "total": 7,
+        "covered": 7,
+        "missing": []
+       },
+       "status": "verified",
+       "reason": "src/openapi.yaml has 10 of the 10 operations of Notificaties API 1.0.0 (100%), and 7 of the 7 fields they require in a request body (100%)."
+      }
+     ],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4860,7 +5734,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository. publiccode.yml lists the features."
+         "Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 50 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features."
         ]
        },
        "declared": null,
@@ -4992,7 +5866,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository. publiccode.yml lists the features.",
+      "rationale": "Partly measured: Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 50 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features.",
       "confidence": "partial"
      },
      {
@@ -6121,12 +6995,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 3
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 59.2,
+  "durationSeconds": 57.2,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

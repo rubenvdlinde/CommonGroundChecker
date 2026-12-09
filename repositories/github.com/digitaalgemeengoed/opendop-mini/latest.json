@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:33:56.284Z",
+  "lastCheckedAt": "2026-12-09T15:03:44.792Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-20T10:52:40.798Z",
-  "updatedAt": "2026-12-08T19:33:56.284Z",
+  "updatedAt": "2026-12-09T15:03:44.792Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -42,26 +42,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-33-56-284Z",
+  "id": "2026-12-09T15-03-44-792Z",
   "repoId": "github.com/digitaalgemeengoed/opendop-mini",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:33:56.284Z",
-  "createdAt": "2026-12-08T19:33:56.284Z",
+  "checkedAt": "2026-12-09T15:03:44.792Z",
+  "createdAt": "2026-12-09T15:03:44.792Z",
   "version": "v0.26.0",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "main",
   "scannedRefKind": "default-branch-fallback",
   "scannedCommit": "d5c7a45412b7a839ae5a1cd0fedaea9fe88aa691",
-  "score": 59,
+  "score": 58,
   "rating": 3.1,
   "categoryRatings": {
-   "Governance": 2.2,
+   "Governance": 1.9,
    "Security": 4.9,
    "Architecture": 4.3,
-   "Software Quality": 3.4,
+   "Software Quality": 3.5,
    "Deployment & Operations": 2.6,
    "Sovereignty (CSF)": 1.1,
-   "Standard for Public Code": 1.8,
+   "Standard for Public Code": 1.7,
+   "Performance": null,
    "AI readiness": 1
   },
   "aspectRatings": {
@@ -75,9 +76,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 5
+    "rating": 1,
+    "found": 1,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -139,6 +140,9 @@
    "testing": {
     "rating": 3.5
    },
+   "documentation": {
+    "rating": 3.7
+   },
    "size": {
     "rating": null
    },
@@ -199,7 +203,7 @@
     "rating": 0.5
    },
    "sfpc-document-the-code": {
-    "rating": 1.2
+    "rating": 0.7
    },
    "sfpc-use-plain-english": {
     "rating": 0.5
@@ -221,6 +225,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -250,7 +263,7 @@
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 35
+   "warnings": 37
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -396,7 +409,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -475,15 +488,412 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
-    "status": "pass",
-    "message": "Documentation files found in repository.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "warn",
+    "rating": 1.93,
+    "message": "2 of 7 kinds of documentation (29%): user guide, changelog. Missing: installation and deployment, administration and configuration, API reference, architecture and design, contributing. 2 documentation files.",
     "evidence": [
-     "README.md"
+     "Installation and deployment: No installation and deployment found in the repository.",
+     "Administration and configuration: No administration and configuration found in the repository.",
+     "User guide: README.md: Gebruik",
+     "API reference: No API reference found in the repository.",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: No contributing found in the repository.",
+     "Changelog: CHANGELOG.md",
+     "Changelog: CHANGELOG.md: Wijzigingen"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No installation and deployment found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No administration and configuration found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md: Gebruik"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No API reference found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No contributing found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.md",
+         "CHANGELOG.md: Wijzigingen"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 2,
+      "kinds": {
+       "install": [],
+       "administration": [],
+       "user": [
+        "README.md: Gebruik"
+       ],
+       "api": [],
+       "architecture": [],
+       "contributing": [],
+       "changelog": [
+        "CHANGELOG.md",
+        "CHANGELOG.md: Wijzigingen"
+       ]
+      },
+      "generators": [],
+      "siteUrls": [],
+      "externalLinks": [],
+      "internalLinks": 0,
+      "brokenInternalLinks": [],
+      "languages": {
+       "nl": [
+        "README.md (Dutch text)",
+        "CHANGELOG.md (Dutch text)"
+       ],
+       "en": []
+      },
+      "sampled": 2,
+      "history": {
+       "lastDocsChange": "2026-11-09T11:51:18+01:00",
+       "lastCodeChange": "2026-12-02T16:33:28+01:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No installation and deployment found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No administration and configuration found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: README.md: Gebruik",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No API reference found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No contributing found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.md CHANGELOG.md: Wijzigingen",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 3
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "warn",
+    "rating": 3,
+    "message": "No documentation site; the documentation is readable in the repository only. No links to check.",
+    "evidence": [
+     "Documentation site: No documentation site found; the documentation is readable in the repository only."
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "partly",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "partly",
+        "confidence": "partial",
+        "evidence": [
+         "No documentation site found; the documentation is readable in the repository only."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [],
+      "links": [],
+      "checkedAt": "2026-12-09T15:04:43.435Z"
+     },
+     "linkHealth": {
+      "counted": 0,
+      "broken": 0,
+      "share": null
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "partly",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Partly measured: No documentation site found; the documentation is readable in the repository only.",
+      "confidence": "partial"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-11-09, code 2026-12-02 (23 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-11-09, code 2026-12-02 (23 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-11-09, code 2026-12-02 (23 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-11-09T11:51:18+01:00",
+      "lastCodeChange": "2026-12-02T16:33:28+01:00",
+      "lastRelease": null,
+      "lagDays": 23
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-11-09, code 2026-12-02 (23 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 4.5,
+    "message": "Dutch: available. English: not found.",
+    "evidence": [
+     "Dutch: README.md (Dutch text)",
+     "Dutch: CHANGELOG.md (Dutch text)",
+     "English: No English documentation found."
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md (Dutch text)",
+         "CHANGELOG.md (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No English documentation found."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.md (Dutch text) CHANGELOG.md (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Partly measured: No English documentation found.",
+      "confidence": "partial"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -1550,8 +1960,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub digitaalgemeengoed/opendop-mini: 0 stars, 0 forks, 0 watchers (2026-12-08)",
-     "GitHub commits digitaalgemeengoed/opendop-mini: 1 contributors, 1 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-08)"
+     "GitHub digitaalgemeengoed/opendop-mini: 0 stars, 0 forks, 0 watchers (2026-12-09)",
+     "GitHub commits digitaalgemeengoed/opendop-mini: 1 contributors, 1 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1561,7 +1971,7 @@
        "source": "GitHub",
        "subject": "digitaalgemeengoed/opendop-mini",
        "url": "https://github.com/digitaalgemeengoed/opendop-mini",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1585,7 +1995,7 @@
        "subject": "digitaalgemeengoed/opendop-mini",
        "url": "https://github.com/digitaalgemeengoed/opendop-mini/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -1655,7 +2065,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": null,
-      "explanation": "Not measured: no change requests were opened by people between 2026-09-09 and 2026-12-01.",
+      "explanation": "Not measured: no change requests were opened by people between 2026-09-10 and 2026-12-02.",
       "target": {
        "text": "at most 48 hours",
        "met": null
@@ -1666,7 +2076,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-09 and 2026-12-01.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-10 and 2026-12-02.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1686,8 +2096,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [],
      "openBreachCount": 0,
      "openBreaches": [],
@@ -1720,6 +2130,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -2589,8 +3014,7 @@
         "answerId": "3",
         "confidence": "measured",
         "evidence": [
-         "The source code is public.",
-         "Documentation found."
+         "The source code is public."
         ],
         "maxAnswerId": "5"
        },
@@ -2629,7 +3053,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Measured: The source code is public. Documentation found.",
+      "rationale": "Measured: The source code is public.",
       "confidence": "measured"
      }
     ],
@@ -3961,26 +4385,26 @@
     "title": "Document the code",
     "description": "Well documented source code helps people to understand what the source code does and how to use it. Documentation is essential for people to start using the codebase and contributing to it more quickly.",
     "status": "fail",
-    "rating": 1.21,
-    "message": "14% compliant (MUST weighs 3, SHOULD 1, MAY 0). 0 met, 2 partly, 3 not met, 4 unknown of 9 requirements. MUST not met: document-the-code.1, document-the-code.2, document-the-code.3. 5 measured, 0 declared.",
+    "rating": 0.68,
+    "message": "4% compliant (MUST weighs 3, SHOULD 1, MAY 0). 0 met, 1 partly, 4 not met, 4 unknown of 9 requirements. MUST not met: document-the-code.1, document-the-code.2, document-the-code.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "sfpc": {
      "criterionId": "document-the-code",
-     "compliance": 0.14285714285714285,
+     "compliance": 0.03571428571428571,
      "mustsMet": false,
      "requirements": [
       {
        "id": "document-the-code.1",
        "level": "MUST",
        "text": "All of the functionality of the codebase, policy as well as source code, MUST be described in language clearly understandable for those that understand the purpose of the codebase.",
-       "answerId": "partly",
+       "answerId": "not-met",
        "provenance": "partial",
        "measured": {
-        "answerId": "partly",
+        "answerId": "not-met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 2 of 7 kinds of documentation (29%): user guide, changelog. Missing: installation and deployment, administration and configuration, API reference, architecture and design, contributing. 2 documentation files."
         ]
        },
        "declared": null,
@@ -4097,10 +4521,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "document-the-code.1",
-      "answerId": "partly",
+      "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 2 of 7 kinds of documentation (29%): user guide, changelog. Missing: installation and deployment, administration and configuration, API reference, architecture and design, contributing. 2 documentation files.",
       "confidence": "partial"
      },
      {
@@ -5166,12 +5590,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 65.4,
+  "durationSeconds": 64.5,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

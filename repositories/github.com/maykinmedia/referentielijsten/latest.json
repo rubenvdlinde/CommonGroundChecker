@@ -32,10 +32,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:11:15.877Z",
+  "lastCheckedAt": "2026-12-09T14:41:03.446Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:00:37.621Z",
-  "updatedAt": "2026-12-08T19:11:15.877Z",
+  "updatedAt": "2026-12-09T14:41:03.446Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -46,13 +46,13 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-11-15-877Z",
+  "id": "2026-12-09T14-41-03-446Z",
   "repoId": "github.com/maykinmedia/referentielijsten",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:11:15.877Z",
-  "createdAt": "2026-12-08T19:11:15.877Z",
+  "checkedAt": "2026-12-09T14:41:03.446Z",
+  "createdAt": "2026-12-09T14:41:03.446Z",
   "version": "v0.7.5",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "0.7.5",
   "scannedRefKind": "tag",
   "scannedCommit": "27a6ac78f4c93e8795977f0714ba09c9b1ddb0de",
@@ -62,10 +62,11 @@
    "Governance": 3.3,
    "Security": 3.2,
    "Architecture": 3,
-   "Software Quality": 4.3,
+   "Software Quality": 4.4,
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 2.5,
+   "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -80,8 +81,8 @@
    },
    "community-documents": {
     "rating": 5.5,
-    "found": 5,
-    "expected": 5
+    "found": 4,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -142,6 +143,9 @@
    },
    "testing": {
     "rating": 4.3
+   },
+   "documentation": {
+    "rating": 5.2
    },
    "size": {
     "rating": null
@@ -225,6 +229,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -402,7 +415,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -496,22 +509,809 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.79,
+    "message": "6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 40 documentation files, built with Read the Docs, Sphinx.",
     "evidence": [
-     "README.rst",
-     "docker/observability/README.md",
-     "docs/Makefile",
-     "docs/_static",
-     "docs/_static/theme_overrides.css",
-     "docs/_static/uml",
-     "docs/_static/uml/.gitkeep",
-     "docs/api.rst"
+     "Installation and deployment: INSTALL.rst",
+     "Installation and deployment: docs/installation/config.rst",
+     "Installation and deployment: docs/installation/config_cli.rst",
+     "Installation and deployment: docs/installation/deployment/index.rst",
+     "Installation and deployment: docs/installation/deployment/kubernetes.rst",
+     "Administration and configuration: docs/installation/observability/error_monitoring.rst",
+     "Administration and configuration: INSTALL.rst: Configuration via environment variables",
+     "Administration and configuration: INSTALL.rst: Settings",
+     "Administration and configuration: docs/installation/config.rst: Environment configuration reference",
+     "Administration and configuration: docs/installation/config.rst: Available environment variables",
+     "User guide: docs/manual/general.rst",
+     "User guide: docs/manual/index.rst",
+     "User guide: docs/manual/oidc.rst",
+     "User guide: docs/manual/open-forms.rst",
+     "User guide: docs/manual/referentielijst.rst",
+     "API reference: docs/api.rst",
+     "API reference: src/referentielijsten/api/openapi.yaml",
+     "API reference: README.EN.rst: Referentielijsten API",
+     "API reference: README.EN.rst: API specification",
+     "API reference: README.rst: Referentielijsten API",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: CONTRIBUTING.md: Contribution guidelines",
+     "Changelog: CHANGELOG.rst",
+     "Changelog: docs/changelog.rst"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst",
+         "docs/installation/config.rst",
+         "docs/installation/config_cli.rst",
+         "docs/installation/deployment/index.rst",
+         "docs/installation/deployment/kubernetes.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/installation/observability/error_monitoring.rst",
+         "INSTALL.rst: Configuration via environment variables",
+         "INSTALL.rst: Settings",
+         "docs/installation/config.rst: Environment configuration reference",
+         "docs/installation/config.rst: Available environment variables"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/manual/general.rst",
+         "docs/manual/index.rst",
+         "docs/manual/oidc.rst",
+         "docs/manual/open-forms.rst",
+         "docs/manual/referentielijst.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/api.rst",
+         "src/referentielijsten/api/openapi.yaml",
+         "README.EN.rst: Referentielijsten API",
+         "README.EN.rst: API specification",
+         "README.rst: Referentielijsten API"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "CONTRIBUTING.md: Contribution guidelines"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst",
+         "docs/changelog.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 40,
+      "kinds": {
+       "install": [
+        "INSTALL.rst",
+        "docs/installation/config.rst",
+        "docs/installation/config_cli.rst",
+        "docs/installation/deployment/index.rst",
+        "docs/installation/deployment/kubernetes.rst"
+       ],
+       "administration": [
+        "docs/installation/observability/error_monitoring.rst",
+        "INSTALL.rst: Configuration via environment variables",
+        "INSTALL.rst: Settings",
+        "docs/installation/config.rst: Environment configuration reference",
+        "docs/installation/config.rst: Available environment variables"
+       ],
+       "user": [
+        "docs/manual/general.rst",
+        "docs/manual/index.rst",
+        "docs/manual/oidc.rst",
+        "docs/manual/open-forms.rst",
+        "docs/manual/referentielijst.rst"
+       ],
+       "api": [
+        "docs/api.rst",
+        "src/referentielijsten/api/openapi.yaml",
+        "README.EN.rst: Referentielijsten API",
+        "README.EN.rst: API specification",
+        "README.rst: Referentielijsten API"
+       ],
+       "architecture": [],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md: Contribution guidelines"
+       ],
+       "changelog": [
+        "CHANGELOG.rst",
+        "docs/changelog.rst"
+       ]
+      },
+      "generators": [
+       ".readthedocs.yaml (Read the Docs)",
+       "docs/conf.py (Sphinx)"
+      ],
+      "siteUrls": [
+       "https://referentielijsten-api.readthedocs.io",
+       "https://referentielijsten-api.readthedocs.io/en/latest"
+      ],
+      "externalLinks": [
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+       "https://github.com/maykinmedia/referentielijsten/compare/0.7.5..master",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.2/src/referentielijsten/api/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.2/src/referentielijsten/api/openapi.yaml",
+       "https://github.com/maykinmedia/referentielijsten/blob/master/CHANGELOG.rst",
+       "https://TODO",
+       "https://hub.docker.com/r/maykinmedia/referentielijsten-api",
+       "https://github.com/maykinmedia/referentielijsten/issues",
+       "https://github.com/maykinmedia/referentielijsten",
+       "https://raw.githubusercontent.com/maykinmedia/referentielijsten/refs/heads/master/.github/assets/referentielijsten-logo.svg",
+       "https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+       "https://www.maykin.nl",
+       "https://github.com/maykinmedia/referentielijsten/actions/workflows/ci.yml/badge.svg",
+       "https://readthedocs.org/projects/referentielijsten-api/badge/?version=latest",
+       "https://referentielijsten-api.readthedocs.io",
+       "https://codecov.io/github/maykinmedia/referentielijsten/branch/master/graphs/badge.svg?branch=master",
+       "https://codecov.io/gh/maykinmedia/referentielijsten",
+       "https://referentielijsten-api.readthedocs.io/en/latest",
+       "https://www.structlog.org/en/stable",
+       "https://referentielijsten-api.readthedocs.io/en/latest/installation/config.html",
+       "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+       "https://www.contributor-covenant.org",
+       "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+       "https://docs.astral.sh/ruff",
+       "https://pre-commit.com",
+       "https://standard.publiccode.net",
+       "https://www.djangoproject.com",
+       "https://www.python.org",
+       "https://virtualenv.pypa.io/en/stable",
+       "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+       "https://www.postgresql.org",
+       "http://nodejs.org",
+       "https://www.npmjs.com",
+       "https://docs.docker.com/compose/install",
+       "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+       "https://cve.mitre.org/cve/identifiers",
+       "https://open-forms.readthedocs.io/nl/latest",
+       "https://commonground.nl",
+       "https://helm.sh",
+       "https://kubernetes.io"
+      ],
+      "internalLinks": 3,
+      "brokenInternalLinks": [
+       "CONTRIBUTING.md -> t.b.d"
+      ],
+      "languages": {
+       "nl": [
+        "README.rst (Dutch text)",
+        "docs/manual/general.rst (Dutch text)",
+        "docs/manual/oidc.rst (Dutch text)",
+        "docs/manual/referentielijst.rst (Dutch text)",
+        "docs/manual/scripts.rst (Dutch text)"
+       ],
+       "en": [
+        "README.EN.rst (locale path)",
+        "README.EN.rst (English text)",
+        "CHANGELOG.rst (English text)",
+        "CODE_OF_CONDUCT.md (English text)",
+        "CONTRIBUTING.md (English text)"
+       ]
+      },
+      "sampled": 40,
+      "history": {
+       "lastDocsChange": "2026-10-05T14:07:20+02:00",
+       "lastCodeChange": "2026-10-05T14:07:20+02:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst docs/installation/config.rst docs/installation/config_cli.rst docs/installation/deployment/index.rst docs/installation/deployment/kubernetes.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/installation/observability/error_monitoring.rst INSTALL.rst: Configuration via environment variables INSTALL.rst: Settings docs/installation/config.rst: Environment configuration reference docs/installation/config.rst: Available environment variables",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/manual/general.rst docs/manual/index.rst docs/manual/oidc.rst docs/manual/open-forms.rst docs/manual/referentielijst.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/api.rst src/referentielijsten/api/openapi.yaml README.EN.rst: Referentielijsten API README.EN.rst: API specification README.rst: Referentielijsten API",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md CONTRIBUTING.md: Contribution guidelines",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst docs/changelog.rst",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.1,
+    "message": "Documentation site answers: https://referentielijsten-api.readthedocs.io, https://referentielijsten-api.readthedocs.io/en/latest. 2 of 50 links broken (4%): 48 external links checked, 3 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://referentielijsten-api.readthedocs.io answers (200)",
+     "Documentation site: https://referentielijsten-api.readthedocs.io/en/latest answers (200)",
+     "Broken link: https://TODO (host not found)",
+     "Broken link in the repository: CONTRIBUTING.md -> t.b.d"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://referentielijsten-api.readthedocs.io answers (200)",
+         "https://referentielijsten-api.readthedocs.io/en/latest answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://referentielijsten-api.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://referentielijsten-api.readthedocs.io/en/latest",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/referentielijsten/compare/0.7.5..master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.2/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.2/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/referentielijsten/blob/master/CHANGELOG.rst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://TODO",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://hub.docker.com/r/maykinmedia/referentielijsten-api",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/referentielijsten/issues",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/referentielijsten",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/referentielijsten/refs/heads/master/.github/assets/referentielijsten-logo.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/referentielijsten/master/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.5/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.4/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/referentielijsten/0.7.3/src/referentielijsten/api/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.maykin.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/referentielijsten/actions/workflows/ci.yml/badge.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://readthedocs.org/projects/referentielijsten-api/badge/?version=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/maykinmedia/referentielijsten/branch/master/graphs/badge.svg?branch=master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/maykinmedia/referentielijsten",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.structlog.org/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://referentielijsten-api.readthedocs.io/en/latest/installation/config.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.astral.sh/ruff",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pre-commit.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://standard.publiccode.net",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.djangoproject.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.python.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://virtualenv.pypa.io/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.postgresql.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://nodejs.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.npmjs.com",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://docs.docker.com/compose/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://cve.mitre.org/cve/identifiers",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-forms.readthedocs.io/nl/latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://helm.sh",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://kubernetes.io",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:42:04.741Z"
+     },
+     "linkHealth": {
+      "counted": 50,
+      "broken": 2,
+      "share": 0.04
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://referentielijsten-api.readthedocs.io answers (200) https://referentielijsten-api.readthedocs.io/en/latest answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-10-05T14:07:20+02:00",
+      "lastCodeChange": "2026-10-05T14:07:20+02:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.rst (Dutch text)",
+     "Dutch: docs/manual/general.rst (Dutch text)",
+     "Dutch: docs/manual/oidc.rst (Dutch text)",
+     "Dutch: docs/manual/referentielijst.rst (Dutch text)",
+     "Dutch: docs/manual/scripts.rst (Dutch text)",
+     "English: README.EN.rst (locale path)",
+     "English: README.EN.rst (English text)",
+     "English: CHANGELOG.rst (English text)",
+     "English: CODE_OF_CONDUCT.md (English text)",
+     "English: CONTRIBUTING.md (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (Dutch text)",
+         "docs/manual/general.rst (Dutch text)",
+         "docs/manual/oidc.rst (Dutch text)",
+         "docs/manual/referentielijst.rst (Dutch text)",
+         "docs/manual/scripts.rst (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.EN.rst (locale path)",
+         "README.EN.rst (English text)",
+         "CHANGELOG.rst (English text)",
+         "CODE_OF_CONDUCT.md (English text)",
+         "CONTRIBUTING.md (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (Dutch text) docs/manual/general.rst (Dutch text) docs/manual/oidc.rst (Dutch text) docs/manual/referentielijst.rst (Dutch text) docs/manual/scripts.rst (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.EN.rst (locale path) README.EN.rst (English text) CHANGELOG.rst (English text) CODE_OF_CONDUCT.md (English text) CONTRIBUTING.md (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -1784,6 +2584,18 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 34 in tests, 0 in example data, 0 in documentation.",
      "generic-api-key: src/referentielijsten/accounts/tests/factories.py:55 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
+     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -1804,19 +2616,7 @@
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
      "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
-     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
-     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)"
+     "jwt: src/referentielijsten/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -1900,9 +2700,9 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub maykinmedia/referentielijsten-api: 8,506 pulls in total (2026-12-08)",
-     "GitHub maykinmedia/referentielijsten: 2 stars, 1 forks, 3 watchers (2026-12-08)",
-     "GitHub commits maykinmedia/referentielijsten: 9 contributors, 7 from the owning organisation, 0 from other organisations, 2 unknown (2026-12-08)"
+     "Docker Hub maykinmedia/referentielijsten-api: 8,520 pulls in total (2026-12-09)",
+     "GitHub maykinmedia/referentielijsten: 2 stars, 1 forks, 3 watchers (2026-12-09)",
+     "GitHub commits maykinmedia/referentielijsten: 9 contributors, 7 from the owning organisation, 0 from other organisations, 2 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1913,11 +2713,11 @@
        "subject": "maykinmedia/referentielijsten-api",
        "url": "https://hub.docker.com/r/maykinmedia/referentielijsten-api",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 8506
+         "value": 8520
         }
        ]
       },
@@ -1927,7 +2727,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/referentielijsten",
        "url": "https://github.com/maykinmedia/referentielijsten",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1951,7 +2751,7 @@
        "subject": "maykinmedia/referentielijsten",
        "url": "https://github.com/maykinmedia/referentielijsten/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -2021,7 +2821,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 2 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 12 latest change requests opened by people between 2026-09-09 and 2026-12-01. 12 got a response; 0 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 12 latest change requests opened by people between 2026-09-10 and 2026-12-02. 12 got a response; 0 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2032,7 +2832,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 9.1 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 4 latest issues opened by people between 2026-09-09 and 2026-12-01. 2 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 4 latest issues opened by people between 2026-09-10 and 2026-12-02. 2 got a response; 2 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -2052,8 +2852,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "bug",
@@ -2154,6 +2954,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4509,7 +5324,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 40 documentation files, built with Read the Docs, Sphinx."
         ]
        },
        "declared": null,
@@ -4635,7 +5450,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 40 documentation files, built with Read the Docs, Sphinx.",
       "confidence": "partial"
      },
      {
@@ -5725,12 +6540,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 64.1,
+  "durationSeconds": 64.3,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

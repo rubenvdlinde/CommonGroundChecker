@@ -34,10 +34,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:13:29.650Z",
+  "lastCheckedAt": "2026-12-09T14:43:18.800Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:04.403Z",
-  "updatedAt": "2026-12-08T19:13:29.650Z",
+  "updatedAt": "2026-12-09T14:43:18.800Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -51,13 +51,13 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-08T19-13-29-650Z",
+  "id": "2026-12-09T14-43-18-800Z",
   "repoId": "github.com/open-formulieren/open-forms",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:13:29.650Z",
-  "createdAt": "2026-12-08T19:13:29.650Z",
+  "checkedAt": "2026-12-09T14:43:18.800Z",
+  "createdAt": "2026-12-09T14:43:18.800Z",
   "version": "vtest-oidc-refactor.2",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "4.1.0-alpha.3",
   "scannedRefKind": "declared-version",
   "scannedCommit": "f1cf0ee90eb8c1233c4b62066b4818df5c59f233",
@@ -67,10 +67,11 @@
    "Governance": 3.7,
    "Security": 2.5,
    "Architecture": 3,
-   "Software Quality": 3.2,
+   "Software Quality": 3.5,
    "Deployment & Operations": 3,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 3.1,
+   "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -85,8 +86,8 @@
    },
    "community-documents": {
     "rating": 5.5,
-    "found": 5,
-    "expected": 5
+    "found": 4,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -147,6 +148,9 @@
    },
    "testing": {
     "rating": 5.3
+   },
+   "documentation": {
+    "rating": 5.5
    },
    "size": {
     "rating": null
@@ -230,6 +234,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -544,7 +557,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -654,22 +667,846 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 5.5,
+    "message": "7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 246 documentation files, built with Read the Docs, Sphinx.",
     "evidence": [
-     "README.rst",
-     "docker/camunda/README.md",
-     "docker/certs/README.md",
-     "docker/generic-json/README.md",
-     "docker/haal_centraal_brp/README.md",
-     "docker/keycloak/README.md",
-     "docker/objects-apis/README.md",
-     "docker/observability/README.md"
+     "Installation and deployment: INSTALL.rst",
+     "Installation and deployment: docker/setup_configuration/Readme.md",
+     "Installation and deployment: docs/developers/installation.rst",
+     "Installation and deployment: docs/installation/additional_scipts.rst",
+     "Installation and deployment: docs/installation/config.rst",
+     "Administration and configuration: docker/setup_configuration/Readme.md",
+     "Administration and configuration: docs/configuration/appointment/index.rst",
+     "Administration and configuration: docs/configuration/appointment/jcc.rst",
+     "Administration and configuration: docs/configuration/appointment/qmatic.rst",
+     "Administration and configuration: docs/configuration/authentication/digid.rst",
+     "User guide: docs/manual/accounts.rst",
+     "User guide: docs/manual/authenticatie.rst",
+     "User guide: docs/manual/forms/basics.rst",
+     "User guide: docs/manual/forms/cosign_flow.rst",
+     "User guide: docs/manual/forms/examples/advanced_logic.rst",
+     "API reference: docs/configuration/prefill/objects_api.rst",
+     "API reference: docs/developers/backend/api-clients.rst",
+     "API reference: docs/developers/public-api.rst",
+     "API reference: docs/manual/registration/objects-api.rst",
+     "API reference: src/openapi.yaml",
+     "API reference: publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml",
+     "API reference: publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml",
+     "Architecture and design: docs/developers/architecture.rst",
+     "Architecture and design: src/openforms/js/components/admin/form_design/FormLogic.mdx",
+     "Architecture and design: src/openforms/js/components/admin/form_design/LanguageTabs.mdx",
+     "Architecture and design: src/openforms/js/components/admin/form_design/Warnings/Warnings.mdx",
+     "Architecture and design: src/openforms/js/components/admin/form_design/authentication/LoAOverride.mdx",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: docs/developers/analytics.rst",
+     "Contributing: docs/developers/architecture.rst",
+     "Contributing: docs/developers/backend/api-clients.rst",
+     "Contributing: docs/developers/backend/core/audit-logging.rst",
+     "Changelog: CHANGELOG.rst",
+     "Changelog: docs/changelog-nl.rst",
+     "Changelog: docs/changelog.rst",
+     "Changelog: docs/archive/index.rst: Changelog archive",
+     "Changelog: docs/changelog-nl.rst: Changelog (NL)"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst",
+         "docker/setup_configuration/Readme.md",
+         "docs/developers/installation.rst",
+         "docs/installation/additional_scipts.rst",
+         "docs/installation/config.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docker/setup_configuration/Readme.md",
+         "docs/configuration/appointment/index.rst",
+         "docs/configuration/appointment/jcc.rst",
+         "docs/configuration/appointment/qmatic.rst",
+         "docs/configuration/authentication/digid.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/manual/accounts.rst",
+         "docs/manual/authenticatie.rst",
+         "docs/manual/forms/basics.rst",
+         "docs/manual/forms/cosign_flow.rst",
+         "docs/manual/forms/examples/advanced_logic.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/configuration/prefill/objects_api.rst",
+         "docs/developers/backend/api-clients.rst",
+         "docs/developers/public-api.rst",
+         "docs/manual/registration/objects-api.rst",
+         "src/openapi.yaml",
+         "publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml",
+         "publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/developers/architecture.rst",
+         "src/openforms/js/components/admin/form_design/FormLogic.mdx",
+         "src/openforms/js/components/admin/form_design/LanguageTabs.mdx",
+         "src/openforms/js/components/admin/form_design/Warnings/Warnings.mdx",
+         "src/openforms/js/components/admin/form_design/authentication/LoAOverride.mdx"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "docs/developers/analytics.rst",
+         "docs/developers/architecture.rst",
+         "docs/developers/backend/api-clients.rst",
+         "docs/developers/backend/core/audit-logging.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst",
+         "docs/changelog-nl.rst",
+         "docs/changelog.rst",
+         "docs/archive/index.rst: Changelog archive",
+         "docs/changelog-nl.rst: Changelog (NL)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 246,
+      "kinds": {
+       "install": [
+        "INSTALL.rst",
+        "docker/setup_configuration/Readme.md",
+        "docs/developers/installation.rst",
+        "docs/installation/additional_scipts.rst",
+        "docs/installation/config.rst"
+       ],
+       "administration": [
+        "docker/setup_configuration/Readme.md",
+        "docs/configuration/appointment/index.rst",
+        "docs/configuration/appointment/jcc.rst",
+        "docs/configuration/appointment/qmatic.rst",
+        "docs/configuration/authentication/digid.rst"
+       ],
+       "user": [
+        "docs/manual/accounts.rst",
+        "docs/manual/authenticatie.rst",
+        "docs/manual/forms/basics.rst",
+        "docs/manual/forms/cosign_flow.rst",
+        "docs/manual/forms/examples/advanced_logic.rst"
+       ],
+       "api": [
+        "docs/configuration/prefill/objects_api.rst",
+        "docs/developers/backend/api-clients.rst",
+        "docs/developers/public-api.rst",
+        "docs/manual/registration/objects-api.rst",
+        "src/openapi.yaml"
+       ],
+       "architecture": [
+        "docs/developers/architecture.rst",
+        "src/openforms/js/components/admin/form_design/FormLogic.mdx",
+        "src/openforms/js/components/admin/form_design/LanguageTabs.mdx",
+        "src/openforms/js/components/admin/form_design/Warnings/Warnings.mdx",
+        "src/openforms/js/components/admin/form_design/authentication/LoAOverride.mdx"
+       ],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "docs/developers/analytics.rst",
+        "docs/developers/architecture.rst",
+        "docs/developers/backend/api-clients.rst",
+        "docs/developers/backend/core/audit-logging.rst"
+       ],
+       "changelog": [
+        "CHANGELOG.rst",
+        "docs/changelog-nl.rst",
+        "docs/changelog.rst",
+        "docs/archive/index.rst: Changelog archive",
+        "docs/changelog-nl.rst: Changelog (NL)"
+       ]
+      },
+      "generators": [
+       ".readthedocs.yaml (Read the Docs)",
+       "docs/conf.py (Sphinx)"
+      ],
+      "siteUrls": [
+       "https://open-forms.readthedocs.io/en/latest/developers/versioning.html",
+       "https://open-forms.readthedocs.io"
+      ],
+      "externalLinks": [
+       "https://open-forms.readthedocs.io/en/latest/developers/versioning.html#open-forms-api",
+       "https://open-forms.readthedocs.io",
+       "https://commonground.nl/groups/view/0c79b387-4567-4522-bc35-7d3583978c9f/open-forms",
+       "https://hub.docker.com/r/openformulieren/open-forms",
+       "https://github.com/open-formulieren/open-forms/issues",
+       "https://github.com/open-formulieren/open-forms",
+       "https://github.com/open-formulieren/open-forms-sdk",
+       "https://commonground.nl",
+       "https://open-zaak.readthedocs.io",
+       "https://www.maykin.nl",
+       "https://github.com/open-formulieren/open-forms/actions/workflows/ci.yml/badge.svg",
+       "https://github.com/open-formulieren/open-forms/actions/workflows/ci.yml",
+       "https://readthedocs.org/projects/open-forms/badge/?version=latest",
+       "https://open-forms.readthedocs.io/en/latest/?badge=latest",
+       "https://codecov.io/github/open-formulieren/open-forms/branch/main/graphs/badge.svg?branch=main",
+       "https://codecov.io/gh/open-formulieren/open-forms",
+       "https://creativecommons.org/licenses/by/3.0",
+       "https://www.contributor-covenant.org",
+       "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+       "https://open-forms.readthedocs.io/en/latest/developers/backend/core/index.html",
+       "https://docs.astral.sh/ruff",
+       "https://standard.publiccode.net",
+       "https://open-forms.readthedocs.io/en/stable/installation",
+       "https://open-formulieren.github.io/open-forms-sdk",
+       "https://redis.io/docs/latest/operate/oss_and_stack/install",
+       "https://www.python.org",
+       "https://docs.astral.sh/uv",
+       "https://www.djangoproject.com",
+       "https://pip.pypa.io/en/stable/installation",
+       "https://www.postgresql.org",
+       "http://nodejs.org",
+       "https://www.npmjs.com",
+       "https://redis.io",
+       "https://www.gnu.org/software/gettext",
+       "https://docs.djangoproject.com/en/3.2/ref/contrib/gis/gdal",
+       "https://chromedriver.chromium.org/downloads",
+       "https://jqlang.org",
+       "https://docs.celeryq.dev/en/stable",
+       "https://maykinmedia.github.io/maykin-plus/broncodebeheer",
+       "https://cve.mitre.org/cve/identifiers",
+       "https://www.dimpact.nl",
+       "https://www.denhaag.nl",
+       "https://www.rotterdam.nl",
+       "https://www.utrecht.nl",
+       "https://www.sed-organisatie.nl",
+       "https://docs.camunda.org/get-started/quick-start/install/#camunda-modeler",
+       "https://pypi.org/project/certifi",
+       "https://docs.microsoft.com/en-us/azure/application-gateway/self-signed-certificates",
+       "https://brp-api.github.io/Haal-Centraal-BRP-bevragen/v2/fields",
+       "https://www.omg.org/dmn"
+      ],
+      "internalLinks": 4,
+      "brokenInternalLinks": [
+       "CONTRIBUTING.md -> t.b.d"
+      ],
+      "languages": {
+       "nl": [
+        "README.NL.rst (locale path)",
+        "README.NL.rst (Dutch text)",
+        "docs/manual/forms/index.rst (Dutch text)",
+        "docs/changelog-nl.rst (Dutch text)"
+       ],
+       "en": [
+        "README.rst (English text)",
+        "CLA.md (English text)",
+        "CODE_OF_CONDUCT.md (English text)",
+        "CONTRIBUTING.md (English text)",
+        "INSTALL.rst (English text)"
+       ]
+      },
+      "sampled": 59,
+      "history": {
+       "lastDocsChange": "2026-12-07T12:28:38+01:00",
+       "lastCodeChange": "2026-12-07T13:30:10+01:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst docker/setup_configuration/Readme.md docs/developers/installation.rst docs/installation/additional_scipts.rst docs/installation/config.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docker/setup_configuration/Readme.md docs/configuration/appointment/index.rst docs/configuration/appointment/jcc.rst docs/configuration/appointment/qmatic.rst docs/configuration/authentication/digid.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/manual/accounts.rst docs/manual/authenticatie.rst docs/manual/forms/basics.rst docs/manual/forms/cosign_flow.rst docs/manual/forms/examples/advanced_logic.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/configuration/prefill/objects_api.rst docs/developers/backend/api-clients.rst docs/developers/public-api.rst docs/manual/registration/objects-api.rst src/openapi.yaml publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml publiccode.yml apiDocumentation: https://raw.githubusercontent.com/open-formulieren/open-forms/main/src/openapi.yaml",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/developers/architecture.rst src/openforms/js/components/admin/form_design/FormLogic.mdx src/openforms/js/components/admin/form_design/LanguageTabs.mdx src/openforms/js/components/admin/form_design/Warnings/Warnings.mdx src/openforms/js/components/admin/form_design/authentication/LoAOverride.mdx",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md docs/developers/analytics.rst docs/developers/architecture.rst docs/developers/backend/api-clients.rst docs/developers/backend/core/audit-logging.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst docs/changelog-nl.rst docs/changelog.rst docs/archive/index.rst: Changelog archive docs/changelog-nl.rst: Changelog (NL)",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.3,
+    "message": "Documentation site answers: https://open-forms.readthedocs.io, https://open-forms.readthedocs.io/en/latest/developers/versioning.html. 1 of 51 links broken (2%): 49 external links checked, 4 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://open-forms.readthedocs.io answers (200)",
+     "Documentation site: https://open-forms.readthedocs.io/en/latest/developers/versioning.html answers (200)",
+     "Broken link in the repository: CONTRIBUTING.md -> t.b.d"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://open-forms.readthedocs.io answers (200)",
+         "https://open-forms.readthedocs.io/en/latest/developers/versioning.html answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://open-forms.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-forms.readthedocs.io/en/latest/developers/versioning.html",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://open-forms.readthedocs.io/en/latest/developers/versioning.html#open-forms-api",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl/groups/view/0c79b387-4567-4522-bc35-7d3583978c9f/open-forms",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/openformulieren/open-forms",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-formulieren/open-forms/issues",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-formulieren/open-forms",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-formulieren/open-forms-sdk",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-zaak.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.maykin.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-formulieren/open-forms/actions/workflows/ci.yml/badge.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/open-formulieren/open-forms/actions/workflows/ci.yml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://readthedocs.org/projects/open-forms/badge/?version=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-forms.readthedocs.io/en/latest/?badge=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/open-formulieren/open-forms/branch/main/graphs/badge.svg?branch=main",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/open-formulieren/open-forms",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://creativecommons.org/licenses/by/3.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-forms.readthedocs.io/en/latest/developers/backend/core/index.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.astral.sh/ruff",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://standard.publiccode.net",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-forms.readthedocs.io/en/stable/installation",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-formulieren.github.io/open-forms-sdk",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redis.io/docs/latest/operate/oss_and_stack/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.python.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.astral.sh/uv",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.djangoproject.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pip.pypa.io/en/stable/installation",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.postgresql.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://nodejs.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.npmjs.com",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://redis.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.gnu.org/software/gettext",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/3.2/ref/contrib/gis/gdal",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://chromedriver.chromium.org/downloads",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://jqlang.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.celeryq.dev/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://maykinmedia.github.io/maykin-plus/broncodebeheer",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://cve.mitre.org/cve/identifiers",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.dimpact.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.denhaag.nl",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://www.rotterdam.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.utrecht.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.sed-organisatie.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.camunda.org/get-started/quick-start/install/#camunda-modeler",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pypi.org/project/certifi",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.microsoft.com/en-us/azure/application-gateway/self-signed-certificates",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://brp-api.github.io/Haal-Centraal-BRP-bevragen/v2/fields",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.omg.org/dmn",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:44:15.812Z"
+     },
+     "linkHealth": {
+      "counted": 51,
+      "broken": 1,
+      "share": 0.0196078431372549
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://open-forms.readthedocs.io answers (200) https://open-forms.readthedocs.io/en/latest/developers/versioning.html answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-12-07T12:28:38+01:00",
+      "lastCodeChange": "2026-12-07T13:30:10+01:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.NL.rst (locale path)",
+     "Dutch: README.NL.rst (Dutch text)",
+     "Dutch: docs/manual/forms/index.rst (Dutch text)",
+     "Dutch: docs/changelog-nl.rst (Dutch text)",
+     "English: README.rst (English text)",
+     "English: CLA.md (English text)",
+     "English: CODE_OF_CONDUCT.md (English text)",
+     "English: CONTRIBUTING.md (English text)",
+     "English: INSTALL.rst (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.NL.rst (locale path)",
+         "README.NL.rst (Dutch text)",
+         "docs/manual/forms/index.rst (Dutch text)",
+         "docs/changelog-nl.rst (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (English text)",
+         "CLA.md (English text)",
+         "CODE_OF_CONDUCT.md (English text)",
+         "CONTRIBUTING.md (English text)",
+         "INSTALL.rst (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.NL.rst (locale path) README.NL.rst (Dutch text) docs/manual/forms/index.rst (Dutch text) docs/changelog-nl.rst (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (English text) CLA.md (English text) CODE_OF_CONDUCT.md (English text) CONTRIBUTING.md (English text) INSTALL.rst (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -732,12 +1569,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.77 (threshold: 15)",
      "Max CCN: 77.00 (threshold: 30)",
-     "5      2     23      0       5 catch_json_decode_errors@15-19@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/contrib/objects_api/rendering.py",
-     "11      4     56      3      12 get_error_message_parameters@120-131@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/contrib/auth_oidc/plugin.py",
-     "2      1     12      1       2 get_error_codes@133-134@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/contrib/auth_oidc/plugin.py",
-     "5      1     37      3      12 get_error_message_parameters@54-65@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/contrib/auth_oidc/views.py",
-     "6      2     37      1       6 suppress_api_errors@28-33@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/contrib/brk/validators.py",
-     "6      2     48      2       6 check_syntax_errors@43-48@/tmp/cgchecker-repo-LCAKfy/repo/src/openforms/template/validators.py"
+     "18      5    109      1      45 parse_soap_error_text@423-467@/tmp/cgchecker-repo-GKJbLh/repo/src/stuf/stuf_zds/client.py",
+     "2      1     19      2       2 render_templates@18-19@/tmp/cgchecker-repo-GKJbLh/repo/src/formio/components/soft_required_errors.py",
+     "2      1     12      2       2 _test_templates@21-22@/tmp/cgchecker-repo-GKJbLh/repo/src/formio/components/soft_required_errors.py",
+     "5      1     31      0      13 prepareErrors@15-27@/tmp/cgchecker-repo-GKJbLh/repo/src/openforms/js/components/admin/form_design/variables/prefill/PrefillConfigurationForm.js",
+     "1      2     16      0       1 variableHasErrors@274-274@/tmp/cgchecker-repo-GKJbLh/repo/src/openforms/js/components/admin/form_design/variables/utils.js",
+     "2      1      4      0       2 mockObjecttypesError@16-17@/tmp/cgchecker-repo-GKJbLh/repo/src/openforms/js/components/admin/form_design/registrations/objectsapi/mocks.js"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -2236,17 +3073,6 @@
      "generic-api-key: docker/keycloak/import/test-realm.json:923",
      "... and 2 more",
      "Not counted: 646 in tests, 4 in example data, 1 in documentation.",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:257 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
      "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
      "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
@@ -2259,21 +3085,32 @@
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow.yaml:257 (tests, not counted)",
      "private-key: src/openforms/authentication/contrib/digid/tests/data/our_key.pem:1 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:257 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:257 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:113 (tests, not counted)",
      "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:82 (tests, not counted)",
      "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:113 (tests, not counted)",
      "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:137 (tests, not counted)",
      "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:139 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDAuthContextTests/test_record_auth_context.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:82 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:137 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:139 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:182 (tests, not counted)",
      "... and 13 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2388,9 +3225,9 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub openformulieren/open-forms: 236,586 pulls in total (2026-12-08)",
-     "GitHub open-formulieren/open-forms: 65 stars, 37 forks, 2 watchers (2026-12-08)",
-     "GitHub commits open-formulieren/open-forms: 17 contributors, 10 from the owning organisation, 2 from other organisations, 5 unknown (2026-12-08)"
+     "Docker Hub openformulieren/open-forms: 236,930 pulls in total (2026-12-09)",
+     "GitHub open-formulieren/open-forms: 65 stars, 37 forks, 2 watchers (2026-12-09)",
+     "GitHub commits open-formulieren/open-forms: 16 contributors, 10 from the owning organisation, 1 from other organisations, 5 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -2401,11 +3238,11 @@
        "subject": "openformulieren/open-forms",
        "url": "https://hub.docker.com/r/openformulieren/open-forms",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 236586
+         "value": 236930
         }
        ]
       },
@@ -2415,7 +3252,7 @@
        "source": "GitHub",
        "subject": "open-formulieren/open-forms",
        "url": "https://github.com/open-formulieren/open-forms",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2439,11 +3276,11 @@
        "subject": "open-formulieren/open-forms",
        "url": "https://github.com/open-formulieren/open-forms/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykin.nl, maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
-         "value": 17
+         "value": 16
         },
         {
          "label": "from the owning organisation",
@@ -2451,7 +3288,7 @@
         },
         {
          "label": "from other organisations",
-         "value": 2
+         "value": 1
         },
         {
          "label": "unknown",
@@ -2486,8 +3323,8 @@
       "id": "organizational-diversity",
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
-      "value": "2 organisations; largest 52%",
-      "explanation": "Organisations are told apart by the email domain of the latest 300 commits of the last 12 months (294 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykin.nl (2 authors), with 52% of the 235 commits whose organisation is known; 20% of the commits come from 2 of 9 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "value": "2 organisations; largest 62%",
+      "explanation": "Organisations are told apart by the email domain of the latest 300 commits of the last 12 months (294 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykinmedia.nl (6 authors), with 62% of the 232 commits whose organisation is known; 21% of the commits come from 2 of 9 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -2498,7 +3335,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "1.00",
-      "explanation": "209 change requests were closed (merged or not) and 208 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "207 change requests were closed (merged or not) and 208 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2508,8 +3345,8 @@
       "id": "time-to-first-response",
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
-      "value": "median 28.3 hours",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-09 and 2026-12-01. 12 got a response; 3 had none yet. Bots are left out.",
+      "value": "median 11.2 hours",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 12 got a response; 3 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2520,7 +3357,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 3.8 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-09 and 2026-12-01. 8 got a response; 7 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-10 and 2026-12-02. 7 got a response; 8 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": true
@@ -2540,15 +3377,15 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "bug",
        "label": "Other bug",
        "respondDays": 5,
        "fixDays": "next-release",
-       "count": 87,
+       "count": 86,
        "response": {
         "measured": 32,
         "median": 1.8,
@@ -2557,10 +3394,10 @@
         "waiting": 9
        },
        "fix": {
-        "measured": 35,
+        "measured": 34,
         "median": 7,
         "worst": 68.9,
-        "breaches": 42,
+        "breaches": 43,
         "waiting": 50
        }
       },
@@ -2599,7 +3436,7 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 195,
+       "count": 196,
        "response": {
         "measured": 63,
         "median": 3,
@@ -2697,6 +3534,13 @@
        "due": "2025-10-02T13:16:13.000Z"
       },
       {
+       "title": "Payment update (to organisation) e-mails contain links/pdf's that don't exist",
+       "url": "https://github.com/open-formulieren/open-forms/issues/4623",
+       "category": "bug",
+       "kind": "fix",
+       "due": "2025-10-02T13:16:13.000Z"
+      },
+      {
        "title": "Changing language and \"Continue\" submission does not translate labels, buttons, options etc.",
        "url": "https://github.com/open-formulieren/open-forms/issues/5836",
        "category": "bug",
@@ -2744,17 +3588,10 @@
        "category": "unclassified",
        "kind": "response",
        "due": "2026-05-29T12:47:41.000Z"
-      },
-      {
-       "title": "Add new configurable introduction page fields for file uploads",
-       "url": "https://github.com/open-formulieren/open-forms/issues/6316",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-06-09T12:44:45.000Z"
       }
      ],
-     "fixesByRelease": 24,
-     "fixesByClose": 11,
+     "fixesByRelease": 22,
+     "fixesByClose": 12,
      "notes": [
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
@@ -2773,7 +3610,7 @@
       "location": "Netherlands",
       "region": "eu"
      },
-     "fromProfiles": 37
+     "fromProfiles": 40
     },
     "requirementLevel": "informative"
    },
@@ -2785,6 +3622,21 @@
     "status": "info",
     "message": "publiccode.yaml declares no standards under supports.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -3186,7 +4038,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3232,7 +4084,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3406,7 +4258,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3480,7 +4332,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3567,7 +4419,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
          "Owner Open Formulieren (location \"Netherlands\") is in the EU/EEA, from the owning organisation's public profile."
         ],
         "maxAnswerId": "5"
@@ -3650,7 +4502,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Open Formulieren (location \"Netherlands\") is in the EU/EEA, from the owning organisation's public profile.",
+      "rationale": "Partly measured: Open source: its development is public. 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Open Formulieren (location \"Netherlands\") is in the EU/EEA, from the owning organisation's public profile.",
       "confidence": "partial"
      },
      {
@@ -3742,7 +4594,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence (EUPL-1.2).",
-         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3795,7 +4647,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 37 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 272 of 272 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 40 commits, from the location on the author's public profile; 22 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -4422,7 +5274,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Organizational diversity of recent commits: 2 organisations; largest 52%."
+         "Organizational diversity of recent commits: 2 organisations; largest 62%."
         ]
        },
        "declared": null,
@@ -4518,7 +5370,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-the-codebase-reusable-and-portable",
-      "rationale": "Partly measured: Organizational diversity of recent commits: 2 organisations; largest 52%.",
+      "rationale": "Partly measured: Organizational diversity of recent commits: 2 organisations; largest 62%.",
       "confidence": "partial"
      },
      {
@@ -5153,7 +6005,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Time to first response on change requests: median 28.3 hours."
+         "Time to first response on change requests: median 11.2 hours."
         ]
        },
        "declared": null,
@@ -5179,7 +6031,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Partly measured: Time to first response on change requests: median 28.3 hours.",
+      "rationale": "Partly measured: Time to first response on change requests: median 11.2 hours.",
       "confidence": "partial"
      }
     ],
@@ -5277,7 +6129,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository. publiccode.yml lists the features."
+         "Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 246 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features."
         ]
        },
        "declared": null,
@@ -5409,7 +6261,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository. publiccode.yml lists the features.",
+      "rationale": "Partly measured: Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 246 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features.",
       "confidence": "partial"
      },
      {
@@ -6568,12 +7420,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 3
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 67.7,
+  "durationSeconds": 71.9,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

@@ -14,10 +14,10 @@
    "defaultBranch": "main",
    "topics": [],
    "license": null,
-   "version": "v2.9.2",
+   "version": "v2.10.0",
    "versionEvidence": {
     "source": "release",
-    "detail": "latest GitLab release: v2.9.2"
+    "detail": "latest GitLab release: v2.10.0"
    },
    "displayName": null,
    "shortDescription": null,
@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:23:44.936Z",
+  "lastCheckedAt": "2026-12-09T14:53:30.922Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:04:15.013Z",
-  "updatedAt": "2026-12-08T19:23:44.936Z",
+  "updatedAt": "2026-12-09T14:53:30.922Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,26 +42,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-23-44-936Z",
+  "id": "2026-12-09T14-53-30-922Z",
   "repoId": "gitlab.com/rinis-oss/fsc/open-fsc",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:23:44.936Z",
-  "createdAt": "2026-12-08T19:23:44.936Z",
-  "version": "v2.9.2",
-  "checklistVersion": "2026.3",
-  "scannedRef": "v2.9.2",
+  "checkedAt": "2026-12-09T14:53:30.922Z",
+  "createdAt": "2026-12-09T14:53:30.922Z",
+  "version": "v2.10.0",
+  "checklistVersion": "2026.4",
+  "scannedRef": "v2.10.0",
   "scannedRefKind": "release",
-  "scannedCommit": "6a87d290f9b2db3cefa3315aae9001718f0e757c",
+  "scannedCommit": "03d774ba450f6ad42b9c2fcc207512ee003b6970",
   "score": 60,
   "rating": 2.7,
   "categoryRatings": {
-   "Governance": 2.6,
+   "Governance": 2.3,
    "Security": 2.2,
    "Architecture": 3,
    "Software Quality": 4.2,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 1.5,
    "Standard for Public Code": 2.3,
+   "Performance": null,
    "AI readiness": 2.1
   },
   "aspectRatings": {
@@ -75,9 +76,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 3,
-    "found": 3,
-    "expected": 5
+    "rating": 2,
+    "found": 2,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -138,6 +139,9 @@
    },
    "testing": {
     "rating": 3.5
+   },
+   "documentation": {
+    "rating": 4
    },
    "size": {
     "rating": null
@@ -222,6 +226,15 @@
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
    },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
+   },
    "agent-instructions": {
     "rating": 0.5
    },
@@ -249,7 +262,7 @@
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 35
+   "warnings": 36
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -260,7 +273,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 142,848 lines of code, 8,033 functions, 7,906 files analyzed.",
+    "message": "Code metrics: 143,357 lines of code, 8,042 functions, 7,913 files analyzed.",
     "evidence": [
      ".gitlab/ci/functions.sh",
      "apps-overview/main.go",
@@ -273,9 +286,9 @@
      "auditlog/adapters/storage/postgres/queries/copyfrom.go",
      "auditlog/adapters/storage/postgres/queries/create_records.sql.go",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 142,848",
-     "Function count: 8,033",
-     "Files analyzed: 7,906"
+     "Total lines of code (NLOC): 143,357",
+     "Function count: 8,042",
+     "Files analyzed: 7,913"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -352,7 +365,7 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "fail",
     "starRating": 1,
-    "message": "0.0% of 1185 source files carry an SPDX header (1 of 5 stars). 1185 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+    "message": "0.0% of 1189 source files carry an SPDX header (1 of 5 stars). 1189 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "apps-overview/main.go",
      "apps-overview/main_test.go",
@@ -394,7 +407,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -481,23 +494,769 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.79,
+    "message": "6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 32 documentation files.",
     "evidence": [
-     "README.md",
-     "auditlog/README.md",
-     "ca-certportal/README.md",
-     "controller/README.md",
-     "directory-ui/README.md",
-     "e2e-tests/README.md",
-     "helm/README.md",
-     "helm/charts/open-fsc-apps-overview/README.md"
+     "Installation and deployment: helm/README.md",
+     "Installation and deployment: helm/charts/open-fsc-apps-overview/README.md",
+     "Installation and deployment: helm/charts/open-fsc-auditlog/README.md",
+     "Installation and deployment: helm/charts/open-fsc-ca-certportal/README.md",
+     "Installation and deployment: helm/charts/open-fsc-ca-cfssl-unsafe/README.md",
+     "Administration and configuration: helm/charts/open-fsc-auditlog/README.md: Upgrading the Chart",
+     "Administration and configuration: helm/charts/open-fsc-ca-cfssl-unsafe/README.md: Unsafe CA specific settings",
+     "Administration and configuration: helm/charts/open-fsc-controller/README.md: Upgrading the Chart",
+     "Administration and configuration: helm/charts/open-fsc-directory-ui/README.md: Upgrading the Chart",
+     "Administration and configuration: helm/charts/open-fsc-inway/README.md: Upgrading the Chart",
+     "User guide: testing/semantic-release/README.md: Usage",
+     "API reference: helm/charts/open-fsc-txlog-api/README.md",
+     "API reference: auditlog/ports/rest/api/openapi.yaml",
+     "API reference: common/authzen/api/openapi.yaml",
+     "API reference: controller/adapters/authz/rest/api/openapi.yaml",
+     "API reference: controller/ports/registration/rest/api/openapi.yaml",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: README.md: Questions and contributions",
+     "Contributing: README.md: Development setup",
+     "Contributing: CONTRIBUTING.md: Contributing",
+     "Contributing: CONTRIBUTING.md: 2.2.1. Explain your contributions",
+     "Changelog: CHANGELOG.md"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "helm/README.md",
+         "helm/charts/open-fsc-apps-overview/README.md",
+         "helm/charts/open-fsc-auditlog/README.md",
+         "helm/charts/open-fsc-ca-certportal/README.md",
+         "helm/charts/open-fsc-ca-cfssl-unsafe/README.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "helm/charts/open-fsc-auditlog/README.md: Upgrading the Chart",
+         "helm/charts/open-fsc-ca-cfssl-unsafe/README.md: Unsafe CA specific settings",
+         "helm/charts/open-fsc-controller/README.md: Upgrading the Chart",
+         "helm/charts/open-fsc-directory-ui/README.md: Upgrading the Chart",
+         "helm/charts/open-fsc-inway/README.md: Upgrading the Chart"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "testing/semantic-release/README.md: Usage"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "helm/charts/open-fsc-txlog-api/README.md",
+         "auditlog/ports/rest/api/openapi.yaml",
+         "common/authzen/api/openapi.yaml",
+         "controller/adapters/authz/rest/api/openapi.yaml",
+         "controller/ports/registration/rest/api/openapi.yaml"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "README.md: Questions and contributions",
+         "README.md: Development setup",
+         "CONTRIBUTING.md: Contributing",
+         "CONTRIBUTING.md: 2.2.1. Explain your contributions"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 32,
+      "kinds": {
+       "install": [
+        "helm/README.md",
+        "helm/charts/open-fsc-apps-overview/README.md",
+        "helm/charts/open-fsc-auditlog/README.md",
+        "helm/charts/open-fsc-ca-certportal/README.md",
+        "helm/charts/open-fsc-ca-cfssl-unsafe/README.md"
+       ],
+       "administration": [
+        "helm/charts/open-fsc-auditlog/README.md: Upgrading the Chart",
+        "helm/charts/open-fsc-ca-cfssl-unsafe/README.md: Unsafe CA specific settings",
+        "helm/charts/open-fsc-controller/README.md: Upgrading the Chart",
+        "helm/charts/open-fsc-directory-ui/README.md: Upgrading the Chart",
+        "helm/charts/open-fsc-inway/README.md: Upgrading the Chart"
+       ],
+       "user": [
+        "testing/semantic-release/README.md: Usage"
+       ],
+       "api": [
+        "helm/charts/open-fsc-txlog-api/README.md",
+        "auditlog/ports/rest/api/openapi.yaml",
+        "common/authzen/api/openapi.yaml",
+        "controller/adapters/authz/rest/api/openapi.yaml",
+        "controller/ports/registration/rest/api/openapi.yaml"
+       ],
+       "architecture": [],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "README.md: Questions and contributions",
+        "README.md: Development setup",
+        "CONTRIBUTING.md: Contributing",
+        "CONTRIBUTING.md: 2.2.1. Explain your contributions"
+       ],
+       "changelog": [
+        "CHANGELOG.md"
+       ]
+      },
+      "generators": [],
+      "siteUrls": [
+       "https://docs.open-fsc.nl/introduction",
+       "https://docs.open-fsc.nl"
+      ],
+      "externalLinks": [
+       "https://gitdocumentatie.logius.nl/publicatie/fsc/core/2.0.0",
+       "https://docs.open-fsc.nl/introduction",
+       "https://gitdocumentatie.logius.nl/publicatie/dk/restapi",
+       "https://www.logius.nl/domeinen/toegang/organisatie-identificatienummer",
+       "https://gitdocumentatie.logius.nl/publicatie/fsc/logging",
+       "https://docs.open-fsc.nl",
+       "https://gitlab.com/rinis-oss/fsc/open-fsc/issues",
+       "https://docs.docker.com/install",
+       "https://docs.docker.com/compose/install",
+       "https://golang.org/doc/install",
+       "https://nodejs.org/en/download",
+       "https://sass-lang.com/install",
+       "https://github.com/cortesi/modd",
+       "https://guumaster.github.io/hostctl/docs/installation",
+       "https://github.com/go-delve/delve/tree/master/Documentation/installation",
+       "http://controller.organization-a.open-fsc.localhost:3011",
+       "http://controller.organization-b.open-fsc.localhost:3021",
+       "http://controller.organization-c.open-fsc.localhost:3031",
+       "http://controller.directory.open-fsc.localhost:3041",
+       "http://directory.shared.open-fsc.localhost:7402",
+       "https://gitlab.com/rinis-oss/fsc/open-fsc/pipelines",
+       "https://semantic-release.org",
+       "https://github.com/jdx/mise",
+       "https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1",
+       "https://gitlab.com/rinis-oss/fsc/open-fsc",
+       "https://semantic-release.gitbook.io/semantic-release#commit-message-format",
+       "https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/access_tokens",
+       "https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/ci_cd",
+       "https://www.rinis.nl",
+       "https://docs.gitlab.com/ee/user/project/issues/create_issues.html",
+       "https://about.gitlab.com/2014/09/29/gitlab-flow",
+       "https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits",
+       "https://docs.gitlab.com/ee/user/project/repository/signed_commits/ssh.html",
+       "https://robots.thoughtbot.com/5-useful-tips-for-a-better-commit-message",
+       "https://semantic-release.gitbook.io/semantic-release",
+       "https://www.conventionalcommits.org/en/v1.0.0",
+       "https://docs.gitlab.com/ee/user/project/issue_board.html",
+       "https://teams.microsoft.com/l/meetup-join/19%3ameeting_OGM3ZGFkOGMtOGRjYi00ODk0LWE3OGMtZGQ3NGIwZjhjMmY1%40thread.v2/0?context=%7b%22Tid%22%3a%22449faf5e-114d-421b-95f0-1bfff86fe739%22%2c%22Oid%22%3a%2242cd1af3-8f34-4e1e-bf3d-c97ab50f2e21%22%7d",
+       "https://semver.org",
+       "https://semantic-release.gitbook.io/semantic-release/recipes/release-workflow/pre-releases",
+       "https://github.com/bep/godartsass",
+       "https://hub.docker.com/u/federatedserviceconnectivity",
+       "https://pkg.go.dev/time#ParseDuration",
+       "https://github.com/cloudflare/cfssl",
+       "https://my-inway.com:443"
+      ],
+      "internalLinks": 8,
+      "brokenInternalLinks": [
+       "README.md -> technical-docs/notes.md",
+       "README.md -> LICENCE.md"
+      ],
+      "languages": {
+       "nl": [],
+       "en": [
+        "README.md (English text)",
+        "CONTRIBUTING.md (English text)",
+        "RELEASE_STRATEGY.md (English text)",
+        "auditlog/README.md (English text)",
+        "ca-certportal/README.md (English text)"
+       ]
+      },
+      "sampled": 31,
+      "history": {
+       "lastDocsChange": "2026-12-02T15:43:20+01:00",
+       "lastCodeChange": "2026-12-09T08:46:48+00:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: helm/README.md helm/charts/open-fsc-apps-overview/README.md helm/charts/open-fsc-auditlog/README.md helm/charts/open-fsc-ca-certportal/README.md helm/charts/open-fsc-ca-cfssl-unsafe/README.md",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: helm/charts/open-fsc-auditlog/README.md: Upgrading the Chart helm/charts/open-fsc-ca-cfssl-unsafe/README.md: Unsafe CA specific settings helm/charts/open-fsc-controller/README.md: Upgrading the Chart helm/charts/open-fsc-directory-ui/README.md: Upgrading the Chart helm/charts/open-fsc-inway/README.md: Upgrading the Chart",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: testing/semantic-release/README.md: Usage",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: helm/charts/open-fsc-txlog-api/README.md auditlog/ports/rest/api/openapi.yaml common/authzen/api/openapi.yaml controller/adapters/authz/rest/api/openapi.yaml controller/ports/registration/rest/api/openapi.yaml",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md README.md: Questions and contributions README.md: Development setup CONTRIBUTING.md: Contributing CONTRIBUTING.md: 2.2.1. Explain your contributions",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.md",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
     "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 3.76,
+    "message": "Documentation site answers: https://docs.open-fsc.nl/introduction, https://docs.open-fsc.nl. 8 of 46 links broken (17%): 43 external links checked, 8 links within the repository. 5 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://docs.open-fsc.nl/introduction answers (200)",
+     "Documentation site: https://docs.open-fsc.nl answers (200)",
+     "Broken link: https://gitlab.com/rinis-oss/fsc/open-fsc/issues (404)",
+     "Broken link: https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1 (404)",
+     "Broken link: https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/access_tokens (404)",
+     "Broken link: https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/ci_cd (404)",
+     "Broken link: https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits (404)",
+     "Broken link: https://my-inway.com:443 (host not found)",
+     "Broken link in the repository: README.md -> technical-docs/notes.md",
+     "Broken link in the repository: README.md -> LICENCE.md"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://docs.open-fsc.nl/introduction answers (200)",
+         "https://docs.open-fsc.nl answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://docs.open-fsc.nl/introduction",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.open-fsc.nl",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://gitdocumentatie.logius.nl/publicatie/fsc/core/2.0.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitdocumentatie.logius.nl/publicatie/dk/restapi",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.logius.nl/domeinen/toegang/organisatie-identificatienummer",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitdocumentatie.logius.nl/publicatie/fsc/logging",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc/issues",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://docs.docker.com/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.docker.com/compose/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://golang.org/doc/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://nodejs.org/en/download",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://sass-lang.com/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/cortesi/modd",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://guumaster.github.io/hostctl/docs/installation",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/go-delve/delve/tree/master/Documentation/installation",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://controller.organization-a.open-fsc.localhost:3011",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://controller.organization-b.open-fsc.localhost:3021",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://controller.organization-c.open-fsc.localhost:3031",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://controller.directory.open-fsc.localhost:3041",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://directory.shared.open-fsc.localhost:7402",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc/pipelines",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://semantic-release.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/jdx/mise",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://english.ncsc.nl/publications/publications/2021/january/19/it-security-guidelines-for-transport-layer-security-2.1",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://semantic-release.gitbook.io/semantic-release#commit-message-format",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/access_tokens",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc/-/settings/ci_cd",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://www.rinis.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.gitlab.com/ee/user/project/issues/create_issues.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://about.gitlab.com/2014/09/29/gitlab-flow",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.gitlab.com/ee/user/project/repository/gpg_signed_commits",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://docs.gitlab.com/ee/user/project/repository/signed_commits/ssh.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://robots.thoughtbot.com/5-useful-tips-for-a-better-commit-message",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://semantic-release.gitbook.io/semantic-release",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.conventionalcommits.org/en/v1.0.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.gitlab.com/ee/user/project/issue_board.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://teams.microsoft.com/l/meetup-join/19%3ameeting_OGM3ZGFkOGMtOGRjYi00ODk0LWE3OGMtZGQ3NGIwZjhjMmY1%40thread.v2/0?context=%7b%22Tid%22%3a%22449faf5e-114d-421b-95f0-1bfff86fe739%22%2c%22Oid%22%3a%2242cd1af3-8f34-4e1e-bf3d-c97ab50f2e21%22%7d",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://semver.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://semantic-release.gitbook.io/semantic-release/recipes/release-workflow/pre-releases",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/bep/godartsass",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/u/federatedserviceconnectivity",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pkg.go.dev/time#ParseDuration",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/cloudflare/cfssl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://my-inway.com:443",
+        "outcome": "broken",
+        "detail": "host not found"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:53:36.279Z"
+     },
+     "linkHealth": {
+      "counted": 46,
+      "broken": 8,
+      "share": 0.17391304347826086
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://docs.open-fsc.nl/introduction answers (200) https://docs.open-fsc.nl answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-12-02, code 2026-12-09 (6 days apart). Last release v2.10.0 on 2026-12-09.",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-12-02, code 2026-12-09 (6 days apart).",
+     "Up to date: Last release v2.10.0 on 2026-12-09."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-12-02, code 2026-12-09 (6 days apart).",
+         "Last release v2.10.0 on 2026-12-09."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-12-02T15:43:20+01:00",
+      "lastCodeChange": "2026-12-09T08:46:48+00:00",
+      "lastRelease": {
+       "tag": "v2.10.0",
+       "publishedAt": "2026-12-09T08:46:53.138Z"
+      },
+      "lagDays": 6
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-12-02, code 2026-12-09 (6 days apart). Last release v2.10.0 on 2026-12-09.",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "warn",
+    "rating": 2,
+    "message": "Dutch: not found. English: available.",
+    "evidence": [
+     "Dutch: No Dutch documentation found.",
+     "English: README.md (English text)",
+     "English: CONTRIBUTING.md (English text)",
+     "English: RELEASE_STRATEGY.md (English text)",
+     "English: auditlog/README.md (English text)",
+     "English: ca-certportal/README.md (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No Dutch documentation found."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md (English text)",
+         "CONTRIBUTING.md (English text)",
+         "RELEASE_STRATEGY.md (English text)",
+         "auditlog/README.md (English text)",
+         "ca-certportal/README.md (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Partly measured: No Dutch documentation found.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.md (English text) CONTRIBUTING.md (English text) RELEASE_STRATEGY.md (English text) auditlog/README.md (English text) ca-certportal/README.md (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "changelog",
@@ -550,18 +1309,18 @@
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
     "status": "fail",
-    "message": "Lizard analysis ran. Avg CCN 3.73 (threshold: 15); Max CCN 63.00 (threshold: 30). Threshold exceeded: MaxCCN 63.00 > 30.",
+    "message": "Lizard analysis ran. Avg CCN 3.74 (threshold: 15); Max CCN 63.00 (threshold: 30). Threshold exceeded: MaxCCN 63.00 > 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 3.73 (threshold: 15)",
+     "Average CCN: 3.74 (threshold: 15)",
      "Max CCN: 63.00 (threshold: 30)",
-     "3      1     27      2       3 mapError@17-19@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/manager/rest/errors.go",
-     "15      5    111      4      19 mapResponse@21-39@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/manager/rest/errors.go",
-     "5      1     19      1       5 NewValidationError@58-62@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/manager/manager.go",
-     "3      1     16      0       3 Error@64-66@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/manager/manager.go",
-     "5      1     19      1       5 NewAuthorizationError@56-60@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/authz/authz.go",
-     "3      1     23      0       3 Error@62-64@/tmp/cgchecker-repo-QdhQPj/repo/controller/adapters/authz/authz.go"
+     "3      1     15      0       3 Error@19-21@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
+     "3      1     15      0       3 ErrorType@23-25@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
+     "6      1     21      1       6 NewIncorrectInputError@27-32@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
+     "3      1     23      0       3 Error@1630-1632@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
+     "3      1     31      0       3 Error@1643-1645@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
+     "3      1     23      0       3 Error@1655-1657@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -1031,11 +1790,11 @@
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "fail",
     "starRating": 2,
-    "message": "Test code ratio 56.5% (2 of 5 stars).",
+    "message": "Test code ratio 56.6% (2 of 5 stars).",
     "evidence": [
-     "Test code ratio: 56.5%",
-     "Test code: 56,497 lines in 363 files",
-     "Production code: 100,011 lines in 754 files",
+     "Test code ratio: 56.6%",
+     "Test code: 56,721 lines in 366 files",
+     "Production code: 100,169 lines in 755 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -1206,7 +1965,7 @@
     "size": {
      "tool": "scc 4.1.0",
      "files": 193,
-     "loc": 12753,
+     "loc": 12763,
      "languages": [
       {
        "language": "HTML",
@@ -1224,7 +1983,7 @@
        "language": "SQL",
        "family": "sql",
        "files": 63,
-       "loc": 1853
+       "loc": 1863
       },
       {
        "language": "JavaScript",
@@ -1240,11 +1999,11 @@
       }
      ]
     },
-    "message": "12,753 lines of production code in 193 file(s), counted with scc 4.1.0. Rebuild effort about 2.9 person-years (open estimate).",
+    "message": "12,763 lines of production code in 193 file(s), counted with scc 4.1.0. Rebuild effort about 2.9 person-years (open estimate).",
     "evidence": [
      "HTML: 7,160 lines in 51 file(s)",
      "Sass: 3,335 lines in 66 file(s)",
-     "SQL: 1,853 lines in 63 file(s)",
+     "SQL: 1,863 lines in 63 file(s)",
      "JavaScript: 373 lines in 12 file(s)",
      "CSS: 32 lines in 1 file(s)",
      "Rebuild effort, open estimate: 406 function points, 2.9 person-years (proxies: CSS uses the HTML factor)",
@@ -1391,7 +2150,7 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "warn",
-    "message": "Potential OWASP secure coding issues were detected (1 findings across 754 scanned source files, failing from 8).",
+    "message": "Potential OWASP secure coding issues were detected (1 findings across 755 scanned source files, failing from 8).",
     "evidence": [
      "Unsafe HTML injection: controller/ports/administration/ui/assets/js/index.mjs"
     ],
@@ -1406,56 +2165,56 @@
     "status": "fail",
     "message": "API Design Rules violations found across 8 specification(s): 599 error(s), 268 warning(s), 0 info, 0 hint(s).",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml",
+     "API specification was auto-discovered by the checker: https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "ERROR [openapi3] Use OpenAPI Specification for documentation @ openapi (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [info-contact] Info object must have \"contact\" object. @ info (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [include-major-version-in-uri] /core/uri-version: Include the major version number in the URI: https://logius-standaarden.github.io/API-Design-Rules/#/core/uri-version @ servers.0.url (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs.post (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs.post (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs.post.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.413 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.414 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.422 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.429 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.431 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.500 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.503 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.505 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs.get (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs.get (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.200 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs.get.responses.200 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.413 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.414 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.422 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.429 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.431 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.500 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.503 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.505 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs/review.put (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs/review.put (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs/review.put.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
-     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/6a87d290f9b2db3cefa3315aae9001718f0e757c/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [openapi3] Use OpenAPI Specification for documentation @ openapi (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [info-contact] Info object must have \"contact\" object. @ info (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [include-major-version-in-uri] /core/uri-version: Include the major version number in the URI: https://logius-standaarden.github.io/API-Design-Rules/#/core/uri-version @ servers.0.url (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [paths-open-api-json-resource-exists] There does not exist a resource `/openapi.json` that returns the OpenAPI specification document @ paths (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs.post (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs.post (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs.post.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.413 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.414 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.422 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.429 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.431 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.500 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.503 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.post.responses.505 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs.get (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs.get (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.200 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs.get.responses.200 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.413 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.414 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.422 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.429 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.431 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.500 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.503 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs.get.responses.505 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-description] Operation \"description\" must be present and non-empty string. @ paths./v1/auditlogs/review.put (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "WARNING [operation-tags] Operation must have non-empty \"tags\" array. @ paths./v1/auditlogs/review.put (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [missing-header] /core/version-header: Return the full version number in a response header: https://logius-standaarden.github.io/API-Design-Rules/#/core/version-header @ paths./v1/auditlogs/review.put.responses.204 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.400 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.401 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.403 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.404 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
+     "ERROR [parser] Mapping key must be a string scalar rather than number @ paths./v1/auditlogs/review.put.responses.408 (https://gitlab.com/rinis-oss/fsc/open-fsc/-/raw/03d774ba450f6ad42b9c2fcc207512ee003b6970/auditlog/ports/rest/api/openapi.yaml)",
      "... and 841 more"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
@@ -1504,21 +2263,21 @@
     "status": "fail",
     "message": "Gitleaks found 96 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 3 in tests, 0 in example data, 0 in documentation; they are listed so you can check them.",
     "evidence": [
-     "private-key: helm/deploy/gemeente-riemer/values.yaml:131",
-     "private-key: helm/deploy/gemeente-riemer/values.yaml:249",
      "kubernetes-secret-yaml: helm/deploy/gemeente-riemer/templates/internal-ca-secret.yaml:2",
-     "kubernetes-secret-yaml: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:2",
-     "private-key: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:9",
      "private-key: helm/deploy/rvrd/values.yaml:224",
      "private-key: helm/deploy/rvrd/values.yaml:341",
      "generic-api-key: helm/deploy/rvrd/values.yaml:563",
      "private-key: helm/deploy/vergunningsoftware-bv/values.yaml:197",
      "private-key: helm/deploy/vergunningsoftware-bv/values.yaml:314",
+     "kubernetes-secret-yaml: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:2",
+     "private-key: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:9",
+     "private-key: helm/deploy/gemeente-riemer/values.yaml:131",
+     "private-key: helm/deploy/gemeente-riemer/values.yaml:249",
      "... and 86 more",
      "Not counted: 3 in tests, 0 in example data, 0 in documentation.",
-     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/cleanup_test.go:22 (tests, not counted)",
      "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:38 (tests, not counted)",
-     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:120 (tests, not counted)"
+     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:120 (tests, not counted)",
+     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/cleanup_test.go:22 (tests, not counted)"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -1539,9 +2298,9 @@
     "title": "Semantic Versioning",
     "description": "The repository should publish versions that follow semantic versioning (MAJOR.MINOR.PATCH).",
     "status": "pass",
-    "message": "Version \"v2.9.2\" follows semantic versioning.",
+    "message": "Version \"v2.10.0\" follows semantic versioning.",
     "evidence": [
-     "v2.9.2"
+     "v2.10.0"
     ],
     "referenceUrl": "https://semver.org/",
     "requirementLevel": "mandatory",
@@ -1604,7 +2363,7 @@
      "Found path segment \"storage\" in auditlog/adapters/storage/postgres/queries/db.go",
      "Found path segment \"storage\" in auditlog/adapters/storage/postgres/queries/delete_records.sql.go",
      "Found path segment \"storage\" in auditlog/adapters/storage/postgres/queries/list_records.sql.go",
-     "... and 1068 more"
+     "... and 1070 more"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476261/5-lagen-model",
     "confidence": "medium",
@@ -1632,7 +2391,7 @@
     "status": "info",
     "message": "Usage from 1 source. Shown for information; never rated or compared.",
     "evidence": [
-     "gitlab.com rinis-oss/fsc/open-fsc: 7 stars, 10 forks (2026-12-08)"
+     "gitlab.com rinis-oss/fsc/open-fsc: 7 stars, 10 forks (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1642,7 +2401,7 @@
        "source": "gitlab.com",
        "subject": "rinis-oss/fsc/open-fsc",
        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1683,7 +2442,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": "4 organisations; largest 63%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (268 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 63% of the 81 commits whose organisation is known; 70% of the commits come from 2 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (269 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 63% of the 81 commits whose organisation is known; 70% of the commits come from 2 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -1694,7 +2453,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "1.01",
-      "explanation": "120 change requests were closed (merged or not) and 119 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "123 change requests were closed (merged or not) and 122 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -1726,8 +2485,8 @@
       "id": "release-frequency",
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
-      "value": "34 in 12 months",
-      "explanation": "34 final releases were published in the last 12 months, about one every 11 days, counted from the GitLab releases. The latest final release is from 2026-12-02. Drafts and pre-releases are left out.",
+      "value": "35 in 12 months",
+      "explanation": "35 final releases were published in the last 12 months, about one every 10 days, counted from the GitLab releases. The latest final release is from 2026-12-09. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -1736,8 +2495,8 @@
     ],
     "sla": {
      "notMeasured": "issue response and fix times are read from GitHub only",
-     "from": "2026-12-08",
-     "to": "2026-12-08",
+     "from": "2026-12-09",
+     "to": "2026-12-09",
      "categories": [],
      "openBreaches": [],
      "openBreachCount": 0,
@@ -1748,7 +2507,7 @@
     "contributorOrigin": {
      "eu": 80,
      "nonEu": 0,
-     "unknown": 188,
+     "unknown": 189,
      "scope": "the commits of the last 12 months",
      "owner": null
     },
@@ -1762,6 +2521,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -2120,7 +2894,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2150,7 +2924,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      }
     ],
@@ -2328,7 +3102,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2400,7 +3174,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -2487,7 +3261,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2567,7 +3341,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: Open source: its development is public. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -2659,7 +3433,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence.",
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2712,7 +3486,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 188 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -2839,7 +3613,7 @@
         "confidence": "measured",
         "evidence": [
          "Open source: the customer can change and build it.",
-         "34 releases in the last 12 months.",
+         "35 releases in the last 12 months.",
          "Build files and tests let the customer check a patch before applying it."
         ],
         "maxAnswerId": "5"
@@ -2895,7 +3669,7 @@
       "answerId": "5",
       "evidence": [],
       "checkId": "sov-7",
-      "rationale": "Measured: Open source: the customer can change and build it. 34 releases in the last 12 months. Build files and tests let the customer check a patch before applying it.",
+      "rationale": "Measured: Open source: the customer can change and build it. 35 releases in the last 12 months. Build files and tests let the customer check a patch before applying it.",
       "confidence": "measured"
      },
      {
@@ -3819,7 +4593,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Released versions are marked: Version \"v2.9.2\" follows semantic versioning."
+         "Released versions are marked: Version \"v2.10.0\" follows semantic versioning."
         ]
        },
        "declared": null,
@@ -3882,7 +4656,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-maintain-version-control",
-      "rationale": "Measured: Released versions are marked: Version \"v2.9.2\" follows semantic versioning.",
+      "rationale": "Measured: Released versions are marked: Version \"v2.10.0\" follows semantic versioning.",
       "confidence": "measured"
      }
     ],
@@ -4091,7 +4865,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 32 documentation files."
         ]
        },
        "declared": null,
@@ -4217,7 +4991,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 32 documentation files.",
       "confidence": "partial"
      },
      {
@@ -4838,7 +5612,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "SPDX headers: 0.0% of 1185 source files carry an SPDX header (1 of 5 stars). 1185 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
+         "SPDX headers: 0.0% of 1189 source files carry an SPDX header (1 of 5 stars). 1189 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
         ]
        },
        "declared": null,
@@ -4900,7 +5674,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-publish-with-an-open-license",
-      "rationale": "Measured: SPDX headers: 0.0% of 1185 source files carry an SPDX header (1 of 5 stars). 1185 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+      "rationale": "Measured: SPDX headers: 0.0% of 1189 source files carry an SPDX header (1 of 5 stars). 1189 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
       "confidence": "measured"
      }
     ],
@@ -5190,7 +5964,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Version \"v2.9.2\" follows semantic versioning."
+         "Version \"v2.10.0\" follows semantic versioning."
         ]
        },
        "declared": null,
@@ -5264,7 +6038,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Version \"v2.9.2\" follows semantic versioning."
+         "Version \"v2.10.0\" follows semantic versioning."
         ]
        },
        "declared": null,
@@ -5280,7 +6054,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Version \"v2.9.2\" follows semantic versioning.",
+      "rationale": "Measured: Version \"v2.10.0\" follows semantic versioning.",
       "confidence": "measured"
      },
      {
@@ -5316,18 +6090,28 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Version \"v2.9.2\" follows semantic versioning.",
+      "rationale": "Measured: Version \"v2.10.0\" follows semantic versioning.",
       "confidence": "measured"
      }
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 27.6,
+  "durationSeconds": 28,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the code changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

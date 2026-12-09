@@ -34,10 +34,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:05:49.505Z",
+  "lastCheckedAt": "2026-12-09T14:35:37.626Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:00:06.327Z",
-  "updatedAt": "2026-12-08T19:05:49.505Z",
+  "updatedAt": "2026-12-09T14:35:37.626Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -50,26 +50,27 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-08T19-05-49-505Z",
+  "id": "2026-12-09T14-35-37-626Z",
   "repoId": "github.com/maykinmedia/open-object",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:05:49.505Z",
-  "createdAt": "2026-12-08T19:05:49.505Z",
+  "checkedAt": "2026-12-09T14:35:37.626Z",
+  "createdAt": "2026-12-09T14:35:37.626Z",
   "version": "v4.3.0",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "4.3.0",
   "scannedRefKind": "declared-version",
   "scannedCommit": "57c89ac26584155153b53409fa038277411d87ce",
   "score": 84,
-  "rating": 3.3,
+  "rating": 3.4,
   "categoryRatings": {
    "Governance": 3.7,
    "Security": 3.3,
    "Architecture": 3,
-   "Software Quality": 3.5,
+   "Software Quality": 3.7,
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.8,
    "Standard for Public Code": 3.1,
+   "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -84,8 +85,8 @@
    },
    "community-documents": {
     "rating": 5.5,
-    "found": 5,
-    "expected": 5
+    "found": 4,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -146,6 +147,9 @@
    },
    "testing": {
     "rating": 4.7
+   },
+   "documentation": {
+    "rating": 5.3
    },
    "size": {
     "rating": null
@@ -229,6 +233,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 3.7
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -546,7 +559,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -643,22 +656,812 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.79,
+    "message": "6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 61 documentation files, built with Read the Docs, Sphinx.",
     "evidence": [
-     "README.rst",
-     "docker/observability/README.md",
-     "docs/Makefile",
-     "docs/_static",
-     "docs/_static/theme_overrides.css",
-     "docs/_static/uml",
-     "docs/_static/uml/.gitkeep",
-     "docs/admin"
+     "Installation and deployment: INSTALL.rst",
+     "Installation and deployment: docs/installation/config.rst",
+     "Installation and deployment: docs/installation/config_cli.rst",
+     "Installation and deployment: docs/installation/deployment/index.rst",
+     "Installation and deployment: docs/installation/deployment/kubernetes.rst",
+     "Administration and configuration: docs/admin/authentication.rst",
+     "Administration and configuration: docs/admin/authorization.rst",
+     "Administration and configuration: docs/admin/index.rst",
+     "Administration and configuration: docs/admin/notifications.rst",
+     "Administration and configuration: docs/admin/object.rst",
+     "User guide: docs/api/usage.rst",
+     "User guide: docs/introduction/features.rst",
+     "User guide: docs/manual/index.rst",
+     "User guide: docs/manual/migration.rst",
+     "User guide: docs/manual/scripts.rst",
+     "API reference: docs/api/compliancy/api-strategy.rst",
+     "API reference: docs/api/compliancy/vng.rst",
+     "API reference: docs/api/index.rst",
+     "API reference: docs/api/postman.rst",
+     "API reference: docs/api/usage.rst",
+     "API reference: publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+     "API reference: publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: CONTRIBUTING.md: Contribution guidelines",
+     "Changelog: CHANGELOG.rst",
+     "Changelog: changelog.sh",
+     "Changelog: docs/changelog.rst"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst",
+         "docs/installation/config.rst",
+         "docs/installation/config_cli.rst",
+         "docs/installation/deployment/index.rst",
+         "docs/installation/deployment/kubernetes.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/admin/authentication.rst",
+         "docs/admin/authorization.rst",
+         "docs/admin/index.rst",
+         "docs/admin/notifications.rst",
+         "docs/admin/object.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/api/usage.rst",
+         "docs/introduction/features.rst",
+         "docs/manual/index.rst",
+         "docs/manual/migration.rst",
+         "docs/manual/scripts.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/api/compliancy/api-strategy.rst",
+         "docs/api/compliancy/vng.rst",
+         "docs/api/index.rst",
+         "docs/api/postman.rst",
+         "docs/api/usage.rst",
+         "publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+         "publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "CONTRIBUTING.md: Contribution guidelines"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst",
+         "changelog.sh",
+         "docs/changelog.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 61,
+      "kinds": {
+       "install": [
+        "INSTALL.rst",
+        "docs/installation/config.rst",
+        "docs/installation/config_cli.rst",
+        "docs/installation/deployment/index.rst",
+        "docs/installation/deployment/kubernetes.rst"
+       ],
+       "administration": [
+        "docs/admin/authentication.rst",
+        "docs/admin/authorization.rst",
+        "docs/admin/index.rst",
+        "docs/admin/notifications.rst",
+        "docs/admin/object.rst"
+       ],
+       "user": [
+        "docs/api/usage.rst",
+        "docs/introduction/features.rst",
+        "docs/manual/index.rst",
+        "docs/manual/migration.rst",
+        "docs/manual/scripts.rst"
+       ],
+       "api": [
+        "docs/api/compliancy/api-strategy.rst",
+        "docs/api/compliancy/vng.rst",
+        "docs/api/index.rst",
+        "docs/api/postman.rst",
+        "docs/api/usage.rst"
+       ],
+       "architecture": [],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "CONTRIBUTING.md: Contribution guidelines"
+       ],
+       "changelog": [
+        "CHANGELOG.rst",
+        "changelog.sh",
+        "docs/changelog.rst"
+       ]
+      },
+      "generators": [
+       ".readthedocs.yaml (Read the Docs)",
+       "docs/conf.py (Sphinx)"
+      ],
+      "siteUrls": [
+       "https://open-object.readthedocs.io"
+      ],
+      "externalLinks": [
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+       "https://github.com/maykinmedia/open-object/compare/4.3.0..master",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+       "https://github.com/maykinmedia/open-object/compare/4.2.1..4.3.0",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+       "https://github.com/maykinmedia/open-object/compare/4.2.0..4.2.1",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+       "https://github.com/maykinmedia/open-object/compare/4.1.1..4.2.0",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.1.1/src/objects/api/v2/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.1.1/src/objects/api/v2/openapi.yaml",
+       "https://github.com/maykinmedia/open-object/compare/4.1.0..4.1.1",
+       "https://open-object.readthedocs.io",
+       "https://hub.docker.com/r/maykinmedia/open-object",
+       "https://commonground.nl/groups/view/54477963/objecten-en-objecttypen-api",
+       "https://raw.githubusercontent.com/maykinmedia/open-object/refs/heads/master/.github/assets/open-object-logo.svg",
+       "https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+       "https://www.maykin.nl",
+       "https://readthedocs.org/projects/open-object/badge/?version=latest",
+       "https://codecov.io/github/maykinmedia/open-object/branch/master/graphs/badge.svg?branch=master",
+       "https://codecov.io/gh/maykinmedia/open-object",
+       "https://www.structlog.org/en/stable",
+       "https://open-object.readthedocs.io/en/latest/installation/config.html",
+       "https://open-object.readthedocs.io/en/latest/installation/config.html#Database",
+       "https://www.cve.org/CVERecord/SearchResults?query=CVE-2026-82411",
+       "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+       "https://www.contributor-covenant.org",
+       "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+       "https://docs.astral.sh/ruff",
+       "https://pre-commit.com",
+       "https://standard.publiccode.net",
+       "https://www.djangoproject.com",
+       "https://www.python.org",
+       "https://virtualenv.pypa.io/en/stable",
+       "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+       "https://www.postgresql.org",
+       "http://nodejs.org",
+       "https://www.npmjs.com",
+       "https://ecma-international.org",
+       "https://sass-lang.com",
+       "https://docs.docker.com/compose/install",
+       "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+       "https://cve.mitre.org/cve/identifiers",
+       "https://commonground.nl"
+      ],
+      "internalLinks": 1,
+      "brokenInternalLinks": [
+       "CONTRIBUTING.md -> t.b.d"
+      ],
+      "languages": {
+       "nl": [
+        "README.NL.rst (locale path)",
+        "README.NL.rst (Dutch text)",
+        "src/notificaties.md (Dutch text)",
+        "docs/manual/scripts.rst (Dutch text)",
+        "docs/api/compliancy/vng.rst (Dutch text)"
+       ],
+       "en": [
+        "README.rst (English text)",
+        "CHANGELOG.rst (English text)",
+        "CODE_OF_CONDUCT.md (English text)",
+        "CONTRIBUTING.md (English text)",
+        "INSTALL.rst (English text)"
+       ]
+      },
+      "sampled": 60,
+      "history": {
+       "lastDocsChange": "2026-10-05T11:19:55+02:00",
+       "lastCodeChange": "2026-10-05T11:19:55+02:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst docs/installation/config.rst docs/installation/config_cli.rst docs/installation/deployment/index.rst docs/installation/deployment/kubernetes.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/admin/authentication.rst docs/admin/authorization.rst docs/admin/index.rst docs/admin/notifications.rst docs/admin/object.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/api/usage.rst docs/introduction/features.rst docs/manual/index.rst docs/manual/migration.rst docs/manual/scripts.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/api/compliancy/api-strategy.rst docs/api/compliancy/vng.rst docs/api/index.rst docs/api/postman.rst docs/api/usage.rst publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml publiccode.yml apiDocumentation: https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md CONTRIBUTING.md: Contribution guidelines",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst changelog.sh docs/changelog.rst",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.3,
+    "message": "Documentation site answers: https://open-object.readthedocs.io. 1 of 49 links broken (2%): 49 external links checked, 1 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://open-object.readthedocs.io answers (200)",
+     "Broken link in the repository: CONTRIBUTING.md -> t.b.d"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://open-object.readthedocs.io answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://open-object.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-object/compare/4.3.0..master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-object/compare/4.2.1..4.3.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-object/compare/4.2.0..4.2.1",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-object/compare/4.1.1..4.2.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.1.1/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-object/4.1.1/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-object/compare/4.1.0..4.1.1",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/maykinmedia/open-object",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl/groups/view/54477963/objecten-en-objecttypen-api",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-object/refs/heads/master/.github/assets/open-object-logo.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-object/master/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-object/4.3.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-object/4.2.1/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-object/4.2.0/src/objects/api/v2/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.maykin.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://readthedocs.org/projects/open-object/badge/?version=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/maykinmedia/open-object/branch/master/graphs/badge.svg?branch=master",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/maykinmedia/open-object",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.structlog.org/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-object.readthedocs.io/en/latest/installation/config.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://open-object.readthedocs.io/en/latest/installation/config.html#Database",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.cve.org/CVERecord/SearchResults?query=CVE-2026-82411",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/4.2/ref/middleware/#http-strict-transport-security",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.astral.sh/ruff",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pre-commit.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://standard.publiccode.net",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.djangoproject.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.python.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://virtualenv.pypa.io/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.postgresql.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://nodejs.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.npmjs.com",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://ecma-international.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://sass-lang.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.docker.com/compose/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://cve.mitre.org/cve/identifiers",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:36:40.597Z"
+     },
+     "linkHealth": {
+      "counted": 49,
+      "broken": 1,
+      "share": 0.02040816326530612
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://open-object.readthedocs.io answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-10-05T11:19:55+02:00",
+      "lastCodeChange": "2026-10-05T11:19:55+02:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-10-05, code 2026-10-05 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.NL.rst (locale path)",
+     "Dutch: README.NL.rst (Dutch text)",
+     "Dutch: src/notificaties.md (Dutch text)",
+     "Dutch: docs/manual/scripts.rst (Dutch text)",
+     "Dutch: docs/api/compliancy/vng.rst (Dutch text)",
+     "English: README.rst (English text)",
+     "English: CHANGELOG.rst (English text)",
+     "English: CODE_OF_CONDUCT.md (English text)",
+     "English: CONTRIBUTING.md (English text)",
+     "English: INSTALL.rst (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.NL.rst (locale path)",
+         "README.NL.rst (Dutch text)",
+         "src/notificaties.md (Dutch text)",
+         "docs/manual/scripts.rst (Dutch text)",
+         "docs/api/compliancy/vng.rst (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (English text)",
+         "CHANGELOG.rst (English text)",
+         "CODE_OF_CONDUCT.md (English text)",
+         "CONTRIBUTING.md (English text)",
+         "INSTALL.rst (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.NL.rst (locale path) README.NL.rst (Dutch text) src/notificaties.md (Dutch text) docs/manual/scripts.rst (Dutch text) docs/api/compliancy/vng.rst (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (English text) CHANGELOG.rst (English text) CODE_OF_CONDUCT.md (English text) CONTRIBUTING.md (English text) INSTALL.rst (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -720,11 +1523,11 @@
      "Analyzer: lizard",
      "Average CCN: 2.53 (threshold: 15)",
      "Max CCN: 12.00 (threshold: 30)",
-     "8      5     56      1       8 _flatten_drf_error@153-160@/tmp/cgchecker-repo-fN0GfD/repo/src/objects/core/import_export.py",
-     "1      1      7      0       1 (anonymous)@9-9@/tmp/cgchecker-repo-fN0GfD/repo/src/objects/js/components/forms/error-list.js",
-     "8      2     56      1       9 ErrorList@4-12@/tmp/cgchecker-repo-fN0GfD/repo/src/objects/js/components/forms/error-list.js",
-     "12      2     66      2      17 jsonpath_database_error_handler@9-25@/tmp/cgchecker-repo-fN0GfD/repo/src/objects/utils/views.py",
-     "10       4.5     1.5       31.5         2     /tmp/cgchecker-repo-fN0GfD/repo/src/objects/js/components/forms/error-list.js",
+     "1      1      7      0       1 (anonymous)@9-9@/tmp/cgchecker-repo-Cq4x1r/repo/src/objects/js/components/forms/error-list.js",
+     "8      2     56      1       9 ErrorList@4-12@/tmp/cgchecker-repo-Cq4x1r/repo/src/objects/js/components/forms/error-list.js",
+     "12      2     66      2      17 jsonpath_database_error_handler@9-25@/tmp/cgchecker-repo-Cq4x1r/repo/src/objects/utils/views.py",
+     "8      5     56      1       8 _flatten_drf_error@153-160@/tmp/cgchecker-repo-Cq4x1r/repo/src/objects/core/import_export.py",
+     "10       4.5     1.5       31.5         2     /tmp/cgchecker-repo-Cq4x1r/repo/src/objects/js/components/forms/error-list.js",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
@@ -2046,27 +2849,6 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 75 in tests, 1 in example data, 0 in documentation.",
      "generic-api-key: src/objects/accounts/tests/factories.py:56 (tests, not counted)",
-     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:5 (tests, not counted)",
-     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:19 (tests, not counted)",
-     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:30 (tests, not counted)",
-     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_default.yaml:5 (tests, not counted)",
-     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_default.yaml:10 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
-     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
-     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
-     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
-     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "generic-api-key: src/objects/token/tests/test_migrations.py:70 (tests, not counted)",
-     "generic-api-key: src/objects/token/tests/test_migrations.py:75 (tests, not counted)",
-     "generic-api-key: src/objects/token/tests/test_migrations.py:86 (tests, not counted)",
-     "generic-api-key: src/objects/token/tests/test_migrations.py:87 (tests, not counted)",
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -2088,6 +2870,27 @@
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
      "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
+     "jwt: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
+     "generic-api-key: src/objects/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_default.yaml:5 (tests, not counted)",
+     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_default.yaml:10 (tests, not counted)",
+     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:5 (tests, not counted)",
+     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:19 (tests, not counted)",
+     "generic-api-key: src/objects/setup_configuration/tests/files/token_auth/valid_setup_complete.yaml:30 (tests, not counted)",
+     "generic-api-key: src/objects/token/tests/test_migrations.py:70 (tests, not counted)",
      "... and 8 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2202,10 +3005,10 @@
     "status": "info",
     "message": "Usage from 4 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "npm Open Object: not measured: HTTP 405 (2026-12-08)",
-     "Docker Hub maykinmedia/open-object: 23,118 pulls in total (2026-12-08)",
-     "GitHub maykinmedia/open-object: 8 stars, 16 forks, 5 watchers (2026-12-08)",
-     "GitHub commits maykinmedia/open-object: 12 contributors, 9 from the owning organisation, 0 from other organisations, 3 unknown (2026-12-08)"
+     "npm Open Object: not measured: HTTP 405 (2026-12-09)",
+     "Docker Hub maykinmedia/open-object: 23,354 pulls in total (2026-12-09)",
+     "GitHub maykinmedia/open-object: 8 stars, 16 forks, 5 watchers (2026-12-09)",
+     "GitHub commits maykinmedia/open-object: 12 contributors, 9 from the owning organisation, 0 from other organisations, 3 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -2216,7 +3019,7 @@
        "subject": "Open Object",
        "url": "https://www.npmjs.com/package/Open Object",
        "caveat": "Counts every download of the package, including CI builds and mirrors, not installations.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [],
        "notMeasured": "HTTP 405"
       },
@@ -2227,11 +3030,11 @@
        "subject": "maykinmedia/open-object",
        "url": "https://hub.docker.com/r/maykinmedia/open-object",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 23118
+         "value": 23354
         }
        ]
       },
@@ -2241,7 +3044,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/open-object",
        "url": "https://github.com/maykinmedia/open-object",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2265,7 +3068,7 @@
        "subject": "maykinmedia/open-object",
        "url": "https://github.com/maykinmedia/open-object/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykin.nl, maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -2335,7 +3138,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 6 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 12 latest change requests opened by people between 2026-09-09 and 2026-12-01. 11 got a response; 1 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 12 latest change requests opened by people between 2026-09-10 and 2026-12-02. 11 got a response; 1 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2346,7 +3149,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 11.6 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 3 latest issues opened by people between 2026-09-09 and 2026-12-01. 1 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 3 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 2 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -2366,8 +3169,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "bug",
@@ -2464,6 +3267,55 @@
     "evidence": [
      "Found in the repository, not declared: Objects API 2.8.0 in src/objects/api/v2/openapi.yaml (by title)"
     ],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "1 standard: 1 verified. No GEMMA function is declared in declarations.yml.",
+    "evidence": [
+     "Verified: Objects API 2.8.0 (stated by the OpenAPI file). src/objects/api/v2/openapi.yaml has 22 of the 22 operations of Objects API 2.8.0 (100%), and 8 of the 8 fields they require in a request body (100%)."
+    ],
+    "features": {
+     "functions": [],
+     "standards": [
+      {
+       "id": "objects-api",
+       "name": "Objects API",
+       "version": "2.8.0",
+       "source": "openapi",
+       "evidence": [],
+       "conformance": [],
+       "reference": {
+        "version": "2.8.0",
+        "url": "https://raw.githubusercontent.com/maykinmedia/objects-api/57c89ac26584155153b53409fa038277411d87ce/src/objects/api/v2/openapi.yaml",
+        "repository": "maykinmedia/objects-api",
+        "commit": "57c89ac26584155153b53409fa038277411d87ce",
+        "publisher": "Maykin Media for VNG Realisatie (Objecten API)"
+       },
+       "implementation": {
+        "file": "src/objects/api/v2/openapi.yaml",
+        "version": "2.8.0"
+       },
+       "operations": {
+        "total": 22,
+        "present": 22,
+        "missing": []
+       },
+       "requiredFields": {
+        "total": 8,
+        "covered": 8,
+        "missing": []
+       },
+       "status": "verified",
+       "reason": "src/objects/api/v2/openapi.yaml has 22 of the 22 operations of Objects API 2.8.0 (100%), and 8 of the 8 fields they require in a request body (100%)."
+      }
+     ],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4933,7 +5785,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository. publiccode.yml lists the features."
+         "Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 61 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features."
         ]
        },
        "declared": null,
@@ -5059,7 +5911,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository. publiccode.yml lists the features.",
+      "rationale": "Partly measured: Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 61 documentation files, built with Read the Docs, Sphinx. publiccode.yml lists the features.",
       "confidence": "partial"
      },
      {
@@ -6194,12 +7046,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 3
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 64.8,
+  "durationSeconds": 65.1,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

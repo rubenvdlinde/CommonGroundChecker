@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:10:10.495Z",
+  "lastCheckedAt": "2026-12-09T14:39:58.479Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:00:31.398Z",
-  "updatedAt": "2026-12-08T19:10:10.495Z",
+  "updatedAt": "2026-12-09T14:39:58.479Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,13 +42,13 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-10-10-495Z",
+  "id": "2026-12-09T14-39-58-479Z",
   "repoId": "github.com/maykinmedia/open-vtb",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:10:10.495Z",
-  "createdAt": "2026-12-08T19:10:10.495Z",
+  "checkedAt": "2026-12-09T14:39:58.479Z",
+  "createdAt": "2026-12-09T14:39:58.479Z",
   "version": "v0.2.0",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "0.2.0",
   "scannedRefKind": "tag",
   "scannedCommit": "83972bfe288e5d2f7f4345e4e891529b4a1d0535",
@@ -58,10 +58,11 @@
    "Governance": 3,
    "Security": 3.2,
    "Architecture": 3,
-   "Software Quality": 4.1,
+   "Software Quality": 4.3,
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 2.4,
+   "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -76,8 +77,8 @@
    },
    "community-documents": {
     "rating": 5.5,
-    "found": 5,
-    "expected": 5
+    "found": 4,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -137,6 +138,9 @@
     "rating": 3.3
    },
    "testing": {
+    "rating": 5.3
+   },
+   "documentation": {
     "rating": 5.3
    },
    "size": {
@@ -221,6 +225,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 0.5
@@ -400,7 +413,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -495,22 +508,802 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.79,
+    "message": "6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 35 documentation files, built with Read the Docs, Sphinx.",
     "evidence": [
-     "README.rst",
-     "docker/observability/README.md",
-     "docs/Makefile",
-     "docs/_static",
-     "docs/_static/theme_overrides.css",
-     "docs/changelog.rst",
-     "docs/check_sphinx.py",
-     "docs/conf.py"
+     "Installation and deployment: INSTALL.rst",
+     "Installation and deployment: docs/installation/cloud_events.rst",
+     "Installation and deployment: docs/installation/config/env_configuration.rst",
+     "Installation and deployment: docs/installation/config/index.rst",
+     "Installation and deployment: docs/installation/config/openvtb_configuration.rst",
+     "Administration and configuration: docs/installation/config/env_configuration.rst",
+     "Administration and configuration: docs/installation/config/openvtb_configuration.rst",
+     "Administration and configuration: docs/installation/config/openvtb_configuration_cli.rst",
+     "Administration and configuration: docs/installation/observability/error_monitoring.rst",
+     "Administration and configuration: INSTALL.rst: Configuration via environment variables",
+     "User guide: docs/manual/api-authorizations.rst",
+     "User guide: docs/manual/index.rst",
+     "User guide: docs/manual/oidc.rst",
+     "User guide: docs/manual/users.rst",
+     "API reference: docs/manual/api-authorizations.rst",
+     "API reference: src/openvtb/components/berichten/openapi.yaml",
+     "API reference: src/openvtb/components/taken/openapi.yaml",
+     "API reference: src/openvtb/components/verzoeken/openapi.yaml",
+     "API reference: README.EN.rst: API specification",
+     "Architecture and design: No architecture and design found in the repository.",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: docs/development/authentication.rst",
+     "Contributing: docs/development/index.rst",
+     "Contributing: CONTRIBUTING.md: Contribution guidelines",
+     "Changelog: CHANGELOG.rst",
+     "Changelog: docs/changelog.rst"
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "INSTALL.rst",
+         "docs/installation/cloud_events.rst",
+         "docs/installation/config/env_configuration.rst",
+         "docs/installation/config/index.rst",
+         "docs/installation/config/openvtb_configuration.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/installation/config/env_configuration.rst",
+         "docs/installation/config/openvtb_configuration.rst",
+         "docs/installation/config/openvtb_configuration_cli.rst",
+         "docs/installation/observability/error_monitoring.rst",
+         "INSTALL.rst: Configuration via environment variables"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/manual/api-authorizations.rst",
+         "docs/manual/index.rst",
+         "docs/manual/oidc.rst",
+         "docs/manual/users.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/manual/api-authorizations.rst",
+         "src/openvtb/components/berichten/openapi.yaml",
+         "src/openvtb/components/taken/openapi.yaml",
+         "src/openvtb/components/verzoeken/openapi.yaml",
+         "README.EN.rst: API specification"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No architecture and design found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "docs/development/authentication.rst",
+         "docs/development/index.rst",
+         "CONTRIBUTING.md: Contribution guidelines"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CHANGELOG.rst",
+         "docs/changelog.rst"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 35,
+      "kinds": {
+       "install": [
+        "INSTALL.rst",
+        "docs/installation/cloud_events.rst",
+        "docs/installation/config/env_configuration.rst",
+        "docs/installation/config/index.rst",
+        "docs/installation/config/openvtb_configuration.rst"
+       ],
+       "administration": [
+        "docs/installation/config/env_configuration.rst",
+        "docs/installation/config/openvtb_configuration.rst",
+        "docs/installation/config/openvtb_configuration_cli.rst",
+        "docs/installation/observability/error_monitoring.rst",
+        "INSTALL.rst: Configuration via environment variables"
+       ],
+       "user": [
+        "docs/manual/api-authorizations.rst",
+        "docs/manual/index.rst",
+        "docs/manual/oidc.rst",
+        "docs/manual/users.rst"
+       ],
+       "api": [
+        "docs/manual/api-authorizations.rst",
+        "src/openvtb/components/berichten/openapi.yaml",
+        "src/openvtb/components/taken/openapi.yaml",
+        "src/openvtb/components/verzoeken/openapi.yaml",
+        "README.EN.rst: API specification"
+       ],
+       "architecture": [],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "docs/development/authentication.rst",
+        "docs/development/index.rst",
+        "CONTRIBUTING.md: Contribution guidelines"
+       ],
+       "changelog": [
+        "CHANGELOG.rst",
+        "docs/changelog.rst"
+       ]
+      },
+      "generators": [
+       ".readthedocs.yaml (Read the Docs)",
+       "docs/conf.py (Sphinx)"
+      ],
+      "siteUrls": [
+       "https://open-vtb.readthedocs.io"
+      ],
+      "externalLinks": [
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://github.com/maykinmedia/open-vtb/compare/0.2.0..main",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://github.com/maykinmedia/open-vtb/compare/0.1.0..0.2.0",
+       "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/taken/openapi.yaml",
+       "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/taken/openapi.yaml",
+       "https://github.com/maykinmedia/open-vtb/blob/main/CHANGELOG.rst",
+       "https://open-vtb.readthedocs.io",
+       "https://hub.docker.com/r/maykinmedia/open-vtb",
+       "https://github.com/maykinmedia/open-vtb/issues",
+       "https://github.com/maykinmedia/open-vtb",
+       "https://raw.githubusercontent.com/maykinmedia/open-vtb/refs/heads/main/.github/assets/open-vtb-logo.svg",
+       "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+       "https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+       "https://www.maykin.nl",
+       "https://dienstverleningsplatform.gitbook.io",
+       "https://readthedocs.org/projects/open-vtb/badge/?version=latest",
+       "https://codecov.io/github/maykinmedia/open-vtb/branch/main/graphs/badge.svg?branch=main",
+       "https://codecov.io/gh/maykinmedia/open-vtb",
+       "https://www.contributor-covenant.org",
+       "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+       "https://docs.astral.sh/ruff",
+       "https://standard.publiccode.net",
+       "https://www.djangoproject.com",
+       "https://www.python.org",
+       "https://virtualenv.pypa.io/en/stable",
+       "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+       "https://www.postgresql.org",
+       "http://nodejs.org",
+       "https://www.npmjs.com",
+       "https://docs.docker.com/compose/install",
+       "https://www.debian.org",
+       "https://pypi.org/project/ansible",
+       "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+       "https://docs.celeryq.dev/en/stable",
+       "https://cve.mitre.org/cve/identifiers",
+       "https://commonground.nl",
+       "https://docs.maykin.nl/en/docs/management/product-management/release-process",
+       "https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication",
+       "https://www.django-rest-framework.org",
+       "https://mozilla-django-oidc.readthedocs.io/en/stable/drf.html",
+       "https://mozilla-django-oidc-db.readthedocs.io/en/latest"
+      ],
+      "internalLinks": 3,
+      "brokenInternalLinks": [
+       "CONTRIBUTING.md -> t.b.d"
+      ],
+      "languages": {
+       "nl": [
+        "README.rst (Dutch text)",
+        "docs/manual/oidc.rst (Dutch text)",
+        "docs/manual/users.rst (Dutch text)"
+       ],
+       "en": [
+        "README.EN.rst (locale path)",
+        "README.EN.rst (English text)",
+        "CHANGELOG.rst (English text)",
+        "CODE_OF_CONDUCT.md (English text)",
+        "CONTRIBUTING.md (English text)"
+       ]
+      },
+      "sampled": 35,
+      "history": {
+       "lastDocsChange": "2026-10-06T11:54:28+02:00",
+       "lastCodeChange": "2026-10-06T11:54:28+02:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: INSTALL.rst docs/installation/cloud_events.rst docs/installation/config/env_configuration.rst docs/installation/config/index.rst docs/installation/config/openvtb_configuration.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/installation/config/env_configuration.rst docs/installation/config/openvtb_configuration.rst docs/installation/config/openvtb_configuration_cli.rst docs/installation/observability/error_monitoring.rst INSTALL.rst: Configuration via environment variables",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/manual/api-authorizations.rst docs/manual/index.rst docs/manual/oidc.rst docs/manual/users.rst",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/manual/api-authorizations.rst src/openvtb/components/berichten/openapi.yaml src/openvtb/components/taken/openapi.yaml src/openvtb/components/verzoeken/openapi.yaml README.EN.rst: API specification",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No architecture and design found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md docs/development/authentication.rst docs/development/index.rst CONTRIBUTING.md: Contribution guidelines",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CHANGELOG.rst docs/changelog.rst",
+      "confidence": "measured"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.3,
+    "message": "Documentation site answers: https://open-vtb.readthedocs.io. 1 of 50 links broken (2%): 49 external links checked, 3 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: https://open-vtb.readthedocs.io answers (200)",
+     "Broken link in the repository: CONTRIBUTING.md -> t.b.d"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "https://open-vtb.readthedocs.io answers (200)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [
+       {
+        "url": "https://open-vtb.readthedocs.io",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "links": [
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-vtb/compare/0.2.0..main",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-vtb/compare/0.1.0..0.2.0",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://redocly.github.io/redoc/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/taken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://petstore.swagger.io/?url=https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/taken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-vtb/blob/main/CHANGELOG.rst",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://hub.docker.com/r/maykinmedia/open-vtb",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-vtb/issues",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/maykinmedia/open-vtb",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-vtb/refs/heads/main/.github/assets/open-vtb-logo.svg",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/taken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-vtb/main/src/openvtb/components/berichten/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://raw.githubusercontent.com/maykinmedia/open-vtb/0.2.0/src/openvtb/components/verzoeken/openapi.yaml",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.maykin.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://dienstverleningsplatform.gitbook.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://readthedocs.org/projects/open-vtb/badge/?version=latest",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/github/maykinmedia/open-vtb/branch/main/graphs/badge.svg?branch=main",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://codecov.io/gh/maykinmedia/open-vtb",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.contributor-covenant.org/version/1/4/code-of-conduct.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.astral.sh/ruff",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://standard.publiccode.net",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.djangoproject.com",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.python.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://virtualenv.pypa.io/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://packaging.python.org/tutorials/installing-packages/#ensure-pip-setuptools-and-wheel-are-up-to-date",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.postgresql.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://nodejs.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.npmjs.com",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://docs.docker.com/compose/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.debian.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://pypi.org/project/ansible",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#available-commands",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.celeryq.dev/en/stable",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://cve.mitre.org/cve/identifiers",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://commonground.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.maykin.nl/en/docs/management/product-management/release-process",
+        "outcome": "refused",
+        "detail": "403"
+       },
+       {
+        "url": "https://www.django-rest-framework.org/api-guide/authentication/#tokenauthentication",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.django-rest-framework.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://mozilla-django-oidc.readthedocs.io/en/stable/drf.html",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://mozilla-django-oidc-db.readthedocs.io/en/latest",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:41:00.499Z"
+     },
+     "linkHealth": {
+      "counted": 50,
+      "broken": 1,
+      "share": 0.02
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Measured: https://open-vtb.readthedocs.io answers (200)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-10-06, code 2026-10-06 (0 days apart).",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-10-06, code 2026-10-06 (0 days apart)."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-10-06, code 2026-10-06 (0 days apart)."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-10-06T11:54:28+02:00",
+      "lastCodeChange": "2026-10-06T11:54:28+02:00",
+      "lastRelease": null,
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-10-06, code 2026-10-06 (0 days apart).",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: README.rst (Dutch text)",
+     "Dutch: docs/manual/oidc.rst (Dutch text)",
+     "Dutch: docs/manual/users.rst (Dutch text)",
+     "English: README.EN.rst (locale path)",
+     "English: README.EN.rst (English text)",
+     "English: CHANGELOG.rst (English text)",
+     "English: CODE_OF_CONDUCT.md (English text)",
+     "English: CONTRIBUTING.md (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.rst (Dutch text)",
+         "docs/manual/oidc.rst (Dutch text)",
+         "docs/manual/users.rst (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.EN.rst (locale path)",
+         "README.EN.rst (English text)",
+         "CHANGELOG.rst (English text)",
+         "CODE_OF_CONDUCT.md (English text)",
+         "CONTRIBUTING.md (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.rst (Dutch text) docs/manual/oidc.rst (Dutch text) docs/manual/users.rst (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.EN.rst (locale path) README.EN.rst (English text) CHANGELOG.rst (English text) CODE_OF_CONDUCT.md (English text) CONTRIBUTING.md (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -1928,50 +2721,50 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:1114",
      "generic-api-key: docker/keycloak/data/test-realm.json:1180",
      "Not counted: 107 in tests, 0 in example data, 0 in documentation.",
-     "generic-api-key: src/openvtb/accounts/tests/factories.py:54 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:98 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
      "generic-api-key: src/openvtb/components/berichten/api/tests/test_auth.py:44 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:47 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:95 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:132 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
      "generic-api-key: src/openvtb/components/taken/api/tests/test_auth.py:44 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:47 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:95 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:132 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/factories.py:54 (tests, not counted)",
+     "generic-api-key: src/openvtb/components/verzoeken/api/tests/test_auth.py:51 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:60 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:60 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:98 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:136 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:174 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:212 (tests, not counted)",
+     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:250 (tests, not counted)",
      "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
      "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
      "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
      "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
-     "generic-api-key: src/openvtb/components/verzoeken/api/tests/test_auth.py:51 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
      "... and 7 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2064,9 +2857,9 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub maykinmedia/open-vtb: 8,008 pulls in total (2026-12-08)",
-     "GitHub maykinmedia/open-vtb: 3 stars, 1 forks, 0 watchers (2026-12-08)",
-     "GitHub commits maykinmedia/open-vtb: 7 contributors, 5 from the owning organisation, 1 from other organisations, 1 unknown (2026-12-08)"
+     "Docker Hub maykinmedia/open-vtb: 8,021 pulls in total (2026-12-09)",
+     "GitHub maykinmedia/open-vtb: 3 stars, 1 forks, 0 watchers (2026-12-09)",
+     "GitHub commits maykinmedia/open-vtb: 7 contributors, 5 from the owning organisation, 1 from other organisations, 1 unknown (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -2077,11 +2870,11 @@
        "subject": "maykinmedia/open-vtb",
        "url": "https://hub.docker.com/r/maykinmedia/open-vtb",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 8008
+         "value": 8021
         }
        ]
       },
@@ -2091,7 +2884,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/open-vtb",
        "url": "https://github.com/maykinmedia/open-vtb",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2115,7 +2908,7 @@
        "subject": "maykinmedia/open-vtb",
        "url": "https://github.com/maykinmedia/open-vtb/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "figures": [
         {
          "label": "contributors",
@@ -2185,7 +2978,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 7 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-09 and 2026-12-01. 11 got a response; 4 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 11 got a response; 4 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2196,7 +2989,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 10.0 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-09 and 2026-12-01. 1 got a response; 14 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 14 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -2216,8 +3009,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-09",
-     "to": "2026-12-08",
+     "from": "2026-09-10",
+     "to": "2026-12-09",
      "categories": [
       {
        "category": "feature-request",
@@ -2401,6 +3194,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -4756,7 +5564,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 35 documentation files, built with Read the Docs, Sphinx."
         ]
        },
        "declared": null,
@@ -4882,7 +5690,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 6 of 7 kinds of documentation (86%): installation and deployment, administration and configuration, user guide, API reference, contributing, changelog. Missing: architecture and design. 35 documentation files, built with Read the Docs, Sphinx.",
       "confidence": "partial"
      },
      {
@@ -5972,12 +6780,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 65.3,
+  "durationSeconds": 64.8,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

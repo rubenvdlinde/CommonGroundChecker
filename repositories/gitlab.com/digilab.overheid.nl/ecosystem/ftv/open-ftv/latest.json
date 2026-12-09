@@ -50,10 +50,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-08T19:23:14.630Z",
+  "lastCheckedAt": "2026-12-09T14:53:01.420Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:03:37.938Z",
-  "updatedAt": "2026-12-08T19:23:14.630Z",
+  "updatedAt": "2026-12-09T14:53:01.420Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -64,26 +64,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-08T19-23-14-630Z",
+  "id": "2026-12-09T14-53-01-420Z",
   "repoId": "gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-08T19:23:14.630Z",
-  "createdAt": "2026-12-08T19:23:14.630Z",
+  "checkedAt": "2026-12-09T14:53:01.420Z",
+  "createdAt": "2026-12-09T14:53:01.420Z",
   "version": "v0.10.0",
-  "checklistVersion": "2026.3",
+  "checklistVersion": "2026.4",
   "scannedRef": "v0.10.0",
   "scannedRefKind": "release",
   "scannedCommit": "ff59dcd2bdd2908082a9f9352c23e9ca59acdb3e",
   "score": 65,
   "rating": 2.7,
   "categoryRatings": {
-   "Governance": 2,
+   "Governance": 1.8,
    "Security": 3,
    "Architecture": 3,
-   "Software Quality": 3.5,
+   "Software Quality": 3.7,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 1.4,
    "Standard for Public Code": 2.2,
+   "Performance": null,
    "AI readiness": 2.8
   },
   "aspectRatings": {
@@ -97,9 +98,9 @@
     "rating": 0.5
    },
    "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 5
+    "rating": 1,
+    "found": 1,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -160,6 +161,9 @@
    },
    "testing": {
     "rating": 4.2
+   },
+   "documentation": {
+    "rating": 4.7
    },
    "size": {
     "rating": null
@@ -243,6 +247,15 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 2.1
+   },
+   "response-time": {
+    "rating": null
+   },
+   "error-rate": {
+    "rating": null
+   },
+   "resources": {
+    "rating": null
    },
    "agent-instructions": {
     "rating": 1.5
@@ -415,7 +428,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-08",
+     "checkedOn": "2026-12-09",
      "files": [],
      "answers": {},
      "warnings": []
@@ -503,22 +516,791 @@
    },
    {
     "id": "documentation",
-    "title": "Documentation Availability",
-    "description": "The component should provide accessible user or technical documentation in the repository or via a dedicated docs site.",
+    "title": "Documentation coverage",
+    "description": "The documentation covers installation, administration, use, the API, the architecture, contributing and changes.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "message": "Documentation files found in repository.",
+    "rating": 4.07,
+    "message": "5 of 7 kinds of documentation (71%): installation and deployment, administration and configuration, API reference, architecture and design, contributing. Missing: user guide, changelog. 55 documentation files.",
     "evidence": [
-     "docs/adr",
-     "docs/agents",
-     "docs/architecture",
-     "docs/diagrams",
-     "README.md",
-     "apps/laadpalen-applicatie/README.md",
-     "apps/manager/README.md",
-     "apps/manager/ui/README.md"
+     "Installation and deployment: README.md: Development setup",
+     "Installation and deployment: README.md: Installation",
+     "Installation and deployment: README.md: Local setup",
+     "Installation and deployment: apps/manager/README.md: Deployment stages",
+     "Installation and deployment: mise-tasks/secrets/README.md: Deployment secrets",
+     "Administration and configuration: docs/adr/0015-ui-settings-come-from-a-file.md",
+     "Administration and configuration: apps/laadpalen-applicatie/README.md: Web server and runtime configuration",
+     "Administration and configuration: apps/manager/README.md: Configuration options",
+     "Administration and configuration: apps/manager/README.md: Environment variables",
+     "Administration and configuration: apps/manager/README.md: UI settings",
+     "User guide: No user guide found in the repository.",
+     "API reference: apps/mock-dataspace/data/README_ENDPOINTS.md",
+     "API reference: oas/attributes/openapi.yaml",
+     "API reference: oas/authlog/openapi.yaml",
+     "API reference: oas/authzen/openapi.yaml",
+     "API reference: oas/bundles/openapi.yaml",
+     "Architecture and design: docs/adr/0001-management-plane-trust-model.md",
+     "Architecture and design: docs/adr/0002-roles-as-open-data-flat-claim.md",
+     "Architecture and design: docs/adr/0003-single-go-module.md",
+     "Architecture and design: docs/adr/0004-adl-schema-migrated-by-every-app-that-uses-it.md",
+     "Architecture and design: docs/adr/0004-principal-attribution-and-retention.md",
+     "Contributing: CONTRIBUTING.md",
+     "Contributing: README.md: Development setup",
+     "Contributing: CONTRIBUTING.md: Contributing",
+     "Changelog: No changelog found in the repository."
     ],
-    "referenceUrl": "https://www.irealisatie.nl/kennis/common-ground",
+    "docs": {
+     "part": "coverage",
+     "questions": [
+      {
+       "id": "coverage.install",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md: Development setup",
+         "README.md: Installation",
+         "README.md: Local setup",
+         "apps/manager/README.md: Deployment stages",
+         "mise-tasks/secrets/README.md: Deployment secrets"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Installation and deployment"
+      },
+      {
+       "id": "coverage.administration",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/adr/0015-ui-settings-come-from-a-file.md",
+         "apps/laadpalen-applicatie/README.md: Web server and runtime configuration",
+         "apps/manager/README.md: Configuration options",
+         "apps/manager/README.md: Environment variables",
+         "apps/manager/README.md: UI settings"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Administration and configuration"
+      },
+      {
+       "id": "coverage.user",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No user guide found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "User guide"
+      },
+      {
+       "id": "coverage.api",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "apps/mock-dataspace/data/README_ENDPOINTS.md",
+         "oas/attributes/openapi.yaml",
+         "oas/authlog/openapi.yaml",
+         "oas/authzen/openapi.yaml",
+         "oas/bundles/openapi.yaml"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "API reference"
+      },
+      {
+       "id": "coverage.architecture",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/adr/0001-management-plane-trust-model.md",
+         "docs/adr/0002-roles-as-open-data-flat-claim.md",
+         "docs/adr/0003-single-go-module.md",
+         "docs/adr/0004-adl-schema-migrated-by-every-app-that-uses-it.md",
+         "docs/adr/0004-principal-attribution-and-retention.md"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Architecture and design"
+      },
+      {
+       "id": "coverage.contributing",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "CONTRIBUTING.md",
+         "README.md: Development setup",
+         "CONTRIBUTING.md: Contributing"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Contributing"
+      },
+      {
+       "id": "coverage.changelog",
+       "answerId": "not-met",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "partial",
+        "evidence": [
+         "No changelog found in the repository."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Changelog"
+      }
+     ],
+     "signals": {
+      "docFiles": 55,
+      "kinds": {
+       "install": [
+        "README.md: Development setup",
+        "README.md: Installation",
+        "README.md: Local setup",
+        "apps/manager/README.md: Deployment stages",
+        "mise-tasks/secrets/README.md: Deployment secrets"
+       ],
+       "administration": [
+        "docs/adr/0015-ui-settings-come-from-a-file.md",
+        "apps/laadpalen-applicatie/README.md: Web server and runtime configuration",
+        "apps/manager/README.md: Configuration options",
+        "apps/manager/README.md: Environment variables",
+        "apps/manager/README.md: UI settings"
+       ],
+       "user": [],
+       "api": [
+        "apps/mock-dataspace/data/README_ENDPOINTS.md",
+        "oas/attributes/openapi.yaml",
+        "oas/authlog/openapi.yaml",
+        "oas/authzen/openapi.yaml",
+        "oas/bundles/openapi.yaml"
+       ],
+       "architecture": [
+        "docs/adr/0001-management-plane-trust-model.md",
+        "docs/adr/0002-roles-as-open-data-flat-claim.md",
+        "docs/adr/0003-single-go-module.md",
+        "docs/adr/0004-adl-schema-migrated-by-every-app-that-uses-it.md",
+        "docs/adr/0004-principal-attribution-and-retention.md"
+       ],
+       "contributing": [
+        "CONTRIBUTING.md",
+        "README.md: Development setup",
+        "CONTRIBUTING.md: Contributing"
+       ],
+       "changelog": []
+      },
+      "generators": [],
+      "siteUrls": [],
+      "externalLinks": [
+       "https://vng-realisatie.github.io/ftv",
+       "https://github.com/jdx/mise",
+       "https://docs.docker.com/install",
+       "https://github.com/go-delve/delve",
+       "https://github.com/cortesi/modd",
+       "https://gitlab.com/datastelsel.nl/federatief/simulation/platform/-/tree/main/flux/tenants/simulation/ictu-open-ftv",
+       "https://gitlab.com/datastelsel.nl/federatief/simulation/simulation/#access-to-k8s-cluster",
+       "http://laadpalen.vlierdam.localhost:8080",
+       "http://editor.vlierdam.localhost:8080",
+       "http://editor.rvig.localhost:8080",
+       "http://editor.rdw.localhost:8080",
+       "http://manager.vlierdam.localhost:8080",
+       "http://manager.rvig.localhost:8080",
+       "http://manager.rdw.localhost:8080",
+       "http://outway.vlierdam.localhost:8080",
+       "http://inway.rvig.localhost:8080",
+       "http://inway.rdw.localhost:8080",
+       "http://pdp1.vlierdam.localhost:8080",
+       "http://pdp1.rvig.localhost:8080",
+       "http://pdp1.rdw.localhost:8080",
+       "http://pdp2.vlierdam.localhost:8080",
+       "http://dataspace.vlierdam.localhost:8080",
+       "http://dataspace.rvig.localhost:8080",
+       "http://dataspace.rdw.localhost:8080",
+       "http://keycloak.vlierdam.localhost:8080",
+       "http://keycloak.rvig.localhost:8080",
+       "http://keycloak.rdw.localhost:8080",
+       "https://openftv-vlierdam-pre.simulatie.datastelsel.nl",
+       "https://openftv-vlierdam-beheer-pre.simulatie.datastelsel.nl",
+       "https://openftv-brp-beheer-pre.simulatie.datastelsel.nl",
+       "https://openftv-rdw-beheer-pre.simulatie.datastelsel.nl",
+       "https://openftv-",
+       "https://openftv-vlierdam.simulatie.datastelsel.nl",
+       "https://openftv-vlierdam-beheer.simulatie.datastelsel.nl",
+       "https://openftv-brp-beheer.simulatie.datastelsel.nl",
+       "https://openftv-rdw-beheer.simulatie.datastelsel.nl",
+       "https://www.conventionalcommits.org",
+       "https://openid.net/specs/authorization-api-1_0.html#section-7.2.1",
+       "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/container_registry/8582423",
+       "https://docs.cerbos.dev/cerbos/latest/what-is-cerbos",
+       "https://openid.net/specs/authorization-api-1_0.html#section-9.1.1",
+       "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/issues",
+       "https://ko.build",
+       "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/container_registry/8694219",
+       "https://manager:9443/otlp/v1/logs",
+       "https://manager:9443/v1/bundle/pdp1",
+       "https://vng-realisatie.github.io/ftv/toepassen/demonstratie",
+       "https://github.com/cucumber/godog#tags",
+       "https://getsops.io",
+       "https://vng-realisatie.github.io/ftv/onderzoek/status_techniek/producten/gateways"
+      ],
+      "internalLinks": 75,
+      "brokenInternalLinks": [],
+      "languages": {
+       "nl": [
+        "docs/type.md (Dutch text)"
+       ],
+       "en": [
+        "README.md (English text)",
+        "AGENTS.md (English text)",
+        "CONTEXT.md (English text)",
+        "CONTRIBUTING.md (English text)",
+        "LICENSE.md (English text)"
+       ]
+      },
+      "sampled": 55,
+      "history": {
+       "lastDocsChange": "2026-12-07T10:33:01+01:00",
+       "lastCodeChange": "2026-12-07T10:33:01+01:00",
+       "windowStart": "2025-12-09"
+      }
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.install",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: README.md: Development setup README.md: Installation README.md: Local setup apps/manager/README.md: Deployment stages mise-tasks/secrets/README.md: Deployment secrets",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.administration",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/adr/0015-ui-settings-come-from-a-file.md apps/laadpalen-applicatie/README.md: Web server and runtime configuration apps/manager/README.md: Configuration options apps/manager/README.md: Environment variables apps/manager/README.md: UI settings",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.user",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No user guide found in the repository.",
+      "confidence": "partial"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.api",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: apps/mock-dataspace/data/README_ENDPOINTS.md oas/attributes/openapi.yaml oas/authlog/openapi.yaml oas/authzen/openapi.yaml oas/bundles/openapi.yaml",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.architecture",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: docs/adr/0001-management-plane-trust-model.md docs/adr/0002-roles-as-open-data-flat-claim.md docs/adr/0003-single-go-module.md docs/adr/0004-adl-schema-migrated-by-every-app-that-uses-it.md docs/adr/0004-principal-attribution-and-retention.md",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.contributing",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Measured: CONTRIBUTING.md README.md: Development setup CONTRIBUTING.md: Contributing",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "coverage.changelog",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "documentation",
+      "rationale": "Partly measured: No changelog found in the repository.",
+      "confidence": "partial"
+     }
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 5
+   },
+   {
+    "id": "docspublished",
+    "title": "Documentation published and working",
+    "description": "The documentation is published on a site that answers, and the links in it work.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 3.62,
+    "message": "No documentation site; the documentation is readable in the repository only. 4 of 105 links broken (4%): 50 external links checked, 75 links within the repository. 20 external links refused the checker or did not answer in time; they do not count.",
+    "evidence": [
+     "Documentation site: No documentation site found; the documentation is readable in the repository only.",
+     "Broken link: https://openftv- (host not found)",
+     "Broken link: https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/issues (404)",
+     "Broken link: https://manager:9443/otlp/v1/logs (host not found)",
+     "Broken link: https://manager:9443/v1/bundle/pdp1 (host not found)"
+    ],
+    "docs": {
+     "part": "published",
+     "questions": [
+      {
+       "id": "published.site",
+       "answerId": "partly",
+       "provenance": "partial",
+       "measured": {
+        "answerId": "partly",
+        "confidence": "partial",
+        "evidence": [
+         "No documentation site found; the documentation is readable in the repository only."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Documentation site"
+      }
+     ],
+     "links": {
+      "sites": [],
+      "links": [
+       {
+        "url": "https://vng-realisatie.github.io/ftv",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/jdx/mise",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.docker.com/install",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/go-delve/delve",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/cortesi/modd",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/datastelsel.nl/federatief/simulation/platform/-/tree/main/flux/tenants/simulation/ictu-open-ftv",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/datastelsel.nl/federatief/simulation/simulation/#access-to-k8s-cluster",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "http://laadpalen.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://editor.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://editor.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://editor.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://manager.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://manager.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://manager.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://outway.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://inway.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://inway.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://pdp1.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://pdp1.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://pdp1.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://pdp2.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://dataspace.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://dataspace.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://dataspace.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://keycloak.vlierdam.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://keycloak.rvig.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "http://keycloak.rdw.localhost:8080",
+        "outcome": "unreachable",
+        "detail": "ECONNREFUSED"
+       },
+       {
+        "url": "https://openftv-vlierdam-pre.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-vlierdam-beheer-pre.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-brp-beheer-pre.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-rdw-beheer-pre.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://openftv-vlierdam.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-vlierdam-beheer.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-brp-beheer.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openftv-rdw-beheer.simulatie.datastelsel.nl",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://www.conventionalcommits.org",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openid.net/specs/authorization-api-1_0.html#section-7.2.1",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/container_registry/8582423",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://docs.cerbos.dev/cerbos/latest/what-is-cerbos",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://openid.net/specs/authorization-api-1_0.html#section-9.1.1",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/-/issues",
+        "outcome": "broken",
+        "detail": "404"
+       },
+       {
+        "url": "https://ko.build",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv/container_registry/8694219",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://manager:9443/otlp/v1/logs",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://manager:9443/v1/bundle/pdp1",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/ftv/toepassen/demonstratie",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://github.com/cucumber/godog#tags",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://getsops.io",
+        "outcome": "ok",
+        "detail": "200"
+       },
+       {
+        "url": "https://vng-realisatie.github.io/ftv/onderzoek/status_techniek/producten/gateways",
+        "outcome": "ok",
+        "detail": "200"
+       }
+      ],
+      "checkedAt": "2026-12-09T14:53:05.928Z"
+     },
+     "linkHealth": {
+      "counted": 105,
+      "broken": 4,
+      "share": 0.0380952380952381
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "published.site",
+      "answerId": "partly",
+      "evidence": [],
+      "checkId": "docspublished",
+      "rationale": "Partly measured: No documentation site found; the documentation is readable in the repository only.",
+      "confidence": "partial"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docsfreshness",
+    "title": "Documentation freshness",
+    "description": "The documentation keeps up with the code: it changed since the last release, or soon after the last change to the code.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart). Last release v0.10.0 on 2026-12-07.",
+    "evidence": [
+     "Up to date: Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart).",
+     "Up to date: Last release v0.10.0 on 2026-12-07."
+    ],
+    "docs": {
+     "part": "freshness",
+     "questions": [
+      {
+       "id": "freshness.current",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart).",
+         "Last release v0.10.0 on 2026-12-07."
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Up to date"
+      }
+     ],
+     "freshness": {
+      "lastDocsChange": "2026-12-07T10:33:01+01:00",
+      "lastCodeChange": "2026-12-07T10:33:01+01:00",
+      "lastRelease": {
+       "tag": "v0.10.0",
+       "publishedAt": "2026-12-07T12:29:55.018Z"
+      },
+      "lagDays": 0
+     }
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "freshness.current",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docsfreshness",
+      "rationale": "Measured: Documentation last changed 2026-12-07, code 2026-12-07 (0 days apart). Last release v0.10.0 on 2026-12-07.",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "docslanguage",
+    "title": "Documentation language",
+    "description": "The documentation is available in Dutch, the language of the municipalities that use it, and in English.",
+    "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
+    "status": "pass",
+    "rating": 5.5,
+    "message": "Dutch: available. English: available.",
+    "evidence": [
+     "Dutch: docs/type.md (Dutch text)",
+     "English: README.md (English text)",
+     "English: AGENTS.md (English text)",
+     "English: CONTEXT.md (English text)",
+     "English: CONTRIBUTING.md (English text)",
+     "English: LICENSE.md (English text)"
+    ],
+    "docs": {
+     "part": "language",
+     "questions": [
+      {
+       "id": "language.nl",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "docs/type.md (Dutch text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "Dutch"
+      },
+      {
+       "id": "language.en",
+       "answerId": "met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "met",
+        "confidence": "measured",
+        "evidence": [
+         "README.md (English text)",
+         "AGENTS.md (English text)",
+         "CONTEXT.md (English text)",
+         "CONTRIBUTING.md (English text)",
+         "LICENSE.md (English text)"
+        ]
+       },
+       "declared": null,
+       "contradiction": null,
+       "title": "English"
+      }
+     ]
+    },
+    "frameworkAnswers": [
+     {
+      "frameworkId": "docs",
+      "questionId": "language.nl",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: docs/type.md (Dutch text)",
+      "confidence": "measured"
+     },
+     {
+      "frameworkId": "docs",
+      "questionId": "language.en",
+      "answerId": "met",
+      "evidence": [],
+      "checkId": "docslanguage",
+      "rationale": "Measured: README.md (English text) AGENTS.md (English text) CONTEXT.md (English text) CONTRIBUTING.md (English text) LICENSE.md (English text)",
+      "confidence": "measured"
+     }
+    ],
+    "requirementLevel": "recommended",
     "starRating": 5
    },
    {
@@ -576,12 +1358,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.92 (threshold: 15)",
      "Max CCN: 39.00 (threshold: 30)",
-     "3      1     22      0       3 Error@27-29@/tmp/cgchecker-repo-ngBxw9/repo/eam/authorization/auth.go",
-     "3      1     44      2       3 ErrorContext@147-149@/tmp/cgchecker-repo-ngBxw9/repo/eam/authorization/evaluate.go",
-     "3      1     38      2       3 Error@28-30@/tmp/cgchecker-repo-ngBxw9/repo/eam/pdp/opa-embedded/logging.go",
-     "4      1     49      2       4 Error@36-39@/tmp/cgchecker-repo-ngBxw9/repo/eam/pdp/openfga-embedded/logger.go",
-     "4      1     56      3       4 ErrorWithContext@77-80@/tmp/cgchecker-repo-ngBxw9/repo/eam/pdp/openfga-embedded/logger.go",
-     "4      1     40      2       4 error@120-123@/tmp/cgchecker-repo-ngBxw9/repo/eam/bundles/run.go"
+     "3      1     18      1       3 dsnError@47-49@/tmp/cgchecker-repo-up5w2C/repo/utilities/storage/postgresql/pool/pool.go",
+     "3      1     59      1       3 baseError@51-53@/tmp/cgchecker-repo-up5w2C/repo/utilities/storage/postgresql/pool/pool.go",
+     "4      1     41      1       4 connectionError@55-58@/tmp/cgchecker-repo-up5w2C/repo/utilities/storage/postgresql/pool/pool.go",
+     "4      1     25      1       4 principalError@52-55@/tmp/cgchecker-repo-up5w2C/repo/apps/pdp/handlers/authorize.go",
+     "4      1     62      3       4 error@70-73@/tmp/cgchecker-repo-up5w2C/repo/apps/pdp/handlers/bundle_receiver.go",
+     "16      5     88      1      17 policyWriteError@56-72@/tmp/cgchecker-repo-up5w2C/repo/apps/manager/storage/policies.go"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -1698,10 +2480,10 @@
      "generic-api-key: apps/mock-dataspace/dataspaces/rvig/brp/schema.yaml:1536",
      "generic-api-key: demo/rvig/kong/conf.yaml.template:40",
      "generic-api-key: deploy/kustomize/base/laadpalen-applicatie.yaml:21",
-     "private-key: pki/gemeente-vlierdam/manager/key.pem:1",
-     "private-key: pki/rdw/manager/key.pem:1",
-     "private-key: pki/rdw/pdp1/key.pem:1",
      "private-key: pki/rvig/manager/key.pem:1",
+     "private-key: pki/rvig/pdp1/key.pem:1",
+     "private-key: pki/gemeente-vlierdam/ca/ca-key.pem:1",
+     "private-key: pki/rdw/manager/key.pem:1",
      "... and 6 more",
      "Not counted: 4 in tests, 1 in example data, 1 in documentation.",
      "generic-api-key: .gitlab/ci/tests/unittests.yml:13 (tests, not counted)",
@@ -1823,7 +2605,7 @@
     "status": "info",
     "message": "Usage from 1 source. Shown for information; never rated or compared.",
     "evidence": [
-     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-12-08)"
+     "gitlab.com digilab.overheid.nl/ecosystem/ftv/open-ftv: 2 stars, 4 forks (2026-12-09)"
     ],
     "usage": {
      "sources": [
@@ -1833,7 +2615,7 @@
        "source": "gitlab.com",
        "subject": "digilab.overheid.nl/ecosystem/ftv/open-ftv",
        "url": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
-       "measuredAt": "2026-12-08",
+       "measuredAt": "2026-12-09",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1873,8 +2655,8 @@
       "id": "organizational-diversity",
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
-      "value": "5 organisations; largest 91%",
-      "explanation": "Organisations are told apart by the email domain of the latest 500 commits of the last 12 months (485 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 91% of the 460 commits whose organisation is known; 5% of the commits come from 1 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "value": "5 organisations; largest 92%",
+      "explanation": "Organisations are told apart by the email domain of the latest 500 commits of the last 12 months (487 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 92% of the 462 commits whose organisation is known; 5% of the commits come from 1 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -1884,8 +2666,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "0.96",
-      "explanation": "125 change requests were closed (merged or not) and 130 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "0.97",
+      "explanation": "129 change requests were closed (merged or not) and 133 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -1907,7 +2689,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-09 and 2026-12-01.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-10 and 2026-12-02.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1927,8 +2709,8 @@
     ],
     "sla": {
      "notMeasured": "issue response and fix times are read from GitHub only",
-     "from": "2026-12-08",
-     "to": "2026-12-08",
+     "from": "2026-12-09",
+     "to": "2026-12-09",
      "categories": [],
      "openBreaches": [],
      "openBreachCount": 0,
@@ -1937,7 +2719,7 @@
      "notes": []
     },
     "contributorOrigin": {
-     "eu": 460,
+     "eu": 462,
      "nonEu": 0,
      "unknown": 25,
      "scope": "the latest 500 commits of the last 12 months",
@@ -1953,6 +2735,21 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
+    "requirementLevel": "informative"
+   },
+   {
+    "id": "features",
+    "title": "Features, declared and verified",
+    "description": "The GEMMA application services and the standards the component provides, as the supplier declares them, each verified where the checker can: standards against the official OpenAPI specification of the declared version, functions by their evidence. Informative: it does not count in any rating.",
+    "referenceUrl": "https://vng-realisatie.github.io/gemma-zaken/standaard/",
+    "status": "info",
+    "message": "No standard is declared or found in an OpenAPI file. No GEMMA function is declared in declarations.yml.",
+    "evidence": [],
+    "features": {
+     "functions": [],
+     "standards": [],
+     "warnings": []
+    },
     "requirementLevel": "informative"
    },
    {
@@ -2333,7 +3130,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
+         "462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2363,7 +3160,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
+      "rationale": "Partly measured: 462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
       "confidence": "partial"
      }
     ],
@@ -2524,7 +3321,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
+         "462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2596,7 +3393,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
+      "rationale": "Partly measured: 462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -2683,7 +3480,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
+         "462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2763,7 +3560,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
+      "rationale": "Partly measured: Open source: its development is public. 462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -2855,7 +3652,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence.",
-         "460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
+         "462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2909,7 +3706,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence. 460 of 460 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence. 462 of 462 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 25 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 500 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3487,7 +4284,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Organizational diversity of recent commits: 5 organisations; largest 91%."
+         "Organizational diversity of recent commits: 5 organisations; largest 92%."
         ]
        },
        "declared": null,
@@ -3571,7 +4368,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-make-the-codebase-reusable-and-portable",
-      "rationale": "Partly measured: Organizational diversity of recent commits: 5 organisations; largest 91%.",
+      "rationale": "Partly measured: Organizational diversity of recent commits: 5 organisations; largest 92%.",
       "confidence": "partial"
      },
      {
@@ -4278,7 +5075,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: Documentation files found in repository."
+         "Documentation: 5 of 7 kinds of documentation (71%): installation and deployment, administration and configuration, API reference, architecture and design, contributing. Missing: user guide, changelog. 55 documentation files."
         ]
        },
        "declared": null,
@@ -4404,7 +5201,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: Documentation files found in repository.",
+      "rationale": "Partly measured: Documentation: 5 of 7 kinds of documentation (71%): installation and deployment, administration and configuration, API reference, architecture and design, contributing. Missing: user guide, changelog. 55 documentation files.",
       "confidence": "partial"
      },
      {
@@ -5509,12 +6306,22 @@
     ],
     "requirementLevel": "recommended",
     "starRating": 1
+   },
+   {
+    "id": "performance",
+    "title": "Performance benchmark",
+    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    "referenceUrl": "/docs/performance",
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
+    "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 27.3,
+  "durationSeconds": 26.2,
   "scanMode": "full",
-  "scanModeReason": "a full scan was asked for",
-  "toolFingerprint": "sha256:b3966424063fa5846450feaaf1650a23",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
