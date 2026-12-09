@@ -55,6 +55,8 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     blocks: [page("rating"), setup("three-systems"), setup("ai-readiness"), page("checklist-versions")],
   },
   { id: "sovereignty", title: "Sovereignty: the EU Cloud Sovereignty Framework", blocks: [page("sovereignty")] },
+  { id: "standard-for-public-code", title: "Standard for Public Code", blocks: [page("standard-for-public-code")] },
+  { id: "documentation", title: "Documentation", blocks: [page("documentation")] },
   {
     id: "levels-and-lifecycle",
     title: "Levels and lifecycle",

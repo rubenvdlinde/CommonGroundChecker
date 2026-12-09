@@ -78,7 +78,7 @@ const KIND_PATHS: Record<DocKind, RegExp> = {
 
 /** Heading patterns per kind, English and Dutch. */
 const KIND_HEADINGS: Record<DocKind, RegExp> = {
-  install: /install|deploy|getting started|quick ?start|\bset ?up\b|installatie|aan de slag|uitrol/i,
+  install: /install|deploy|getting started|quick ?start|\bset ?up\b|build from source|installatie|aan de slag|uitrol|bouwen/i,
   administration: /configur|administrat|\bbeheer|settings|instellingen|upgrad|backup|environment variables|omgevingsvariabelen/i,
   user: /\busage\b|user guide|users? manual|how to use|\bgebruik\b|handleiding|tutorial|for users|voor gebruikers/i,
   api: /\bapi\b|endpoints|openapi|swagger/i,
@@ -103,7 +103,7 @@ const GENERATORS: Array<[RegExp, string]> = [
 
 /** Hosts whose links are not documentation sites: forges, badges and package registries. */
 const NOT_A_SITE = /^(github\.com|gitlab\.com|codeberg\.org|bitbucket\.org|img\.shields\.io|shields\.io|badge\.fury\.io|www\.npmjs\.com|npmjs\.com|packagist\.org|pypi\.org|hub\.docker\.com|raw\.githubusercontent\.com|user-images\.githubusercontent\.com|api\.securityscorecards\.dev|scorecard\.dev|bestpractices\.coreinfrastructure\.org|www\.bestpractices\.dev|codecov\.io|app\.codecov\.io|coveralls\.io|sonarcloud\.io|opensource\.org|creativecommons\.org|eupl\.eu)$/i;
-const SITE_HOST = /\.github\.io$|\.gitlab\.io$|\.pages\.dev$|readthedocs\.(io|org)$|gitbook\.io$|^docs?\.|^documentatie\./i;
+const SITE_HOST = /\.github\.io$|\.gitlab\.io$|\.pages\.dev$|\.readthedocs\.io$|gitbook\.io$|^docs?\.|^documentatie\./i;
 /** Links that are never checked: local, example and badge addresses. */
 const NOT_CHECKED = /^https?:\/\/(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|\[::1\]|[^/]*\.local(\/|:|$)|[^/]*\.test(\/|:|$)|[^/]*\.internal(\/|:|$)|([a-z0-9-]+\.)?example\.(com|org|net|nl)|img\.shields\.io|shields\.io|badge\.fury\.io)/i;
 
@@ -118,9 +118,31 @@ function hostOf(url: string): string | null {
 /** True for an address that looks like a documentation site rather than a forge, badge or registry. */
 export function isDocsSiteUrl(url: string): boolean {
   const host = hostOf(url);
-  if (!host || NOT_A_SITE.test(host)) return false;
+  if (!host || NOT_A_SITE.test(host) || /badge/i.test(url)) return false;
   const lower = url.toLowerCase();
   return SITE_HOST.test(host) || /\/(docs?|documentation|documentatie|handbook|manual|guide)(\/|$)/.test(new URL(lower).pathname);
+}
+
+export interface RepoName {
+  owner: string;
+  name: string;
+}
+
+function compact(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+/**
+ * True when a site belongs to the repository rather than to a tool it links to:
+ * its address contains the repository name, or it is the owner's GitHub or GitLab Pages.
+ */
+export function isOwnSite(url: string, repo: RepoName): boolean {
+  const host = hostOf(url);
+  if (!host) return false;
+  const owner = repo.owner.toLowerCase();
+  if (host === `${owner}.github.io` || host === `${owner}.gitlab.io`) return true;
+  const name = compact(repo.name);
+  return name.length >= 3 && compact(`${host}${new URL(url).pathname}`).includes(name);
 }
 
 function normalise(url: string): string {
@@ -134,7 +156,7 @@ export function linksOf(text: string): string[] {
   for (const match of text.matchAll(/^\s*\[[^\]]+\]:\s*<?(\S+?)>?(\s|$)/gm)) links.push(match[1]);
   for (const match of text.matchAll(/`[^`<]*<([^>`\s]+)>`_/g)) links.push(match[1]);
   for (const match of text.matchAll(/(?<![("<\w/])https?:\/\/[^\s)<>"'`\]]+/g)) links.push(match[0]);
-  return links;
+  return [...new Set(links)];
 }
 
 /** Markdown (# Title) and reStructuredText (Title over a line of = or -) headings. */
@@ -238,7 +260,11 @@ export function documentationFiles(tree: string[]): string[] {
 }
 
 /** The signals of a commit from its tree and the contents of the files documentationFiles chose. */
-export function collectDocumentationSignals(tree: string[], files: Record<string, string>): Omit<DocumentationSignals, "history" | "historyError"> {
+export function collectDocumentationSignals(
+  tree: string[],
+  files: Record<string, string>,
+  repo?: RepoName
+): Omit<DocumentationSignals, "history" | "historyError"> {
   const docFiles = tree.filter(isDocFile);
   const treeFiles = new Set(tree);
   const directories = new Set(tree.flatMap((file) => file.split("/").slice(0, -1).map((_, index, parts) => parts.slice(0, index + 1).join("/"))));
@@ -257,7 +283,9 @@ export function collectDocumentationSignals(tree: string[], files: Record<string
   const languages = { nl: [] as string[], en: [] as string[] };
   const localeDirectory = (file: string, pattern: RegExp) => {
     const match = pattern.exec(file);
-    return match ? `${file.slice(0, match.index + match[0].length).replace(/^\//, "")} (locale path)` : null;
+    if (!match) return null;
+    const prefix = file.slice(0, match.index + match[0].length);
+    return `${prefix.endsWith("/") ? prefix.replace(/^\//, "") : file} (locale path)`;
   };
   for (const file of docFiles) {
     const nl = localeDirectory(file, DUTCH_PATH);
@@ -286,7 +314,7 @@ export function collectDocumentationSignals(tree: string[], files: Record<string
     for (const raw of linksOf(content)) {
       const link = normalise(raw);
       if (/^https?:\/\//i.test(link)) {
-        if (README.test(path.basename(file)) && isDocsSiteUrl(link)) siteUrls.add(link);
+        if (README.test(path.basename(file)) && isDocsSiteUrl(link) && (!repo || isOwnSite(link, repo))) siteUrls.add(normalise(link.split(/[?#]/)[0]));
         const host = hostOf(link);
         if (!host || NOT_CHECKED.test(link) || externalLinks.length >= MAX_EXTERNAL_LINKS || externalLinks.includes(link)) continue;
         const count = external.get(host) ?? 0;
@@ -426,7 +454,8 @@ export async function readDocsHistory(root: string, fetchRef: string, now: Date)
 export async function readDocumentationSignals(
   root: string,
   tree: string[],
-  history?: { fetchRef: string; now: Date }
+  history?: { fetchRef: string; now: Date },
+  repo?: RepoName
 ): Promise<DocumentationSignals> {
   const files: Record<string, string> = {};
   await Promise.all(
@@ -439,7 +468,7 @@ export async function readDocumentationSignals(
       }
     })
   );
-  const signals = collectDocumentationSignals(tree, files);
+  const signals = collectDocumentationSignals(tree, files, repo);
   if (!history) return { ...signals, history: null, historyError: "the history was not read" };
   const read = await readDocsHistory(root, history.fetchRef, history.now);
   return { ...signals, history: read.history, ...(read.error ? { historyError: read.error } : {}) };

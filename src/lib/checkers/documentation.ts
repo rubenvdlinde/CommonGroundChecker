@@ -35,8 +35,9 @@ import {
   DOC_KINDS,
   DOC_KIND_TITLES,
   docsQuestionId,
+  kindLabel,
 } from "../frameworks/docs";
-import { isDocsSiteUrl, type DocumentationSignals } from "../documentation/signals";
+import { isDocsSiteUrl, isOwnSite, type DocumentationSignals, type RepoName } from "../documentation/signals";
 import type { DocsLinkReport } from "../documentation/links";
 import { BROKEN_LINK_PENALTY, COVERAGE_PASS, FRESHNESS_BANDS, LANGUAGE_RATINGS, SITE_WEIGHT, STALE_RATING } from "../documentation/rules";
 
@@ -57,6 +58,8 @@ export interface DocumentationInput {
   lastRelease?: { tag: string; publishedAt: string } | null;
   /** The repository's homepage on the forge */
   homepage?: string | null;
+  /** The repository, to recognise its own site */
+  repo?: RepoName;
 }
 
 function value(answerId: string | null): number {
@@ -159,7 +162,7 @@ export function docsSiteCandidates(input: Omit<DocumentationInput, "links" | "la
   const fromPubliccode = (input.publiccode?.descriptions ?? []).flatMap((description) => (description.documentation ? [description.documentation] : []));
   const declared = input.declarations ? getAnswer(input.declarations, DOCS_FRAMEWORK_ID, DOCS_SITE_QUESTION) : undefined;
   const fromDeclaration = declared && !declared.expired ? declared.evidence.map((item) => item.url) : [];
-  const homepage = input.homepage && isDocsSiteUrl(input.homepage) ? [input.homepage] : [];
+  const homepage = input.homepage && (isDocsSiteUrl(input.homepage) || (input.repo && isOwnSite(input.homepage, input.repo))) ? [input.homepage] : [];
   return [
     ...new Set(
       [...fromPubliccode, ...(input.documentationLocations ?? []), ...input.signals.siteUrls, ...homepage, ...fromDeclaration]
@@ -178,7 +181,7 @@ function coverageResult(input: DocumentationInput): CheckResult {
     const evidence = [...signals.kinds[kind], ...(kind === "api" ? apiDocs : [])];
     return assess(
       docsQuestionId("coverage", kind),
-      evidence.length > 0 ? measured("met", evidence) : signal("not-met", [`No ${DOC_KIND_TITLES[kind].toLowerCase()} found in the repository.`]),
+      evidence.length > 0 ? measured("met", evidence) : signal("not-met", [`No ${kindLabel(DOC_KIND_TITLES[kind])} found in the repository.`]),
       input.declarations
     );
   });
@@ -197,12 +200,13 @@ function coverageResult(input: DocumentationInput): CheckResult {
     rating: round(rating),
     message:
       `${found.length} of ${counted.length} kinds of documentation (${Math.round(share * 100)}%)` +
-      `${found.length > 0 ? `: ${found.map((question) => question.title.toLowerCase()).join(", ")}` : ""}.` +
-      `${missing.length > 0 ? ` Missing: ${missing.map((question) => question.title.toLowerCase()).join(", ")}.` : ""}` +
+      `${found.length > 0 ? `: ${found.map((question) => kindLabel(question.title)).join(", ")}` : ""}.` +
+      `${missing.length > 0 ? ` Missing: ${missing.map((question) => kindLabel(question.title)).join(", ")}.` : ""}` +
       ` ${signals.docFiles} documentation file${signals.docFiles === 1 ? "" : "s"}` +
       `${signals.generators.length > 0 ? `, built with ${signals.generators.map((item) => item.replace(/^.*\(([^)]+)\)$/, "$1")).join(", ")}` : ""}.` +
       sourceNote(questions),
-    evidence: evidenceOf(questions),
+    // The documentation locations of the scan settings stay plain lines: the check form reads them back from here.
+    evidence: [...evidenceOf(questions), ...(input.documentationLocations ?? []).filter((url) => /^https?:\/\//i.test(url))],
     docs: { part, questions, ...extra },
     frameworkAnswers: frameworkAnswers(head.id, questions),
   };

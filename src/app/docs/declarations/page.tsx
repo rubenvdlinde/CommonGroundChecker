@@ -5,6 +5,7 @@ import { EXAMPLE_DECLARATIONS } from "@/lib/declarations/example";
 import { CSF, SEAL_LEVELS } from "@/lib/frameworks/csf";
 import { SFPC, SFPC_LEVEL_WEIGHTS, SFPC_SOURCE } from "@/lib/frameworks/sfpc";
 import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
+import { DOCS } from "@/lib/frameworks/docs";
 
 export const metadata: Metadata = {
   title: "Declarations | Common Ground Component Checker",
@@ -16,6 +17,8 @@ const TEMPLATE_HREF = `${BASE_PATH}/frameworks/csf-declarations-template.yml`;
 const STANDARD_HREF = `${BASE_PATH}/frameworks/csf.cdx.json`;
 const SFPC_TEMPLATE_HREF = `${BASE_PATH}/frameworks/sfpc-declarations-template.yml`;
 const SFPC_STANDARD_HREF = `${BASE_PATH}/frameworks/sfpc.cdx.json`;
+const DOCS_TEMPLATE_HREF = `${BASE_PATH}/frameworks/docs-declarations-template.yml`;
+const DOCS_STANDARD_HREF = `${BASE_PATH}/frameworks/docs.cdx.json`;
 
 const h2 = "text-2xl font-bold text-cg-blue";
 const p = "text-gray-700";
@@ -214,6 +217,53 @@ export default function DeclarationsPage() {
         </p>
       </section>
 
+      <section aria-labelledby="docs" className="space-y-3">
+        <h2 id="docs" className={h2}>The documentation section</h2>
+        <p className={p}>
+          The checker measures documentation in your repository: which kinds exist, whether the site answers and the
+          links work, whether it keeps up with the code, and whether it is in Dutch and English. Documentation that
+          lives elsewhere, in a separate repository or on a portal, it cannot see. Declare it in the docs section,
+          with evidence links. The questions are{" "}
+          {DOCS.questions.map((question, index) => (
+            <span key={question.id}>
+              {index > 0 ? (index === DOCS.questions.length - 1 ? " and " : ", ") : ""}
+              <code>{question.id}</code>
+            </span>
+          ))}
+          . You answer with <code>met</code>, <code>partly</code>, <code>not-met</code> or <code>not-applicable</code>.
+        </p>
+        <p className={p}>
+          Where the checker finds the documentation, the measurement counts. Where it finds nothing, your answer
+          counts. A declared site is visited, so whether it answers is measured. Declare <code>coverage.api</code>{" "}
+          not applicable for a component without an API: it then does not count.
+        </p>
+        <pre className={code}>
+          <code>{`docs:
+  coverage.user:
+    answer: met
+    evidence:
+      - url: https://handleiding.example.nl/gebruikers
+        title: User guide on the supplier's portal
+  published.site:
+    answer: met
+    evidence:
+      - https://handleiding.example.nl
+  language.nl:
+    answer: met
+    evidence:
+      - https://handleiding.example.nl/gebruikers`}</code>
+        </pre>
+        <p className={p}>
+          <Link href={criterionDocHref("documentation")} className={link}>
+            How documentation is measured
+          </Link>
+          {" · "}
+          <a href={DOCS_TEMPLATE_HREF} className={link} download>
+            Download the documentation template
+          </a>
+        </p>
+      </section>
+
       <section aria-labelledby="example" className="space-y-3">
         <h2 id="example" className={h2}>A full example</h2>
         <pre className={code}>
@@ -271,7 +321,12 @@ export default function DeclarationsPage() {
           <a href={SFPC_STANDARD_HREF} className={link}>
             sfpc.cdx.json
           </a>
-          , with each criterion and requirement as a requirement and its MUST, SHOULD or MAY level as a property.
+          , with each criterion and requirement as a requirement and its MUST, SHOULD or MAY level as a property. The
+          documentation questions are{" "}
+          <a href={DOCS_STANDARD_HREF} className={link}>
+            docs.cdx.json
+          </a>
+          .
         </p>
         <p className={p}>
           Every component page has its answers as a CycloneDX attestation at{" "}

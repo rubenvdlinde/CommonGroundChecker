@@ -393,8 +393,8 @@ export async function runChecksOnContext(
     ? Promise.resolve(reusedDocsSignals)
     : checkout().then((root) =>
         root
-          ? readDocumentationSignals(root, tree, { fetchRef: scanned.commit ?? scanned.ref, now: checkedAt })
-          : { ...collectDocumentationSignals(tree, {}), history: null, historyError: "the repository could not be cloned" }
+          ? readDocumentationSignals(root, tree, { fetchRef: scanned.commit ?? scanned.ref, now: checkedAt }, { owner, name: repo })
+          : { ...collectDocumentationSignals(tree, {}, { owner, name: repo }), history: null, historyError: "the repository could not be cloned" }
       );
   // The site, the links and the last release change without a commit, so they are checked on every scan.
   const documentationPromise: Promise<CheckResult[]> = Promise.all([
@@ -411,6 +411,7 @@ export async function runChecksOnContext(
       documentationLocations: options?.documentationLocations ?? [],
       declarations: declared.declarations,
       homepage: typeof meta.homepage === "string" ? meta.homepage : null,
+      repo: { owner, name: repo },
     };
     const links = await checkDocsLinks(docsSiteCandidates(input), signals.externalLinks).catch(() => null);
     return checkDocumentationQuality({ ...input, links, lastRelease });

@@ -3,7 +3,7 @@
  * guide, the criterion pages and the About page so they say the same thing.
  * The numbers come from the checker's own constants.
  */
-import { DOC_KINDS, DOC_KIND_TITLES } from "../frameworks/docs";
+import { DOC_KINDS, DOC_KIND_TITLES, kindLabel } from "../frameworks/docs";
 import {
   BROKEN_LINK_PENALTY,
   COVERAGE_PASS,
@@ -20,7 +20,7 @@ function percent(share: number): string {
   return `${Math.round(share * 100)}%`;
 }
 
-export const DOC_KIND_LIST = DOC_KINDS.map((kind) => DOC_KIND_TITLES[kind].toLowerCase()).join(", ");
+export const DOC_KIND_LIST = DOC_KINDS.map((kind) => kindLabel(DOC_KIND_TITLES[kind])).join(", ");
 
 export const COVERAGE_RATING = `Coverage: ${DOC_KINDS.length} kinds of documentation (${DOC_KIND_LIST}). Each kind is met (1), partly met (0.5) or not met (0). The rating is 0.5 + 5 x the share. It passes from ${percent(COVERAGE_PASS)}; below that it warns, it never fails.`;
 

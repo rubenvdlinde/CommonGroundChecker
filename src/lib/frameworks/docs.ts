@@ -53,6 +53,11 @@ const KIND_TEXT: Record<DocKind, string> = {
   changelog: "The documentation has a changelog or release notes.",
 };
 
+/** "User guide" as "user guide", "API reference" unchanged. */
+export function kindLabel(title: string): string {
+  return /^[A-Z][a-z]/.test(title) ? title.charAt(0).toLowerCase() + title.slice(1) : title;
+}
+
 /** "coverage.install" */
 export function docsQuestionId(part: DocsPart, key: string): string {
   return `${part}.${key}`;

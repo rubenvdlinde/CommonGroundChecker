@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 
 import AboutPage from "@/app/about/page";
+import { CATEGORY_WEIGHTS } from "@/lib/criteria";
+import { SFPC } from "@/lib/frameworks/sfpc";
 import { NARROW_LAYOUT, WIDE_LAYOUT, nameLines, transitionKey } from "@/components/LifecycleDiagram";
 import { NARROW_ADOPTION_LAYOUT, WIDE_ADOPTION_LAYOUT, adoptionEdgeKey } from "@/components/AdoptionDiagram";
 import { CHECKLIST_NODE, NARROW_SOURCES_LAYOUT, WIDE_SOURCES_LAYOUT, sourcesNodes } from "@/components/ChecklistSourcesDiagram";
@@ -356,6 +358,8 @@ describe("AboutPage", () => {
       "publiccode-basis",
       "rating",
       "sovereignty",
+      "standard-for-public-code",
+      "documentation",
       "levels-and-lifecycle",
       "maintenance",
       "comparing",
@@ -596,6 +600,45 @@ describe("AboutPage measuring stick", () => {
     expect(within(section).getByRole("link", { name: "How a component enters the standard" }).getAttribute("href")).toBe("#adoption");
     expect(document.getElementById("setup-maintenance")).toBeTruthy();
     expect(document.getElementById("setup-levels")).toBeTruthy();
+  });
+});
+
+describe("About sections on the Standard for Public Code and on documentation", () => {
+  afterEach(() => cleanup());
+
+  it("explains the Standard as the checker implements it", () => {
+    render(<AboutPage />);
+    const section = document.getElementById("standard-for-public-code")!;
+    const text = section.textContent ?? "";
+    const levels = (level: string) => SFPC.questions.filter((question) => question.level === level).length;
+    expect(within(section).getByRole("heading", { level: 2, name: "Standard for Public Code" })).toBeTruthy();
+    expect(text).toContain(`Version ${SFPC.version}: ${SFPC.objectives.length} criteria, ${SFPC.questions.length} requirements`);
+    const table = within(section).getByRole("table", { name: "Requirements by level, and how the checker answers them" });
+    expect(within(table).getByRole("row", { name: `MUST ${levels("MUST")} 3 ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "measurable").length} ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "partly").length} ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "declaration").length}` })).toBeTruthy();
+    expect(text).toContain("every MUST is met and compliance is 75% or more. From 40% it warns");
+    expect(text).toContain(`counts for ${Math.round(CATEGORY_WEIGHTS["Standard for Public Code"] * 100)}% of the overall rating`);
+    expect(text).toContain("one finding can count twice");
+    expect(within(section).getByRole("link", { name: "declarations.yml" }).getAttribute("href")).toBe("/docs/declarations#sfpc");
+    expect(within(section).getByRole("link", { name: "CycloneDX standard" }).getAttribute("href")).toBe("/frameworks/sfpc.cdx.json");
+    expect(text).not.toMatch(/[–—]|--/);
+  });
+
+  it("explains why documentation matters, the four criteria and what a supplier can do", () => {
+    render(<AboutPage />);
+    const section = document.getElementById("documentation")!;
+    const text = section.textContent ?? "";
+    for (const [name, href] of [
+      ["Coverage", "/docs/criteria/documentation"],
+      ["Published and working", "/docs/criteria/docspublished"],
+      ["Freshness", "/docs/criteria/docsfreshness"],
+      ["Language", "/docs/criteria/docslanguage"],
+    ]) {
+      expect(within(section).getByRole("link", { name }).getAttribute("href")).toBe(href);
+    }
+    expect(text).toContain("takes a component over from a supplier");
+    expect(text).toContain("every scan checks them again");
+    expect(within(section).getByRole("link", { name: "declarations.yml" }).getAttribute("href")).toBe("/docs/declarations#docs");
+    expect(text).not.toMatch(/[–—]|--/);
   });
 });
 

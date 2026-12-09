@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import AddComponentPanel from "@/components/AddComponentPanel";
 import CheckerHome from "@/components/CheckerHome";
 import AdoptionDiagram, { NARROW_ADOPTION_LAYOUT, WIDE_ADOPTION_LAYOUT } from "@/components/AdoptionDiagram";
+import AboutDocumentation from "@/components/AboutDocumentation";
 import AboutSovereignty from "@/components/AboutSovereignty";
+import AboutStandardForPublicCode from "@/components/AboutStandardForPublicCode";
 import ChecklistSourcesDiagram, { NARROW_SOURCES_LAYOUT, WIDE_SOURCES_LAYOUT } from "@/components/ChecklistSourcesDiagram";
 import DocTable from "@/components/DocTable";
 import LifecycleDiagram, { NARROW_LAYOUT, WIDE_LAYOUT } from "@/components/LifecycleDiagram";
@@ -547,6 +549,8 @@ const PAGE_BLOCKS: Record<string, () => ReactNode> = {
   ),
   "checklist-versions": () => <ChecklistVersions />,
   sovereignty: () => <AboutSovereignty />,
+  "standard-for-public-code": () => <AboutStandardForPublicCode />,
+  documentation: () => <AboutDocumentation />,
   "common-ground-lifecycle": () => <CommonGroundLifecycle />,
   "component-lifecycle": () => <ComponentLifecycle />,
   "lifecycles-relation": () => <LifecyclesRelation />,
