@@ -19,6 +19,12 @@
   --diagram-fg: #1f2937;
   --diagram-muted: #4b5563;
   --diagram-line: #d1d5db;
+
+  /* Where an answer comes from: measured, signal, declared, unknown */
+  --source-measured: #155e75;
+  --source-signal: #92400e;
+  --source-declared: #5b21b6;
+  --source-unknown: #4b5563;
 }
 
 /* The site has no dark theme yet; the diagram follows one as soon as the root carries data-theme="dark". */
@@ -34,6 +40,10 @@
   --diagram-fg: #e8ecf0;
   --diagram-muted: #a9b3be;
   --diagram-line: #3a4552;
+  --source-measured: #67e8f9;
+  --source-signal: #fcd34d;
+  --source-declared: #c4b5fd;
+  --source-unknown: #a3aab5;
 }
 
 .sources-diagram { background: var(--diagram-bg); }
@@ -43,6 +53,11 @@
 .sources-diagram .sd-chip.border-dashed { border-style: dashed; }
 .sources-diagram .sd-fg { color: var(--diagram-fg); }
 .sources-diagram .sd-muted { color: var(--diagram-muted); }
+
+.answer-source { color: var(--source-unknown); border-color: currentColor; }
+.answer-source[data-source="measured"] { color: var(--source-measured); }
+.answer-source[data-source="signal"] { color: var(--source-signal); }
+.answer-source[data-source="declared"] { color: var(--source-declared); }
 
 body {
   @apply bg-cg-gray text-gray-800 antialiased;

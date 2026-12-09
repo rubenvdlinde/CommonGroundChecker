@@ -1,22 +1,17 @@
 import Link from "next/link";
+import { ProvenanceLines, SourceChip, SourceCountChips } from "@/components/AnswerSource";
 import AspectBar from "@/components/AspectBar";
 import RatingBadge from "@/components/RatingBadge";
 import SealPill, { SEAL_CLASSES, UNKNOWN_SEAL_CLASS } from "@/components/SealPill";
 import { criterionDocHref } from "@/lib/criteria";
+import { answerSourceCounts, answerSourceOf, provenanceLines } from "@/lib/frameworks/answerSource";
 import { CSF, csfLimitsSeal } from "@/lib/frameworks/csf";
 import { coverageOf, sealCoverageText, sovereigntySummaryOf } from "@/lib/sovereignty/summary";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
-import type { AnswerProvenance, CheckResult, SovereigntyQuestionResult } from "@/lib/types";
+import type { CheckResult, SovereigntyQuestionResult } from "@/lib/types";
 
 const LINK_CLASS =
   "inline-flex min-h-[44px] items-center lg:min-h-0 text-cg-lightblue underline hover:text-cg-blue rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cg-blue";
-
-export const PROVENANCE_LABELS: Record<AnswerProvenance, string> = {
-  measured: "Measured",
-  partial: "Partly measured",
-  declared: "Declared",
-  unknown: "Unknown",
-};
 
 function QuestionSeal({ seal, unanswered, limits }: { seal: number | null; unanswered: boolean; limits: boolean }) {
   if (unanswered) return <span className="text-gray-600">left out</span>;
@@ -29,41 +24,35 @@ function QuestionSeal({ seal, unanswered, limits }: { seal: number | null; unans
   );
 }
 
+/** "3. Mostly EU" for a CSF answer id, "not applicable" for not-applicable. */
+export function csfAnswerLabel(questionId: string, answerId: string): string {
+  if (answerId === "not-applicable") return "not applicable";
+  const text = CSF.questions.find((question) => question.id === questionId)?.answers.find((answer) => answer.id === answerId)?.text;
+  return text ? `${answerId}. ${text}` : `answer ${answerId}`;
+}
+
 function AnswerCell({ question }: { question: SovereigntyQuestionResult }) {
-  const evidence = [
-    ...(question.provenance !== "declared" ? (question.measured?.evidence ?? []) : []),
-    ...(question.declared && !question.declared.expired && question.provenance === "declared" ? question.declared.evidence : []),
-  ];
+  const lines = provenanceLines(question, (answerId) => csfAnswerLabel(question.id, answerId));
   return (
     <td className="px-2 py-1 align-top text-gray-800">
       {question.answerText ? (
         <span>
           {question.answerId}. {question.answerText}
         </span>
+      ) : question.answerId === "not-applicable" ? (
+        <span>Not applicable</span>
       ) : (
         <span className="text-gray-600">Not answered. Counts as SEAL-0.</span>
       )}
+      <ProvenanceLines lines={lines} unknown={question.provenance === "unknown"} />
       {question.declared?.note && <p className="text-xs text-gray-700">Supplier&apos;s note: {question.declared.note}</p>}
       {question.declared && (
         <p className="text-xs text-gray-600">
           Declared by {question.declared.declaredBy} on {question.declared.declaredAt}
-          {question.declared.validUntil ? `, valid until ${question.declared.validUntil}` : ""}
-          {question.declared.expired ? ". Expired, so it does not count." : "."}
+          {question.declared.validUntil ? `, valid until ${question.declared.validUntil}` : ""}.
         </p>
       )}
-      {question.provenance === "declared" && question.measured && (
-        <p className="text-xs text-gray-600">Measured: answer {question.measured.answerId}.</p>
-      )}
       {question.contradiction && <p className="text-xs font-semibold text-red-800">{question.contradiction}</p>}
-      {evidence.length > 0 && (
-        <ul className="mt-1 list-disc pl-4 text-xs text-gray-600">
-          {evidence.map((line) => (
-            <li key={line} className="break-words">
-              {line}
-            </li>
-          ))}
-        </ul>
-      )}
     </td>
   );
 }
@@ -91,7 +80,9 @@ function QuestionTable({ title, questions }: { title: string; questions: Soverei
               <td className="px-2 py-1 align-top whitespace-nowrap">
                 <QuestionSeal seal={question.seal} unanswered={question.answerId === null} limits={csfLimitsSeal(question.id)} />
               </td>
-              <td className="px-2 py-1 align-top whitespace-nowrap text-gray-800">{PROVENANCE_LABELS[question.provenance]}</td>
+              <td className="px-2 py-1 align-top whitespace-nowrap">
+                <SourceChip source={answerSourceOf(question)} />
+              </td>
             </tr>
           ))}
         </tbody>
@@ -153,10 +144,7 @@ export default function SovereigntySection({ results, rating }: { results: Check
     return result ? [result] : [];
   });
   const summary = sovereigntySummaryOf(results);
-  const partial = objectives.reduce(
-    (sum, result) => sum + result.sovereignty!.questions.filter((question) => question.provenance === "partial").length,
-    0
-  );
+  const sources = answerSourceCounts(objectives.flatMap((result) => result.sovereignty!.questions));
   const contradictions = objectives.reduce(
     (sum, result) => sum + result.sovereignty!.questions.filter((question) => question.contradiction).length,
     0
@@ -182,12 +170,14 @@ export default function SovereigntySection({ results, rating }: { results: Check
         <p className="text-sm text-gray-600">Not measured: this scan ran before the checker rated sovereignty.</p>
       ) : (
         <>
+          <SourceCountChips counts={sources} label={`Where the answers to the ${CSF.questions.length} questions come from`} />
           <p className="text-sm text-gray-800">
             The overall SEAL is the lowest SEAL of the assessed objectives of the EU Cloud Sovereignty Framework. Of the{" "}
-            {CSF.questions.length} questions, {(summary?.measured ?? 0) - partial} were measured, {partial} partly measured,{" "}
-            {summary?.declared ?? 0} declared by the supplier and {summary?.unknown ?? 0} are unknown. As in the
-            Commission&apos;s calculator, unanswered questions are left out of the SEAL, so a SEAL is only as strong as
-            its coverage. They still count as 0 points in the rating, so answering them pays off.
+            {CSF.questions.length} questions, {sources.measured} were measured from the repository and {sources.signal}{" "}
+            rest on a signal from it. {sources.declared} were declared by the supplier, {sources.unknown} are unknown and{" "}
+            {sources["not-applicable"]} were declared not applicable. As in the Commission&apos;s calculator, unanswered
+            questions are left out of the SEAL, so a SEAL is only as strong as its coverage. They still count as 0 points
+            in the rating, so answering them pays off.
             {contradictions > 0 ? ` ${contradictions} declared answers disagree with the measurement.` : ""}
           </p>
           <p className="text-xs text-gray-600">

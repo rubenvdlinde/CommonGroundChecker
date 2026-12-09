@@ -607,6 +607,25 @@ describe("AboutPage measuring stick", () => {
 describe("About sections on the Standard for Public Code and on documentation", () => {
   afterEach(() => cleanup());
 
+  it("shows on the sovereignty section that most questions are measured, with labelled counts and every question", () => {
+    render(<AboutPage />);
+    const section = document.getElementById("sovereignty")!;
+    const text = section.textContent ?? "";
+    const table = within(section).getByRole("table", { name: /The objectives, what they cover/ });
+    expect(within(table).getByRole("columnheader", { name: "Questions" })).toBeTruthy();
+    expect(within(table).getByRole("row", { name: /^SOV-6 .* 3 measured,\s?1 signal,\s?1 declared$/ })).toBeTruthy();
+    expect(text).toContain("The checker answers 29 of the 48 questions from the repository: 11 in full and 18 as a signal. Only 19 rest on what the supplier declares.");
+    expect(text).toContain("The full measurements sit in SOV-4, SOV-5, SOV-6, SOV-7");
+    expect(text).toContain("SOV-1, SOV-2, SOV-3 and SOV-8 are about the supplier and the hosting");
+    expect(text.indexOf("What the checker measures, and what suppliers declare")).toBeLessThan(text.indexOf("SEAL levels and the weakest link"));
+    const list = within(section).getByText("Show all 48 questions and what the checker looks at").closest("details")!;
+    expect(list.querySelectorAll("li")).toHaveLength(48);
+    expect(list.textContent).toContain("SOV-4.5Documentation & Knowledge Transfer");
+    expect(list.textContent).toContain("including a public mirror on an EU forge");
+    expect(list.textContent).toContain("SECURITY.md");
+    expect(text).not.toMatch(/[–—]|--/);
+  });
+
   it("explains the Standard as the checker implements it", () => {
     render(<AboutPage />);
     const section = document.getElementById("standard-for-public-code")!;
@@ -615,7 +634,11 @@ describe("About sections on the Standard for Public Code and on documentation", 
     expect(within(section).getByRole("heading", { level: 2, name: "Standard for Public Code" })).toBeTruthy();
     expect(text).toContain(`Version ${SFPC.version}: ${SFPC.objectives.length} criteria, ${SFPC.questions.length} requirements`);
     const table = within(section).getByRole("table", { name: "Requirements by level, and how the checker answers them" });
-    expect(within(table).getByRole("row", { name: `MUST ${levels("MUST")} 3 ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "measurable").length} ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "partly").length} ${SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === "declaration").length}` })).toBeTruthy();
+    const must = (measurability: string) => SFPC.questions.filter((q) => q.level === "MUST" && q.measurability === measurability).length;
+    expect(within(table).getByRole("row", { name: new RegExp(`^MUST ${levels("MUST")} 3 ${must("measurable")} measured,\\s?${must("partly")} signal,\\s?${must("declaration")} declared$`) })).toBeTruthy();
+    const list = within(section).getByText(`Show all ${SFPC.questions.length} requirements and what the checker looks at`).closest("details")!;
+    expect(list.querySelectorAll("li")).toHaveLength(SFPC.questions.length);
+    expect(list.textContent).toContain("The checker looks at: The OpenSSF Scorecard Code-Review check.");
     expect(text).toContain("every MUST is met and compliance is 75% or more. From 40% it warns");
     expect(text).toContain(`counts for ${Math.round(CATEGORY_WEIGHTS["Standard for Public Code"] * 100)}% of the overall rating`);
     expect(text).toContain("one finding can count twice");

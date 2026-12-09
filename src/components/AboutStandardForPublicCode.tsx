@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { QuestionList, SourceChip, TypeCountChips } from "@/components/AnswerSource";
+import { questionList, questionTypeCounts } from "@/lib/frameworks/answerSource";
 import { CATEGORY_WEIGHTS } from "@/lib/criteria";
 import { SFPC, SFPC_LEVEL_WEIGHTS, SFPC_SOURCE } from "@/lib/frameworks/sfpc";
 import type { RequirementKeyword } from "@/lib/frameworks/types";
@@ -26,6 +28,7 @@ function count(filter: (question: (typeof SFPC.questions)[number]) => boolean): 
 
 /** The About section on the Standard for Public Code: what it is, how the checker answers and scores it, and how it counts. */
 export default function AboutStandardForPublicCode() {
+  const total = questionTypeCounts(SFPC.questions);
   return (
     <div className="space-y-4">
       <p className={TEXT}>
@@ -54,9 +57,7 @@ export default function AboutStandardForPublicCode() {
                 <th scope="col" className="px-2 py-1">Level</th>
                 <th scope="col" className="px-2 py-1">Requirements</th>
                 <th scope="col" className="px-2 py-1">Weight</th>
-                <th scope="col" className="px-2 py-1">Measured</th>
-                <th scope="col" className="px-2 py-1">Signal</th>
-                <th scope="col" className="px-2 py-1">Declared only</th>
+                <th scope="col" className="px-2 py-1">How the checker answers them</th>
               </tr>
             </thead>
             <tbody>
@@ -65,9 +66,9 @@ export default function AboutStandardForPublicCode() {
                   <th scope="row" className="px-2 py-1 font-normal">{level}</th>
                   <td className="px-2 py-1">{count((question) => question.level === level)}</td>
                   <td className="px-2 py-1">{SFPC_LEVEL_WEIGHTS[level]}</td>
-                  <td className="px-2 py-1">{count((question) => question.level === level && question.measurability === "measurable")}</td>
-                  <td className="px-2 py-1">{count((question) => question.level === level && question.measurability === "partly")}</td>
-                  <td className="px-2 py-1">{count((question) => question.level === level && question.measurability === "declaration")}</td>
+                  <td className="px-2 py-1">
+                    <TypeCountChips counts={questionTypeCounts(SFPC.questions.filter((question) => question.level === level))} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -77,21 +78,26 @@ export default function AboutStandardForPublicCode() {
 
       <div className="space-y-2">
         <h3 className={H3}>How the checker answers each requirement</h3>
-        <p className={TEXT}>Every requirement gets one answer: met, partly met or not met. It comes from one of three places.</p>
-        <ul className="list-disc pl-6 space-y-1 text-gray-700">
+        <p className={TEXT}>
+          Every requirement gets one answer: met, partly met or not met. The checker answers{" "}
+          {total.measured + total.signal} of the {SFPC.questions.length} requirements from the repository:{" "}
+          {total.measured} in full and {total.signal} as a signal. Only {total.declared} rest on what the supplier
+          declares.
+        </p>
+        <ul className="space-y-1 text-gray-700">
           <li>
-            <strong>Measured ({count((question) => question.measurability === "measurable")}).</strong> The repository,
-            its forge or another criterion shows the answer. An open licence, a public issue tracker and CI that runs
-            the tests are examples.
+            <SourceChip source="measured" count={total.measured} />{" "}
+            The repository, its forge or another criterion shows the answer. An open licence, a public issue tracker
+            and CI that runs the tests are examples.
           </li>
           <li>
-            <strong>Signal ({count((question) => question.measurability === "partly")}).</strong> The repository gives a
-            hint, not proof. A README in plain English or a style guide named in the contribution guidelines are
-            examples.
+            <SourceChip source="signal" count={total.signal} />{" "}
+            The repository gives a hint, not proof. A README in plain English or a style guide named in the contribution
+            guidelines are examples.
           </li>
           <li>
-            <strong>Declared ({count((question) => question.measurability === "declaration")}).</strong> Only the
-            supplier knows, for example whether policy and code are published together or how reviews are done.
+            <SourceChip source="declared" label="declared only" count={total.declared} />{" "}
+            Only the supplier knows, for example whether policy and code are published together or how reviews are done.
           </li>
         </ul>
         <p className={TEXT}>
@@ -99,6 +105,11 @@ export default function AboutStandardForPublicCode() {
           that says otherwise stays visible as a contradiction. A declaration counts over a signal, and the signal shows
           next to it. An expired declaration counts as no declaration. A requirement nobody answers counts as not met.
         </p>
+        <QuestionList
+          groups={questionList(SFPC)}
+          summary={`Show all ${SFPC.questions.length} requirements and what the checker looks at`}
+          showObjectiveId={false}
+        />
       </div>
 
       <div className="space-y-2">
