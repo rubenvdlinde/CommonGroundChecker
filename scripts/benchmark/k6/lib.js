@@ -43,18 +43,29 @@ export function call(method, path, body, op, extraHeaders) {
   const headers = Object.assign({ Accept: "application/json" }, authHeaders(), extraHeaders || {});
   if (body !== null && body !== undefined) headers["Content-Type"] = "application/json";
   const url = path.startsWith("http") ? path : `${BASE_URL}${path}`;
-  return http.request(method, url, body === null || body === undefined ? null : JSON.stringify(body), {
+  const response = http.request(method, url, body === null || body === undefined ? null : JSON.stringify(body), {
     headers,
     tags: { op: op || "setup" },
     timeout: "30s",
   });
+  if (response.status >= 400 || response.status === 0) logFailure(method, path, op, response);
+  return response;
+}
+
+let failuresLogged = 0;
+
+/** The first failures of each virtual user go to the k6 log, so a reader can see why requests failed. */
+function logFailure(method, path, op, response) {
+  if (failuresLogged >= 3) return;
+  failuresLogged += 1;
+  console.warn(`${op || "setup"} ${method} ${path}: HTTP ${response.status} ${String(response.body || response.error).slice(0, 300)}`);
 }
 
 /** The JSON body of a response, or null. */
 export function json(response) {
   try {
     return response.json();
-  } catch (e) {
+  } catch {
     return null;
   }
 }

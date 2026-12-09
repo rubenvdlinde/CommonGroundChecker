@@ -4,6 +4,9 @@
  *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
  *       [--objects N] [--warmup S] [--duration S] [--vus 1,10] [--ref REF]
  *       [--project-prefix NAME] [--keep] [--no-rate]
+ *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
+ *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
+ *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
  *
  * For each repository: check out the scanned commit (from the data directory's
  * latest.json, else the default branch), start it from its own deployment (a
@@ -38,6 +41,7 @@ import {
   nextcloudCompose,
   pickApiService,
   type ComposeConfig,
+  type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
 import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
 import { chooseScenario, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
@@ -56,6 +60,7 @@ const HEALTH_TIMEOUT_SECONDS = 900;
 const NO_RUN = 2;
 
 export interface BenchmarkArgs {
+  mode: "run" | "list" | "apply" | "plan";
   only: string[];
   data: string;
   work: string;
@@ -69,6 +74,7 @@ export interface BenchmarkArgs {
 
 export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
   const args: BenchmarkArgs = {
+    mode: "run",
     only: [],
     data: "data",
     work: path.join(os.tmpdir(), "cgc-benchmark"),
@@ -102,9 +108,12 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     else if (a === "--project-prefix") args.prefix = value(i++, a).replace(/[^a-z0-9-]/g, "");
     else if (a === "--keep") args.keep = true;
     else if (a === "--no-rate") args.rate = false;
+    else if (a === "--list") args.mode = "list";
+    else if (a === "--apply-only") args.mode = "apply";
+    else if (a === "--plan") args.mode = "plan";
     else throw new Error(`unknown argument ${a}`);
   }
-  if (args.only.length === 0) throw new Error("give at least one --only URL");
+  if (args.mode === "run" && args.only.length === 0) throw new Error("give at least one --only URL");
   return args;
 }
 
@@ -157,6 +166,7 @@ async function machineInfo(): Promise<MachineInfo> {
     os: `${os.type()} ${os.release()}`,
     docker: version.code === 0 ? version.stdout.trim() : "unknown",
     k6: K6_IMAGE.split(":")[1],
+    loadAverage: Math.round(os.loadavg()[0] * 10) / 10,
   };
 }
 
@@ -195,13 +205,13 @@ function parseDocument(text: string | null): unknown {
 }
 
 /** Credentials from the repository's own development configuration (django-setup-configuration files). */
-async function credentialsFor(choice: ScenarioChoice, dir: string, tree: string[]): Promise<ScenarioAuth | null> {
+async function credentialsFor(choice: ScenarioChoice, read: (file: string) => Promise<string | null>, tree: string[]): Promise<ScenarioAuth | null> {
   const id = choice.scenario.id;
   if (id === "openregister-objects") return { type: "basic", user: "admin", password: "admin" };
   if (id === "generic-openapi-get") return { type: "none" };
   const files = tree.filter((file) => /setup_configuration\/[^/]+\.ya?ml$/.test(file) && !/oidc/i.test(file));
   for (const file of files) {
-    const data = parseDocument(await readText(path.join(dir, file))) as Record<string, unknown> | null;
+    const data = parseDocument(await read(file)) as Record<string, unknown> | null;
     if (!data) continue;
     if (id === "zgw-zaken") {
       const item = (data.vng_api_common_credentials as { items?: Array<{ identifier?: string; secret?: string }> } | undefined)?.items?.[0];
@@ -432,6 +442,59 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
   return { summary: JSON.parse(summary), peakMb };
 }
 
+interface Plan {
+  deployment?: Exclude<DeploymentChoice, { path: null }>;
+  choice?: ScenarioChoice;
+  auth?: ScenarioAuth;
+  scenario?: NonNullable<BenchmarkRun["scenario"]>;
+  notMeasured: string | null;
+}
+
+/** How the runner would start and load a repository, or why it cannot, from its file tree. */
+async function planFor(tree: string[], read: (file: string) => Promise<string | null>): Promise<Plan> {
+  const deployment = chooseDeployment(tree, tree.includes("appinfo/info.xml") ? await read("appinfo/info.xml") : null);
+  const openApiFiles = await Promise.all(
+    findOpenApiFiles(tree).slice(0, 25).map(async (file) => ({ path: file, document: parseDocument(await read(file)) }))
+  );
+  const choice = chooseScenario(openApiFiles, deployment.path === "nextcloud-app" ? deployment.appId : null);
+  if (deployment.path === null) return { notMeasured: deployment.reason };
+  if (!choice) return { notMeasured: "the repository has no OpenAPI file to derive a scenario from." };
+  const scenario = { id: choice.scenario.id, version: choice.scenario.version, title: choice.scenario.title, generic: choice.scenario.generic };
+  const auth = await credentialsFor(choice, read, tree);
+  if (!auth) {
+    return { scenario, notMeasured: `no API credentials for the ${choice.scenario.title} scenario in the repository's development configuration.` };
+  }
+  return { deployment, choice, auth, scenario, notMeasured: null };
+}
+
+/** --plan: the deployment and scenario per repository from a blobless clone, without starting anything. */
+async function planOnly(urls: string[], work: string): Promise<void> {
+  for (const url of urls) {
+    const dir = path.join(work, "plan", url.replace(/^https?:\/\//, "").replace(/[^A-Za-z0-9]+/g, "-"));
+    await rm(dir, { recursive: true, force: true });
+    const cloned = await run("git", ["clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", url, dir]);
+    if (cloned.code !== 0) {
+      process.stdout.write(`${JSON.stringify({ url, error: cloned.stderr.trim().slice(-200) })}\n`);
+      continue;
+    }
+    const tree = (await run("git", ["ls-tree", "-r", "--name-only", "HEAD"], { cwd: dir })).stdout.split("\n").filter(Boolean);
+    const read = async (file: string) => {
+      const out = await run("git", ["show", `HEAD:${file}`], { cwd: dir });
+      return out.code === 0 ? out.stdout : null;
+    };
+    const plan = await planFor(tree, read);
+    process.stdout.write(
+      `${JSON.stringify({
+        url,
+        deployment: plan.deployment ? (plan.deployment.path === "nextcloud-app" ? `nextcloud-app ${plan.deployment.appId}` : `compose ${plan.deployment.file}`) : null,
+        scenario: plan.scenario?.id ?? null,
+        notMeasured: plan.notMeasured,
+      })}\n`
+    );
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
 async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo): Promise<BenchmarkRun> {
   const repoPath = repositoryPath(url);
   const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
@@ -467,16 +530,9 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
 
   log(`${url} at ${resolved.commit.slice(0, 12)}: checking out`);
   const tree = await checkout(url, resolved.commit, dir);
-  const deployment = chooseDeployment(tree, await readText(path.join(dir, "appinfo/info.xml")));
-  const openApiFiles = await Promise.all(
-    findOpenApiFiles(tree).slice(0, 25).map(async (file) => ({ path: file, document: parseDocument(await readText(path.join(dir, file))) }))
-  );
-  const choice = chooseScenario(openApiFiles, deployment.path === "nextcloud-app" ? deployment.appId : null);
-  if (deployment.path === null) return notMeasured(deployment.reason);
-  if (!choice) return notMeasured("the repository has no OpenAPI file to derive a scenario from.");
-  const scenario = { id: choice.scenario.id, version: choice.scenario.version, title: choice.scenario.title, generic: choice.scenario.generic };
-  const auth = await credentialsFor(choice, dir, tree);
-  if (!auth) return notMeasured(`no API credentials for the ${choice.scenario.title} scenario in the repository's development configuration.`, { scenario });
+  const plan = await planFor(tree, (file) => readText(path.join(dir, file)));
+  if (plan.notMeasured) return notMeasured(plan.notMeasured, plan.scenario ? { scenario: plan.scenario } : {});
+  const { deployment, choice, auth, scenario } = plan as Required<Plan>;
   log(`${url}: ${deployment.path}, scenario ${choice.scenario.id} (${choice.reason})`);
 
   let started: Started;
@@ -552,18 +608,30 @@ async function main(argv: string[]): Promise<number> {
     process.stderr.write(`benchmark: ${(error as Error).message}\n`);
     return NO_RUN;
   }
+  if (args.mode === "list") {
+    process.stdout.write(`${JSON.stringify(await listedRepositories())}\n`);
+    return 0;
+  }
+  if (args.mode === "plan") {
+    const urls = args.only.length > 0 ? args.only.map(normalizeRepositoryUrl) : await listedRepositories();
+    await planOnly(urls, path.resolve(args.work));
+    return 0;
+  }
+  if (args.mode === "apply") {
+    await applyAll(path.resolve(args.data));
+    return 0;
+  }
   if ((await run("docker", ["compose", "version"])).code !== 0) {
     process.stderr.write("benchmark: needs docker with the compose plugin\n");
     return NO_RUN;
   }
-  const machine = await machineInfo();
   for (const raw of args.only) {
     const url = normalizeRepositoryUrl(raw);
     const repoPath = repositoryPath(url);
     const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
     let result: BenchmarkRun;
     try {
-      result = await benchmark(url, args, machine);
+      result = await benchmark(url, args, await machineInfo());
     } catch (error) {
       log(`${url}: could not run: ${(error as Error).message}`);
       continue;
@@ -574,18 +642,37 @@ async function main(argv: string[]): Promise<number> {
     const next = addRun(previous, result);
     await writeFile(file, `${JSON.stringify(next, null, 1)}\n`);
     log(`${url}: ${result.notMeasured ? `not measured: ${result.notMeasured}` : result.operations.map((o) => `${o.operation}@${o.vus} p95 ${Math.round(o.p95Ms)} ms`).join(", ")}`);
-    if (args.rate) {
-      const latestFile = path.join(dataDir, "latest.json");
-      const latest = JSON.parse((await readText(latestFile)) ?? "null") as LatestFile | null;
-      if (latest) {
-        const criterion = checkPerformance(next, { commit: latest.analysis.scannedCommit ?? null, now: new Date() });
-        const rated = withPerformanceResult(latest, criterion);
-        await writeFile(latestFile, `${JSON.stringify(rated, null, 1)}\n`);
-        log(`${url}: latest.json rated ${latest.analysis.rating ?? "none"} -> ${rated.analysis.rating ?? "none"} (Performance ${rated.analysis.categoryRatings.Performance ?? "not measured"})`);
-      }
-    }
+    if (args.rate) await applyTo(dataDir, url);
   }
   return 0;
+}
+
+/** The repository URLs of config/repositories.yml. */
+async function listedRepositories(): Promise<string[]> {
+  const config = yaml.load(await readFile(path.join(HERE, "../../config/repositories.yml"), "utf-8")) as {
+    repositories?: Array<{ url: string }>;
+  };
+  return (config.repositories ?? []).map((entry) => normalizeRepositoryUrl(entry.url));
+}
+
+/** Rates latest.json in a repository's data directory again with the performance criterion from its performance.json. */
+async function applyTo(dataDir: string, label: string): Promise<void> {
+  const latestFile = path.join(dataDir, "latest.json");
+  const latest = JSON.parse((await readText(latestFile)) ?? "null") as LatestFile | null;
+  const file = JSON.parse((await readText(path.join(dataDir, "performance.json"))) ?? "null") as PerformanceFile | null;
+  if (!latest || !file) return;
+  const criterion = checkPerformance(file, { commit: latest.analysis.scannedCommit ?? null, now: new Date() });
+  const rated = withPerformanceResult(latest, criterion);
+  await writeFile(latestFile, `${JSON.stringify(rated, null, 1)}\n`);
+  log(`${label}: latest.json rated ${latest.analysis.rating ?? "none"} -> ${rated.analysis.rating ?? "none"} (Performance ${rated.analysis.categoryRatings.Performance ?? "not measured"})`);
+}
+
+/** applyTo for every repository directory under <data>/repositories that has a performance.json. */
+async function applyAll(dataRoot: string): Promise<void> {
+  const out = await run("find", [path.join(dataRoot, "repositories"), "-name", "performance.json"]);
+  for (const file of out.stdout.split("\n").filter(Boolean).sort()) {
+    await applyTo(path.dirname(file), path.relative(dataRoot, path.dirname(file)));
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

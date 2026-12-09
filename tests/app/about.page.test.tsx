@@ -356,6 +356,7 @@ describe("AboutPage", () => {
       "publiccode-basis",
       "rating",
       "sovereignty",
+      "performance",
       "levels-and-lifecycle",
       "maintenance",
       "comparing",

@@ -212,6 +212,7 @@ vi.mock("@/lib/checkers/config", async (importOriginal) => ({
 }));
 
 import { MAX_EVIDENCE_LINES, runChecks } from "@/lib/checkers/index";
+import { BENCHMARK_RUNNER_VERSION } from "@/lib/performance/version";
 import { CATEGORY_ORDER, CATEGORY_WEIGHTS, CHECKLIST_VERSION, CRITERION_VERSIONS, type CountedCategory } from "@/lib/criteria";
 import { resolveCategory } from "@/lib/aspects";
 
@@ -530,7 +531,7 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(70);
+    expect(report.results).toHaveLength(71);
     expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);
@@ -1365,6 +1366,57 @@ describe("runChecks", () => {
         ([command, args]) => command === "git" && (args as string[])[0] === "clone"
       ).length;
     }
+
+    it("rates the performance criterion from the stored benchmark of the scanned commit", async () => {
+      useScanRefProvider();
+      setMandatoryScoring();
+      const operations = (["list", "search", "read", "create"] as const).map((operation) => ({
+        operation,
+        vus: 10,
+        requests: 600,
+        throughput: 10,
+        errorRate: 0,
+        p50Ms: 50,
+        p95Ms: 200,
+        p99Ms: 300,
+      }));
+      const report = await runChecks("https://github.com/org/repo", {
+        ref: "development",
+        benchmarks: {
+          schemaVersion: 1,
+          runs: [
+            {
+              schemaVersion: 1,
+              runnerVersion: BENCHMARK_RUNNER_VERSION,
+              repoUrl: "https://github.com/org/repo",
+              ref: "development",
+              commit: COMMIT,
+              measuredAt: new Date().toISOString(),
+              notMeasured: null,
+              scenario: { id: "zgw-zaken", version: "1", title: "ZGW Zaken API", generic: false },
+              deployment: null,
+              dataset: { objects: 1000, seed: "cgc-benchmark-1" },
+              limits: { cpus: 2, memoryMb: 2048 },
+              load: { warmupSeconds: 30, durationSeconds: 60, vus: [1, 10] },
+              machine: null,
+              startupSeconds: null,
+              memory: null,
+              operations,
+            },
+          ],
+        },
+      });
+      const performance = report.results.find((result) => result.id === "performance");
+      // p95 200 ms rates 4.5 per operation; no errors rates 5.5: (4.5 x 3 + 5.5) / 4 = 4.75.
+      expect(performance?.rating).toBe(4.8);
+      expect(report.categoryRatings.Performance).toBe(4.8);
+    });
+
+    it("leaves Performance out of the rating without a benchmark", async () => {
+      const report = await useFullScan();
+      expect(report.results.find((result) => result.id === "performance")?.status).toBe("info");
+      expect(report.categoryRatings.Performance).toBeNull();
+    });
 
     it("reuses the code checks, runs the outside-world checks again and recomputes the ratings", async () => {
       const first = await useFullScan();

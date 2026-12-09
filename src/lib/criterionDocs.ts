@@ -746,7 +746,7 @@ export const CRITERION_DOCS: CriterionDoc[] = [
       "Keep the p95 of every operation under 200 ms at 10 virtual users. Under 100 ms gives the highest rating.",
       "Return no errors under load: every failed request lowers the error rate rating.",
       "Ship a compose file that starts the component with its database and a development configuration, so the benchmark can run. Without one the component is not measured.",
-      "Run the benchmark yourself with npm run benchmark -- --only <repository URL> before a release.",
+      "Run the benchmark yourself before a release, with the one command on the About page.",
     ],
     guide: { href: PERFORMANCE_DOC_HREF, label: "How performance is measured and rated" },
   },

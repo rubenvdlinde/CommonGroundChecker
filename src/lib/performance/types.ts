@@ -29,6 +29,8 @@ export interface MachineInfo {
   os: string;
   docker: string;
   k6: string;
+  /** The host's 1-minute load average when the run started; other work on the host slows a run down */
+  loadAverage?: number;
 }
 
 /** The resource limits every service of the deployment ran under. */

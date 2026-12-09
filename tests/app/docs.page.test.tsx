@@ -50,6 +50,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "sfpc-use-a-coherent-style",
     "sfpc-document-codebase-maturity",
   ],
+  performance: ["response-time", "error-rate", "resources"],
   "ai-readiness": ["agent-instructions", "specifications-and-decisions", "runnable-environment", "interfaces-and-tooling"],
 };
 
@@ -91,16 +92,17 @@ describe("rating docs data", () => {
     }
   });
 
-  it("only leaves layering, standards, usage and project health out of the rating, and only usage is informative", () => {
+  it("only leaves layering, standards, usage, project health, size and startup and memory out of the rating, and only usage and startup and memory are informative", () => {
     const aspects = RATING_DOCS.flatMap((category) => category.aspects);
     expect(aspects.filter((a) => !a.counted).map((a) => a.id).sort()).toEqual([
       "layering",
       "project-health",
+      "resources",
       "size",
       "standards",
       "usage-and-ecosystem",
     ]);
-    expect(aspects.filter((a) => a.informative).map((a) => a.id)).toEqual(["usage-and-ecosystem"]);
+    expect(aspects.filter((a) => a.informative).map((a) => a.id)).toEqual(["usage-and-ecosystem", "resources"]);
   });
 
   it("rates status criteria and complete documents at the ends of the scale", () => {

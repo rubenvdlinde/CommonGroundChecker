@@ -87,7 +87,8 @@ function Conditions({ run }: { run: BenchmarkRun }) {
       )}
       <li>
         Measured on {formatDate(run.measuredAt)} at commit <code>{run.commit.slice(0, 12)}</code> with runner {run.runnerVersion}
-        {run.machine ? `, on ${run.machine.cpus} CPUs (${run.machine.cpuModel}), ${Math.round(run.machine.memoryMb / 1024)} GB, Docker ${run.machine.docker}, k6 ${run.machine.k6}` : ""}.
+        {run.machine ? `, on ${run.machine.cpus} CPUs (${run.machine.cpuModel}), ${Math.round(run.machine.memoryMb / 1024)} GB, Docker ${run.machine.docker}, k6 ${run.machine.k6}` : ""}
+        {typeof run.machine?.loadAverage === "number" ? `, host load average ${run.machine.loadAverage} at the start` : ""}.
       </li>
     </ul>
   );

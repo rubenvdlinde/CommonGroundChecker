@@ -22,6 +22,11 @@ const WARMUP = Number(__ENV.WARMUP || "30");
 const DURATION = Number(__ENV.DURATION || "60");
 const VUS = JSON.parse(__ENV.VUS || "[1,10]");
 const PAUSE = 5;
+// Objects created under load get numbers of their own per phase, so no create repeats a seeded or earlier one.
+const PHASE_OFFSET = { warmup: 1000000 };
+VUS.forEach((vus, index) => {
+  PHASE_OFFSET[`vus${vus}`] = (index + 2) * 1000000;
+});
 const SEED_VUS = 4;
 
 function loadScenarios() {
@@ -78,7 +83,7 @@ export function setup() {
   return Object.assign({}, ctx, { ids: scenario.ids(ctx) });
 }
 
-export default function (data) {
+export default function iteration(data) {
   if (MODE === "seed") {
     if (OBJECTS > 0) scenario.create(exec.scenario.iterationInTest, data);
     return;
@@ -89,7 +94,7 @@ export default function (data) {
     if (op === "list") scenario.list((n % scenario.pages) + 1, data);
     else if (op === "search") scenario.search((n * 31) % Math.max(OBJECTS, 1), data);
     else if (op === "read" && data.ids.length > 0) scenario.read(data.ids[(n * 7) % data.ids.length], data);
-    else if (op === "create") scenario.create(OBJECTS + 100000 + exec.vu.idInTest * 1000000 + n, data);
+    else if (op === "create") scenario.create(OBJECTS + PHASE_OFFSET[exec.scenario.name] + n, data);
   }
 }
 

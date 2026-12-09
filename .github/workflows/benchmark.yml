@@ -1,0 +1,126 @@
+# Benchmarks the components once a week, separate from the nightly scan.
+#
+# Each component runs in its own job (scripts/benchmark/run.ts): it starts
+# from its own deployment under fixed limits, gets the same dataset and the
+# same k6 load. The runs land in performance.json on the `data` branch, the
+# latest analyses are rated again and the index is rebuilt; the next nightly
+# scan publishes the site. Saturday 06:00 UTC is after the nightly scan.
+name: Benchmark
+
+on:
+  schedule:
+    - cron: "0 6 * * 6"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Benchmark only these repository URLs, separated by spaces (empty: all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      repositories: ${{ steps.list.outputs.repositories }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6.0.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - id: list
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then
+            echo "repositories=$(printf '%s\n' $ONLY | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+          else
+            echo "repositories=$(npm run --silent benchmark -- --list)" >> "$GITHUB_OUTPUT"
+          fi
+
+  benchmark:
+    needs: list
+    runs-on: ubuntu-24.04
+    # Building an image, seeding and three load periods take 10 to 30 minutes per component.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        repository: ${{ fromJSON(needs.list.outputs.repositories) }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6.0.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin data
+          git worktree add data FETCH_HEAD
+      - name: Benchmark
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+        run: npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" --no-rate
+      - name: Name the artifact
+        id: name
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+        run: echo "name=performance-$(echo "$REPOSITORY" | sed 's#https://##; s#[^A-Za-z0-9]#-#g')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ steps.name.outputs.name }}
+          # index.json keeps data/ as the root of the artifact, so the paths stay intact.
+          path: |
+            data/repositories/**/performance.json
+            data/index.json
+          retention-days: 7
+
+  store:
+    needs: benchmark
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v6.0.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Check out the data branch
+        run: |
+          git fetch --depth 1 origin data
+          git worktree add data FETCH_HEAD
+          git -C data switch -c data
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          pattern: performance-*
+          path: data
+          merge-multiple: true
+      - name: Rate the latest analyses again and rebuild the index
+        run: |
+          npm run --silent benchmark -- --apply-only --data data
+          npm run --silent scan:static -- --data data --index-only
+      - name: Commit the data files
+        run: |
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -q -m "chore(data): benchmark of $(date -u +%Y-%m-%d)"
+            git pull -q --rebase origin data
+            git push origin HEAD:data
+          fi
