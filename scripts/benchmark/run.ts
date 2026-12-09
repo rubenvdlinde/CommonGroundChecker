@@ -323,15 +323,21 @@ interface Started {
   down: () => Promise<void>;
 }
 
-/** composer install as the host user; with GITHUB_TOKEN set, composer downloads from GitHub with it instead of anonymously. */
-async function composerInstall(appId: string, dir: string, project: string): Promise<void> {
+/**
+ * composer install as the host user, with a composer cache kept in the work
+ * directory between runs; with GITHUB_TOKEN set, composer downloads from
+ * GitHub with it instead of anonymously.
+ */
+async function composerInstall(appId: string, dir: string, project: string, cacheDir: string): Promise<void> {
   if (!existsSync(path.join(dir, "composer.json"))) return;
   log(`composer install --no-dev for ${appId}`);
+  await mkdir(cacheDir, { recursive: true });
   const token = process.env.GITHUB_TOKEN;
   await must(
     docker([
       "run", "--rm", "--name", `${project}-composer`, "-u", `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
-      "-e", "COMPOSER_HOME=/tmp/composer", ...(token ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
+      "-e", "COMPOSER_HOME=/composer", "-e", `COMPOSER_PROCESS_TIMEOUT=${COMPOSER_TIMEOUT_MS / 1000}`,
+      ...(token ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
       "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
     ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: token ? { COMPOSER_AUTH: JSON.stringify({ "github-oauth": { "github.com": token } }) } : {} }),
     `composer install for ${appId}`
@@ -348,8 +354,10 @@ interface DependencyCheckout {
 /**
  * Checks out each dependency app at a pinned commit: the commit the data
  * directory's latest scan of it used, else the head of its default branch.
+ * A checkout of that commit with its composer install done is shared by the
+ * runs of every app that needs it.
  */
-async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, workDir: string): Promise<DependencyCheckout[]> {
+async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, project: string): Promise<DependencyCheckout[]> {
   const out: DependencyCheckout[] = [];
   for (const appId of appIds) {
     const { repoUrl } = DEPENDENCY_APPS[appId];
@@ -358,9 +366,15 @@ async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, workD
     const pinned = latest?.analysis.scannedCommit
       ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
       : await resolveCommit(repoUrl, null);
-    const dir = path.join(workDir, "dependencies", appId);
-    log(`dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}: checking out`);
-    await checkout(repoUrl, pinned.commit, dir);
+    const dir = path.join(path.resolve(args.work), "dependencies", `${appId}-${pinned.commit.slice(0, 12)}`);
+    const label = `dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}`;
+    if (existsSync(path.join(dir, "vendor", "autoload.php")) || (existsSync(path.join(dir, "appinfo")) && !existsSync(path.join(dir, "composer.json")))) {
+      log(`${label}: reusing the checkout`);
+    } else {
+      log(`${label}: checking out`);
+      await checkout(repoUrl, pinned.commit, dir);
+      await composerInstall(appId, dir, project, path.join(path.resolve(args.work), "composer-cache"));
+    }
     out.push({ appId, dir, commit: pinned.commit, ref: pinned.ref });
   }
   return out;
@@ -387,8 +401,7 @@ async function startNextcloudApp(
   choice: ScenarioChoice,
   dependencies: DependencyCheckout[]
 ): Promise<Started> {
-  for (const dep of dependencies) await composerInstall(dep.appId, dep.dir, project);
-  await composerInstall(appId, dir, project);
+  await composerInstall(appId, dir, project, path.join(path.dirname(workDir), "composer-cache"));
   const composeFile = path.join(workDir, "nextcloud.compose.yml");
   const [subnet] = freeSubnets(await usedSubnets(), project, 1);
   await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet, dependencies));
@@ -645,7 +658,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   let started: Started;
   try {
     started = deployment.path === "nextcloud-app"
-      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, workDir))
+      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project))
       : await startCompose(deployment.file, dir, workDir, project, choice, resolved.commit);
   } catch (error) {
     if (error instanceof NotMeasured) return notMeasured(error.message, { scenario });
