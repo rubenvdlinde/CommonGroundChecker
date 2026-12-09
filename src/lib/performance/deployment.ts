@@ -25,6 +25,53 @@ export function nextcloudAppId(infoXml: string | null): string | null {
   return /<info[\s>][\s\S]*?<id>\s*([a-z0-9_]+)\s*<\/id>/i.exec(infoXml)?.[1] ?? null;
 }
 
+/** Nextcloud apps the runner can install as a dependency: the repository it checks out. */
+export const DEPENDENCY_APPS: Record<string, { repoUrl: string }> = {
+  openregister: { repoUrl: "https://github.com/ConductionNL/openregister" },
+};
+
+/**
+ * The Nextcloud apps an app needs installed first. app-info.xsd has no element
+ * for an app dependency, so it is read from where the apps declare it: the
+ * `dependencies` list of src/manifest.json, `<app>` elements or "App
+ * dependency: X" prose in info.xml's `<dependencies>`, and "**Requires:**"
+ * links to the App Store in the description.
+ */
+export function requiredNextcloudApps(infoXml: string | null, manifestJson: string | null, appId: string | null = null): string[] {
+  const found = new Set<string>();
+  const add = (name: string) => {
+    const id = name.trim().toLowerCase();
+    if (/^[a-z0-9_]+$/.test(id)) found.add(id);
+  };
+  if (manifestJson) {
+    try {
+      const deps = (JSON.parse(manifestJson) as { dependencies?: unknown }).dependencies;
+      if (Array.isArray(deps)) deps.filter((dep): dep is string => typeof dep === "string").forEach(add);
+    } catch {
+      // An unreadable manifest declares nothing.
+    }
+  }
+  if (infoXml) {
+    const block = /<dependencies>([\s\S]*?)<\/dependencies>/i.exec(infoXml)?.[1] ?? "";
+    for (const match of block.matchAll(/<app(?:\s[^>]*)?>\s*([A-Za-z0-9_]+)\s*<\/app>/gi)) add(match[1]);
+    for (const match of block.matchAll(/App dependency(?:\s*\([^)]*\))?\s*:\s*([A-Za-z][A-Za-z0-9_]*)/gi)) add(match[1]);
+    for (const match of infoXml.matchAll(/\*\*Requires:\*\*([^\n]*)/g)) {
+      for (const link of match[1].matchAll(/apps\.nextcloud\.com\/apps\/([a-z0-9_]+)/g)) add(link[1]);
+    }
+  }
+  if (appId) found.delete(appId);
+  return [...found].sort();
+}
+
+/** The lines of a failed occ command that say why: the message, without the stack trace. */
+export function occFailureReason(output: string): string {
+  const lines = output
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line && !/^#\d+ /.test(line) && !/^(Stack trace|Exception trace|thrown in)\b/i.test(line) && !/^\{main\}$/.test(line));
+  return lines.slice(0, 3).join(" ").slice(0, 400) || "no output";
+}
+
 export type DeploymentChoice =
   | { path: "nextcloud-app"; appId: string }
   | { path: "repository-compose"; file: string }
@@ -127,13 +174,14 @@ export function composeOverride(
   return `${lines.join("\n")}\n`;
 }
 
-/** The compose file for a Nextcloud app: the pinned Nextcloud and database, the app mounted from the checkout. */
+/** The compose file for a Nextcloud app: the pinned Nextcloud and database, the app and its dependency apps mounted from their checkouts. */
 export function nextcloudCompose(
   appId: string,
   appDir: string,
   project: string,
   limits: BenchmarkLimits,
-  subnet?: string
+  subnet?: string,
+  dependencies: Array<{ appId: string; dir: string }> = []
 ): string {
   const limit = [`    cpus: ${limits.cpus}`, `    mem_limit: ${limits.memoryMb}m`];
   return [
@@ -161,6 +209,7 @@ export function nextcloudCompose(
     "      NEXTCLOUD_TRUSTED_DOMAINS: nextcloud",
     "    volumes:",
     `      - ${quote(`${appDir}:/var/www/html/custom_apps/${appId}`)}`,
+    ...dependencies.map((dep) => `      - ${quote(`${dep.dir}:/var/www/html/custom_apps/${dep.appId}`)}`),
     "networks:",
     "  default:",
     `    name: ${quote(`${project}-default`)}`,
