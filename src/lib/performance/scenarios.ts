@@ -87,15 +87,54 @@ function titleOf(document: unknown): string {
   return typeof info?.title === "string" ? info.title.trim() : "";
 }
 
-/** GET paths without path parameters, the list endpoints a generic read can call. */
+/**
+ * The path part of the document's first server URL, with server variables at
+ * their defaults, without a trailing slash: "/index.php/apps/dossiq/api/v1"
+ * for "https://{host}/index.php/apps/dossiq/api/v1". Empty without one.
+ */
+export function serverPathPrefix(document: unknown): string {
+  const server = (document as { servers?: Array<{ url?: unknown; variables?: Record<string, { default?: unknown }> }> } | null)?.servers?.[0];
+  if (!server || typeof server.url !== "string") return "";
+  const url = server.url.replace(/\{([^}]+)\}/g, (_, name: string) => {
+    const value = server.variables?.[name]?.default;
+    return typeof value === "string" ? value : "localhost";
+  });
+  let pathname: string;
+  try {
+    pathname = new URL(url, "http://localhost").pathname;
+  } catch {
+    return "";
+  }
+  return pathname.replace(/\/+$/, "");
+}
+
+function hasRequiredParameter(...parameterLists: unknown[]): boolean {
+  return parameterLists.some(
+    (list) => Array.isArray(list) && list.some((parameter) => (parameter as { required?: unknown } | null)?.required === true)
+  );
+}
+
+/**
+ * GET paths without path parameters or other required parameters, the list
+ * endpoints a generic read can call, under the document's server path.
+ */
 export function listPaths(document: unknown, limit = 3): string[] {
   const paths = (document as { paths?: Record<string, Record<string, unknown>> } | null)?.paths;
   if (!paths || typeof paths !== "object") return [];
+  const prefix = serverPathPrefix(document);
   return Object.entries(paths)
-    .filter(([path, item]) => !path.includes("{") && item && typeof item === "object" && "get" in item)
+    .filter(
+      ([path, item]) =>
+        !path.includes("{") &&
+        item &&
+        typeof item === "object" &&
+        "get" in item &&
+        !hasRequiredParameter(item.parameters, (item.get as { parameters?: unknown } | null)?.parameters)
+    )
     .map(([path]) => path)
     .sort()
-    .slice(0, limit);
+    .slice(0, limit)
+    .map((path) => `${prefix}${path}`);
 }
 
 /**

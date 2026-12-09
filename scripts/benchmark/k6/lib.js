@@ -32,7 +32,10 @@ function zgwJwt() {
 }
 
 export function authHeaders() {
-  if (AUTH.type === "basic") return { Authorization: `Basic ${encoding.b64encode(`${AUTH.user}:${AUTH.password}`)}` };
+  // Basic auth is the Nextcloud login; Nextcloud skips its CSRF check only for requests marked as API requests.
+  if (AUTH.type === "basic") {
+    return { Authorization: `Basic ${encoding.b64encode(`${AUTH.user}:${AUTH.password}`)}`, "OCS-APIRequest": "true" };
+  }
   if (AUTH.type === "token") return { [AUTH.header]: `${AUTH.prefix}${AUTH.token}` };
   if (AUTH.type === "zgw-jwt") return { Authorization: `Bearer ${zgwJwt()}` };
   return {};
