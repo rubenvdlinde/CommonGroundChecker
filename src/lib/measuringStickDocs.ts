@@ -60,10 +60,10 @@ export const MEASURING_STICK_PARTS: MeasuringStickPart[] = [
     ],
     items: [
       {
-        text: "Standards: read from supports in publiccode.yml and checked against the OpenAPI files in the repository.",
+        text: "Standards: declared in declarations.yml or publiccode.yml, and compared with the official OpenAPI specification of the declared version.",
       },
       {
-        text: "Functionality: each component on the component list names the GEMMA application services it provides. The functionality map shows which components provide each one, where they overlap and where nothing does.",
+        text: "Functionality: each supplier declares the GEMMA application services its component provides; the component list keeps a curated list as fallback. The functionality map shows which components provide each one, verified or declared, where they overlap and where nothing does.",
       },
       { text: "Filters on standards and functionality on the Components list." },
     ],
@@ -74,7 +74,7 @@ export const MEASURING_STICK_PARTS: MeasuringStickPart[] = [
     title: "Comparing components",
     paragraphs: [
       "Where a choice is made, a comparison page puts components side by side. Per criterion it shows which one scores better, so the choice rests on the same measurements.",
-      "The page also shows how far the components overlap. In practice they often overlap only in part. The part that does not overlap can give each component its own right to exist.",
+      "The page also shows how far the components overlap: on verified features, with the declared ones next to them. In practice they often overlap only in part. The part that does not overlap can give each component its own right to exist.",
     ],
     links: [{ href: COMPARE_PAGE_HREF, text: "Compare two components" }],
   },

@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import AddComponentPanel from "@/components/AddComponentPanel";
 import CheckerHome from "@/components/CheckerHome";
 import AdoptionDiagram, { NARROW_ADOPTION_LAYOUT, WIDE_ADOPTION_LAYOUT } from "@/components/AdoptionDiagram";
+import AboutDocumentation from "@/components/AboutDocumentation";
 import AboutSovereignty from "@/components/AboutSovereignty";
+import AboutStandardForPublicCode from "@/components/AboutStandardForPublicCode";
 import AboutPerformance from "@/components/AboutPerformance";
 import ChecklistSourcesDiagram, { NARROW_SOURCES_LAYOUT, WIDE_SOURCES_LAYOUT } from "@/components/ChecklistSourcesDiagram";
 import DocTable from "@/components/DocTable";
@@ -46,6 +48,7 @@ import {
   RUN_TEXT,
   SOURCES_DIAGRAM_INTRO,
   WHAT_IT_IS,
+  FEATURES_METHOD,
   type AboutBlock,
 } from "@/lib/aboutStructure";
 import { CRITERIA_DOC_HREF } from "@/lib/criterionDocs";
@@ -202,6 +205,24 @@ function SourcesAndMeasurements() {
       <p className="text-sm">
         <Link href={CRITERIA_DOC_HREF} className={LINK}>
           Every criterion, with its source and its tool
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+function FeaturesMethod() {
+  return (
+    <div className={BLOCK}>
+      {FEATURES_METHOD.map((step) => (
+        <div key={step.id} id={step.id} className="space-y-2">
+          <h3 className={H3}>{step.title}</h3>
+          <Paragraphs texts={step.paragraphs} />
+        </div>
+      ))}
+      <p className="text-sm">
+        <Link href="/docs/declarations#features" className={LINK}>
+          How to declare features
         </Link>
       </p>
     </div>
@@ -535,6 +556,7 @@ const PAGE_BLOCKS: Record<string, () => ReactNode> = {
   "criteria-sources": () => <ChecklistSources />,
   "sources-and-measurements": () => <SourcesAndMeasurements />,
   "own-additions": () => <OwnAdditions />,
+  "features-method": () => <FeaturesMethod />,
   "publiccode-basis": () => <PubliccodeBasis />,
   rating: () => (
     <>
@@ -548,6 +570,8 @@ const PAGE_BLOCKS: Record<string, () => ReactNode> = {
   ),
   "checklist-versions": () => <ChecklistVersions />,
   sovereignty: () => <AboutSovereignty />,
+  "standard-for-public-code": () => <AboutStandardForPublicCode />,
+  documentation: () => <AboutDocumentation />,
   performance: () => <AboutPerformance />,
   "common-ground-lifecycle": () => <CommonGroundLifecycle />,
   "component-lifecycle": () => <ComponentLifecycle />,

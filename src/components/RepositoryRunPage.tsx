@@ -15,6 +15,8 @@ import IssueBlocks from "@/components/IssueBlocks";
 import LifecycleSection, { type RepositoryLifecycle } from "@/components/LifecycleSection";
 import MaintainedSection from "@/components/MaintainedSection";
 import FunctionalitiesSection, { type ComponentLandscape } from "@/components/FunctionalitiesSection";
+import FeaturesSection from "@/components/FeaturesSection";
+import { featureReportOf } from "@/lib/features/read";
 import ProvidedBy from "@/components/ProvidedBy";
 import ProvidersSection from "@/components/ProvidersSection";
 import PublicCodeSection from "@/components/PublicCodeSection";
@@ -154,6 +156,14 @@ export default function RepositoryRunPage({ owner, repo, result, maintained, lif
       {extras && <ProvidersSection providers={extras.providers} listUrl={STATIC_SITE_LINKS.componentList} />}
 
       {landscape && <FunctionalitiesSection landscape={landscape} />}
+
+      {selected && (
+        <FeaturesSection
+          report={featureReportOf(selected.results)}
+          curated={landscape?.functionalities.map((item) => item.id) ?? []}
+          functionNames={Object.fromEntries((landscape?.functionalities ?? []).map((item) => [item.id, item.name]))}
+        />
+      )}
 
       {isOlder && (
         <p className="text-sm text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-4 py-3">

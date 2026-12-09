@@ -72,6 +72,9 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   dockerimage: { weight: 1, requirementLevel: "mandatory" },
   helmchart: { weight: 1, requirementLevel: "mandatory" },
   documentation: { weight: 1, requirementLevel: "mandatory" },
+  docspublished: { weight: 1, requirementLevel: "recommended" },
+  docsfreshness: { weight: 1, requirementLevel: "recommended" },
+  docslanguage: { weight: 1, requirementLevel: "recommended" },
   changelog: { weight: 1, requirementLevel: "recommended" },
   tests: { weight: 1, requirementLevel: "mandatory" },
   cicd: { weight: 1, requirementLevel: "mandatory" },
@@ -87,6 +90,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   usage: { weight: 0, requirementLevel: "informative" },
   projecthealth: { weight: 0, requirementLevel: "informative" },
   standards: { weight: 0, requirementLevel: "informative" },
+  features: { weight: 0, requirementLevel: "informative" },
   size: { weight: 0, requirementLevel: "informative" },
   owaspsecurecoding: { weight: 1, requirementLevel: "mandatory" },
   adrvalidator: { weight: 1, requirementLevel: "mandatory" },
@@ -154,7 +158,6 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   publiccode: "per-commit",
   docker: "per-commit",
   helmchart: "per-commit",
-  documentation: "per-commit",
   changelog: "per-commit",
   tests: "per-commit",
   cicd: "per-commit",
@@ -179,6 +182,8 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   coupling: "per-commit",
   size: "per-commit",
   standards: "per-commit",
+  // Evidence links and declarations can change without a commit.
+  features: "per-run",
   secretscanning: "per-commit",
   // AI readiness reads the tree and a few root files of the scanned commit.
   agentinstructions: "per-commit",
@@ -206,6 +211,12 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   adrvalidator: "per-run",
   // The version comes from the release and tag resolution.
   semver: "per-run",
+  // Derived on every scan from the documentation signals, the declarations and a check of the site and links;
+  // the signals, history included, are reused for an unchanged commit.
+  documentation: "per-run",
+  docspublished: "per-run",
+  docsfreshness: "per-run",
+  docslanguage: "per-run",
   // Derived on every scan from the other results, the hosting, the contributors and the declarations;
   // the code signals they read are reused for an unchanged commit.
   "sov-1": "per-run",

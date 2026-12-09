@@ -18,6 +18,9 @@ export function readDeclarations(raw: unknown): Declarations | undefined {
     files: raw.files as Declarations["files"],
     answers: raw.answers as Declarations["answers"],
     warnings: Array.isArray(raw.warnings) ? raw.warnings.filter((item): item is string => typeof item === "string") : [],
+    ...(isObject(raw.features) && Array.isArray(raw.features.functions) && Array.isArray(raw.features.standards)
+      ? { features: raw.features as unknown as Declarations["features"] }
+      : {}),
   };
 }
 

@@ -1,6 +1,6 @@
 import { resolveRepositoryContext } from "../providers";
 import type { CheckReport, CheckResult } from "../types";
-import type { RepoContext } from "../providers/types";
+import type { RepoContext, RepositoryRelease } from "../providers/types";
 import { checkOpenApi } from "./openapi";
 import { checkLicense } from "./license";
 import { analysePublicCode } from "./publiccode";
@@ -12,7 +12,9 @@ import { checkFiveLayer } from "./fiveLayer";
 import { checkHelmChart } from "./helmchart";
 import { checkSbom } from "./sbom";
 import { checkArtifactHub } from "./artifactHub";
-import { checkDocumentation } from "./documentation";
+import { checkDocumentationQuality, docsSiteCandidates, storedDocumentationSignals } from "./documentation";
+import { collectDocumentationSignals, readDocumentationSignals, type DocumentationSignals } from "../documentation/signals";
+import { checkDocsLinks } from "../documentation/links";
 import { checkChangelog } from "./changelog";
 import { checkMaintenance } from "./maintenance";
 import { checkContributing } from "./contributing";
@@ -51,6 +53,7 @@ import { readRepoSignals, type RepoSignals } from "../sfpc/repoSignals";
 import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
 import { hostOf } from "../sovereignty/regions";
 import { checkDeclarations } from "./declarations";
+import { checkFeatures } from "./features";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
 import { checkPerformance } from "../performance/check";
 import type { PerformanceFile } from "../performance/types";
@@ -121,6 +124,17 @@ function runCommand(command: string, args: string[], env?: Partial<NodeJS.Proces
       });
     });
   });
+}
+
+/** The newest release that is not a draft or a pre-release, or null. */
+export function latestRelease(releases: RepositoryRelease[]): { tag: string; publishedAt: string } | null {
+  const published = releases.filter(
+    (release): release is RepositoryRelease & { publishedAt: string } =>
+      !release.draft && !release.prerelease && !!release.publishedAt && Number.isFinite(Date.parse(release.publishedAt))
+  );
+  if (published.length === 0) return null;
+  const newest = published.reduce((a, b) => (Date.parse(b.publishedAt) > Date.parse(a.publishedAt) ? b : a));
+  return { tag: newest.tag, publishedAt: newest.publishedAt };
 }
 
 export type ProgressCallback = (step: string, pct: number) => void;
@@ -292,6 +306,15 @@ export async function runChecksOnContext(
   const declarationsPromise = readDeclarationFiles(tree, (filePath) => provider.getFileContent(context, filePath)).then(
     (reader) => checkDeclarations(loadDeclarations(reader, { today: checkedAt.toISOString().slice(0, 10) }))
   );
+  const featuresPromise = declarationsPromise.then(async (declarations) =>
+    measure("features", async () =>
+      checkFeatures(context, tree, declarations.declarations, {
+        // A partial scan does not clone; the few files are then read through the provider.
+        localRepoPath: decision.mode === "partial" ? undefined : await checkout(),
+        apiSpecificationLocations: options?.apiSpecificationLocations ?? [],
+      })
+    )
+  );
   const helmChartPromise = measure("helmchart", () => checkHelmChart(context, tree, options?.helmChartLocations ?? []));
 
   // Kick off network-dependent and slow checks immediately so they run concurrently.
@@ -378,6 +401,35 @@ export async function runChecksOnContext(
   const repoSignalsPromise: Promise<RepoSignals | null> = reusedRepoSignals
     ? Promise.resolve(reusedRepoSignals)
     : checkout().then((root) => (root ? readRepoSignals(root, tree) : null));
+  // The documentation signals, history included, also depend on the commit only.
+  const reusedDocsSignals = decision.mode === "partial" ? storedDocumentationSignals(options?.previousAnalysis?.results) : null;
+  const docsSignalsPromise: Promise<DocumentationSignals> = reusedDocsSignals
+    ? Promise.resolve(reusedDocsSignals)
+    : checkout().then((root) =>
+        root
+          ? readDocumentationSignals(root, tree, { fetchRef: scanned.commit ?? scanned.ref, now: checkedAt }, { owner, name: repo })
+          : { ...collectDocumentationSignals(tree, {}, { owner, name: repo }), history: null, historyError: "the repository could not be cloned" }
+      );
+  // The site, the links and the last release change without a commit, so they are checked on every scan.
+  const documentationPromise: Promise<CheckResult[]> = Promise.all([
+    docsSignalsPromise,
+    networkChecksPromise,
+    declarationsPromise,
+    Promise.resolve()
+      .then(() => provider.listReleases(context))
+      .then(latestRelease, () => null),
+  ]).then(async ([signals, network, declared, lastRelease]) => {
+    const input = {
+      signals,
+      publiccode: network[3].result.publiccode,
+      documentationLocations: options?.documentationLocations ?? [],
+      declarations: declared.declarations,
+      homepage: typeof meta.homepage === "string" ? meta.homepage : null,
+      repo: { owner, name: repo },
+    };
+    const links = await checkDocsLinks(docsSiteCandidates(input), signals.externalLinks).catch(() => null);
+    return checkDocumentationQuality({ ...input, links, lastRelease });
+  });
   const adrValidatorPromise = measure("adrvalidator", () =>
     checkAdrValidator(
       owner,
@@ -399,9 +451,6 @@ export async function runChecksOnContext(
   const dockerimage = await dockerimagePromise;
   const cicd = await measure("cicd", () => checkCiConfig(tree));
   const sbom = await measure("sbom", () => checkSbom(context, tree));
-  const documentation = await measure("documentation", () =>
-    checkDocumentation(tree, options?.documentationLocations ?? [])
-  );
   const changelog = await measure("changelog", () => checkChangelog(tree));
   const tests = await measure("tests", () => checkTests(tree));
   const coverage = await measure("coverage", () => checkCoverage(context, tree));
@@ -410,6 +459,7 @@ export async function runChecksOnContext(
   const security = await measure("security", () => checkSecurity(tree));
   const semver = await measure("semver", () => checkSemver(version));
   const declarations = await declarationsPromise;
+  const features = await featuresPromise;
 
   // Instant checks done; emit next step while slower checks complete in parallel
   onProgress?.("Analysing API specs, licence & deployment files...", 60);
@@ -434,6 +484,7 @@ export async function runChecksOnContext(
     aiReadinessPromise,
   ]);
   const codeSignals = await codeSignalsPromise;
+  const documentationResults = await documentationPromise;
   const repoSignals = await repoSignalsPromise;
   const publiccode = reused.get("publiccode") ?? publiccodeAnalysis.result;
 
@@ -484,7 +535,7 @@ export async function runChecksOnContext(
     cicd,
     sbom,
     artifacthub,
-    documentation,
+    ...documentationResults,
     changelog,
     tests,
     coverage,
@@ -510,6 +561,7 @@ export async function runChecksOnContext(
     helmchart,
     projecthealth,
     standards,
+    features,
     ...aiReadiness,
   ];
   // The open track is rated again with the measures other checks report, such as duplication.
@@ -606,7 +658,7 @@ export async function runChecksOnContext(
     cicd,
     sbom,
     artifacthub,
-    documentation,
+    ...documentationResults,
     changelog,
     tests,
     coverage,
@@ -633,6 +685,7 @@ export async function runChecksOnContext(
     usage,
     projecthealth,
     standards,
+    features,
     ...aiReadiness,
   ];
   const sovereignty = checkSovereignty(measuredResults, {

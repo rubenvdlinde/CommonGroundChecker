@@ -10,6 +10,7 @@
  * no check results, no evidence, no aspect ratings.
  */
 import { sovereigntySummaryOf, type SovereigntySummary } from "../sovereignty/summary";
+import { featureSummaryOf, type FeatureSummary } from "../features/summary";
 import { sfpcSummaryOf, type SfpcSummary } from "../sfpc/summary";
 import { performanceSummaryOf, type PerformanceSummary } from "../performance/summary";
 import { countIssues } from "@/lib/issues";
@@ -152,6 +153,8 @@ export interface IndexLatestAnalysis extends ScannedRef {
   sovereignty: SovereigntySummary | null;
   /** The Standard for Public Code compliance per criterion; null when the analysis has none */
   sfpc: SfpcSummary | null;
+  /** The declared and verified features; null when the analysis has none */
+  features: FeatureSummary | null;
   /** The performance rating and p95 per operation; null when the analysis has no performance result */
   performance?: PerformanceSummary | null;
 }
@@ -429,6 +432,7 @@ export function buildIndexEntry(source: IndexSource, now: Date): IndexEntry {
           standardsEvidence: standardsEvidenceOf(analysis.results),
           sovereignty: sovereigntySummaryOf(analysis.results),
           sfpc: sfpcSummaryOf(analysis.results),
+          features: featureSummaryOf(analysis.results),
           performance: performanceSummaryOf(analysis.results),
         }
       : null,

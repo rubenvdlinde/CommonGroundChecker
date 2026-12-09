@@ -26,13 +26,13 @@ function renderRatings(extra: CheckResult[] = [size]) {
         maintainability,
         result("license", "pass"),
         result("eupllicense", "warn"),
-        result("documentation", "pass"),
+        result("security", "pass"),
         ...extra,
       ]}
       categoryRatings={{ Governance: 3.8, [MAINTAINABILITY]: 2.6 }}
       aspectRatings={{
         licensing: { rating: 4 },
-        "community-documents": { rating: 4, found: 4, expected: 5 },
+        "community-documents": { rating: 3, found: 3, expected: 4 },
         testability: { rating: 1.76 },
         ownership: { rating: null },
       }}
@@ -118,9 +118,9 @@ describe("CategoryRatings", () => {
     renderRatings();
 
     const group = screen.getByRole("group", { name: "Community documents" });
-    expect(within(group).getByText("4 of 5 found")).toBeTruthy();
+    expect(within(group).getByText("3 of 4 found")).toBeTruthy();
     const table = within(group).getByRole("table", { name: "What Community documents is made of" });
-    expect(within(table).getByRole("row", { name: /documentation title.*Found/ })).toBeTruthy();
+    expect(within(table).getByRole("row", { name: /security title.*Found/ })).toBeTruthy();
   });
 
   it("lists the criteria of a normal aspect with status, stars and a link to the card", () => {

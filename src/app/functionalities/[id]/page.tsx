@@ -26,8 +26,9 @@ export const generateStaticParams = IS_STATIC_SITE ? functionalityParams : undef
 
 export default async function FunctionalityPage({ params }: FunctionalityPageProps) {
   const id = decodeURIComponent((await params).id);
-  const { entries, analysed } = await loadFunctionalityLandscape();
+  const { entries, verifiedEntries, analysed } = await loadFunctionalityLandscape();
   const entry = entries.find((item) => item.functionality.id === id);
+  const verifiedCount = verifiedEntries.find((item) => item.functionality.id === id)?.components.length ?? 0;
 
   if (!entry) {
     return (
@@ -90,7 +91,15 @@ export default async function FunctionalityPage({ params }: FunctionalityPagePro
               ? "One component provides it."
               : "No component on the list provides it yet. That is a gap, or a component that has not listed its functionalities."}
         </p>
-        {components.length > 0 && <LandscapeComponentLinks components={components} analysed={analysed} />}
+        {components.length > 0 && (
+          <p className="text-sm text-gray-700">
+            The checker verified it for {verifiedCount} of {components.length}. A verified functionality has an evidence
+            link that resolves, or goes through a standard whose OpenAPI file matches the official one.
+          </p>
+        )}
+        {components.length > 0 && (
+          <LandscapeComponentLinks components={components} analysed={analysed} functionality={functionality.id} />
+        )}
         {components.some((component) => component.draft) && (
           <p className="text-xs text-amber-900">
             Some of these lists are a draft. The component owners still have to confirm them.

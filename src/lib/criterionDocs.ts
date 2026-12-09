@@ -15,6 +15,18 @@ import { CSF } from "./frameworks/csf";
 import { EU_FORGES } from "./sovereignty/regions";
 import { SFPC } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
+import {
+  COVERAGE_DETECTION,
+  COVERAGE_RATING,
+  DOC_KIND_LIST,
+  DOCUMENTATION_DECLARATIONS,
+  FRESHNESS_DETECTION,
+  FRESHNESS_RATING,
+  LANGUAGE_DETECTION,
+  LANGUAGE_RATING,
+  PUBLISHED_DETECTION,
+  PUBLISHED_RATING,
+} from "./documentation/docs";
 import { DEFAULT_LIMITS } from "./performance/deployment";
 import { PERFORMANCE_DOC_HREF } from "./performance/docs";
 import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
@@ -398,6 +410,20 @@ export const CRITERION_DOCS: CriterionDoc[] = [
     publiccodeFields: ["standards"],
   },
   {
+    id: "features",
+    title: "Features, declared and verified",
+    source: "information",
+    what: "The GEMMA application services and the standards the component provides, from the features section of declarations.yml, then publiccode.yml, then the OpenAPI files themselves. The checker verifies each one: a standard by comparing the repository's OpenAPI file with the official specification of the declared version, on operations and required fields; a function by its evidence link or by a verified standard it goes through.",
+    why: "Components can only be compared on what they do when that is stated the same way and checked. A declared feature tells you what the supplier promises; a verified one tells you what the checker could confirm.",
+    tool: "the official OpenAPI files of VNG Realisatie at a pinned commit, and the GEMMA application services",
+    howToPass: [
+      "There is nothing to pass: the criterion is informative and does not count in any rating.",
+      "List your GEMMA functions and standards with versions and evidence in the features section of declarations.yml.",
+      "Keep the OpenAPI file of each standard in the repository, or name it under openapi, so the checker can compare it.",
+    ],
+    guide: { href: "/docs/declarations#features", label: "How to declare features" },
+  },
+  {
     id: "helmchart",
     title: "Helm chart (Kubernetes)",
     source: "checklist",
@@ -437,12 +463,69 @@ export const CRITERION_DOCS: CriterionDoc[] = [
   },
   {
     id: "documentation",
-    title: "Documentation",
+    title: "Documentation coverage",
     source: "checklist",
+    alsoFrom: ["sfpc"],
     standardForPublicCode: "document-the-code",
-    what: "A README, a docs folder or a link to a documentation site.",
-    why: "Others can only install, use and maintain a component they can read about.",
-    howToPass: ["Add a README that explains what the component does and how to install it.", "Add a docs folder or link to the documentation site."],
+    sourceNote: "The checklist asks for documentation. Since checklist 2026.4 the checker measures which kinds exist, not only that some documentation exists. The criterion stays mandatory, but it never fails: below half it warns, so it does not change the verdict.",
+    what: `Which of seven kinds of documentation exist: ${DOC_KIND_LIST}. ${COVERAGE_DETECTION} ${COVERAGE_RATING}`,
+    why: "A municipality that reuses a component, or takes it over from a supplier, needs to install it, configure it, use it and change it. Each kind of documentation it lacks is work it has to redo or ask for.",
+    tool: "the paths and headings of the documentation files, and publiccode.yml",
+    howToPass: [
+      "Add the kinds that are missing: an installation guide, an administration and configuration guide, a user guide, an API reference, an architecture overview, a contributing guide and a changelog.",
+      "Give each page a clear heading, such as Installation, Configuration or Architecture, or put it in a folder with that name.",
+      `Documentation in another repository or portal: declare it in the docs section of declarations.yml, for example coverage.user, with evidence links. ${DOCUMENTATION_DECLARATIONS}`,
+    ],
+    guide: { href: "/docs/maintainability#documentation", label: "How the documentation aspect is rated" },
+  },
+  {
+    id: "docspublished",
+    title: "Documentation published and working",
+    source: "sfpc",
+    standardForPublicCode: "document-the-code",
+    sourceNote: "The Standard for Public Code asks for documentation that others can read and use. The checker measures whether it is published and whether its links work.",
+    what: `Whether the documentation site answers and the links in the documentation work. ${PUBLISHED_DETECTION} ${PUBLISHED_RATING}`,
+    why: "Documentation that cannot be reached, or that links to pages that are gone, leaves the reader stuck. A municipality that takes over a component needs documentation it can open.",
+    tool: "a visit to the documentation site and a bounded check of the links in the documentation",
+    howToPass: [
+      "Publish the documentation on a site, for example with Docusaurus, MkDocs or Sphinx on GitHub Pages, and name it under description.<language>.documentation in publiccode.yml.",
+      "Fix or remove broken links. A link checker in CI, such as lychee, keeps them working.",
+      "Documentation on a portal outside the repository: declare published.site in declarations.yml with the portal as evidence. The checker visits it.",
+    ],
+    guide: { href: "/docs/maintainability#documentation", label: "How the documentation aspect is rated" },
+  },
+  {
+    id: "docsfreshness",
+    title: "Documentation freshness",
+    source: "sfpc",
+    standardForPublicCode: "document-the-code",
+    sourceNote: "The Standard for Public Code asks that the documentation describes the code as it is. The checker measures how far the documentation lags behind the code.",
+    what: `Whether the documentation keeps up with the code. ${FRESHNESS_DETECTION} ${FRESHNESS_RATING}`,
+    why: "Documentation that describes last year's version sends readers the wrong way. Stale documentation shows here before a municipality relies on it.",
+    tool: "the git history of the documentation and the code, and the last release",
+    howToPass: [
+      "Update the documentation in the same pull request as the code it describes.",
+      "Review the documentation before every release.",
+      "Documentation in another repository: declare freshness.current in declarations.yml with evidence. A measurement of documentation in this repository still counts first.",
+    ],
+    guide: { href: "/docs/maintainability#documentation", label: "How the documentation aspect is rated" },
+  },
+  {
+    id: "docslanguage",
+    title: "Documentation language",
+    source: "sfpc",
+    standardForPublicCode: "use-plain-english",
+    sourceNote: "The Standard for Public Code asks for documentation in English and, where it helps the users, in their own language. Dutch municipalities are the audience of Common Ground components, so Dutch weighs most.",
+    what: `Whether the documentation is available in Dutch and in English. ${LANGUAGE_DETECTION} ${LANGUAGE_RATING}`,
+    why: "Civil servants and administrators at municipalities read Dutch first. English lets suppliers and developers elsewhere reuse and improve the component.",
+    tool: "locale paths and the language of the documentation text, and publiccode.yml descriptions",
+    howToPass: [
+      "Add Dutch documentation, at least for users and administrators, for example in docs/nl/ or as README.nl.md.",
+      "Keep English documentation for developers and suppliers.",
+      "Add a Dutch description to publiccode.yml (description.nl) as a start.",
+      "Dutch documentation elsewhere: declare language.nl in declarations.yml with evidence.",
+    ],
+    guide: { href: "/docs/maintainability#documentation", label: "How the documentation aspect is rated" },
   },
   {
     id: "changelog",

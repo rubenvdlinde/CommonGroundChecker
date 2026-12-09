@@ -67,7 +67,7 @@ export const ASPECT_MODEL: CategoryAspects[] = [
         title: "Community documents",
         source: {
           type: "document-count",
-          checkIds: ["documentation", "contributing", "codeofconduct", "security", "changelog"],
+          checkIds: ["contributing", "codeofconduct", "security", "changelog"],
         },
       },
       {
@@ -126,6 +126,11 @@ export const ASPECT_MODEL: CategoryAspects[] = [
         id: "testing",
         title: "Testing",
         source: { type: "criteria", checkIds: ["tests", "coverage", "testcoderatio"] },
+      },
+      {
+        id: "documentation",
+        title: "Documentation",
+        source: { type: "criteria", checkIds: ["documentation", "docspublished", "docsfreshness", "docslanguage"] },
       },
       { id: "size", title: "Size", source: { type: "size", checkId: "size" }, weight: 0 },
     ],

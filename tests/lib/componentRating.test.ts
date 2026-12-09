@@ -153,14 +153,14 @@ describe("aspectComposition", () => {
 
   it("lists the documents of a document-count aspect", () => {
     const composition = aspectComposition(aspect("community-documents"), [
-      result("documentation", "pass"),
+      result("security", "pass"),
       result("contributing", "fail"),
     ]);
 
     expect(composition.type).toBe("documents");
     expect(composition.type === "documents" && composition.criteria.map((entry) => [entry.id, entry.status])).toEqual([
-      ["documentation", "pass"],
       ["contributing", "fail"],
+      ["security", "pass"],
     ]);
   });
 
