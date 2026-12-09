@@ -21,6 +21,7 @@ import { componentHref, FUNCTIONALITIES_PATH, SOVEREIGNTY_PATH } from "@/lib/rou
 import { IS_STATIC_SITE } from "@/lib/dataSource/mode";
 import type { Basisset } from "@/lib/basisset";
 import { AI_READY_STARS, buildHistoryIndex, isAiReady, matchesFilter, statusCounts } from "@/lib/historyIndex";
+import { GOOD_PERFORMANCE_RATING, matchesPerformanceFilter, type PerformanceFilter } from "@/lib/performance/summary";
 import { LIFECYCLE_SHORT_LABELS, LIFECYCLE_STATUSES, type LifecycleStatus } from "@/lib/lifecycle";
 
 export type SortKey = "rating" | "date" | "score";
@@ -50,7 +51,16 @@ interface HistoryPageClientProps {
   aiReady?: boolean;
   /** Only components whose overall CSF SEAL is at least this level */
   minSeal?: number | null;
+  /** Only benchmarked components, or only those with a good performance rating */
+  performance?: PerformanceFilter | null;
 }
+
+/** The performance filter chips. */
+const PERFORMANCE_FILTERS: Array<{ value: PerformanceFilter | null; label: string }> = [
+  { value: null, label: "Any" },
+  { value: "measured", label: "Benchmarked" },
+  { value: "good", label: `Rated ${GOOD_PERFORMANCE_RATING} or more` },
+];
 
 /** The minimum overall SEALs the list can filter on. */
 const SEAL_FILTER_LEVELS = [1, 2, 3, 4];
@@ -117,7 +127,13 @@ const IDLE_CHIP_CLASS = "border-gray-300 text-gray-600 bg-white hover:border-cg-
 export function filterLabel(
   status: LifecycleStatus | null,
   basissetOnly: boolean,
-  names: { functionality?: string | null; standard?: string | null; aiReady?: boolean; minSeal?: number | null } = {}
+  names: {
+    functionality?: string | null;
+    standard?: string | null;
+    aiReady?: boolean;
+    minSeal?: number | null;
+    performance?: PerformanceFilter | null;
+  } = {}
 ): string {
   const parts = [status ? `status ${LIFECYCLE_SHORT_LABELS[status]}` : "any status"];
   if (basissetOnly) parts.push("in the basisset");
@@ -125,6 +141,8 @@ export function filterLabel(
   if (names.standard) parts.push(`${names.functionality ? "and " : ""}that support ${names.standard}`);
   if (names.aiReady) parts.push(`with AI readiness of ${AI_READY_STARS} stars or more`);
   if (names.minSeal) parts.push(`with an overall SEAL of ${names.minSeal} or more`);
+  if (names.performance === "measured") parts.push("with a performance benchmark");
+  if (names.performance === "good") parts.push(`with a performance rating of ${GOOD_PERFORMANCE_RATING} or more`);
   return parts.join(" ");
 }
 
@@ -167,6 +185,7 @@ export default function HistoryPageClient({
   functionalityNames = {},
   aiReady = false,
   minSeal = null,
+  performance = null,
 }: HistoryPageClientProps) {
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
@@ -182,12 +201,12 @@ export default function HistoryPageClient({
     () =>
       sortRepositories(
         entries.filter((entry) =>
-          matchesFilter(entry, { status, basisset: basissetOnly, functionality, standard, aiReady, minSeal })
+          matchesFilter(entry, { status, basisset: basissetOnly, functionality, standard, aiReady, minSeal, performance })
         ),
         sort,
         direction
       ),
-    [entries, status, basissetOnly, functionality, standard, aiReady, minSeal, sort, direction]
+    [entries, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, sort, direction]
   );
   const functionalityOptions = useMemo(
     () => filterOptions(entries.map((entry) => entry.functionalities), functionalityNames, functionality),
@@ -202,8 +221,21 @@ export default function HistoryPageClient({
     () => SEAL_FILTER_LEVELS.map((level) => entries.filter((entry) => (entry.sovereignty?.seal ?? -1) >= level).length),
     [entries]
   );
+  const performanceCounts = useMemo(
+    () => ({
+      measured: entries.filter((entry) => matchesPerformanceFilter(entry.performance, "measured")).length,
+      good: entries.filter((entry) => matchesPerformanceFilter(entry.performance, "good")).length,
+    }),
+    [entries]
+  );
   const filtered =
-    status !== null || basissetOnly || functionality !== null || standard !== null || aiReady || minSeal !== null;
+    status !== null ||
+    basissetOnly ||
+    functionality !== null ||
+    standard !== null ||
+    aiReady ||
+    minSeal !== null ||
+    performance !== null;
   const hrefWith = (options: {
     q?: string;
     sort?: SortKey;
@@ -214,6 +246,7 @@ export default function HistoryPageClient({
     standard?: string | null;
     ai?: boolean;
     seal?: number | null;
+    performance?: PerformanceFilter | null;
   }) =>
     buildHistoryHref({
       q: options.q ?? query,
@@ -225,12 +258,14 @@ export default function HistoryPageClient({
       standard: options.standard === undefined ? standard : options.standard,
       ai: options.ai ?? aiReady,
       seal: options.seal === undefined ? minSeal : options.seal,
+      performance: options.performance === undefined ? performance : options.performance,
     });
   const filterText = filterLabel(status, basissetOnly, {
     functionality: functionality ? (functionalityNames[functionality] ?? functionality) : null,
     standard: standard ? (STANDARD_NAMES[standard] ?? standard) : null,
     aiReady,
     minSeal,
+    performance,
   });
   const toggleSelected = (key: string) =>
     setSelected((current) =>
@@ -255,18 +290,18 @@ export default function HistoryPageClient({
 
     const timer = setTimeout(() => {
       requestedQuery.current = term;
-      router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal }), {
+      router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance }), {
         scroll: false,
       });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [searchValue, sort, direction, status, basissetOnly, functionality, standard, aiReady, minSeal, router]);
+  }, [searchValue, sort, direction, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, router]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = normalizeSearchQuery(searchValue);
     requestedQuery.current = term;
-    router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal }), {
+    router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance }), {
         scroll: false,
       });
   }
@@ -308,6 +343,7 @@ export default function HistoryPageClient({
           {standard && <input type="hidden" name="standard" value={standard} />}
           {aiReady && <input type="hidden" name="ai" value="1" />}
           {minSeal && <input type="hidden" name="seal" value={String(minSeal)} />}
+          {performance && <input type="hidden" name="performance" value={performance} />}
           <button
             type="submit"
             className="min-h-[44px] lg:min-h-0 rounded-lg border border-cg-lightblue bg-cg-lightblue/10 px-3 py-1.5 text-sm font-semibold text-cg-blue hover:bg-cg-lightblue/20"
@@ -402,6 +438,28 @@ export default function HistoryPageClient({
             className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-xs text-cg-lightblue hover:underline"
           >
             Sovereignty matrix
+          </Link>
+        </div>
+        <div role="group" aria-label="Filter by performance" className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs text-gray-500">Performance:</span>
+          {PERFORMANCE_FILTERS.map(({ value, label }) => {
+            const isActive = value === performance;
+            return (
+              <Link
+                key={value ?? "any"}
+                href={hrefWith({ performance: value })}
+                aria-current={isActive ? "true" : undefined}
+                className={`${FILTER_CHIP_CLASS} ${isActive ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS}`}
+              >
+                {value === null ? label : `${label} (${performanceCounts[value]})`}
+              </Link>
+            );
+          })}
+          <Link
+            href="/docs/performance"
+            className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-xs text-cg-lightblue hover:underline"
+          >
+            How performance is measured
           </Link>
         </div>
         <div role="group" aria-label="Filter by functionality and standard" className="flex flex-wrap items-end gap-3 pt-1">

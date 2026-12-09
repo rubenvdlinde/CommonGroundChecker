@@ -52,6 +52,8 @@ import { readCodeSignals, type CodeSignals } from "../sovereignty/codeSignals";
 import { hostOf } from "../sovereignty/regions";
 import { checkDeclarations } from "./declarations";
 import { loadDeclarations, readDeclarationFiles } from "../declarations";
+import { checkPerformance } from "../performance/check";
+import type { PerformanceFile } from "../performance/types";
 import {
   getActiveScoringConfig,
   type ActiveScoringConfig,
@@ -156,6 +158,8 @@ export interface RunChecksOptions {
   full?: boolean;
   /** A full scan at least this often; FULL_SCAN_INTERVAL_DAYS or 7 when unset */
   fullScanIntervalDays?: number;
+  /** The stored benchmark runs of this repository (performance.json); the benchmark itself runs in its own job */
+  benchmarks?: PerformanceFile | null;
 }
 
 export async function runChecks(
@@ -643,7 +647,8 @@ export async function runChecksOnContext(
     code: codeSignals,
     repo: repoSignals,
   });
-  const resultsWithRequirementLevels = [...measuredResults, ...sovereignty, ...sfpc].map((result) =>
+  const performance = checkPerformance(options?.benchmarks ?? null, { commit: scanned.commit, now: checkedAt });
+  const resultsWithRequirementLevels = [...measuredResults, ...sovereignty, ...sfpc, performance].map((result) =>
     withTransition(
       {
         ...result,

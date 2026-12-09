@@ -1,0 +1,97 @@
+import type { CheckResult } from "../types";
+import { ratingToStars } from "../stars";
+import { PASS_RATING, WARN_RATING, overallErrorRate, peakOperations, ratePerformance } from "./rating";
+import type { BenchmarkRun, PerformanceFile } from "./types";
+import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS } from "./version";
+
+export const PERFORMANCE_CHECK_ID = "performance";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const BASE = {
+  id: PERFORMANCE_CHECK_ID,
+  title: "Performance benchmark",
+  description:
+    "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+  referenceUrl: "/docs/performance",
+} as const;
+
+export interface PerformanceCheckOptions {
+  /** The commit the scan reads */
+  commit: string | null;
+  now: Date;
+  runnerVersion?: string;
+}
+
+function notMeasured(message: string, run?: BenchmarkRun): CheckResult {
+  return { ...BASE, status: "info", message: `Not measured: ${message}`, evidence: [], ...(run ? { performance: run } : {}) };
+}
+
+/** The newest run of the current runner version, or null. */
+export function currentRun(file: PerformanceFile | null | undefined, runnerVersion = BENCHMARK_RUNNER_VERSION): BenchmarkRun | null {
+  return file?.runs.find((run) => run.runnerVersion === runnerVersion) ?? null;
+}
+
+function shortCommit(commit: string): string {
+  return commit.slice(0, 7);
+}
+
+/**
+ * The performance criterion from the stored benchmarks. A run counts when the
+ * current runner measured it, of the scanned commit or, for another commit, at
+ * most BENCHMARK_VALID_DAYS ago. Anything else is not measured: shown with the
+ * reason and left out of every rating, never counted as 0.
+ */
+export function checkPerformance(file: PerformanceFile | null | undefined, options: PerformanceCheckOptions): CheckResult {
+  const runnerVersion = options.runnerVersion ?? BENCHMARK_RUNNER_VERSION;
+  if (!file || file.runs.length === 0) return notMeasured("no benchmark has run for this repository yet.");
+  const run = currentRun(file, runnerVersion);
+  if (!run) {
+    return notMeasured(
+      `the last benchmark ran with runner ${file.runs[0].runnerVersion}; only runs of runner ${runnerVersion} count.`
+    );
+  }
+  if (run.notMeasured) return notMeasured(run.notMeasured, run);
+
+  const sameCommit = options.commit !== null && run.commit === options.commit;
+  const ageDays = (options.now.getTime() - Date.parse(run.measuredAt)) / DAY_MS;
+  if (!sameCommit && !(ageDays <= BENCHMARK_VALID_DAYS)) {
+    return notMeasured(
+      `the last benchmark measured commit ${shortCommit(run.commit)} on ${run.measuredAt.slice(0, 10)}, more than ${BENCHMARK_VALID_DAYS} days ago and not the scanned commit.`,
+      run
+    );
+  }
+
+  const rated = ratePerformance(run);
+  if (!rated) return notMeasured("the benchmark measured no operation.", run);
+
+  const peak = peakOperations(run.operations);
+  const status = rated.rating >= PASS_RATING ? "pass" : rated.rating >= WARN_RATING ? "warn" : "fail";
+  const scenario = run.scenario ? `${run.scenario.title}${run.scenario.generic ? " (generic)" : ""}` : "unknown scenario";
+  const commitNote = sameCommit ? "" : ` Measured on commit ${shortCommit(run.commit)}, not the scanned commit.`;
+  return {
+    ...BASE,
+    status,
+    rating: rated.rating,
+    starRating: ratingToStars(rated.rating),
+    aspectRatings: { "response-time": rated.responseTime, "error-rate": rated.errorRate },
+    message:
+      `${scenario}, ${run.dataset?.objects ?? 0} objects, ${peak[0]?.vus ?? 0} virtual users: ` +
+      peak.map((stats) => `${stats.operation} p95 ${Math.round(stats.p95Ms)} ms`).join(", ") +
+      `; ${(overallErrorRate(run.operations) * 100).toFixed(2)}% of all requests failed.${commitNote}`,
+    evidence: peak.map(
+      (stats) =>
+        `${stats.operation}: p50 ${Math.round(stats.p50Ms)} ms, p95 ${Math.round(stats.p95Ms)} ms, p99 ${Math.round(stats.p99Ms)} ms, ${stats.throughput.toFixed(1)} req/s, ${(stats.errorRate * 100).toFixed(2)}% failed`
+    ),
+    performance: run,
+  };
+}
+
+/** Keeps the newest run per runner version, newest first, at most `keep` runs. */
+export function addRun(file: PerformanceFile | null | undefined, run: BenchmarkRun, keep = 10): PerformanceFile {
+  const others = (file?.runs ?? []).filter(
+    (existing) => !(existing.runnerVersion === run.runnerVersion && existing.commit === run.commit)
+  );
+  const runs = [run, ...others].sort((a, b) => b.measuredAt.localeCompare(a.measuredAt)).slice(0, keep);
+  return { schemaVersion: 1, runs };
+}

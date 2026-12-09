@@ -12,6 +12,8 @@ import { CSF } from "./frameworks/csf";
 import type { CellMarker, SovereigntySummary } from "./sovereignty/summary";
 import { SFPC } from "./frameworks/sfpc";
 import type { SfpcSummary } from "./sfpc/summary";
+import type { PerformanceSummary } from "./performance/summary";
+import { BENCHMARK_OPERATIONS } from "./performance/types";
 
 export type Winner = "a" | "b" | "equal" | "not-comparable";
 
@@ -156,6 +158,54 @@ export function compareSfpc(a: SfpcSummary | null, b: SfpcSummary | null): SfpcR
     { id: "overall", title: "Overall (mean of the criteria)", a: overall(a), b: overall(b) },
     ...SFPC.objectives.map((item) => ({ id: item.id, title: item.title, a: criterion(a, item.id), b: criterion(b, item.id) })),
   ].map((row) => ({ ...row, winner: winner(row.a, row.b) }));
+}
+
+export interface PerformanceRow {
+  id: string;
+  title: string;
+  /** The rating, or a p95 in milliseconds; null when not measured */
+  a: number | null;
+  b: number | null;
+  winner: Winner;
+}
+
+const PERFORMANCE_OPERATION_TITLES: Record<string, string> = {
+  list: "List (paged), p95",
+  search: "Search, p95",
+  read: "Read one, p95",
+  create: "Create, p95",
+};
+
+/**
+ * The performance rating, then the p95 per operation at peak load. Two
+ * benchmarks only compare when they ran the same scenario and version, with
+ * the same dataset, limits, load and runner; otherwise no side wins.
+ */
+export function comparePerformance(a: PerformanceSummary | null | undefined, b: PerformanceSummary | null | undefined): PerformanceRow[] {
+  const comparable = !!a?.comparisonKey && a.comparisonKey === b?.comparisonKey;
+  const winner = (x: number | null, y: number | null, higherIsBetter: boolean): Winner => {
+    if (!comparable || x === null || y === null) return "not-comparable";
+    if (x === y) return "equal";
+    return (x > y) === higherIsBetter ? "a" : "b";
+  };
+  const rating = { id: "rating", title: "Performance rating", a: a?.rating ?? null, b: b?.rating ?? null };
+  const operations = BENCHMARK_OPERATIONS.filter((operation) => a?.p95Ms[operation] !== undefined || b?.p95Ms[operation] !== undefined).map(
+    (operation) => ({
+      id: operation,
+      title: PERFORMANCE_OPERATION_TITLES[operation],
+      a: a?.p95Ms[operation] ?? null,
+      b: b?.p95Ms[operation] ?? null,
+    })
+  );
+  return [
+    { ...rating, winner: winner(rating.a, rating.b, true) },
+    ...operations.map((row) => ({ ...row, winner: winner(row.a, row.b, false) })),
+  ];
+}
+
+/** True when both sides have a benchmark that compares like for like. */
+export function performanceComparable(a: PerformanceSummary | null | undefined, b: PerformanceSummary | null | undefined): boolean {
+  return !!a?.comparisonKey && a.comparisonKey === b?.comparisonKey;
 }
 
 function side(result: ComparedAnalysis["results"][number] | undefined): CriterionSide | null {

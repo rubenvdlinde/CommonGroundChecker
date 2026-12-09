@@ -1,4 +1,4 @@
-import { criterionDocHref } from "./criteria";
+import { categoryWeightText, criterionDocHref } from "./criteria";
 import { CONTRIBUTION_PLAN_PATH } from "./contributionPlan";
 import { PATH_DOC_HREF, PATH_DOC_SOURCES } from "./pathDocs";
 import { PUBLICCODE_PROFILE_PATH } from "./publiccodeProfile";
@@ -55,6 +55,7 @@ export const ABOUT_SECTIONS: AboutSection[] = [
     blocks: [page("rating"), setup("three-systems"), setup("ai-readiness"), page("checklist-versions")],
   },
   { id: "sovereignty", title: "Sovereignty: the EU Cloud Sovereignty Framework", blocks: [page("sovereignty")] },
+  { id: "performance", title: "Performance: a reproducible benchmark", blocks: [page("performance")] },
   {
     id: "levels-and-lifecycle",
     title: "Levels and lifecycle",
@@ -128,7 +129,7 @@ export const SOURCES_DIAGRAM_INTRO =
   "On the left the four sources, plus our own additions. On the right what the checker measures, grouped by the tool that measures it. A line is thicker when more measures follow from that source. Select a source to see only its measures. On a phone the lines go, and the coloured dots on each measure name its sources.";
 
 export const OWN_ADDITIONS =
-  "We added a few measures of our own. They are informative: shown, never counted in a rating or the verdict. AI readiness shows how easily a coding agent can start on the repository. Project health uses the CHAOSS metrics. The SonarQube comparison puts SonarQube's figures next to the checker's, when a SonarQube server is set.";
+  "We added a few measures of our own. Most are informative: shown, never counted in a rating or the verdict. AI readiness shows how easily a coding agent can start on the repository. Project health uses the CHAOSS metrics. The SonarQube comparison puts SonarQube's figures next to the checker's, when a SonarQube server is set. One addition counts: the performance benchmark, explained in its own section.";
 
 export const PUBLICCODE_BASIS: string[] = [
   "Is publiccode.yml the basis of the setup? Partly, and the line is sharp.",
@@ -193,7 +194,8 @@ export const PUBLICCODE_NOT_READ =
 export const RATING_TEXT: string[] = [
   "The checker groups its criteria into categories, such as Governance, Security and Software Quality. Each criterion passes, warns or fails. The results add up to 1 to 5 stars per aspect, per category and overall, with the same criteria and thresholds for every component.",
   "Some criteria are mandatory. A mandatory criterion that fails stops a component from being suitable, whatever its stars. Informative categories, such as AI readiness, have their own stars but never count in the overall rating.",
-  "Sovereignty (CSF) counts for 10% of the overall rating. It also shows a SEAL level from 0 to 4, explained in the next section.",
+  `Sovereignty (CSF) counts for ${categoryWeightText("Sovereignty (CSF)")} of the overall rating. It also shows a SEAL level from 0 to 4, explained in the next section.`,
+  `Performance counts for ${categoryWeightText("Performance")}. A reproducible benchmark measures it, explained in its own section below. A component without a benchmark is not measured, and the other categories carry its rating.`,
 ];
 
 export const BASISSET_TEXT =

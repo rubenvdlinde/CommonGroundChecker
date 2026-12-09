@@ -1,6 +1,7 @@
 import { CATEGORY_ORDER, type CriteriaCategory } from "./criteria";
 import { CSF } from "./frameworks/csf";
 import { SFPC } from "./frameworks/sfpc";
+import { ERROR_RATE_WEIGHT, RESPONSE_TIME_WEIGHT } from "./performance/rating";
 
 /** How an aspect is rated from the check results. */
 export type AspectSource =
@@ -161,6 +162,29 @@ export const ASPECT_MODEL: CategoryAspects[] = [
       source: { type: "criteria", checkIds: [`sfpc-${criterion.id}`] },
       weight: criterion.weight,
     })),
+  },
+  {
+    category: "Performance",
+    aspects: [
+      {
+        id: "response-time",
+        title: "Response time",
+        source: { type: "check-aspect", checkId: "performance", key: "response-time" },
+        weight: RESPONSE_TIME_WEIGHT,
+      },
+      {
+        id: "error-rate",
+        title: "Error rate",
+        source: { type: "check-aspect", checkId: "performance", key: "error-rate" },
+        weight: ERROR_RATE_WEIGHT,
+      },
+      {
+        id: "resources",
+        title: "Startup and memory",
+        source: { type: "informative", checkId: "performance" },
+        weight: 0,
+      },
+    ],
   },
   {
     category: "AI readiness",

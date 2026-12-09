@@ -8,6 +8,7 @@ export type CriteriaCategory =
   | "Deployment & Operations"
   | "Sovereignty (CSF)"
   | "Standard for Public Code"
+  | "Performance"
   | "AI readiness";
 
 export const CATEGORY_ORDER: CriteriaCategory[] = [
@@ -18,6 +19,7 @@ export const CATEGORY_ORDER: CriteriaCategory[] = [
   "Deployment & Operations",
   "Sovereignty (CSF)",
   "Standard for Public Code",
+  "Performance",
   "AI readiness",
 ];
 
@@ -38,19 +40,26 @@ export type CountedCategory = Exclude<CriteriaCategory, "AI readiness">;
 export type CategoryWeights = Record<CountedCategory, number>;
 
 /**
- * Sovereignty (CSF) and the Standard for Public Code count for 10% each, a
- * proposal that can be adjusted; the other categories keep their proportions
- * in the remaining 80%.
+ * Performance counts for 10%, a proposal that can be adjusted; the other
+ * categories keep their proportions in the remaining 90%. A component without
+ * a benchmark has no Performance rating, and the weighted mean then leaves
+ * the category out instead of counting it as 0.
  */
 export const CATEGORY_WEIGHTS: CategoryWeights = {
-  Governance: 0.16,
-  Architecture: 0.16,
-  Security: 0.2,
-  "Deployment & Operations": 0.16,
-  "Software Quality": 0.12,
-  "Sovereignty (CSF)": 0.1,
-  "Standard for Public Code": 0.1,
+  Governance: 0.144,
+  Architecture: 0.144,
+  Security: 0.18,
+  "Deployment & Operations": 0.144,
+  "Software Quality": 0.108,
+  "Sovereignty (CSF)": 0.09,
+  "Standard for Public Code": 0.09,
+  Performance: 0.1,
 };
+
+/** A category's share of the overall rating as text, such as "9%". */
+export function categoryWeightText(category: CountedCategory, weights: CategoryWeights = CATEGORY_WEIGHTS): string {
+  return `${Math.round(weights[category] * 1000) / 10}%`;
+}
 
 export const RESULT_ORDER_BY_ID: string[] = [
   "sourcecode",
@@ -125,6 +134,7 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "sfpc-make-the-codebase-findable",
   "sfpc-use-a-coherent-style",
   "sfpc-document-codebase-maturity",
+  "performance",
 ];
 
 export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
@@ -200,6 +210,7 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   "sfpc-make-the-codebase-findable": "Standard for Public Code",
   "sfpc-use-a-coherent-style": "Standard for Public Code",
   "sfpc-document-codebase-maturity": "Standard for Public Code",
+  performance: "Performance",
 };
 
 /** DOM id of a criterion's result card, used as the target of links to it. */
@@ -334,6 +345,7 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   "sfpc-make-the-codebase-findable": { introducedIn: "2026.3" },
   "sfpc-use-a-coherent-style": { introducedIn: "2026.3" },
   "sfpc-document-codebase-maturity": { introducedIn: "2026.3" },
+  performance: { introducedIn: "2026.3" },
 };
 
 /** The start of a YYYY-MM-DD date in UTC, or null for anything else. */

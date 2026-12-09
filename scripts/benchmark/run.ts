@@ -1,0 +1,598 @@
+/**
+ * Benchmarks components and writes performance.json next to their scan data.
+ *
+ *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
+ *       [--objects N] [--warmup S] [--duration S] [--vus 1,10] [--ref REF]
+ *       [--project-prefix NAME] [--keep] [--no-rate]
+ *
+ * For each repository: check out the scanned commit (from the data directory's
+ * latest.json, else the default branch), start it from its own deployment (a
+ * Nextcloud app in a pinned Nextcloud, else the repository's compose file,
+ * built at that commit), with the same CPU and memory limits for every
+ * service, wait until the API answers, seed --objects objects through the
+ * API, and run k6 inside the component's network: a warm-up that is left out,
+ * then --duration seconds per number of virtual users. The run is stored in
+ * <data>/repositories/<host>/<owner>/<repo>/performance.json and, unless
+ * --no-rate, the performance criterion and the ratings in latest.json are
+ * updated. A component that cannot be started or has no scenario is stored
+ * as not measured, with the reason. Everything it started is removed again
+ * unless --keep. Needs Docker with compose; nothing runs on the host but git.
+ * Exit codes: 0 done (also with components not measured), 2 could not run.
+ */
+import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import yaml from "js-yaml";
+import { findOpenApiFiles } from "../../src/lib/checkers/openapi";
+import { addRun, checkPerformance } from "../../src/lib/performance/check";
+import {
+  DEFAULT_LIMITS,
+  NEXTCLOUD_IMAGE,
+  NEXTCLOUD_DB_IMAGE,
+  chooseDeployment,
+  composeOverride,
+  freeSubnets,
+  nextcloudCompose,
+  pickApiService,
+  type ComposeConfig,
+} from "../../src/lib/performance/deployment";
+import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
+import { chooseScenario, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
+import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "../../src/lib/performance/types";
+import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
+import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
+import { withPerformanceResult } from "../../src/lib/performance/apply";
+import type { LatestFile } from "../../src/lib/staticSite/records";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const K6_IMAGE = `grafana/k6:${K6_VERSION}`;
+const CURL_IMAGE = "curlimages/curl:8.11.1";
+const COMPOSER_IMAGE = "composer:2.8.12";
+const DATASET_SEED = "cgc-benchmark-1";
+const HEALTH_TIMEOUT_SECONDS = 900;
+const NO_RUN = 2;
+
+export interface BenchmarkArgs {
+  only: string[];
+  data: string;
+  work: string;
+  objects: number;
+  load: BenchmarkLoad;
+  ref: string | null;
+  prefix: string;
+  keep: boolean;
+  rate: boolean;
+}
+
+export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
+  const args: BenchmarkArgs = {
+    only: [],
+    data: "data",
+    work: path.join(os.tmpdir(), "cgc-benchmark"),
+    objects: DEFAULT_OBJECTS,
+    load: { ...DEFAULT_LOAD, vus: [...DEFAULT_LOAD.vus] },
+    ref: null,
+    prefix: "benchmark",
+    keep: false,
+    rate: true,
+  };
+  const value = (i: number, flag: string): string => {
+    const v = argv[i + 1];
+    if (v === undefined || v.startsWith("--")) throw new Error(`${flag} needs a value`);
+    return v;
+  };
+  const whole = (raw: string, flag: string, min: number): number => {
+    const n = Number(raw);
+    if (!Number.isInteger(n) || n < min) throw new Error(`${flag} needs a whole number of ${min} or more`);
+    return n;
+  };
+  for (let i = 0; i < argv.length; i += 1) {
+    const a = argv[i];
+    if (a === "--only") args.only.push(value(i++, a));
+    else if (a === "--data") args.data = value(i++, a);
+    else if (a === "--work") args.work = value(i++, a);
+    else if (a === "--objects") args.objects = whole(value(i++, a), a, 0);
+    else if (a === "--warmup") args.load.warmupSeconds = whole(value(i++, a), a, 0);
+    else if (a === "--duration") args.load.durationSeconds = whole(value(i++, a), a, 10);
+    else if (a === "--vus") args.load.vus = value(i++, a).split(",").map((v) => whole(v, a, 1));
+    else if (a === "--ref") args.ref = value(i++, a);
+    else if (a === "--project-prefix") args.prefix = value(i++, a).replace(/[^a-z0-9-]/g, "");
+    else if (a === "--keep") args.keep = true;
+    else if (a === "--no-rate") args.rate = false;
+    else throw new Error(`unknown argument ${a}`);
+  }
+  if (args.only.length === 0) throw new Error("give at least one --only URL");
+  return args;
+}
+
+function log(message: string) {
+  process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${message}\n`);
+}
+
+interface Run {
+  code: number;
+  stdout: string;
+  stderr: string;
+}
+
+function run(command: string, args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv; quiet?: boolean } = {}): Promise<Run> {
+  return new Promise((resolve) => {
+    const child = spawn(command, args, { cwd: options.cwd, env: { ...process.env, ...options.env }, stdio: ["ignore", "pipe", "pipe"] });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.on("data", (chunk) => (stdout += String(chunk)));
+    child.stderr.on("data", (chunk) => (stderr += String(chunk)));
+    child.on("error", (error) => resolve({ code: 127, stdout, stderr: `${stderr}\n${error.message}` }));
+    child.on("close", (code, signal) => resolve({ code: code ?? (signal === "SIGBUS" ? 135 : 1), stdout, stderr }));
+  });
+}
+
+/** Docker's CLI has crashed with SIGBUS on this kind of host: such a crash is retried once after a minute. */
+async function docker(args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv } = {}): Promise<Run> {
+  const first = await run("docker", args, options);
+  if (first.code !== 135 && first.code !== 139) return first;
+  log(`docker ${args[0]} crashed (exit ${first.code}); retrying once in 60 s`);
+  await new Promise((resolve) => setTimeout(resolve, 60_000));
+  return run("docker", args, options);
+}
+
+async function must(result: Promise<Run>, what: string): Promise<string> {
+  const done = await result;
+  if (done.code !== 0) {
+    const lines = `${done.stderr}\n${done.stdout}`.split("\n").filter((line) => line.trim() && !/obsolete/.test(line));
+    throw new Error(`${what} failed (exit ${done.code}): ${lines.slice(-6).join(" ").slice(-600)}`);
+  }
+  return done.stdout;
+}
+
+async function machineInfo(): Promise<MachineInfo> {
+  const version = await docker(["version", "--format", "{{.Server.Version}}"]);
+  return {
+    cpuModel: os.cpus()[0]?.model.trim() ?? "unknown",
+    cpus: os.cpus().length,
+    memoryMb: Math.round(os.totalmem() / 1024 / 1024),
+    os: `${os.type()} ${os.release()}`,
+    docker: version.code === 0 ? version.stdout.trim() : "unknown",
+    k6: K6_IMAGE.split(":")[1],
+  };
+}
+
+async function resolveCommit(url: string, ref: string | null): Promise<{ ref: string | null; commit: string }> {
+  const out = await must(run("git", ["ls-remote", url, ref ?? "HEAD", ...(ref ? [`refs/tags/${ref}^{}`] : [])]), "git ls-remote");
+  const lines = out.trim().split("\n").filter(Boolean);
+  const peeled = lines.find((line) => line.endsWith("^{}")) ?? lines[0];
+  if (!peeled) throw new Error(`${ref ?? "HEAD"} not found in ${url}`);
+  return { ref, commit: peeled.split(/\s+/)[0] };
+}
+
+async function checkout(url: string, commit: string, dir: string): Promise<string[]> {
+  await rm(dir, { recursive: true, force: true });
+  await mkdir(dir, { recursive: true });
+  await must(run("git", ["init", "-q"], { cwd: dir }), "git init");
+  await must(run("git", ["fetch", "-q", "--depth", "1", url, commit], { cwd: dir }), "git fetch");
+  await must(run("git", ["checkout", "-q", "FETCH_HEAD"], { cwd: dir }), "git checkout");
+  return (await must(run("git", ["ls-files"], { cwd: dir }), "git ls-files")).split("\n").filter(Boolean);
+}
+
+async function readText(file: string): Promise<string | null> {
+  try {
+    return await readFile(file, "utf-8");
+  } catch {
+    return null;
+  }
+}
+
+function parseDocument(text: string | null): unknown {
+  if (!text) return null;
+  try {
+    return yaml.load(text);
+  } catch {
+    return null;
+  }
+}
+
+/** Credentials from the repository's own development configuration (django-setup-configuration files). */
+async function credentialsFor(choice: ScenarioChoice, dir: string, tree: string[]): Promise<ScenarioAuth | null> {
+  const id = choice.scenario.id;
+  if (id === "openregister-objects") return { type: "basic", user: "admin", password: "admin" };
+  if (id === "generic-openapi-get") return { type: "none" };
+  const files = tree.filter((file) => /setup_configuration\/[^/]+\.ya?ml$/.test(file) && !/oidc/i.test(file));
+  for (const file of files) {
+    const data = parseDocument(await readText(path.join(dir, file))) as Record<string, unknown> | null;
+    if (!data) continue;
+    if (id === "zgw-zaken") {
+      const item = (data.vng_api_common_credentials as { items?: Array<{ identifier?: string; secret?: string }> } | undefined)?.items?.[0];
+      if (item?.identifier && item.secret) return { type: "zgw-jwt", clientId: item.identifier, secret: item.secret };
+    }
+    if (id === "klantinteracties-partijen") {
+      const item = (data.tokenauth as { items?: Array<{ token?: string }> } | undefined)?.items?.[0];
+      if (item?.token) return { type: "token", header: "Authorization", prefix: "Token ", token: item.token };
+    }
+  }
+  return null;
+}
+
+/** Environment the runner adds: no outgoing notifications, so a run never reaches a service outside the network. */
+function extraEnvironment(choice: ScenarioChoice, config: ComposeConfig, apiService: string): Record<string, Record<string, string>> {
+  if (choice.scenario.id !== "zgw-zaken" && choice.scenario.id !== "klantinteracties-partijen") return {};
+  const image = config.services[apiService]?.image;
+  const env: Record<string, Record<string, string>> = {};
+  for (const [name, service] of Object.entries(config.services)) {
+    if (name === apiService || (image && service.image === image)) env[name] = { NOTIFICATIONS_DISABLED: "true" };
+  }
+  return env;
+}
+
+/** Subnets every Docker network on the host uses, so the runner can pick free ones. */
+async function usedSubnets(): Promise<string[]> {
+  const ids = (await docker(["network", "ls", "-q"])).stdout.split("\n").filter(Boolean);
+  if (ids.length === 0) return [];
+  const out = await docker(["network", "inspect", "--format", "{{range .IPAM.Config}}{{.Subnet}} {{end}}", ...ids]);
+  return out.stdout.split(/\s+/).filter(Boolean);
+}
+
+async function projectContainers(project: string): Promise<string[]> {
+  const out = await docker(["ps", "-q", "--filter", `label=com.docker.compose.project=${project}`]);
+  return out.stdout.split("\n").filter(Boolean);
+}
+
+/** Memory of every container of the project together, in MB. */
+async function memoryMb(project: string): Promise<number | null> {
+  const containers = await projectContainers(project);
+  if (containers.length === 0) return null;
+  const out = await docker(["stats", "--no-stream", "--format", "{{.MemUsage}}", ...containers]);
+  if (out.code !== 0) return null;
+  return Math.round(out.stdout.split("\n").filter(Boolean).reduce((sum, line) => sum + parseMemoryMb(line), 0));
+}
+
+async function httpStatus(network: string, url: string, auth?: string): Promise<{ status: number; body: string }> {
+  const out = await docker([
+    "run", "--rm", "--network", network, CURL_IMAGE, "-s", "-m", "10", ...(auth ? ["-u", auth] : []),
+    "-H", "Host: " + new URL(url).host, "-w", "\n%{http_code}", url,
+  ]);
+  const lines = out.stdout.trimEnd().split("\n");
+  return { status: Number(lines.pop()) || 0, body: lines.join("\n") };
+}
+
+async function waitFor(what: string, test: () => Promise<boolean>, timeoutSeconds = HEALTH_TIMEOUT_SECONDS): Promise<void> {
+  const deadline = Date.now() + timeoutSeconds * 1000;
+  while (Date.now() < deadline) {
+    if (await test()) return;
+    await new Promise((resolve) => setTimeout(resolve, 5000));
+  }
+  throw new Error(`${what} did not happen within ${timeoutSeconds} s`);
+}
+
+interface Started {
+  project: string;
+  network: string;
+  baseUrl: string;
+  startupSeconds: number;
+  deployment: NonNullable<BenchmarkRun["deployment"]>;
+  down: () => Promise<void>;
+}
+
+async function startNextcloudApp(appId: string, dir: string, workDir: string, project: string, choice: ScenarioChoice): Promise<Started> {
+  if (existsSync(path.join(dir, "composer.json"))) {
+    log(`composer install --no-dev for ${appId}`);
+    await must(
+      docker([
+        "run", "--rm", "--name", `${project}-composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
+        "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
+      ]),
+      "composer install"
+    );
+  }
+  const composeFile = path.join(workDir, "nextcloud.compose.yml");
+  const [subnet] = freeSubnets(await usedSubnets(), project, 1);
+  await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet));
+  const compose = (args: string[]) => docker(["compose", "-p", project, "-f", composeFile, ...args]);
+  const network = `${project}-default`;
+  const down = async () => void (await compose(["down", "-v", "--remove-orphans"]));
+  const started = Date.now();
+  try {
+    await must(compose(["up", "-d"]), "docker compose up");
+    await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
+    await must(
+      docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "app:enable", "--force", appId]),
+      `occ app:enable ${appId}`
+    );
+    const health = `http://nextcloud${choice.scenario.healthPath}`;
+    await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
+  } catch (error) {
+    await down();
+    throw error;
+  }
+  return {
+    project,
+    network,
+    baseUrl: "http://nextcloud",
+    startupSeconds: Math.round((Date.now() - started) / 1000),
+    deployment: {
+      path: "nextcloud-app",
+      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ`,
+      images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE],
+    },
+    down,
+  };
+}
+
+async function startCompose(file: string, dir: string, workDir: string, project: string, choice: ScenarioChoice, commit: string): Promise<Started> {
+  const composePath = path.join(dir, file);
+  const config = JSON.parse(
+    await must(docker(["compose", "-p", project, "-f", composePath, "config", "--format", "json"], { cwd: path.dirname(composePath) }), "docker compose config")
+  ) as ComposeConfig;
+  const api = pickApiService(config);
+  if (!api) throw new NotMeasured(`no service in ${file} publishes a port the API could be on.`);
+
+  // Built services get an image name of their own, so sibling services that share the image run the commit's build.
+  const renamed: Record<string, string> = {};
+  for (const [name, service] of Object.entries(config.services)) {
+    if (service.build !== undefined && service.image) {
+      renamed[service.image] = `${project}-${name.replace(/[^a-z0-9-]/gi, "-")}:${commit.slice(0, 12)}`.toLowerCase();
+    }
+  }
+  const images = Object.fromEntries(
+    Object.entries(config.services).flatMap(([name, service]) =>
+      service.image && renamed[service.image] ? [[name, renamed[service.image]]] : []
+    )
+  );
+  const overrideFile = path.join(workDir, "benchmark.override.yml");
+  const networkNames = Object.keys(config.networks ?? {}).sort();
+  const free = freeSubnets(await usedSubnets(), project, networkNames.length);
+  const subnets = Object.fromEntries(networkNames.map((name, index) => [name, free[index]]));
+  await writeFile(
+    overrideFile,
+    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, subnets })
+  );
+
+  const compose = (args: string[]) =>
+    docker(["compose", "-p", project, "-f", composePath, "-f", overrideFile, ...args], { cwd: path.dirname(composePath) });
+  const down = async () => {
+    await compose(["down", "-v", "--remove-orphans"]);
+    for (const image of new Set(Object.values(renamed))) await docker(["image", "rm", image]);
+  };
+  const networkKey = Object.keys(config.services[api.service].networks ?? {})[0] ?? "default";
+  const network = `${project}-${networkKey}`;
+  try {
+    if (Object.keys(renamed).length > 0) {
+      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)}`);
+      await must(compose(["build"]), "docker compose build");
+    }
+    const toPull = Object.keys(config.services).filter((name) => !images[name]);
+    if (toPull.length > 0) await must(compose(["pull", "--quiet", ...toPull]), "docker compose pull");
+  } catch (error) {
+    await down();
+    throw new NotMeasured(`the deployment in ${file} could not be built or pulled: ${(error as Error).message.slice(0, 300)}`);
+  }
+  const baseUrl = `http://${api.service}:${api.port}`;
+  const started = Date.now();
+  try {
+    await must(compose(["up", "-d"]), "docker compose up");
+    const health = `${baseUrl}${choice.scenario.healthPath}`;
+    await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
+  } catch (error) {
+    await down();
+    throw new NotMeasured(`the deployment in ${file} did not become healthy: ${(error as Error).message.slice(0, 300)}`);
+  }
+  const listed = await compose(["images", "--format", "json"]);
+  let imageList: string[] = [];
+  try {
+    imageList = (JSON.parse(listed.stdout) as Array<{ Repository: string; Tag: string; ID: string }>).map(
+      (image) => `${image.Repository}:${image.Tag}@${image.ID.replace(/^sha256:/, "").slice(0, 12)}`
+    );
+  } catch {
+    // An older compose prints no JSON; the images are then not listed.
+  }
+  return {
+    project,
+    network,
+    baseUrl,
+    startupSeconds: Math.round((Date.now() - started) / 1000),
+    deployment: {
+      path: "repository-compose",
+      detail: `${file} from the repository, services with a build section built at the commit, API on ${api.service}:${api.port}`,
+      images: [...new Set(imageList)].sort(),
+    },
+    down,
+  };
+}
+
+class NotMeasured extends Error {}
+
+async function k6(started: Started, workDir: string, env: Record<string, string>, label: string): Promise<{ summary: unknown; peakMb: number | null }> {
+  const outDir = path.join(workDir, `k6-${label}`);
+  await rm(outDir, { recursive: true, force: true });
+  await mkdir(outDir, { recursive: true });
+  const name = `${started.project}-k6-${label}`;
+  let peakMb: number | null = null;
+  let sampling = true;
+  const sampler = (async () => {
+    while (sampling) {
+      const mb = await memoryMb(started.project);
+      if (mb !== null) peakMb = Math.max(peakMb ?? 0, mb);
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
+  })();
+  const result = await docker([
+    "run", "--rm", "--name", name, "--network", started.network, "--cpus", "2", "--memory", "1g",
+    "-u", `${process.getuid?.() ?? 0}`,
+    "-v", `${path.join(HERE, "k6")}:/scripts:ro`, "-v", `${outDir}:/out`,
+    ...Object.entries({ ...env, BASE_URL: started.baseUrl, SEED: DATASET_SEED }).flatMap(([key, value]) => ["-e", `${key}=${value}`]),
+    K6_IMAGE, "run", "--quiet", "--no-color", "/scripts/main.js",
+  ]);
+  sampling = false;
+  await sampler;
+  await writeFile(path.join(workDir, `k6-${label}.log`), `${result.stdout}\n${result.stderr}`);
+  const summary = await readText(path.join(outDir, "summary.json"));
+  if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${result.stderr.trim().slice(-600)}`);
+  return { summary: JSON.parse(summary), peakMb };
+}
+
+async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo): Promise<BenchmarkRun> {
+  const repoPath = repositoryPath(url);
+  const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
+  const latest = JSON.parse((await readText(path.join(dataDir, "latest.json"))) ?? "null") as LatestFile | null;
+  const ref = args.ref ?? latest?.analysis.scannedRef ?? null;
+  const resolved = latest?.analysis.scannedCommit && !args.ref
+    ? { ref, commit: latest.analysis.scannedCommit }
+    : await resolveCommit(url, args.ref);
+  const slug = `${repoPath.owner}-${repoPath.repo}`.toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 40);
+  const project = `${args.prefix}-${slug}`;
+  const workDir = path.join(path.resolve(args.work), slug);
+  const dir = path.join(workDir, "checkout");
+  await mkdir(workDir, { recursive: true });
+  const base: BenchmarkRun = {
+    schemaVersion: 1,
+    runnerVersion: BENCHMARK_RUNNER_VERSION,
+    repoUrl: url,
+    ref: resolved.ref,
+    commit: resolved.commit,
+    measuredAt: new Date().toISOString(),
+    notMeasured: null,
+    scenario: null,
+    deployment: null,
+    dataset: null,
+    limits: DEFAULT_LIMITS,
+    load: args.load,
+    machine,
+    startupSeconds: null,
+    memory: null,
+    operations: [],
+  };
+  const notMeasured = (reason: string, extra: Partial<BenchmarkRun> = {}): BenchmarkRun => ({ ...base, ...extra, notMeasured: reason });
+
+  log(`${url} at ${resolved.commit.slice(0, 12)}: checking out`);
+  const tree = await checkout(url, resolved.commit, dir);
+  const deployment = chooseDeployment(tree, await readText(path.join(dir, "appinfo/info.xml")));
+  const openApiFiles = await Promise.all(
+    findOpenApiFiles(tree).slice(0, 25).map(async (file) => ({ path: file, document: parseDocument(await readText(path.join(dir, file))) }))
+  );
+  const choice = chooseScenario(openApiFiles, deployment.path === "nextcloud-app" ? deployment.appId : null);
+  if (deployment.path === null) return notMeasured(deployment.reason);
+  if (!choice) return notMeasured("the repository has no OpenAPI file to derive a scenario from.");
+  const scenario = { id: choice.scenario.id, version: choice.scenario.version, title: choice.scenario.title, generic: choice.scenario.generic };
+  const auth = await credentialsFor(choice, dir, tree);
+  if (!auth) return notMeasured(`no API credentials for the ${choice.scenario.title} scenario in the repository's development configuration.`, { scenario });
+  log(`${url}: ${deployment.path}, scenario ${choice.scenario.id} (${choice.reason})`);
+
+  let started: Started;
+  try {
+    started = deployment.path === "nextcloud-app"
+      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice)
+      : await startCompose(deployment.file, dir, workDir, project, choice, resolved.commit);
+  } catch (error) {
+    if (error instanceof NotMeasured) return notMeasured(error.message, { scenario });
+    return notMeasured(`the deployment did not start: ${(error as Error).message.slice(0, 400)}`, { scenario });
+  }
+  log(`${url}: up in ${started.startupSeconds} s`);
+  try {
+    const common = {
+      SCENARIO: choice.scenario.id,
+      AUTH: JSON.stringify(auth),
+      OBJECTS: String(choice.scenario.generic ? 0 : args.objects),
+      OPERATIONS: JSON.stringify(choice.scenario.operations),
+      PATHS: JSON.stringify(choice.paths ?? []),
+    };
+    log(`${url}: seeding ${common.OBJECTS} objects`);
+    const seed = await k6(started, workDir, { ...common, MODE: "seed" }, "seed");
+    const seeded = parseK6Summary(seed.summary, []);
+    if (seeded.setupData === null) throw new NotMeasured("the scenario setup failed; see the k6 log of the seed run.");
+    if (seeded.seedErrorRate !== null && seeded.seedErrorRate > 0.01) {
+      throw new NotMeasured(`seeding failed: ${(seeded.seedErrorRate * 100).toFixed(1)}% of the create requests failed.`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+    const atRestMb = await memoryMb(started.project);
+    log(`${url}: load, ${args.load.warmupSeconds} s warm-up then ${args.load.durationSeconds} s at ${args.load.vus.join(" and ")} virtual users`);
+    const load = await k6(
+      started,
+      workDir,
+      {
+        ...common,
+        MODE: "load",
+        CTX: JSON.stringify(seeded.setupData),
+        WARMUP: String(args.load.warmupSeconds),
+        DURATION: String(args.load.durationSeconds),
+        VUS: JSON.stringify(args.load.vus),
+      },
+      "load"
+    );
+    const measured = parseK6Summary(load.summary, args.load.vus, args.load.durationSeconds);
+    return {
+      ...base,
+      scenario,
+      deployment: started.deployment,
+      dataset: { objects: Number(common.OBJECTS), seed: DATASET_SEED },
+      startupSeconds: started.startupSeconds,
+      memory: atRestMb !== null && load.peakMb !== null ? { atRestMb, underLoadMb: load.peakMb } : null,
+      operations: measured.operations,
+    };
+  } catch (error) {
+    return notMeasured(error instanceof NotMeasured ? error.message : `the benchmark failed: ${(error as Error).message.slice(0, 400)}`, {
+      scenario,
+      deployment: started.deployment,
+      startupSeconds: started.startupSeconds,
+    });
+  } finally {
+    if (!args.keep) {
+      log(`${url}: removing the containers`);
+      await started.down();
+    }
+  }
+}
+
+async function main(argv: string[]): Promise<number> {
+  let args: BenchmarkArgs;
+  try {
+    args = parseBenchmarkArgs(argv);
+  } catch (error) {
+    process.stderr.write(`benchmark: ${(error as Error).message}\n`);
+    return NO_RUN;
+  }
+  if ((await run("docker", ["compose", "version"])).code !== 0) {
+    process.stderr.write("benchmark: needs docker with the compose plugin\n");
+    return NO_RUN;
+  }
+  const machine = await machineInfo();
+  for (const raw of args.only) {
+    const url = normalizeRepositoryUrl(raw);
+    const repoPath = repositoryPath(url);
+    const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
+    let result: BenchmarkRun;
+    try {
+      result = await benchmark(url, args, machine);
+    } catch (error) {
+      log(`${url}: could not run: ${(error as Error).message}`);
+      continue;
+    }
+    const file = path.join(dataDir, "performance.json");
+    const previous = JSON.parse((await readText(file)) ?? "null") as PerformanceFile | null;
+    await mkdir(dataDir, { recursive: true });
+    const next = addRun(previous, result);
+    await writeFile(file, `${JSON.stringify(next, null, 1)}\n`);
+    log(`${url}: ${result.notMeasured ? `not measured: ${result.notMeasured}` : result.operations.map((o) => `${o.operation}@${o.vus} p95 ${Math.round(o.p95Ms)} ms`).join(", ")}`);
+    if (args.rate) {
+      const latestFile = path.join(dataDir, "latest.json");
+      const latest = JSON.parse((await readText(latestFile)) ?? "null") as LatestFile | null;
+      if (latest) {
+        const criterion = checkPerformance(next, { commit: latest.analysis.scannedCommit ?? null, now: new Date() });
+        const rated = withPerformanceResult(latest, criterion);
+        await writeFile(latestFile, `${JSON.stringify(rated, null, 1)}\n`);
+        log(`${url}: latest.json rated ${latest.analysis.rating ?? "none"} -> ${rated.analysis.rating ?? "none"} (Performance ${rated.analysis.categoryRatings.Performance ?? "not measured"})`);
+      }
+    }
+  }
+  return 0;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2))
+    .then((code) => process.exit(code))
+    .catch((error: unknown) => {
+      process.stderr.write(`benchmark: ${error instanceof Error ? error.stack ?? error.message : String(error)}\n`);
+      process.exit(NO_RUN);
+    });
+}

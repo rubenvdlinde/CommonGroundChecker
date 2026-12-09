@@ -26,7 +26,8 @@ export function readHistoryParams(params: { get(name: string): string | null }):
       params.get("functionality") ?? undefined,
       params.get("standard") ?? undefined,
       params.get("ai") ?? undefined,
-      params.get("seal") ?? undefined
+      params.get("seal") ?? undefined,
+      params.get("performance") ?? undefined
     ),
   };
 }
@@ -69,6 +70,7 @@ export default function StaticHistoryIndex({
       standard={filter.standard ?? null}
       aiReady={filter.aiReady === true}
       minSeal={filter.minSeal ?? null}
+      performance={filter.performance ?? null}
       functionalityNames={functionalityNames}
       basisset={basisset}
       today={today}

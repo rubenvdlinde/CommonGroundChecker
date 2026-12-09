@@ -2,6 +2,7 @@ import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "./checkers/config";
 import { CRITERION_DOCS, findCriterionDoc, resolveCriterionDoc, type CriterionSource } from "./criterionDocs";
 import { BASISSET_PAGE_HREF, COMPARE_PAGE_HREF, FUNCTIONALITIES_PAGE_HREF } from "./measuringStickDocs";
 import { SFPC } from "./frameworks/sfpc";
+import { categoryWeightText } from "./criteria";
 
 /** The sources the diagram draws on the left, with our own informative additions last. */
 export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "csf" | "own";
@@ -45,6 +46,7 @@ const CRITERION_SOURCE_TO_DIAGRAM: Record<CriterionSource, DiagramSourceId | nul
   agents: null,
   csf: "csf",
   sfpc: "fpc",
+  benchmark: "own",
 };
 
 /** A measure that is not a criterion: a level, a page or a count the checker derives from the results. */
@@ -148,6 +150,12 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
     criteria: SFPC.objectives.map((criterion) => `sfpc-${criterion.id}`),
   },
   {
+    id: "performance",
+    name: "Performance",
+    tool: "k6 against the component started from its own deployment, in a weekly job of its own",
+    criteria: ["performance"],
+  },
+  {
     id: "ai-readiness",
     name: "AI readiness",
     tool: "a look at the file tree, our own addition",
@@ -184,7 +192,7 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
     items: [
       `All ${SFPC.questions.length} requirements of version ${SFPC.version}: ${SFPC.questions.filter((question) => question.measurability !== "declaration").length} measured or signalled, the rest declared`,
       "MUST weighs 3, SHOULD 1, MAY 0",
-      "Counts for 10% of the overall rating (our proposal)",
+      `Counts for ${categoryWeightText("Standard for Public Code")} of the overall rating (our proposal)`,
     ],
   },
   {
@@ -193,14 +201,15 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
     text: "The European Commission's 48 questions on sovereignty in eight objectives, each answer worth points and a SEAL level from 0 to 4.",
     items: [
       "The overall SEAL is the lowest objective",
-      "Counts for 10% of the overall rating (our proposal)",
+      `Counts for ${categoryWeightText("Sovereignty (CSF)")} of the overall rating (our proposal)`,
       "Measured where the repository can tell, declared by the supplier elsewhere",
     ],
   },
   {
     id: "own",
     name: "Our own additions",
-    text: "AI readiness, CHAOSS project health and the SonarQube comparison. Shown for information, never counted.",
+    text: "AI readiness, CHAOSS project health and the SonarQube comparison are shown for information and never counted. The performance benchmark is the one addition that counts.",
+    items: [`Performance: a reproducible benchmark, ${categoryWeightText("Performance")} of the overall rating (our proposal)`],
   },
 ];
 

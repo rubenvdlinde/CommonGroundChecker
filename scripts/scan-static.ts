@@ -19,7 +19,8 @@
  * (src/lib/githubRateLimit.ts); all waits together take at most
  * --max-pause-minutes (default 180), and time spent waiting does not count
  * against --timeout-minutes. A scan that still fails on a rate limit is run
- * once more. Retired repositories are not scanned. A failed scan keeps the previous
+ * once more. The performance criterion is read from performance.json, which
+ * the benchmark job (npm run benchmark) writes. Retired repositories are not scanned. A failed scan keeps the previous
  * analysis and is reported in the index as `lastError`.
  * Exit codes: 0 done (also with failed scans), 1 every scan failed, 2 could not run.
  */
@@ -146,6 +147,7 @@ async function main(argv: string[]): Promise<number> {
   type HistoryFile = import("../src/lib/staticSite/records").HistoryFile;
   type RepositoriesConfig = import("../src/lib/staticSite/config").RepositoriesConfig;
   type SlasConfig = import("../src/lib/staticSite/config").SlasConfig;
+  type PerformanceFile = import("../src/lib/performance/types").PerformanceFile;
 
   const repositoriesRaw = parseYaml(readFileSync(path.join(CHECKER_ROOT, "config/repositories.yml"), "utf-8"));
   const slasRaw = parseYaml(readFileSync(path.join(CHECKER_ROOT, "config/slas.yml"), "utf-8"));
@@ -196,6 +198,7 @@ async function main(argv: string[]): Promise<number> {
       const started = Date.now();
       try {
         const previous = await readJson<LatestFile>(path.join(dir, "latest.json"));
+        const benchmarks = await readJson<PerformanceFile>(path.join(dir, "performance.json"));
         const scan = () => withTimeout(
           runChecks(url, {
             helmChartLocations: entry.hints?.helm ?? [],
@@ -208,6 +211,7 @@ async function main(argv: string[]): Promise<number> {
             ...(entry.scanRef ? { ref: entry.scanRef } : {}),
             full: args.full,
             previousAnalysis: toPreviousAnalysis(previous?.analysis),
+            benchmarks,
           } as Parameters<typeof runChecks>[1]),
           args.timeoutMinutes,
           `The scan of ${url}`,

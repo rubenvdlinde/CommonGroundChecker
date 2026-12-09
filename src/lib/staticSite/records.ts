@@ -11,6 +11,7 @@
  */
 import { sovereigntySummaryOf, type SovereigntySummary } from "../sovereignty/summary";
 import { sfpcSummaryOf, type SfpcSummary } from "../sfpc/summary";
+import { performanceSummaryOf, type PerformanceSummary } from "../performance/summary";
 import { countIssues } from "@/lib/issues";
 import { adoptionFactsOf, withAdoptionConditions } from "@/lib/ratings";
 import { computeMaintained, declaredUsersOf, developmentStatusOf } from "@/lib/maintained";
@@ -151,6 +152,8 @@ export interface IndexLatestAnalysis extends ScannedRef {
   sovereignty: SovereigntySummary | null;
   /** The Standard for Public Code compliance per criterion; null when the analysis has none */
   sfpc: SfpcSummary | null;
+  /** The performance rating and p95 per operation; null when the analysis has no performance result */
+  performance?: PerformanceSummary | null;
 }
 
 /** One repository in index.json: the fields of GET /api/repositories, plus what the static site adds. */
@@ -426,6 +429,7 @@ export function buildIndexEntry(source: IndexSource, now: Date): IndexEntry {
           standardsEvidence: standardsEvidenceOf(analysis.results),
           sovereignty: sovereigntySummaryOf(analysis.results),
           sfpc: sfpcSummaryOf(analysis.results),
+          performance: performanceSummaryOf(analysis.results),
         }
       : null,
     basisset: config.basisset === true,

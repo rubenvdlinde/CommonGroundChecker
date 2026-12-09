@@ -1,0 +1,79 @@
+// Helpers shared by the k6 scenarios: authentication, requests tagged by operation, checks.
+import http from "k6/http";
+import crypto from "k6/crypto";
+import encoding from "k6/encoding";
+
+export const BASE_URL = __ENV.BASE_URL;
+export const AUTH = JSON.parse(__ENV.AUTH || '{"type":"none"}');
+export const OBJECTS = Number(__ENV.OBJECTS || "1000");
+export const SEED = __ENV.SEED || "cgc-benchmark-1";
+
+let jwt = null;
+let jwtIssuedAt = 0;
+
+function zgwJwt() {
+  const now = Math.floor(Date.now() / 1000);
+  if (jwt && now - jwtIssuedAt < 300) return jwt;
+  const header = encoding.b64encode(JSON.stringify({ alg: "HS256", typ: "JWT" }), "rawurl");
+  const payload = encoding.b64encode(
+    JSON.stringify({
+      iss: AUTH.clientId,
+      iat: now,
+      client_id: AUTH.clientId,
+      user_id: "benchmark",
+      user_representation: "benchmark",
+    }),
+    "rawurl"
+  );
+  const signature = crypto.hmac("sha256", AUTH.secret, `${header}.${payload}`, "base64rawurl");
+  jwt = `${header}.${payload}.${signature}`;
+  jwtIssuedAt = now;
+  return jwt;
+}
+
+export function authHeaders() {
+  if (AUTH.type === "basic") return { Authorization: `Basic ${encoding.b64encode(`${AUTH.user}:${AUTH.password}`)}` };
+  if (AUTH.type === "token") return { [AUTH.header]: `${AUTH.prefix}${AUTH.token}` };
+  if (AUTH.type === "zgw-jwt") return { Authorization: `Bearer ${zgwJwt()}` };
+  return {};
+}
+
+/** A request against the API, tagged with the operation so the summary splits per operation. */
+export function call(method, path, body, op, extraHeaders) {
+  const headers = Object.assign({ Accept: "application/json" }, authHeaders(), extraHeaders || {});
+  if (body !== null && body !== undefined) headers["Content-Type"] = "application/json";
+  const url = path.startsWith("http") ? path : `${BASE_URL}${path}`;
+  return http.request(method, url, body === null || body === undefined ? null : JSON.stringify(body), {
+    headers,
+    tags: { op: op || "setup" },
+    timeout: "30s",
+  });
+}
+
+/** The JSON body of a response, or null. */
+export function json(response) {
+  try {
+    return response.json();
+  } catch (e) {
+    return null;
+  }
+}
+
+/** Fails the setup loudly with the response, so the runner reports why. */
+export function expectStatus(response, statuses, what) {
+  if (!statuses.includes(response.status)) {
+    throw new Error(`${what}: HTTP ${response.status} ${String(response.body).slice(0, 400)}`);
+  }
+  return json(response);
+}
+
+/** The ids of the first pages of a list, for the read operation. */
+export function collectIds(listPage, idOf, wanted) {
+  const ids = [];
+  for (let page = 1; ids.length < wanted && page <= 20; page += 1) {
+    const items = listPage(page);
+    if (!items || items.length === 0) break;
+    for (const item of items) ids.push(idOf(item));
+  }
+  return ids;
+}

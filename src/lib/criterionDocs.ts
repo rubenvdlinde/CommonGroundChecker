@@ -15,6 +15,9 @@ import { CSF } from "./frameworks/csf";
 import { EU_FORGES } from "./sovereignty/regions";
 import { SFPC } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
+import { DEFAULT_LIMITS } from "./performance/deployment";
+import { PERFORMANCE_DOC_HREF } from "./performance/docs";
+import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
 
 /** Path of the criteria index in the rating guide. */
 export const CRITERIA_DOC_HREF = "/docs/criteria";
@@ -24,9 +27,9 @@ export const CRITERIA_DOC_HREF = "/docs/criteria";
  * no conditions of its own; "information" marks context that never counts, and
  * "agents" the informative AI readiness criteria.
  */
-export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "sfpc" | "information" | "agents";
+export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "sfpc" | "benchmark" | "information" | "agents";
 
-export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "sfpc", "information", "agents"];
+export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "sfpc", "benchmark", "information", "agents"];
 
 export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: string }> = {
   checklist: {
@@ -53,6 +56,11 @@ export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: 
     label: "Standard for Public Code",
     explanation:
       "The Foundation for Public Code's standard for public code: sixteen criteria, each a list of MUST, SHOULD and MAY requirements. The checker measures what the repository, its forge and the other criteria show, and reads the rest from the supplier's declarations.yml.",
+  },
+  benchmark: {
+    label: "Reproducible benchmark",
+    explanation:
+      "Our own addition, and the one that counts: speed is a known problem in the Common Ground ecosystem. A separate job starts the component from its own deployment, loads the same data under the same limits and measures its API with k6.",
   },
   agents: {
     label: "AI readiness",
@@ -727,6 +735,21 @@ export const CRITERION_DOCS: CriterionDoc[] = [
   },
   ...sovereigntyCriterionDocs(),
   ...sfpcCriterionDocs(),
+  {
+    id: "performance",
+    title: "Performance benchmark",
+    source: "benchmark",
+    what: `A separate job starts the component from its own deployment: a Nextcloud app in a pinned Nextcloud, else the compose file in the repository, built at the scanned commit. Every service gets ${DEFAULT_LIMITS.cpus} CPUs and ${DEFAULT_LIMITS.memoryMb} MB. The job creates ${DEFAULT_OBJECTS.toLocaleString("en-GB")} objects through the API, then k6 lists, searches, reads and creates for ${DEFAULT_LOAD.durationSeconds} s at ${DEFAULT_LOAD.vus.join(" and at ")} virtual users, after a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count. The criterion is rated on the p95 latency per operation at ${Math.max(...DEFAULT_LOAD.vus)} virtual users and the share of failed requests.`,
+    why: "Speed is a known problem in the Common Ground ecosystem. A slow API makes every application built on it slow, and it costs a municipality servers and patience. One benchmark with the same data and limits for every component makes speed comparable.",
+    tool: `k6 ${K6_VERSION} in the component's own network, with a scenario per standard API (ZGW Zaken, Klantinteracties, OpenRegister objects) or a generic read of the GET list endpoints in the OpenAPI file`,
+    howToPass: [
+      "Keep the p95 of every operation under 200 ms at 10 virtual users. Under 100 ms gives the highest rating.",
+      "Return no errors under load: every failed request lowers the error rate rating.",
+      "Ship a compose file that starts the component with its database and a development configuration, so the benchmark can run. Without one the component is not measured.",
+      "Run the benchmark yourself with npm run benchmark -- --only <repository URL> before a release.",
+    ],
+    guide: { href: PERFORMANCE_DOC_HREF, label: "How performance is measured and rated" },
+  },
 ];
 
 const DOCS_BY_ID = new Map(CRITERION_DOCS.map((doc) => [doc.id, doc]));

@@ -132,6 +132,7 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   "sfpc-make-the-codebase-findable": { weight: 1, requirementLevel: "recommended" },
   "sfpc-use-a-coherent-style": { weight: 1, requirementLevel: "recommended" },
   "sfpc-document-codebase-maturity": { weight: 1, requirementLevel: "recommended" },
+  performance: { weight: 1, requirementLevel: "recommended" },
 };
 
 /**
@@ -232,6 +233,8 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   "sfpc-make-the-codebase-findable": "per-run",
   "sfpc-use-a-coherent-style": "per-run",
   "sfpc-document-codebase-maturity": "per-run",
+  // Read from the stored benchmark on every scan; the benchmark runs in its own job.
+  performance: "per-run",
 };
 
 /** The class of a criterion; per-run when it has none. */

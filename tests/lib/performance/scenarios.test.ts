@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { chooseScenario, listPaths } from "@/lib/performance/scenarios";
+import {
+  chooseDeployment,
+  composeOverride,
+  findComposeFile,
+  freeSubnets,
+  nextcloudAppId,
+  nextcloudCompose,
+  pickApiService,
+} from "@/lib/performance/deployment";
+
+const zaken = { path: "src/zaken/openapi.yaml", document: { info: { title: "Zaken API", version: "1.5.1" }, paths: {} } };
+const klant = { path: "src/klant/openapi.yaml", document: { info: { title: "Klantinteracties API", version: "0.1" }, paths: {} } };
+const other = {
+  path: "openapi.json",
+  document: { info: { title: "Shop" }, paths: { "/items": { get: {} }, "/items/{id}": { get: {} }, "/orders": { post: {} } } },
+};
+
+describe("chooseScenario", () => {
+  it("picks OpenRegister for the openregister app, before any OpenAPI file", () => {
+    expect(chooseScenario([zaken], "openregister")?.scenario.id).toBe("openregister-objects");
+  });
+
+  it("picks the ZGW Zaken scenario from an OpenAPI file of the Zaken API", () => {
+    expect(chooseScenario([other, klant, zaken], null)?.scenario.id).toBe("zgw-zaken");
+  });
+
+  it("picks Klantinteracties by title", () => {
+    expect(chooseScenario([other, klant], null)?.scenario.id).toBe("klantinteracties-partijen");
+  });
+
+  it("falls back to a generic read of GET list endpoints, marked generic", () => {
+    const choice = chooseScenario([other], "someapp")!;
+    expect(choice.scenario.generic).toBe(true);
+    expect(choice.paths).toEqual(["/items"]);
+    expect(listPaths({ paths: { "/a": { post: {} } } })).toEqual([]);
+  });
+
+  it("has no scenario without an OpenAPI file", () => {
+    expect(chooseScenario([], null)).toBeNull();
+  });
+});
+
+describe("chooseDeployment", () => {
+  it("runs a Nextcloud app in Nextcloud", () => {
+    const xml = "<?xml version='1.0'?>\n<info xmlns:xsi='x'>\n  <id>openregister</id>\n  <name>OpenRegister</name>\n</info>";
+    expect(nextcloudAppId(xml)).toBe("openregister");
+    expect(chooseDeployment(["appinfo/info.xml", "docker-compose.yml"], xml)).toEqual({ path: "nextcloud-app", appId: "openregister" });
+  });
+
+  it("starts the repository's compose file, at the root or in docker/", () => {
+    expect(findComposeFile(["docker/docker-compose.yml", "compose.yaml"])).toBe("compose.yaml");
+    expect(chooseDeployment(["docker/docker-compose.yml"], null)).toEqual({ path: "repository-compose", file: "docker/docker-compose.yml" });
+  });
+
+  it("does not guess a deployment from a Dockerfile alone", () => {
+    const choice = chooseDeployment(["Dockerfile"], null);
+    expect(choice.path).toBeNull();
+    expect(choice.path === null && choice.reason).toMatch(/Dockerfile but no compose file/);
+    expect(chooseDeployment(["README.md"], null).path).toBeNull();
+  });
+});
+
+describe("compose", () => {
+  const config = {
+    services: {
+      db: { image: "postgres:18", ports: [{ target: 5432, published: "11234" }] },
+      "web.local": { image: "app:latest", build: { context: "." }, ports: [{ target: 8000, published: "8000" }] },
+      worker: { image: "app:latest" },
+    },
+    networks: { "app-dev": {} },
+  };
+
+  it("picks the API service by its usual name and its container port", () => {
+    expect(pickApiService(config)).toEqual({ service: "web.local", port: 8000 });
+    expect(pickApiService({ services: { only: { image: "x" } } })).toBeNull();
+  });
+
+  it("limits every service, drops host ports and names everything under the project", () => {
+    const yaml = composeOverride(config, "bench-x", { cpus: 2, memoryMb: 2048 }, {
+      environment: { worker: { NOTIFICATIONS_DISABLED: "true" } },
+      images: { "web.local": "bench-x-web:abc", worker: "bench-x-web:abc" },
+      subnets: { "app-dev": "10.247.3.0/24" },
+    });
+    expect(yaml.match(/cpus: 2/g)).toHaveLength(3);
+    expect(yaml.match(/mem_limit: 2048m/g)).toHaveLength(3);
+    expect(yaml.match(/ports: !reset \[\]/g)).toHaveLength(3);
+    expect(yaml).toContain('container_name: "bench-x-web.local"');
+    expect(yaml).toContain('image: "bench-x-web:abc"');
+    expect(yaml).toContain('NOTIFICATIONS_DISABLED: "true"');
+    expect(yaml).toContain('name: "bench-x-app-dev"');
+    expect(yaml).toContain('- subnet: "10.247.3.0/24"');
+  });
+
+  it("generates a Nextcloud with the app mounted from the checkout", () => {
+    const yaml = nextcloudCompose("openregister", "/work/checkout", "bench-or", { cpus: 2, memoryMb: 2048 }, "10.247.9.0/24");
+    expect(yaml).toContain("image: nextcloud:34.0.6-apache");
+    expect(yaml).toContain('"/work/checkout:/var/www/html/custom_apps/openregister"');
+    expect(yaml).toContain('- subnet: "10.247.9.0/24"');
+  });
+
+  it("picks free subnets", () => {
+    const first = freeSubnets([], "bench", 2);
+    expect(first).toHaveLength(2);
+    expect(freeSubnets(first, "bench", 1)[0]).not.toBe(first[0]);
+    expect(first.every((subnet) => /^10\.247\.\d+\.0\/24$/.test(subnet))).toBe(true);
+  });
+});

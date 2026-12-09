@@ -1,6 +1,10 @@
 import { CSF } from "./frameworks/csf";
 import { SFPC, SFPC_SOURCE } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
+import { categoryWeightText } from "./criteria";
+import { DEFAULT_LIMITS } from "./performance/deployment";
+import { ERROR_RATE_ANCHORS, ERROR_RATE_WEIGHT, LATENCY_ANCHORS, RESPONSE_TIME_WEIGHT } from "./performance/rating";
+import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
 import {
   FAMILY_LABELS,
   HOURS_PER_PERSON_YEAR,
@@ -509,7 +513,7 @@ export const SOVEREIGNTY_DOC: RatingCategoryDoc = {
   slug: "sovereignty-csf",
   title: "Sovereignty (CSF)",
   summary:
-    "Sovereignty (CSF) rates a component on the EU Cloud Sovereignty Framework: 48 questions in eight objectives. Every answer has points and a SEAL level from SEAL-0 to SEAL-4. The checker measures what the repository, its hosting and its contributors show. The supplier declares the rest in declarations.yml. The overall SEAL is the lowest assessed objective, the weakest-link rule of the framework, and shows how many questions it rests on. Unanswered questions are left out of the SEAL, as in the Commission's calculator, and count as 0 points in the rating. Where the checker fully measures a question, the measurement wins over a declaration; where it only has a signal, the declaration wins. The category rating is the weighted share of points with the 2026 weights, from 0.5 to 5.5. It counts for 10% of the overall rating, a proposal that can be changed. It adds no condition to Suitable for Common Ground.",
+    `Sovereignty (CSF) rates a component on the EU Cloud Sovereignty Framework: 48 questions in eight objectives. Every answer has points and a SEAL level from SEAL-0 to SEAL-4. The checker measures what the repository, its hosting and its contributors show. The supplier declares the rest in declarations.yml. The overall SEAL is the lowest assessed objective, the weakest-link rule of the framework, and shows how many questions it rests on. Unanswered questions are left out of the SEAL, as in the Commission's calculator, and count as 0 points in the rating. Where the checker fully measures a question, the measurement wins over a declaration; where it only has a signal, the declaration wins. The category rating is the weighted share of points with the 2026 weights, from 0.5 to 5.5. It counts for ${categoryWeightText("Sovereignty (CSF)")} of the overall rating, a proposal that can be changed. It adds no condition to Suitable for Common Ground.`,
   aspects: CSF.objectives.map((objective) => {
     const questions = CSF.questions.filter((question) => question.objectiveId === objective.id);
     const measured = questions.filter((question) => question.measurability !== "declaration").map((question) => question.id);
@@ -549,7 +553,7 @@ const SFPC_RATING = [
 export const SFPC_DOC: RatingCategoryDoc = {
   slug: SFPC_DOC_SLUG,
   title: "Standard for Public Code",
-  summary: `Standard for Public Code rates a component on version ${SFPC.version} of the Foundation for Public Code's standard, released ${SFPC_SOURCE.published}. It has ${SFPC.objectives.length} criteria with ${SFPC.questions.length} requirements: ${SFPC.questions.filter((item) => item.level === "MUST").length} MUST, ${SFPC.questions.filter((item) => item.level === "SHOULD").length} SHOULD and ${SFPC.questions.filter((item) => item.level === "MAY").length} MAY. The checker measures ${SFPC.questions.filter((item) => item.measurability === "measurable").length}, sees a signal for ${SFPC.questions.filter((item) => item.measurability === "partly").length} and reads the other ${SFPC.questions.filter((item) => item.measurability === "declaration").length} from the supplier's declarations.yml. A measurement wins over a declaration, which then shows as a contradiction; a declaration wins over a signal, which shows next to it. The category rating is the mean of the criteria. It counts for 10% of the overall rating, a proposal that can be changed. Criteria of other categories that measure the same thing keep their own weight; this category scores the Standard's requirements. It adds no condition to Suitable for Common Ground.`,
+  summary: `Standard for Public Code rates a component on version ${SFPC.version} of the Foundation for Public Code's standard, released ${SFPC_SOURCE.published}. It has ${SFPC.objectives.length} criteria with ${SFPC.questions.length} requirements: ${SFPC.questions.filter((item) => item.level === "MUST").length} MUST, ${SFPC.questions.filter((item) => item.level === "SHOULD").length} SHOULD and ${SFPC.questions.filter((item) => item.level === "MAY").length} MAY. The checker measures ${SFPC.questions.filter((item) => item.measurability === "measurable").length}, sees a signal for ${SFPC.questions.filter((item) => item.measurability === "partly").length} and reads the other ${SFPC.questions.filter((item) => item.measurability === "declaration").length} from the supplier's declarations.yml. A measurement wins over a declaration, which then shows as a contradiction; a declaration wins over a signal, which shows next to it. The category rating is the mean of the criteria. It counts for ${categoryWeightText("Standard for Public Code")} of the overall rating, a proposal that can be changed. Criteria of other categories that measure the same thing keep their own weight; this category scores the Standard's requirements. It adds no condition to Suitable for Common Ground.`,
   aspects: SFPC.objectives.map((criterion) => {
     const requirements = SFPC.questions.filter((question) => question.objectiveId === criterion.id);
     const measured = requirements.filter((question) => question.measurability !== "declaration").map((question) => question.id.split(".")[1]);
@@ -650,6 +654,66 @@ export const AI_READINESS_DOC: RatingCategoryDoc = {
 };
 
 /** The rating model per category, in the order the guide lists them. */
+const PERFORMANCE_SOURCES: DocSource[] = [
+  { title: "Grafana k6, the load testing tool the benchmark runs", url: "https://grafana.com/docs/k6/latest/" },
+  {
+    title: "Jakob Nielsen, Response times: the 3 important limits",
+    url: "https://www.nngroup.com/articles/response-times-3-important-limits/",
+  },
+];
+
+const PERFORMANCE_COMMON = [
+  `The component runs from its own deployment with ${DEFAULT_LIMITS.cpus} CPUs and ${DEFAULT_LIMITS.memoryMb} MB per service. ${DEFAULT_OBJECTS.toLocaleString("en-GB")} objects are created through its API first.`,
+  `k6 runs a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count, then ${DEFAULT_LOAD.durationSeconds} s at each of ${DEFAULT_LOAD.vus.join(" and ")} virtual users.`,
+  "Only runs with the same scenario version, dataset, limits, load and runner version compare. A run of an earlier commit counts for 8 days, so a weekly run covers the nightly scans.",
+];
+
+export const PERFORMANCE_DOC: RatingCategoryDoc = {
+  slug: "performance",
+  title: "Performance",
+  summary: `Performance rates how fast a component answers under load, measured by a reproducible benchmark. Speed is a known problem in the Common Ground ecosystem, and a slow API slows every application built on it. The benchmark runs in a separate weekly job: it starts the component from its own deployment, creates the same dataset through its API and measures four operations with k6. Every component of a kind gets the same data, limits and load. The category counts for ${categoryWeightText("Performance")} of the overall rating, a proposal that can be changed. A component the runner cannot start is not measured: it shows the reason, and the other categories carry its overall rating. It is never counted as 0.`,
+  aspects: [
+    {
+      id: "response-time",
+      title: "Response time",
+      meaning: `The p95 latency of list (paged), search, read one and create, at ${Math.max(...DEFAULT_LOAD.vus)} virtual users. The p95 is the time 95% of the requests stay under. Weight ${RESPONSE_TIME_WEIGHT} in the category.`,
+      criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}, scenario per standard API` }],
+      rating: [
+        ...PERFORMANCE_COMMON,
+        `Per operation: p95 of ${LATENCY_ANCHORS.map(([ms, rating]) => `${ms} ms gives ${rating}`).join(", ")}. Faster than the first is ${LATENCY_ANCHORS[0][1]}, slower than the last ${LATENCY_ANCHORS[LATENCY_ANCHORS.length - 1][1]}. In between the rating follows the logarithm of the latency.`,
+        "Why these lines: under 100 ms feels instant and 1 s is where a user loses the flow (Nielsen). Many API guidelines aim for 200 ms. The load of 10 users at once shows how the component holds up, not only how fast one request is.",
+        "The aspect is the mean of the operations.",
+      ],
+      counted: true,
+      sources: PERFORMANCE_SOURCES,
+    },
+    {
+      id: "error-rate",
+      title: "Error rate",
+      meaning: `The share of requests that failed, over every measured period: a status of 400 or more, or no answer within 30 s. Weight ${ERROR_RATE_WEIGHT} in the category.`,
+      criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}` }],
+      rating: [
+        `${ERROR_RATE_ANCHORS.map(([rate, rating]) => `${Math.round(rate * 1000) / 10}% gives ${rating}`).join(", ")}, linear in between.`,
+        "A component that answers fast but fails under load is not fast. One failed request in a thousand already costs a point.",
+      ],
+      counted: true,
+      sources: PERFORMANCE_SOURCES,
+    },
+    {
+      id: "resources",
+      title: "Startup and memory",
+      meaning: "How long the component takes from starting its containers to its first healthy answer, and the memory of all its containers at rest and under load.",
+      criteria: [{ checkId: "performance", name: "Performance benchmark", tool: "docker stats during the run" }],
+      rating: [
+        "Shown, not rated. Startup includes database migrations, and memory depends on the stack, so these figures explain a result rather than rate it.",
+      ],
+      counted: false,
+      informative: true,
+      sources: PERFORMANCE_SOURCES,
+    },
+  ],
+};
+
 export const RATING_DOCS: RatingCategoryDoc[] = [
   {
     slug: "security",
@@ -1113,6 +1177,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
   },
   SOVEREIGNTY_DOC,
   SFPC_DOC,
+  PERFORMANCE_DOC,
   AI_READINESS_DOC,
 ];
 

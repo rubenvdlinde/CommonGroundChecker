@@ -5,6 +5,8 @@ import {
   compareCriteria,
   compareSeals,
   compareSfpc,
+  comparePerformance,
+  performanceComparable,
   componentKeyText,
   tallyWinners,
   type CriterionSide,
@@ -23,6 +25,7 @@ import { SERVICE_LABELS } from "@/lib/staticSite/config";
 import SealPill from "@/components/SealPill";
 import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
 import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
+import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
 import { compliancePercent } from "@/lib/sfpc/summary";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
 
@@ -248,6 +251,11 @@ function sfpcText(side: SfpcSide | null): string {
   return `${compliancePercent(side.compliance)}${musts}`;
 }
 
+function performanceText(id: string, value: number | null, notMeasured: string | null | undefined): string {
+  if (value === null) return id === "rating" && notMeasured ? `Not measured: ${notMeasured}` : "Not measured";
+  return id === "rating" ? value.toFixed(1) : `${value} ms`;
+}
+
 function SideHeading({ side }: { side: CompareSide }) {
   return (
     <div className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3">
@@ -452,6 +460,35 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
                 </th>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{sfpcText(row.a)}</td>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{sfpcText(row.b)}</td>
+                <WinnerCell winner={row.winner} a={a.name} b={b.name} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="Performance">
+        <p className="text-sm text-gray-700">
+          The benchmark rating and the p95 latency per operation at the highest load; a lower latency is better.{" "}
+          {performanceComparable(a.performance, b.performance)
+            ? "Both ran the same scenario, dataset, limits and load, so they compare like for like."
+            : "No side wins unless both ran the same scenario, dataset, limits, load and runner."}{" "}
+          <Link href={PERFORMANCE_DOC_HREF} className="text-cg-lightblue hover:underline">
+            How performance is measured
+          </Link>
+          .
+        </p>
+        <table className="w-full table-fixed text-xs sm:text-sm">
+          <caption className="sr-only">The performance rating and p95 latency per operation of each component</caption>
+          <TableHead a={a.name} b={b.name} first="Measure" />
+          <tbody>
+            {comparePerformance(a.performance, b.performance).map((row) => (
+              <tr key={row.id} className="border-b border-gray-100 align-top">
+                <th scope="row" className="break-words px-2 py-2 text-left font-normal text-gray-800">
+                  {row.title}
+                </th>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{performanceText(row.id, row.a, a.performance?.notMeasured)}</td>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{performanceText(row.id, row.b, b.performance?.notMeasured)}</td>
                 <WinnerCell winner={row.winner} a={a.name} b={b.name} />
               </tr>
             ))}
