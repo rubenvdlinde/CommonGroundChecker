@@ -81,7 +81,6 @@ describe("categoryDocSlug", () => {
       "licensing",
       "ownership",
       "maintenance",
-      "community-documents",
       "usage-and-ecosystem",
       "project-health",
     ]);
@@ -152,16 +151,22 @@ describe("aspectComposition", () => {
   });
 
   it("lists the documents of a document-count aspect", () => {
-    const composition = aspectComposition(aspect("community-documents"), [
-      result("security", "pass"),
-      result("contributing", "fail"),
+    const composition = aspectComposition(aspect("launch-checklist"), [
+      result("dco", "pass"),
+      result("supportfile", "fail"),
     ]);
 
     expect(composition.type).toBe("documents");
     expect(composition.type === "documents" && composition.criteria.map((entry) => [entry.id, entry.status])).toEqual([
-      ["contributing", "fail"],
-      ["security", "pass"],
+      ["supportfile", "fail"],
+      ["dco", "pass"],
     ]);
+  });
+
+  it("lists the rule files of the developer.overheid.nl score as documents", () => {
+    const composition = aspectComposition(aspect("repository-rules"), [result("readme", "pass"), result("changelog", "warn")]);
+
+    expect(composition.type === "documents" && composition.criteria.map((entry) => entry.id)).toEqual(["readme", "changelog"]);
   });
 
   it("rates each criterion of a normal aspect and leaves out criteria that did not run", () => {

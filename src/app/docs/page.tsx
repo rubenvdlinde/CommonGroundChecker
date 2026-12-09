@@ -117,9 +117,13 @@ export default function RatingGuidePage() {
             <strong>A normal aspect</strong> is rated as the weighted mean of its criteria.
           </li>
           <li>
-            <strong>A document aspect</strong> (community documents and containerisation) is rated by the share of
-            the documents found. All found is 5.5, at least 80% is 4, at least 60% is 3, at least 40% is 2, and
-            less is 1.
+            <strong>A document aspect</strong> (containerisation and the developer.overheid.nl launch checklist) is
+            rated by the share of the documents found. All found is 5.5, at least 80% is 4, at least 60% is 3, at
+            least 40% is 2, and less is 1.
+          </li>
+          <li>
+            <strong>The developer.overheid.nl repository rules</strong> are rated by their score, the share of the seven
+            rules that pass: 0% rates 0.5, 100% rates 5.5, on a straight line.
           </li>
           <li>
             <strong>A category</strong> is rated as the mean of its aspects.

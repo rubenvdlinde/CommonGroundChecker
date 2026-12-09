@@ -2,6 +2,8 @@ import { CATEGORY_ORDER, type CriteriaCategory } from "./criteria";
 import { CSF } from "./frameworks/csf";
 import { SFPC } from "./frameworks/sfpc";
 import { ERROR_RATE_WEIGHT, RESPONSE_TIME_WEIGHT } from "./performance/rating";
+import { DEVELOPER_OVERHEID_CATEGORY, RULE_CRITERION_IDS } from "./developerOverheid/rules";
+import { LAUNCH_CHECKLIST_CHECK_IDS } from "./checkers/launchChecklist";
 
 /** How an aspect is rated from the check results. */
 export type AspectSource =
@@ -9,6 +11,8 @@ export type AspectSource =
   | { type: "criteria"; checkIds: string[] }
   /** The share of the criteria that pass, in bands of 20% */
   | { type: "document-count"; checkIds: string[] }
+  /** The share of the criteria that pass as a whole percentage, on a straight line from 0.5 (0%) to 5.5 (100%) */
+  | { type: "share"; checkIds: string[] }
   /** A rating the check reports for this aspect in its `aspectRatings` */
   | { type: "check-aspect"; checkId: string; key: string }
   /** Shown from the check's own data, such as its sources or informative metrics, never rated */
@@ -61,14 +65,6 @@ export const ASPECT_MODEL: CategoryAspects[] = [
         id: "maintenance",
         title: "Maintenance",
         source: { type: "criteria", checkIds: ["maintenance"] },
-      },
-      {
-        id: "community-documents",
-        title: "Community documents",
-        source: {
-          type: "document-count",
-          checkIds: ["contributing", "codeofconduct", "security", "changelog"],
-        },
       },
       {
         id: "usage-and-ecosystem",
@@ -167,6 +163,28 @@ export const ASPECT_MODEL: CategoryAspects[] = [
       source: { type: "criteria", checkIds: [`sfpc-${criterion.id}`] },
       weight: criterion.weight,
     })),
+  },
+  {
+    category: DEVELOPER_OVERHEID_CATEGORY,
+    aspects: [
+      {
+        id: "repository-rules",
+        title: "Repository rules",
+        source: { type: "share", checkIds: RULE_CRITERION_IDS },
+      },
+      {
+        id: "dependency-advisories",
+        title: "Dependency advisories",
+        source: { type: "informative", checkId: "opensourcehealth" },
+        weight: 0,
+      },
+      {
+        id: "launch-checklist",
+        title: "Launch checklist",
+        source: { type: "document-count", checkIds: [...LAUNCH_CHECKLIST_CHECK_IDS] },
+        weight: 0,
+      },
+    ],
   },
   {
     category: "Performance",

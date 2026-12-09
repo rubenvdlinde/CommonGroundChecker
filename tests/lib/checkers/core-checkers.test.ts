@@ -37,7 +37,7 @@ describe("core checkers", () => {
     const result = checkSecurity(["README.md", "src/main.ts"]);
 
     expect(result.status).toBe("warn");
-    expect(result.message).toContain("No SECURITY.md file found");
+    expect(result.message).toContain("No SECURITY.md where developer.overheid.nl looks");
   });
 
   it("accepts valid semantic versions and rejects invalid ones", () => {

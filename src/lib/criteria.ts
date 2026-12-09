@@ -8,6 +8,7 @@ export type CriteriaCategory =
   | "Deployment & Operations"
   | "Sovereignty (CSF)"
   | "Standard for Public Code"
+  | "developer.overheid.nl"
   | "Performance"
   | "AI readiness";
 
@@ -19,6 +20,7 @@ export const CATEGORY_ORDER: CriteriaCategory[] = [
   "Deployment & Operations",
   "Sovereignty (CSF)",
   "Standard for Public Code",
+  "developer.overheid.nl",
   "Performance",
   "AI readiness",
 ];
@@ -40,19 +42,22 @@ export type CountedCategory = Exclude<CriteriaCategory, "AI readiness">;
 export type CategoryWeights = Record<CountedCategory, number>;
 
 /**
- * Performance counts for 10%, a proposal that can be adjusted; the other
- * categories keep their proportions in the remaining 90%. A component without
- * a benchmark has no Performance rating, and the weighted mean then leaves
- * the category out instead of counting it as 0.
+ * Performance counts for 10%, a proposal that can be adjusted. A component
+ * without a benchmark has no Performance rating, and the weighted mean then
+ * leaves the category out instead of counting it as 0. developer.overheid.nl
+ * counts for 5.4%, taken from Governance, whose community documents and the
+ * presence of the licence file and publiccode.yml moved to it; the other
+ * categories keep their weights.
  */
 export const CATEGORY_WEIGHTS: CategoryWeights = {
-  Governance: 0.144,
+  Governance: 0.09,
   Architecture: 0.144,
   Security: 0.18,
   "Deployment & Operations": 0.144,
   "Software Quality": 0.108,
   "Sovereignty (CSF)": 0.09,
   "Standard for Public Code": 0.09,
+  "developer.overheid.nl": 0.054,
   Performance: 0.1,
 };
 
@@ -87,7 +92,6 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "docspublished",
   "docsfreshness",
   "docslanguage",
-  "changelog",
   "tests",
   "coverage",
   "complexity",
@@ -101,9 +105,6 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "duplication",
   "codemetrics",
   "owaspsecurecoding",
-  "contributing",
-  "codeofconduct",
-  "security",
   "secretscanning",
   "openssfscorecard",
   "projecthealth",
@@ -138,6 +139,17 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "sfpc-make-the-codebase-findable",
   "sfpc-use-a-coherent-style",
   "sfpc-document-codebase-maturity",
+  "readme",
+  "licensefile",
+  "publiccodefile",
+  "contributing",
+  "security",
+  "codeofconduct",
+  "changelog",
+  "supportfile",
+  "governancefile",
+  "dco",
+  "bestpracticesbadge",
   "performance",
 ];
 
@@ -166,7 +178,6 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   docspublished: "Software Quality",
   docsfreshness: "Software Quality",
   docslanguage: "Software Quality",
-  changelog: "Software Quality",
   tests: "Software Quality",
   coverage: "Software Quality",
   complexity: "Software Quality",
@@ -180,10 +191,7 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   opentrack: "Software Quality",
   codemetrics: "Software Quality",
   owaspsecurecoding: "Security",
-  contributing: "Governance",
-  codeofconduct: "Governance",
   projecthealth: "Governance",
-  security: "Security",
   secretscanning: "Security",
   openssfscorecard: "Security",
   semver: "Software Quality",
@@ -218,6 +226,17 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   "sfpc-make-the-codebase-findable": "Standard for Public Code",
   "sfpc-use-a-coherent-style": "Standard for Public Code",
   "sfpc-document-codebase-maturity": "Standard for Public Code",
+  readme: "developer.overheid.nl",
+  licensefile: "developer.overheid.nl",
+  publiccodefile: "developer.overheid.nl",
+  contributing: "developer.overheid.nl",
+  security: "developer.overheid.nl",
+  codeofconduct: "developer.overheid.nl",
+  changelog: "developer.overheid.nl",
+  supportfile: "developer.overheid.nl",
+  governancefile: "developer.overheid.nl",
+  dco: "developer.overheid.nl",
+  bestpracticesbadge: "developer.overheid.nl",
   performance: "Performance",
 };
 
@@ -236,7 +255,7 @@ export function criterionDocHref(id: string): string {
  * and weights. A change accepted through the change process gets a new
  * version, and every analysis records the version it was measured against.
  */
-export const CHECKLIST_VERSION = "2026.4";
+export const CHECKLIST_VERSION = "2026.5";
 
 /** The issue form for a proposal to change the checklist. */
 export const CHECKLIST_CHANGE_PROPOSAL_URL =
@@ -358,6 +377,13 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   "sfpc-use-a-coherent-style": { introducedIn: "2026.3" },
   "sfpc-document-codebase-maturity": { introducedIn: "2026.3" },
   performance: { introducedIn: "2026.4" },
+  readme: { introducedIn: "2026.5" },
+  licensefile: { introducedIn: "2026.5" },
+  publiccodefile: { introducedIn: "2026.5" },
+  supportfile: { introducedIn: "2026.5" },
+  governancefile: { introducedIn: "2026.5" },
+  dco: { introducedIn: "2026.5" },
+  bestpracticesbadge: { introducedIn: "2026.5" },
 };
 
 /** The start of a YYYY-MM-DD date in UTC, or null for anything else. */

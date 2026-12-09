@@ -19,6 +19,9 @@ import { checkChangelog } from "./changelog";
 import { checkMaintenance } from "./maintenance";
 import { checkContributing } from "./contributing";
 import { checkCodeOfConduct } from "./codeofconduct";
+import { checkLicenceFile, checkPubliccodeFile, checkReadme } from "./repositoryFiles";
+import { LAUNCH_CHECKLIST_CHECK_IDS, checkLaunchChecklist, readLaunchChecklistFiles } from "./launchChecklist";
+import { withRuleCounting } from "../developerOverheid/counting";
 import { checkSecurity } from "./security";
 import { checkTests } from "./tests";
 import { checkComplexity } from "./complexity";
@@ -457,6 +460,13 @@ export async function runChecksOnContext(
   const contributing = await measure("contributing", () => checkContributing(tree));
   const codeofconduct = await measure("codeofconduct", () => checkCodeOfConduct(tree));
   const security = await measure("security", () => checkSecurity(tree));
+  const readme = await measure("readme", () => checkReadme(tree));
+  const licensefile = await measure("licensefile", () => checkLicenceFile(tree));
+  const publiccodefile = await measure("publiccodefile", () => checkPubliccodeFile(tree));
+  // The launch checklist items share the files they read, so they are measured or reused together.
+  const launchChecklist: CheckResult[] = LAUNCH_CHECKLIST_CHECK_IDS.every((id) => reused.has(id))
+    ? LAUNCH_CHECKLIST_CHECK_IDS.map((id) => reused.get(id)!)
+    : checkLaunchChecklist(tree, await readLaunchChecklistFiles(context, tree));
   const semver = await measure("semver", () => checkSemver(version));
   const declarations = await declarationsPromise;
   const features = await featuresPromise;
@@ -554,6 +564,10 @@ export async function runChecksOnContext(
     contributing,
     codeofconduct,
     security,
+    readme,
+    licensefile,
+    publiccodefile,
+    ...launchChecklist,
     secretscanning,
     openssfscorecard,
     semver,
@@ -642,7 +656,7 @@ export async function runChecksOnContext(
     )
     .map((result) => result.title);
 
-  const measuredResults: CheckResult[] = [
+  const measuredResults: CheckResult[] = withRuleCounting([
     sourcecode,
     openapi,
     license,
@@ -677,6 +691,10 @@ export async function runChecksOnContext(
     contributing,
     codeofconduct,
     security,
+    readme,
+    licensefile,
+    publiccodefile,
+    ...launchChecklist,
     secretscanning,
     openssfscorecard,
     semver,
@@ -687,7 +705,7 @@ export async function runChecksOnContext(
     standards,
     features,
     ...aiReadiness,
-  ];
+  ]);
   const sovereignty = checkSovereignty(measuredResults, {
     forgeHost: context.provider.hostname ?? hostOf(context.repoUrl) ?? "",
     hasIssues: typeof meta.has_issues === "boolean" ? meta.has_issues : null,

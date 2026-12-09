@@ -147,6 +147,7 @@ describe("History filter", () => {
       aiReady: false,
       minSeal: null,
       performance: null,
+      minDeveloperOverheid: null,
     });
     expect(parseHistoryFilter(undefined, undefined, "<script>", "zgw zaken")).toMatchObject({
       functionality: null,

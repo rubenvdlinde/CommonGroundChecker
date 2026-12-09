@@ -36,7 +36,7 @@ export function documentCountText(aspectRating: AspectRating | undefined): strin
 }
 
 /** Aspect sources that give an aspect stars; any other source shows information without a rating. */
-const RATED_SOURCES: ReadonlySet<string> = new Set(["criteria", "document-count", "check-aspect"]);
+const RATED_SOURCES: ReadonlySet<string> = new Set(["criteria", "document-count", "share", "check-aspect"]);
 
 /**
  * The note after an aspect's name: "informative, not rated" for an aspect that
@@ -119,5 +119,5 @@ export function aspectComposition(aspect: AspectDefinition, results: CheckResult
     const result = resultsById.get(id);
     return result ? [aspectCriterion(result)] : [];
   });
-  return { type: source.type === "document-count" ? "documents" : "criteria", criteria };
+  return { type: source.type === "document-count" || source.type === "share" ? "documents" : "criteria", criteria };
 }

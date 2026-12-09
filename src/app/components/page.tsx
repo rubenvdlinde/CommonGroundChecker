@@ -35,6 +35,7 @@ interface HistoryHomePageProps {
     ai?: string | string[];
     seal?: string | string[];
     performance?: string | string[];
+    "dev-overheid"?: string | string[];
   }>;
 }
 
@@ -81,7 +82,8 @@ export default async function HistoryHomePage({ searchParams }: HistoryHomePageP
     firstValue(query.standard),
     firstValue(query.ai),
     firstValue(query.seal),
-    firstValue(query.performance)
+    firstValue(query.performance),
+    firstValue(query["dev-overheid"])
   );
 
   let repositories: RepoSummary[] = [];
@@ -111,6 +113,7 @@ export default async function HistoryHomePage({ searchParams }: HistoryHomePageP
       aiReady={filter.aiReady === true}
       minSeal={filter.minSeal ?? null}
       performance={filter.performance ?? null}
+      minDeveloperOverheid={filter.minDeveloperOverheid ?? null}
       functionalityNames={functionalityNames}
       basisset={basisset}
       today={new Date().toISOString().slice(0, 10)}

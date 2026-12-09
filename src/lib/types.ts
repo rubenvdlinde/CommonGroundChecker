@@ -51,6 +51,12 @@ export interface CheckResult {
   mandatoryFrom?: string;
   /** True when the criterion does not apply to this component; it then counts in no score, rating or verdict */
   notApplicable?: boolean;
+  /**
+   * The criterion whose rating already counts what made this one fail, such as
+   * the licence file rule for a missing licence. This result then counts in no
+   * rating, only in the verdict.
+   */
+  countedUnder?: string;
   /** For the publiccode criterion: every field the repository's publiccode.yml declares */
   publiccode?: PublicCodeData;
   /** For the usage criterion: what each source says about who uses the component */

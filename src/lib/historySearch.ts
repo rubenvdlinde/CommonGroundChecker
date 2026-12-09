@@ -20,6 +20,8 @@ interface HistoryHrefOptions {
   seal?: number | null;
   /** Only benchmarked components ("measured") or those rated well ("good") */
   performance?: string | null;
+  /** Only components that pass at least this many of the seven developer.overheid.nl repository rules */
+  developerOverheid?: number | null;
 }
 
 /** Trims a search term taken from the URL or the search input. */
@@ -29,7 +31,19 @@ export function normalizeSearchQuery(value: string | string[] | undefined): stri
 }
 
 /** Builds the Components index URL, keeping the sort options, the search term and the filters together. */
-export function buildHistoryHref({ q, sort, direction, status, basisset, functionality, standard, ai, seal, performance }: HistoryHrefOptions): string {
+export function buildHistoryHref({
+  q,
+  sort,
+  direction,
+  status,
+  basisset,
+  functionality,
+  standard,
+  ai,
+  seal,
+  performance,
+  developerOverheid,
+}: HistoryHrefOptions): string {
   const params = new URLSearchParams({ sort, direction });
   const term = normalizeSearchQuery(q);
   if (term) params.set("q", term);
@@ -40,6 +54,7 @@ export function buildHistoryHref({ q, sort, direction, status, basisset, functio
   if (ai) params.set("ai", "1");
   if (seal) params.set("seal", String(seal));
   if (performance) params.set("performance", performance);
+  if (developerOverheid) params.set("dev-overheid", String(developerOverheid));
   return `${COMPONENTS_PATH}?${params.toString()}`;
 }
 

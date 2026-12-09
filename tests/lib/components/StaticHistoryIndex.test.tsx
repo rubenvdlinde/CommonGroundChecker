@@ -4,7 +4,7 @@ import { matchesRepositorySearch } from "@/lib/historySearch";
 
 describe("readHistoryParams", () => {
   it("reads sort, direction and search from the URL with the server's defaults", () => {
-    const noFilter = { status: null, basisset: false, functionality: null, standard: null, aiReady: false, minSeal: null, performance: null };
+    const noFilter = { status: null, basisset: false, functionality: null, standard: null, aiReady: false, minSeal: null, performance: null, minDeveloperOverheid: null };
     expect(readHistoryParams(new URLSearchParams(""))).toEqual({ sort: "rating", direction: "desc", query: "", filter: noFilter });
     expect(readHistoryParams(new URLSearchParams("sort=score&direction=asc&q=%20zaak%20"))).toEqual({
       sort: "score",
@@ -29,7 +29,14 @@ describe("readHistoryParams", () => {
       aiReady: false,
       minSeal: null,
       performance: null,
+      minDeveloperOverheid: null,
     });
+  });
+
+  it("reads the developer.overheid.nl filter from the URL, only 7 or 5", () => {
+    expect(readHistoryParams(new URLSearchParams("dev-overheid=7")).filter.minDeveloperOverheid).toBe(7);
+    expect(readHistoryParams(new URLSearchParams("dev-overheid=5")).filter.minDeveloperOverheid).toBe(5);
+    expect(readHistoryParams(new URLSearchParams("dev-overheid=3")).filter.minDeveloperOverheid).toBeNull();
   });
 
   it("reads the AI readiness chip from the URL", () => {
@@ -39,7 +46,7 @@ describe("readHistoryParams", () => {
   it("reads the functionality and the standard from the URL", () => {
     expect(
       readHistoryParams(new URLSearchParams("functionality=registreren-en-delen-van-zaken&standard=zgw-zaken")).filter
-    ).toEqual({ status: null, basisset: false, functionality: "registreren-en-delen-van-zaken", standard: "zgw-zaken", aiReady: false, minSeal: null, performance: null });
+    ).toEqual({ status: null, basisset: false, functionality: "registreren-en-delen-van-zaken", standard: "zgw-zaken", aiReady: false, minSeal: null, performance: null, minDeveloperOverheid: null });
   });
 });
 

@@ -79,7 +79,7 @@ export interface RatingConfig {
 
 export type RatingInput = Pick<
   CheckResult,
-  "id" | "status" | "requirementLevel" | "rating" | "starRating" | "aspectRatings" | "mandatoryFrom" | "notApplicable"
+  "id" | "status" | "requirementLevel" | "rating" | "starRating" | "aspectRatings" | "mandatoryFrom" | "notApplicable" | "countedUnder"
 > & { publiccode?: Partial<Pick<PublicCodeData, "developmentStatus" | "usedBy">> } & { title?: string; message?: string };
 
 /** An analysis as the backend stores it; older analyses have no ratings. */
@@ -118,10 +118,11 @@ export function formatRating(rating: number): string {
 
 /**
  * A criterion's rating: its continuous rating, else its stars, else its status
- * (pass 5.5, warn 3, fail 0.5). Null for a result that was not measured or does not apply.
+ * (pass 5.5, warn 3, fail 0.5). Null for a result that was not measured, does
+ * not apply, or whose failure another criterion already counts.
  */
 export function criterionRating(result: RatingInput): number | null {
-  if (result.status === "info" || result.notApplicable) return null;
+  if (result.status === "info" || result.notApplicable || result.countedUnder) return null;
   if (isRating(result.rating)) return result.rating;
   if (typeof result.starRating === "number") return result.starRating;
   return RATING_BY_STATUS[result.status] ?? null;
@@ -132,6 +133,17 @@ export function documentCountRating(found: number, expected: number): number | n
   if (expected <= 0) return null;
   const share = found / expected;
   return DOCUMENT_COUNT_BANDS.find(([minimum]) => share >= minimum)?.[1] ?? 1;
+}
+
+/** A whole percentage of passing inputs, rounded as developer.overheid.nl rounds its score; null without inputs. */
+export function sharePercentage(found: number, expected: number): number | null {
+  return expected > 0 ? Math.round((found * 100) / expected) : null;
+}
+
+/** The rating of a share of passing inputs: 0.5 plus 5 times the whole percentage, so 0% rates 0.5 and 100% rates 5.5. */
+export function shareRating(found: number, expected: number): number | null {
+  const percentage = sharePercentage(found, expected);
+  return percentage === null ? null : MIN_RATING + ((MAX_RATING - MIN_RATING) * percentage) / 100;
 }
 
 function weightedMean(items: Array<{ value: number; weight: number }>): number | null {
@@ -164,7 +176,7 @@ function failsMandatory(result: RatingInput, config: RatingConfig): boolean {
  * In an informative category every measured, applicable criterion counts with weight 1.
  */
 function countedWeight(result: RatingInput | undefined, config: RatingConfig, informative = false): number | null {
-  if (!result || result.status === "info" || result.notApplicable) return null;
+  if (!result || result.status === "info" || result.notApplicable || result.countedUnder) return null;
   if (informative) return 1;
   if (requirementLevelOf(result, config) === "informative") return null;
   const weight = Math.max(0, config.criterionConfigByCheckId[result.id]?.weight ?? 1);
@@ -195,9 +207,10 @@ function rateAspect(
     return result && weight !== null ? [{ result, weight }] : [];
   });
 
-  if (source.type === "document-count") {
+  if (source.type === "document-count" || source.type === "share") {
     const found = counted.filter(({ result }) => result.status === "pass").length;
-    return { rating: documentCountRating(found, counted.length), found, expected: counted.length };
+    const rating = source.type === "share" ? shareRating(found, counted.length) : documentCountRating(found, counted.length);
+    return { rating, found, expected: counted.length };
   }
 
   return {
@@ -486,6 +499,7 @@ function parseStoredResults(raw: unknown): RatingInput[] {
       aspectRatings: parseRatingMap(item.aspectRatings) ?? undefined,
       mandatoryFrom: isMandatoryFromDate(item.mandatoryFrom) ? item.mandatoryFrom : undefined,
       notApplicable: item.notApplicable === true ? true : undefined,
+      countedUnder: typeof item.countedUnder === "string" ? item.countedUnder : undefined,
       publiccode: isPlainObject(item.publiccode) ? (item.publiccode as RatingInput["publiccode"]) : undefined,
     }));
 }

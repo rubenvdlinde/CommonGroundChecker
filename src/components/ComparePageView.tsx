@@ -5,6 +5,7 @@ import {
   compareCriteria,
   compareSeals,
   compareSfpc,
+  compareDeveloperOverheid,
   comparePerformance,
   performanceComparable,
   componentKeyText,
@@ -23,6 +24,9 @@ import FeatureComparison from "@/components/FeatureComparison";
 import { SERVICE_LABELS } from "@/lib/staticSite/config";
 import SealPill from "@/components/SealPill";
 import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
+import DeveloperOverheidPill, { developerOverheidPillProps } from "@/components/DeveloperOverheidPill";
+import { DEVELOPER_OVERHEID_DOC_HREF } from "@/lib/developerOverheid/rules";
+import { scoreText } from "@/lib/developerOverheid/summary";
 import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
 import { compliancePercent } from "@/lib/sfpc/summary";
@@ -215,6 +219,12 @@ function sfpcText(side: SfpcSide | null): string {
   return `${compliancePercent(side.compliance)}${musts}`;
 }
 
+function developerOverheidText(id: string, value: number | null): string {
+  if (value === null) return "Not measured";
+  if (id === "score") return scoreText(value);
+  return value === 100 ? "Passes" : "Fails";
+}
+
 function performanceText(id: string, value: number | null, notMeasured: string | null | undefined): string {
   if (value === null) return id === "rating" && notMeasured ? `Not measured: ${notMeasured}` : "Not measured";
   return id === "rating" ? value.toFixed(1) : `${value} ms`;
@@ -230,7 +240,8 @@ function SideHeading({ side }: { side: CompareSide }) {
       </p>
       <p className="break-words text-xs text-gray-500">{componentKeyText(side.key)}</p>
       <p className="pt-1">
-        <SealPill seal={side.sovereignty?.seal ?? null} coverage={side.sovereignty} /> <SfpcPill {...sfpcPillProps(side.sfpc)} />
+        <SealPill seal={side.sovereignty?.seal ?? null} coverage={side.sovereignty} /> <SfpcPill {...sfpcPillProps(side.sfpc)} />{" "}
+        <DeveloperOverheidPill {...developerOverheidPillProps(side.developerOverheid)} />
       </p>
       <p className="text-xs text-gray-500">
         {side.checkedAt ? `Checked ${formatDate(side.checkedAt)}` : "Not checked yet"}
@@ -369,6 +380,33 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
                 </th>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{sfpcText(row.a)}</td>
                 <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{sfpcText(row.b)}</td>
+                <WinnerCell winner={row.winner} a={a.name} b={b.name} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="developer.overheid.nl">
+        <p className="text-sm text-gray-700">
+          The score the developer.overheid.nl register gives a repository, and each of its seven repository rules. We
+          compute it from our own scan, the same way their scan does.{" "}
+          <Link href={DEVELOPER_OVERHEID_DOC_HREF} className="text-cg-lightblue hover:underline">
+            How the score works
+          </Link>
+          .
+        </p>
+        <table className="w-full table-fixed text-xs sm:text-sm">
+          <caption className="sr-only">The developer.overheid.nl score and repository rules of each component</caption>
+          <TableHead a={a.name} b={b.name} first="Rule" />
+          <tbody>
+            {compareDeveloperOverheid(a.developerOverheid, b.developerOverheid).map((row) => (
+              <tr key={row.id} className="border-b border-gray-100 align-top">
+                <th scope="row" className="break-words px-2 py-2 text-left font-normal text-gray-800">
+                  {row.title}
+                </th>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "a")}`}>{developerOverheidText(row.id, row.a)}</td>
+                <td className={`px-2 py-2 ${cellClass(row.winner, "b")}`}>{developerOverheidText(row.id, row.b)}</td>
                 <WinnerCell winner={row.winner} a={a.name} b={b.name} />
               </tr>
             ))}

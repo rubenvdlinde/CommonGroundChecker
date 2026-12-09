@@ -36,7 +36,7 @@ describe("withPerformanceResult", () => {
     expect(performance[0].rating).toBe(4.1);
     expect(performance[0].requirementLevel).toBe("recommended");
     expect(next.analysis.categoryRatings.Performance).toBe(4.1);
-    expect(next.analysis.rating).toBe(4.9);
+    expect(next.analysis.rating).toBe(4.8);
     expect(next.analysis.results.find((item) => item.id === "license")?.status).toBe("pass");
   });
 

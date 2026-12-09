@@ -74,8 +74,8 @@ describe("the Performance category in the overall rating", () => {
     expect(ratings.categoryRatings.Performance).toBe(4.1);
     expect(ratings.aspectRatings["response-time"].rating).toBe(3.6);
     expect(ratings.aspectRatings["error-rate"].rating).toBe(5.5);
-    // Governance 5.5 at 0.144, Performance 4.1 at 0.1
-    expect(ratings.rating).toBe(4.9);
+    // Governance 5.5 at 0.09, Performance 4.1 at 0.1
+    expect(ratings.rating).toBe(4.8);
   });
 
   it("leaves a component that is not measured out of the category, not at 0", () => {

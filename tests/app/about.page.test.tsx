@@ -360,6 +360,7 @@ describe("AboutPage", () => {
       "sovereignty",
       "standard-for-public-code",
       "documentation",
+      "developer-overheid-nl",
       "performance",
       "levels-and-lifecycle",
       "maintenance",

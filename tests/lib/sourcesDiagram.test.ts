@@ -64,7 +64,9 @@ describe("sources diagram data", () => {
   });
 
   it("derives the sources of a measure from the criterion docs", () => {
-    expect(criterionDiagramSources("changelog")).toEqual(["hugo", "fpc"]);
+    expect(criterionDiagramSources("changelog")).toEqual(["hugo", "fpc", "don"]);
+    expect(criterionDiagramSources("readme")).toEqual(["don"]);
+    expect(criterionDiagramSources("license")).toEqual(["hugo", "fpc"]);
     expect(criterionDiagramSources("adrvalidator")).toEqual(["hugo", "alv", "fpc"]);
     expect(criterionDiagramSources("maintainability")).toEqual(["sig"]);
     expect(criterionDiagramSources("sonarqube")).toEqual(["own"]);

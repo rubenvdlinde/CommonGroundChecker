@@ -3,11 +3,12 @@ import { CRITERION_DOCS, findCriterionDoc, resolveCriterionDoc, type CriterionSo
 import { BASISSET_PAGE_HREF, COMPARE_PAGE_HREF, FUNCTIONALITIES_PAGE_HREF } from "./measuringStickDocs";
 import { SFPC } from "./frameworks/sfpc";
 import { categoryWeightText } from "./criteria";
+import { ORT_CONFIG_VERSION } from "./developerOverheid/rules";
 
 /** The sources the diagram draws on the left, with our own informative additions last. */
-export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "csf" | "own";
+export type DiagramSourceId = "hugo" | "sig" | "alv" | "fpc" | "csf" | "don" | "own";
 
-export const DIAGRAM_SOURCE_ORDER: DiagramSourceId[] = ["hugo", "sig", "alv", "fpc", "csf", "own"];
+export const DIAGRAM_SOURCE_ORDER: DiagramSourceId[] = ["hugo", "sig", "alv", "fpc", "csf", "don", "own"];
 
 export interface DiagramSource {
   id: DiagramSourceId;
@@ -46,6 +47,7 @@ const CRITERION_SOURCE_TO_DIAGRAM: Record<CriterionSource, DiagramSourceId | nul
   agents: null,
   csf: "csf",
   sfpc: "fpc",
+  developeroverheid: "don",
   benchmark: "own",
 };
 
@@ -75,13 +77,27 @@ const GROUPS: { id: string; name: string; tool: string; criteria: string[]; extr
       "helmchart",
       "sbom",
       "cicd",
-      "changelog",
       "tests",
       "coverage",
-      "contributing",
-      "codeofconduct",
-      "security",
       "semver",
+    ],
+  },
+  {
+    id: "developer-overheid-nl",
+    name: "developer.overheid.nl",
+    tool: `their repository rules (ort-config ${ORT_CONFIG_VERSION}) applied to the file tree, and four items of their launch checklist`,
+    criteria: [
+      "readme",
+      "licensefile",
+      "publiccodefile",
+      "contributing",
+      "security",
+      "codeofconduct",
+      "changelog",
+      "supportfile",
+      "governancefile",
+      "dco",
+      "bestpracticesbadge",
     ],
   },
   {
@@ -208,6 +224,16 @@ export const DIAGRAM_SOURCES: DiagramSource[] = [
       "The overall SEAL is the lowest objective",
       `Counts for ${categoryWeightText("Sovereignty (CSF)")} of the overall rating (our proposal)`,
       "Measured where the repository can tell, declared by the supplier elsewhere",
+    ],
+  },
+  {
+    id: "don",
+    name: "developer.overheid.nl",
+    text: "The Dutch government's developer portal. Its open source register scans each repository for seven files and for dependencies with known advisories.",
+    items: [
+      `The same rules as their ORT configuration ${ORT_CONFIG_VERSION}, computed from our own scan, not their API`,
+      `Their score counts for ${categoryWeightText("developer.overheid.nl")} of the overall rating (our proposal)`,
+      "Four launch checklist items their scan does not check, recommended and not counted",
     ],
   },
   {

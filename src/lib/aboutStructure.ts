@@ -57,6 +57,7 @@ export const ABOUT_SECTIONS: AboutSection[] = [
   { id: "sovereignty", title: "Sovereignty: the EU Cloud Sovereignty Framework", blocks: [page("sovereignty")] },
   { id: "standard-for-public-code", title: "Standard for Public Code", blocks: [page("standard-for-public-code")] },
   { id: "documentation", title: "Documentation", blocks: [page("documentation")] },
+  { id: "developer-overheid-nl", title: "developer.overheid.nl", blocks: [page("developer-overheid-nl")] },
   { id: "performance", title: "Performance: a reproducible benchmark", blocks: [page("performance")] },
   {
     id: "levels-and-lifecycle",
@@ -246,6 +247,7 @@ export const RATING_TEXT: string[] = [
   "Some criteria are mandatory. A mandatory criterion that fails stops a component from being suitable, whatever its stars. Informative categories, such as AI readiness, have their own stars but never count in the overall rating.",
   `Sovereignty (CSF) counts for ${categoryWeightText("Sovereignty (CSF)")} of the overall rating. It also shows a SEAL level from 0 to 4, explained in the next section.`,
   `Performance counts for ${categoryWeightText("Performance")}. A reproducible benchmark measures it, explained in its own section below. A component without a benchmark is not measured, and the other categories carry its rating.`,
+  `developer.overheid.nl counts for ${categoryWeightText("developer.overheid.nl")}. It is the score of the government's developer portal, computed by the checker with the same rules, explained in its own section below.`,
 ];
 
 export const BASISSET_TEXT =

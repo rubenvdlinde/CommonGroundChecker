@@ -137,6 +137,13 @@ export const DEFAULT_CRITERION_CONFIG_BY_CHECK_ID: Record<string, CriterionConfi
   "sfpc-use-a-coherent-style": { weight: 1, requirementLevel: "recommended" },
   "sfpc-document-codebase-maturity": { weight: 1, requirementLevel: "recommended" },
   performance: { weight: 1, requirementLevel: "recommended" },
+  readme: { weight: 1, requirementLevel: "recommended" },
+  licensefile: { weight: 1, requirementLevel: "recommended" },
+  publiccodefile: { weight: 1, requirementLevel: "recommended" },
+  supportfile: { weight: 1, requirementLevel: "recommended" },
+  governancefile: { weight: 1, requirementLevel: "recommended" },
+  dco: { weight: 1, requirementLevel: "recommended" },
+  bestpracticesbadge: { weight: 1, requirementLevel: "recommended" },
 };
 
 /**
@@ -246,6 +253,14 @@ export const CRITERION_FRESHNESS_BY_CHECK_ID: Record<string, CheckFreshness> = {
   "sfpc-document-codebase-maturity": "per-run",
   // Read from the stored benchmark on every scan; the benchmark runs in its own job.
   performance: "per-run",
+  // The developer.overheid.nl repository rules and launch checklist items read the tree, the root README and the CI files.
+  readme: "per-commit",
+  licensefile: "per-commit",
+  publiccodefile: "per-commit",
+  supportfile: "per-commit",
+  governancefile: "per-commit",
+  dco: "per-commit",
+  bestpracticesbadge: "per-commit",
 };
 
 /** The class of a criterion; per-run when it has none. */

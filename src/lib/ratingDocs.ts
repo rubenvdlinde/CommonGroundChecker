@@ -7,6 +7,17 @@ import { DEFAULT_LIMITS } from "./performance/deployment";
 import { ERROR_RATE_ANCHORS, ERROR_RATE_WEIGHT, LATENCY_ANCHORS, RESPONSE_TIME_WEIGHT } from "./performance/rating";
 import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
 import {
+  DEVELOPER_OVERHEID_CATEGORY,
+  DEVELOPER_OVERHEID_DOC_SLUG,
+  DEVELOPER_OVERHEID_URL,
+  LAUNCH_CHECKLIST_URL,
+  ORT_CONFIG_RELEASE_URL,
+  ORT_CONFIG_URL,
+  ORT_CONFIG_VERSION,
+  REPOSITORY_RULES,
+  VULNERABILITY_RULE,
+} from "./developerOverheid/rules";
+import {
   FAMILY_LABELS,
   HOURS_PER_PERSON_YEAR,
   ISBSG_HOURS_PER_FUNCTION_POINT,
@@ -266,6 +277,12 @@ const SOURCES = {
     url: "https://docs.github.com/en/rest/repos/repos#list-repository-contributors",
   },
   ossRegister: { title: "Open Source Register (developer.overheid.nl)", url: "https://oss.developer.overheid.nl/" },
+  ortConfig: { title: `developer.overheid.nl ORT configuration ${ORT_CONFIG_VERSION}`, url: ORT_CONFIG_RELEASE_URL },
+  ortConfigRepository: { title: "developer-overheid-nl/ort-config: the rule set", url: ORT_CONFIG_URL },
+  developerOverheid: { title: "developer.overheid.nl, the Dutch government's developer portal", url: DEVELOPER_OVERHEID_URL },
+  launchChecklist: { title: "developer.overheid.nl: open source launch checklist", url: LAUNCH_CHECKLIST_URL },
+  dco: { title: "Developer Certificate of Origin", url: "https://developercertificate.org/" },
+  bestPractices: { title: "OpenSSF Best Practices badge", url: "https://www.bestpractices.dev/" },
   legalGuide: { title: "Open Source Guides: the legal side of open source", url: "https://opensource.guide/legal/" },
   contributingGuide: {
     title: "GitHub Docs: setting guidelines for repository contributors",
@@ -719,6 +736,68 @@ export const PERFORMANCE_DOC: RatingCategoryDoc = {
   ],
 };
 
+const DEVELOPER_OVERHEID_SOURCES: DocSource[] = [SOURCES.ortConfig, SOURCES.ortConfigRepository, SOURCES.developerOverheid, SOURCES.ossRegister];
+
+export const DEVELOPER_OVERHEID_DOC: RatingCategoryDoc = {
+  slug: DEVELOPER_OVERHEID_DOC_SLUG,
+  title: DEVELOPER_OVERHEID_CATEGORY,
+  summary: `developer.overheid.nl is the Dutch government's developer portal, run by Geonovum for the Ministry of the Interior (BZK). Its open source register scans every listed repository against seven file rules and one dependency rule. The checker applies the same rules to its own scan. It does not use their API, and the score equals what their ORT configuration ${ORT_CONFIG_VERSION} checks. Their score is the share of the seven file rules that pass, and the category rating follows it. The criteria that overlapped with these rules moved here from Governance: the government's own portal is the more neutral source. The category counts for ${categoryWeightText("developer.overheid.nl")} of the overall rating, a proposal that can be changed.`,
+  aspects: [
+    {
+      id: "repository-rules",
+      title: "Repository rules",
+      meaning:
+        "The seven files developer.overheid.nl expects in a public repository. README.md, a licence file, publiccode.yml, CONTRIBUTING.md and SECURITY.md are errors in their scan. CODE_OF_CONDUCT.md and a changelog are warnings.",
+      criteria: REPOSITORY_RULES.map((rule) => ({
+        checkId: rule.criterionId,
+        name: rule.file,
+        tool: `their rule ${rule.rule}: ${rule.where}`,
+      })),
+      rating: [
+        "Their score is the number of passing rules out of seven, as a whole percentage, the way the register computes it. An error rule and a warning rule count the same.",
+        "The aspect rating is 0.5 plus 5 times the score: 0% rates 0.5, 57% rates 3.35 and 100% rates 5.5. The category rating is this aspect.",
+        "File names and places are exact, as in their rules. A CONTRIBUTING.md in .github/ fails here, because their rule only looks in the root. The result names such a file, so you can move it.",
+        "A missing file is a warning on its criterion, as before the move. It counts once, in this score.",
+        "Two criteria check more than presence and stay in Governance: the licence must be OSI-approved, and publiccode.yml must be valid. When the file is missing, only this aspect counts that. The deeper criterion is then left out of the Governance rating, but still counts in the verdict.",
+      ],
+      counted: true,
+      sources: [...DEVELOPER_OVERHEID_SOURCES, SOURCES.contributingGuide, SOURCES.securityPolicy, SOURCES.codeOfConduct, SOURCES.changelog],
+    },
+    {
+      id: "dependency-advisories",
+      title: "Dependency advisories",
+      meaning: `Their eighth rule, ${VULNERABILITY_RULE.rule}: ${VULNERABILITY_RULE.what}.`,
+      criteria: [OPEN_SOURCE_HEALTH_CRITERION],
+      rating: [
+        "Shown, not counted. Their register keeps this rule out of the score and does not publish it.",
+        "The checker reads it from its Open Source Health scan, which looks up the production dependencies in OSV. Their scan also covers development dependencies, so the counts can differ.",
+        "The Security category already rates these advisories by severity, under Vulnerabilities. Counting them here too would count the same evidence twice.",
+      ],
+      counted: false,
+      informative: true,
+      sources: [SOURCES.ortConfig, SOURCES.osv],
+    },
+    {
+      id: "launch-checklist",
+      title: "Launch checklist",
+      meaning:
+        "Four items from the developer.overheid.nl open source launch checklist that their scan does not check: SUPPORT.md, a governance file, a Developer Certificate of Origin (DCO) check and the OpenSSF Best Practices badge.",
+      criteria: [
+        { checkId: "supportfile", name: "SUPPORT.md", tool: "a SUPPORT.md in the root, .github/ or docs/" },
+        { checkId: "governancefile", name: "Project governance", tool: "a PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/" },
+        { checkId: "dco", name: "Developer Certificate of Origin", tool: "a .github/dco.yml for the DCO app, or a CI step that checks Signed-off-by" },
+        { checkId: "bestpracticesbadge", name: "OpenSSF Best Practices badge", tool: "a link to bestpractices.dev/projects/<id> in the root README" },
+      ],
+      rating: [
+        DOCUMENT_RATING,
+        "Recommended, from the developer.overheid.nl checklist, not checked by their scan. The aspect shows its rating but does not count in the category, which follows their score.",
+      ],
+      counted: false,
+      sources: [SOURCES.launchChecklist, SOURCES.dco, SOURCES.bestPractices],
+    },
+  ],
+};
+
 export const RATING_DOCS: RatingCategoryDoc[] = [
   {
     slug: "security",
@@ -927,7 +1006,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
     slug: "governance",
     title: "Governance",
     summary:
-      "Governance covers the legal and organisational side of a component: under which licence it may be used, who owns it, and how people can contribute and report problems.",
+      "Governance covers the legal and organisational side of a component: under which licence it may be used, who owns it and who maintains it. Whether the community files are there, such as CONTRIBUTING.md and SECURITY.md, moved to the developer.overheid.nl category.",
     aspects: [
       {
         id: "licensing",
@@ -944,6 +1023,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
           "The licence, EUPL and licence consistency criteria rate 5.5 for a pass, 3 for a warning and 0.5 for a fail. Licence consistency warns when only one declaration is found or when declarations differ only in -only or -or-later.",
           "SPDX licence headers has its own scale: the share of source files with a licence header, or covered by REUSE.toml, .reuse/dep5 or a .license file. 100% is 5 stars, 95% is 4, 80% is 3, 50% is 2, and less is 1.",
           "The aspect rating is the weighted mean of the four criteria.",
+          "Whether a licence file is there at all counts under developer.overheid.nl. When it is missing, the OSI-approved licence criterion still fails and still counts in the verdict, but it is left out of this rating, so the missing file counts once.",
         ],
         counted: true,
         sources: [
@@ -964,7 +1044,10 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
           { checkId: "copyrightowner", name: "Copyright owner", tool: "the legal files and repository metadata" },
           { checkId: "publiccode", name: "publiccode.yml", tool: "the publiccode.yml file in the repository root and its required fields" },
         ],
-        rating: [STATUS_RATING],
+        rating: [
+          STATUS_RATING,
+          "Whether publiccode.yml is there at all counts under developer.overheid.nl. When it is missing, the publiccode.yml criterion still fails and still counts in the verdict, but it is left out of this rating, so the missing file counts once.",
+        ],
         counted: true,
         sources: [SOURCES.legalGuide, SOURCES.publiccodeYml, SOURCES.publicCodeFindable],
       },
@@ -983,28 +1066,6 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
         rating: [STATUS_RATING],
         counted: true,
         sources: [SOURCES.publiccodeMaintenance],
-      },
-      {
-        id: "community-documents",
-        title: "Community documents",
-        meaning:
-          "Whether the project has the documents that let other people take part: a contributing guide, a code of conduct, a security policy and a changelog. The documentation itself is rated under Software Quality.",
-        criteria: [
-          { checkId: "contributing", name: "CONTRIBUTING", tool: "a search for the file" },
-          { checkId: "codeofconduct", name: "CODE_OF_CONDUCT", tool: "a search for the file" },
-          { checkId: "security", name: "SECURITY", tool: "a search for the file" },
-          { checkId: "changelog", name: "CHANGELOG", tool: "a search for a changelog or release notes file" },
-        ],
-        rating: [DOCUMENT_RATING],
-        counted: true,
-        sources: [
-          SOURCES.publicCodeDocument,
-          SOURCES.publicCodeContributing,
-          SOURCES.contributingGuide,
-          SOURCES.codeOfConduct,
-          SOURCES.securityPolicy,
-          SOURCES.changelog,
-        ],
       },
       {
         id: "usage-and-ecosystem",
@@ -1196,6 +1257,7 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
   },
   SOVEREIGNTY_DOC,
   SFPC_DOC,
+  DEVELOPER_OVERHEID_DOC,
   PERFORMANCE_DOC,
   AI_READINESS_DOC,
 ];

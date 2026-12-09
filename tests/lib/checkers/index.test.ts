@@ -39,6 +39,13 @@ const ids = [
   "helmchart",
   "projecthealth",
   "artifacthub",
+  "readme",
+  "licensefile",
+  "publiccodefile",
+  "supportfile",
+  "governancefile",
+  "dco",
+  "bestpracticesbadge",
   "sov-1",
   "sov-2",
   "sov-3",
@@ -543,7 +550,7 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(72);
+    expect(report.results).toHaveLength(79);
     expect(report.results.find((result) => result.id === "features")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
@@ -664,6 +671,41 @@ describe("runChecks", () => {
     expect(report.results.find((result) => result.id === "license")?.starRating).toBe(5);
   });
 
+  it("applies the developer.overheid.nl rules to the tree, rates their score and counts a missing licence file once", async () => {
+    const configById = criterionConfig(0);
+    for (const id of ["readme", "licensefile", "publiccodefile", "contributing", "security", "codeofconduct", "changelog"]) {
+      configById[id] = { weight: 1, requirementLevel: "recommended" };
+    }
+    configById.license = { weight: 1, requirementLevel: "mandatory" };
+    mocks.checkLicense.mockResolvedValue({ ...resultFor("license", "fail"), title: "Open source licence" });
+    mocks.getActiveScoringConfig.mockResolvedValue({
+      id: "cfg-developer-overheid",
+      config: {
+        criterionConfigByCheckId: configById,
+        statusScoreByStatus: { pass: 1, warn: 0.5, info: 0.5, fail: 0 },
+        complexityThreshold: 12,
+        complexityMaxCcnThreshold: 20,
+        spectralRulesetSource: "https://static.developer.overheid.nl/adr/ruleset.yaml",
+      },
+    });
+
+    const report = await runChecks("https://github.com/org/repo", { isRegister: false });
+
+    const status = (id: string) => report.results.find((result) => result.id === id)?.status;
+    expect(status("readme")).toBe("pass");
+    expect(status("licensefile")).toBe("warn");
+    expect(status("publiccodefile")).toBe("warn");
+    expect(status("changelog")).toBe("warn");
+    expect(["supportfile", "governancefile", "dco", "bestpracticesbadge"].map(status)).toEqual(["warn", "warn", "warn", "warn"]);
+    // README.md and the three mocked community files pass: 4 of 7 is 57%, which rates 0.5 + 5 * 0.57.
+    expect(report.aspectRatings["repository-rules"]).toEqual({ rating: 3.4, found: 4, expected: 7 });
+    expect(report.categoryRatings["developer.overheid.nl"]).toBe(3.4);
+    // The missing licence file counts under developer.overheid.nl; the licence criterion leaves Licensing but stays in the verdict.
+    expect(report.results.find((result) => result.id === "license")?.countedUnder).toBe("licensefile");
+    expect(report.aspectRatings.licensing).toEqual({ rating: null });
+    expect(report.endorsement.reasons).toContain("Mandatory criterion fails: Open source licence");
+  });
+
   it("does not endorse a component whose mandatory criterion fails", async () => {
     const configById = criterionConfig(1, "recommended");
     configById.license = { weight: 1, requirementLevel: "mandatory" };
@@ -741,8 +783,8 @@ describe("runChecks", () => {
 
       const license = report.results.find((result) => result.id === "license");
       expect(license).not.toHaveProperty("mandatoryFrom");
-      // Governance 0 (weight 0.16) and Software Quality 1 (weight 0.12): 0.12 / 0.28 = 43%.
-      expect(report.score).toBe(43);
+      // Governance 0 (weight 0.09) and Software Quality 1 (weight 0.108): 0.108 / 0.198 = 55%.
+      expect(report.score).toBe(55);
       expect(report.endorsement.reasons).toContain("Mandatory criterion fails: Open source licence");
     });
   });

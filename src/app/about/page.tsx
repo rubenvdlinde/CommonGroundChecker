@@ -8,6 +8,7 @@ import AboutDocumentation from "@/components/AboutDocumentation";
 import AboutSovereignty from "@/components/AboutSovereignty";
 import AboutStandardForPublicCode from "@/components/AboutStandardForPublicCode";
 import AboutPerformance from "@/components/AboutPerformance";
+import AboutDeveloperOverheid from "@/components/AboutDeveloperOverheid";
 import ChecklistSourcesDiagram, { NARROW_SOURCES_LAYOUT, WIDE_SOURCES_LAYOUT } from "@/components/ChecklistSourcesDiagram";
 import DocTable from "@/components/DocTable";
 import LifecycleDiagram, { NARROW_LAYOUT, WIDE_LAYOUT } from "@/components/LifecycleDiagram";
@@ -573,6 +574,7 @@ const PAGE_BLOCKS: Record<string, () => ReactNode> = {
   "standard-for-public-code": () => <AboutStandardForPublicCode />,
   documentation: () => <AboutDocumentation />,
   performance: () => <AboutPerformance />,
+  "developer-overheid-nl": () => <AboutDeveloperOverheid />,
   "common-ground-lifecycle": () => <CommonGroundLifecycle />,
   "component-lifecycle": () => <ComponentLifecycle />,
   "lifecycles-relation": () => <LifecyclesRelation />,

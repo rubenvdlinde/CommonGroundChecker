@@ -13,6 +13,8 @@ import type { CellMarker, SovereigntySummary } from "./sovereignty/summary";
 import { SFPC } from "./frameworks/sfpc";
 import type { SfpcSummary } from "./sfpc/summary";
 import type { PerformanceSummary } from "./performance/summary";
+import type { DeveloperOverheidSummary } from "./developerOverheid/summary";
+import { REPOSITORY_RULES } from "./developerOverheid/rules";
 import { BENCHMARK_OPERATIONS } from "./performance/types";
 
 export type Winner = "a" | "b" | "equal" | "not-comparable";
@@ -158,6 +160,33 @@ export function compareSfpc(a: SfpcSummary | null, b: SfpcSummary | null): SfpcR
     { id: "overall", title: "Overall (mean of the criteria)", a: overall(a), b: overall(b) },
     ...SFPC.objectives.map((item) => ({ id: item.id, title: item.title, a: criterion(a, item.id), b: criterion(b, item.id) })),
   ].map((row) => ({ ...row, winner: winner(row.a, row.b) }));
+}
+
+export interface DeveloperOverheidRow {
+  id: string;
+  title: string;
+  /** The score in percent for the score row, 100 or 0 for a rule that passes or fails; null when not measured */
+  a: number | null;
+  b: number | null;
+  winner: Winner;
+}
+
+/** The developer.overheid.nl score, then each of the seven repository rules; a higher score and a passing rule are better. */
+export function compareDeveloperOverheid(
+  a: DeveloperOverheidSummary | null | undefined,
+  b: DeveloperOverheidSummary | null | undefined
+): DeveloperOverheidRow[] {
+  const rule = (summary: DeveloperOverheidSummary | null | undefined, id: string): number | null => {
+    const passed = summary?.rules[id];
+    return passed === undefined ? null : passed ? 100 : 0;
+  };
+  return [
+    { id: "score", title: "developer.overheid.nl score", a: a?.score ?? null, b: b?.score ?? null },
+    ...REPOSITORY_RULES.map((item) => ({ id: item.rule, title: item.file, a: rule(a, item.rule), b: rule(b, item.rule) })),
+  ].map((row) => ({
+    ...row,
+    winner: row.a === null || row.b === null ? "not-comparable" : row.a === row.b ? "equal" : row.a > row.b ? "a" : "b",
+  }));
 }
 
 export interface PerformanceRow {

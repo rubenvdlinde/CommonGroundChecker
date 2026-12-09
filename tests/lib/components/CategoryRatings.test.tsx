@@ -26,13 +26,13 @@ function renderRatings(extra: CheckResult[] = [size]) {
         maintainability,
         result("license", "pass"),
         result("eupllicense", "warn"),
-        result("security", "pass"),
+        result("docker", "pass"),
         ...extra,
       ]}
       categoryRatings={{ Governance: 3.8, [MAINTAINABILITY]: 2.6 }}
       aspectRatings={{
         licensing: { rating: 4 },
-        "community-documents": { rating: 3, found: 3, expected: 4 },
+        containerisation: { rating: 3, found: 2, expected: 3 },
         testability: { rating: 1.76 },
         ownership: { rating: null },
       }}
@@ -70,8 +70,8 @@ describe("CategoryRatings", () => {
     expect(screen.getByRole("link", { name: "Governance" }).getAttribute("href")).toBe("/docs/governance");
     expect(screen.getByRole("link", { name: MAINTAINABILITY }).getAttribute("href")).toBe("/docs/maintainability");
     expect(screen.getByRole("link", { name: "Testability" }).getAttribute("href")).toBe("/docs/maintainability#testability");
-    expect(screen.getByRole("link", { name: "Community documents" }).getAttribute("href")).toBe(
-      "/docs/governance#community-documents"
+    expect(screen.getByRole("link", { name: "Containerisation" }).getAttribute("href")).toBe(
+      "/docs/deployment-operations#containerisation"
     );
   });
 
@@ -117,10 +117,10 @@ describe("CategoryRatings", () => {
   it("lists the documents of a document-count aspect as found or missing", () => {
     renderRatings();
 
-    const group = screen.getByRole("group", { name: "Community documents" });
-    expect(within(group).getByText("3 of 4 found")).toBeTruthy();
-    const table = within(group).getByRole("table", { name: "What Community documents is made of" });
-    expect(within(table).getByRole("row", { name: /security title.*Found/ })).toBeTruthy();
+    const group = screen.getByRole("group", { name: "Containerisation" });
+    expect(within(group).getByText("2 of 3 found")).toBeTruthy();
+    const table = within(group).getByRole("table", { name: "What Containerisation is made of" });
+    expect(within(table).getByRole("row", { name: /docker title.*Found/ })).toBeTruthy();
   });
 
   it("lists the criteria of a normal aspect with status, stars and a link to the card", () => {

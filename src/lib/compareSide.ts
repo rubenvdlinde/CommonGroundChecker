@@ -5,6 +5,7 @@
  */
 import { sovereigntySummaryOf, type SovereigntySummary } from "./sovereignty/summary";
 import { sfpcSummaryOf, type SfpcSummary } from "./sfpc/summary";
+import { developerOverheidSummaryOf, type DeveloperOverheidSummary } from "./developerOverheid/summary";
 import { performanceSummaryOf, type PerformanceSummary } from "./performance/summary";
 import type { ComparedAnalysis, ComponentKey } from "./compare";
 import { standardsOfResults, type ComponentStandard } from "./componentStandards";
@@ -44,6 +45,8 @@ export interface CompareSide {
   sovereignty: SovereigntySummary | null;
   /** The Standard for Public Code compliance of the analysis; null when it has none */
   sfpc: SfpcSummary | null;
+  /** The developer.overheid.nl score of the analysis; null when it has none */
+  developerOverheid?: DeveloperOverheidSummary | null;
   /** The performance of the analysis; null when it has no performance result */
   performance?: PerformanceSummary | null;
   /** The owner of the repository; null for a URL that names no repository */
@@ -115,6 +118,7 @@ export function compareSideFrom(input: CompareSideInput): CompareSide {
     featureReport: featureReportOf(results),
     sovereignty: sovereigntySummaryOf(results),
     sfpc: sfpcSummaryOf(results),
+    developerOverheid: developerOverheidSummaryOf(results),
     performance: performanceSummaryOf(results),
     provider: ownerOfRepository(input.repoUrl),
     providers: input.providers ?? [],

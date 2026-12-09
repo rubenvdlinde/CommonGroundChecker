@@ -22,6 +22,9 @@ import { IS_STATIC_SITE } from "@/lib/dataSource/mode";
 import type { Basisset } from "@/lib/basisset";
 import { AI_READY_STARS, buildHistoryIndex, isAiReady, matchesFilter, statusCounts } from "@/lib/historyIndex";
 import { GOOD_PERFORMANCE_RATING, matchesPerformanceFilter, type PerformanceFilter } from "@/lib/performance/summary";
+import DeveloperOverheidPill, { developerOverheidPillProps } from "@/components/DeveloperOverheidPill";
+import { DEVELOPER_OVERHEID_FILTERS, matchesDeveloperOverheidFilter } from "@/lib/developerOverheid/summary";
+import { DEVELOPER_OVERHEID_DOC_HREF } from "@/lib/developerOverheid/rules";
 import { LIFECYCLE_SHORT_LABELS, LIFECYCLE_STATUSES, type LifecycleStatus } from "@/lib/lifecycle";
 
 export type SortKey = "rating" | "date" | "score";
@@ -53,6 +56,13 @@ interface HistoryPageClientProps {
   minSeal?: number | null;
   /** Only benchmarked components, or only those with a good performance rating */
   performance?: PerformanceFilter | null;
+  /** Only components that pass at least this many of the seven developer.overheid.nl repository rules */
+  minDeveloperOverheid?: number | null;
+}
+
+/** The label of a developer.overheid.nl filter chip. */
+function developerOverheidFilterLabel(minimum: number): string {
+  return minimum === 7 ? "All 7 rules" : `At least ${minimum} of 7`;
 }
 
 /** The performance filter chips. */
@@ -133,6 +143,7 @@ export function filterLabel(
     aiReady?: boolean;
     minSeal?: number | null;
     performance?: PerformanceFilter | null;
+    minDeveloperOverheid?: number | null;
   } = {}
 ): string {
   const parts = [status ? `status ${LIFECYCLE_SHORT_LABELS[status]}` : "any status"];
@@ -143,6 +154,13 @@ export function filterLabel(
   if (names.minSeal) parts.push(`with an overall SEAL of ${names.minSeal} or more`);
   if (names.performance === "measured") parts.push("with a performance benchmark");
   if (names.performance === "good") parts.push(`with a performance rating of ${GOOD_PERFORMANCE_RATING} or more`);
+  if (names.minDeveloperOverheid) {
+    parts.push(
+      names.minDeveloperOverheid === 7
+        ? "that pass all 7 developer.overheid.nl rules"
+        : `that pass at least ${names.minDeveloperOverheid} of 7 developer.overheid.nl rules`
+    );
+  }
   return parts.join(" ");
 }
 
@@ -186,6 +204,7 @@ export default function HistoryPageClient({
   aiReady = false,
   minSeal = null,
   performance = null,
+  minDeveloperOverheid = null,
 }: HistoryPageClientProps) {
   const router = useRouter();
   const [selected, setSelected] = useState<string[]>([]);
@@ -201,12 +220,21 @@ export default function HistoryPageClient({
     () =>
       sortRepositories(
         entries.filter((entry) =>
-          matchesFilter(entry, { status, basisset: basissetOnly, functionality, standard, aiReady, minSeal, performance })
+          matchesFilter(entry, {
+            status,
+            basisset: basissetOnly,
+            functionality,
+            standard,
+            aiReady,
+            minSeal,
+            performance,
+            minDeveloperOverheid,
+          })
         ),
         sort,
         direction
       ),
-    [entries, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, sort, direction]
+    [entries, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, minDeveloperOverheid, sort, direction]
   );
   const functionalityOptions = useMemo(
     () => filterOptions(entries.map((entry) => entry.functionalities), functionalityNames, functionality),
@@ -228,6 +256,16 @@ export default function HistoryPageClient({
     }),
     [entries]
   );
+  const developerOverheidCounts = useMemo(
+    () =>
+      Object.fromEntries(
+        DEVELOPER_OVERHEID_FILTERS.map((minimum) => [
+          minimum,
+          entries.filter((entry) => matchesDeveloperOverheidFilter(entry.developerOverheid, minimum)).length,
+        ])
+      ) as Record<number, number>,
+    [entries]
+  );
   const filtered =
     status !== null ||
     basissetOnly ||
@@ -235,7 +273,8 @@ export default function HistoryPageClient({
     standard !== null ||
     aiReady ||
     minSeal !== null ||
-    performance !== null;
+    performance !== null ||
+    minDeveloperOverheid !== null;
   const hrefWith = (options: {
     q?: string;
     sort?: SortKey;
@@ -247,6 +286,7 @@ export default function HistoryPageClient({
     ai?: boolean;
     seal?: number | null;
     performance?: PerformanceFilter | null;
+    developerOverheid?: number | null;
   }) =>
     buildHistoryHref({
       q: options.q ?? query,
@@ -259,6 +299,7 @@ export default function HistoryPageClient({
       ai: options.ai ?? aiReady,
       seal: options.seal === undefined ? minSeal : options.seal,
       performance: options.performance === undefined ? performance : options.performance,
+      developerOverheid: options.developerOverheid === undefined ? minDeveloperOverheid : options.developerOverheid,
     });
   const filterText = filterLabel(status, basissetOnly, {
     functionality: functionality ? (functionalityNames[functionality] ?? functionality) : null,
@@ -266,6 +307,7 @@ export default function HistoryPageClient({
     aiReady,
     minSeal,
     performance,
+    minDeveloperOverheid,
   });
   const toggleSelected = (key: string) =>
     setSelected((current) =>
@@ -290,18 +332,18 @@ export default function HistoryPageClient({
 
     const timer = setTimeout(() => {
       requestedQuery.current = term;
-      router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance }), {
+      router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance, developerOverheid: minDeveloperOverheid }), {
         scroll: false,
       });
     }, SEARCH_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [searchValue, sort, direction, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, router]);
+  }, [searchValue, sort, direction, status, basissetOnly, functionality, standard, aiReady, minSeal, performance, minDeveloperOverheid, router]);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const term = normalizeSearchQuery(searchValue);
     requestedQuery.current = term;
-    router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance }), {
+    router.replace(buildHistoryHref({ q: term, sort, direction, status, basisset: basissetOnly, functionality, standard, ai: aiReady, seal: minSeal, performance, developerOverheid: minDeveloperOverheid }), {
         scroll: false,
       });
   }
@@ -344,6 +386,7 @@ export default function HistoryPageClient({
           {aiReady && <input type="hidden" name="ai" value="1" />}
           {minSeal && <input type="hidden" name="seal" value={String(minSeal)} />}
           {performance && <input type="hidden" name="performance" value={performance} />}
+          {minDeveloperOverheid && <input type="hidden" name="dev-overheid" value={String(minDeveloperOverheid)} />}
           <button
             type="submit"
             className="min-h-[44px] lg:min-h-0 rounded-lg border border-cg-lightblue bg-cg-lightblue/10 px-3 py-1.5 text-sm font-semibold text-cg-blue hover:bg-cg-lightblue/20"
@@ -460,6 +503,28 @@ export default function HistoryPageClient({
             className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-xs text-cg-lightblue hover:underline"
           >
             How performance is measured
+          </Link>
+        </div>
+        <div role="group" aria-label="Filter by developer.overheid.nl score" className="flex flex-wrap items-center gap-2 pt-1">
+          <span className="text-xs text-gray-500">developer.overheid.nl:</span>
+          {[null, ...DEVELOPER_OVERHEID_FILTERS].map((value) => {
+            const isActive = value === minDeveloperOverheid;
+            return (
+              <Link
+                key={value ?? "any"}
+                href={hrefWith({ developerOverheid: value })}
+                aria-current={isActive ? "true" : undefined}
+                className={`${FILTER_CHIP_CLASS} ${isActive ? ACTIVE_CHIP_CLASS : IDLE_CHIP_CLASS}`}
+              >
+                {value === null ? "Any" : `${developerOverheidFilterLabel(value)} (${developerOverheidCounts[value]})`}
+              </Link>
+            );
+          })}
+          <Link
+            href={DEVELOPER_OVERHEID_DOC_HREF}
+            className="inline-flex items-center min-h-[44px] sm:min-h-[32px] text-xs text-cg-lightblue hover:underline"
+          >
+            How the developer.overheid.nl score works
           </Link>
         </div>
         <div role="group" aria-label="Filter by functionality and standard" className="flex flex-wrap items-end gap-3 pt-1">
@@ -603,6 +668,7 @@ export default function HistoryPageClient({
                             <LifecycleChip status={repository.lifecycle.status} />
                             <SealPill seal={repository.sovereignty?.seal ?? null} coverage={repository.sovereignty} />
                             <SfpcPill {...sfpcPillProps(repository.sfpc ?? null)} />
+                            <DeveloperOverheidPill {...developerOverheidPillProps(repository.developerOverheid)} />
                             {repository.basisset.entries.length > 0 && (
                               <BasissetChip inBasisset={repository.basisset.entries.some((entry) => entry.inBasisset)} />
                             )}

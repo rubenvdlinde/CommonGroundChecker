@@ -30,6 +30,7 @@ import {
 import { DEFAULT_LIMITS } from "./performance/deployment";
 import { PERFORMANCE_DOC_HREF } from "./performance/docs";
 import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
+import { DEVELOPER_OVERHEID_DOC_HREF, ORT_CONFIG_VERSION } from "./developerOverheid/rules";
 
 /** Path of the criteria index in the rating guide. */
 export const CRITERIA_DOC_HREF = "/docs/criteria";
@@ -39,9 +40,28 @@ export const CRITERIA_DOC_HREF = "/docs/criteria";
  * no conditions of its own; "information" marks context that never counts, and
  * "agents" the informative AI readiness criteria.
  */
-export type CriterionSource = "checklist" | "sig" | "alv" | "csf" | "sfpc" | "benchmark" | "information" | "agents";
+export type CriterionSource =
+  | "checklist"
+  | "sig"
+  | "alv"
+  | "csf"
+  | "sfpc"
+  | "developeroverheid"
+  | "benchmark"
+  | "information"
+  | "agents";
 
-export const SOURCE_ORDER: CriterionSource[] = ["checklist", "sig", "alv", "csf", "sfpc", "benchmark", "information", "agents"];
+export const SOURCE_ORDER: CriterionSource[] = [
+  "checklist",
+  "sig",
+  "alv",
+  "csf",
+  "sfpc",
+  "developeroverheid",
+  "benchmark",
+  "information",
+  "agents",
+];
 
 export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: string }> = {
   checklist: {
@@ -68,6 +88,10 @@ export const SOURCE_DOCS: Record<CriterionSource, { label: string; explanation: 
     label: "Standard for Public Code",
     explanation:
       "The Foundation for Public Code's standard for public code: sixteen criteria, each a list of MUST, SHOULD and MAY requirements. The checker measures what the repository, its forge and the other criteria show, and reads the rest from the supplier's declarations.yml.",
+  },
+  developeroverheid: {
+    label: "developer.overheid.nl",
+    explanation: `The Dutch government's developer portal, run by Geonovum for the Ministry of the Interior. Its open source register scans each listed repository for seven files and for dependencies with known advisories, with ORT and the rule set ort-config ${ORT_CONFIG_VERSION}. The checker applies the same rules to its own scan and adds four items from their launch checklist that their scan does not check.`,
   },
   benchmark: {
     label: "Reproducible benchmark",
@@ -530,11 +554,17 @@ export const CRITERION_DOCS: CriterionDoc[] = [
   {
     id: "changelog",
     title: "Changelog",
-    source: "checklist",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
     standardForPublicCode: "document-codebase-maturity",
-    what: "A changelog or release notes file.",
+    sourceNote: "developer.overheid.nl rule MISSING_CHANGELOG_FILE, a warning in their scan.",
+    what: "A CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/. Release notes under another name, such as NEWS.md, do not count, as in their rule.",
     why: "A changelog tells a municipality what changed in an update before they install it.",
-    howToPass: ["Add a CHANGELOG.md, for example in the Keep a Changelog format.", "Add an entry for every release."],
+    howToPass: [
+      "Add a CHANGELOG.md to the root, for example in the Keep a Changelog format.",
+      "Add an entry for every release.",
+    ],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
   },
   {
     id: "tests",
@@ -705,28 +735,37 @@ export const CRITERION_DOCS: CriterionDoc[] = [
   {
     id: "contributing",
     title: "Contributing guide",
-    source: "checklist",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
     standardForPublicCode: "welcome-contributors",
-    what: "A CONTRIBUTING file.",
+    sourceNote: "developer.overheid.nl rule MISSING_CONTRIBUTING_FILE, an error in their scan.",
+    what: "A CONTRIBUTING.md in the root. Their rule looks nowhere else, so one in .github/ or docs/ does not count.",
     why: "It tells other developers how to propose a change, run the checks and open a pull request.",
-    howToPass: ["Add a CONTRIBUTING.md to the root or the .github folder."],
+    howToPass: ["Add a CONTRIBUTING.md to the root. Move one from .github/ to the root; GitHub finds it there too."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
   },
   {
     id: "codeofconduct",
     title: "Code of conduct",
-    source: "checklist",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
     standardForPublicCode: "welcome-contributors",
-    what: "A CODE_OF_CONDUCT file.",
+    sourceNote: "developer.overheid.nl rule MISSING_CODE_OF_CONDUCT_FILE, a warning in their scan.",
+    what: "A CODE_OF_CONDUCT.md in the root, .github/ or docs/, exactly so named.",
     why: "It sets the expected behaviour and how to report a problem, so contributors feel safe to take part.",
     howToPass: ["Add a CODE_OF_CONDUCT.md, for example the Contributor Covenant."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
   },
   {
     id: "security",
     title: "Security policy",
-    source: "checklist",
-    what: "A SECURITY file.",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
+    sourceNote: "developer.overheid.nl rule MISSING_SECURITY_FILE, an error in their scan.",
+    what: "A SECURITY.md in the root, .github/ or docs/, exactly so named.",
     why: "It tells someone who finds a vulnerability how to report it privately, before it is public.",
     howToPass: ["Add a SECURITY.md with a private reporting channel and the supported versions."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
   },
   {
     id: "projecthealth",
@@ -818,6 +857,79 @@ export const CRITERION_DOCS: CriterionDoc[] = [
   },
   ...sovereigntyCriterionDocs(),
   ...sfpcCriterionDocs(),
+  {
+    id: "readme",
+    title: "README.md",
+    source: "developeroverheid",
+    sourceNote: "developer.overheid.nl rule MISSING_README_FILE, an error in their scan.",
+    what: "A README.md in the root, exactly so named. README.rst or readme.md does not count, as in their rule.",
+    why: "The README is the first thing a municipality reads. It says what the component does and how to start.",
+    howToPass: ["Add a README.md to the root with what the component does, for whom, and how to install it."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "licensefile",
+    title: "Licence file",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
+    sourceNote: "developer.overheid.nl rule MISSING_LICENSE_FILE, an error in their scan. Whether the licence is OSI-approved stays the licence criterion under Governance.",
+    what: "A LICENSE, LICENCE or COPYING file in the root, in any case, with no extension or .md or .txt. The text is not read.",
+    why: "Without a licence file, nobody can see under which terms the code may be reused.",
+    howToPass: ["Add a LICENSE file to the root with the full licence text, preferably EUPL-1.2."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "publiccodefile",
+    title: "publiccode.yml file",
+    source: "developeroverheid",
+    alsoFrom: ["checklist"],
+    sourceNote: "developer.overheid.nl rule MISSING_PUBLICCODE_FILE, an error in their scan. Whether the file is valid stays the publiccode.yml criterion under Governance.",
+    what: "A publiccode.yml or publiccode.yaml in the root. The content is not validated here.",
+    why: "The register on developer.overheid.nl reads publiccode.yml to list the component.",
+    howToPass: ["Add publiccode.yml to the root. The publiccode.yml criterion then checks its fields."],
+    publiccodeFields: ["file"],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "supportfile",
+    title: "SUPPORT.md",
+    source: "developeroverheid",
+    sourceNote: "From the developer.overheid.nl launch checklist, not checked by their scan. Recommended, not counted.",
+    what: "A SUPPORT.md in the root, .github/ or docs/.",
+    why: "It tells users where to get help and what the maintainers do and do not support.",
+    howToPass: ["Add a SUPPORT.md with the channels for questions and what support users can expect."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "governancefile",
+    title: "Project governance",
+    source: "developeroverheid",
+    sourceNote: "From the developer.overheid.nl launch checklist, not checked by their scan. Recommended, not counted.",
+    what: "A PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/.",
+    why: "It says who decides, how someone becomes a maintainer and how disputes are settled. Other organisations need that before they invest.",
+    howToPass: ["Add a GOVERNANCE.md that names the roles, how decisions are made and how maintainers are chosen."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "dco",
+    title: "Developer Certificate of Origin",
+    source: "developeroverheid",
+    sourceNote: "From the developer.overheid.nl launch checklist, not checked by their scan. Recommended, not counted.",
+    what: "A check that every commit is signed off under the Developer Certificate of Origin (DCO): a .github/dco.yml for the DCO app, or a CI step that checks Signed-off-by.",
+    why: "A sign-off states that the contributor may submit the code under the project's licence. That keeps the rights clear for every reuser.",
+    howToPass: ["Install the DCO app on the repository, or add a CI step that rejects commits without Signed-off-by."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
+  {
+    id: "bestpracticesbadge",
+    title: "OpenSSF Best Practices badge",
+    source: "developeroverheid",
+    sourceNote: "From the developer.overheid.nl launch checklist, not checked by their scan. Recommended, not counted. Not the same as the OpenSSF Scorecard under Security.",
+    what: "A link to the project's OpenSSF Best Practices badge (bestpractices.dev/projects/<id>) in the root README.",
+    why: "The badge shows that the project follows the open source practices OpenSSF lists, checked by a questionnaire.",
+    howToPass: ["Fill in the questionnaire on bestpractices.dev and add the badge to the README."],
+    guide: { href: DEVELOPER_OVERHEID_DOC_HREF, label: "How the developer.overheid.nl score works" },
+  },
   {
     id: "performance",
     title: "Performance benchmark",

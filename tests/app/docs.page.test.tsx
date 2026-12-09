@@ -28,7 +28,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "supply-chain",
   ],
   maintainability: ["analysability", "modifiability", "testability", "modularity", "reusability", "testing", "documentation", "size"],
-  governance: ["licensing", "ownership", "maintenance", "community-documents", "usage-and-ecosystem", "project-health"],
+  governance: ["licensing", "ownership", "maintenance", "usage-and-ecosystem", "project-health"],
   "deployment-operations": ["containerisation", "release-management"],
   architecture: ["api", "layering", "standards"],
   "sovereignty-csf": ["sov-1", "sov-2", "sov-3", "sov-4", "sov-5", "sov-6", "sov-7", "sov-8"],
@@ -50,6 +50,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "sfpc-use-a-coherent-style",
     "sfpc-document-codebase-maturity",
   ],
+  "developer-overheid-nl": ["repository-rules", "dependency-advisories", "launch-checklist"],
   performance: ["response-time", "error-rate", "resources"],
   "ai-readiness": ["agent-instructions", "specifications-and-decisions", "runnable-environment", "interfaces-and-tooling"],
 };
@@ -92,9 +93,11 @@ describe("rating docs data", () => {
     }
   });
 
-  it("only leaves layering, standards, usage, project health, size and startup and memory out of the rating, and only usage and startup and memory are informative", () => {
+  it("only leaves layering, standards, usage, project health, size, startup and memory, dependency advisories and the launch checklist out of the rating, and only usage, dependency advisories and startup and memory are informative", () => {
     const aspects = RATING_DOCS.flatMap((category) => category.aspects);
     expect(aspects.filter((a) => !a.counted).map((a) => a.id).sort()).toEqual([
+      "dependency-advisories",
+      "launch-checklist",
       "layering",
       "project-health",
       "resources",
@@ -102,7 +105,7 @@ describe("rating docs data", () => {
       "standards",
       "usage-and-ecosystem",
     ]);
-    expect(aspects.filter((a) => a.informative).map((a) => a.id)).toEqual(["usage-and-ecosystem", "resources"]);
+    expect(aspects.filter((a) => a.informative).map((a) => a.id)).toEqual(["usage-and-ecosystem", "dependency-advisories", "resources"]);
   });
 
   it("rates status criteria and complete documents at the ends of the scale", () => {

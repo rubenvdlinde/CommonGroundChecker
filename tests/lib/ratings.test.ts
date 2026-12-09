@@ -307,29 +307,29 @@ describe("computeRatings", () => {
     it("rates the share of passing documents and reports the count", () => {
       const ratings = computeRatings(
         [
-          result("contributing", "pass"),
-          result("codeofconduct", "pass"),
-          result("security", "pass"),
-          result("changelog", "warn"),
+          result("supportfile", "pass"),
+          result("governancefile", "pass"),
+          result("dco", "pass"),
+          result("bestpracticesbadge", "warn"),
         ],
         config()
       );
 
-      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 3, found: 3, expected: 4 });
+      expect(ratings.aspectRatings["launch-checklist"]).toEqual({ rating: 3, found: 3, expected: 4 });
     });
 
     it("counts only the inputs that were measured and count", () => {
       const ratings = computeRatings(
         [
-          result("contributing", "pass"),
-          result("codeofconduct", "info"),
-          result("security", "fail", { requirementLevel: "informative" }),
-          result("changelog", "fail"),
+          result("supportfile", "pass"),
+          result("governancefile", "info"),
+          result("dco", "fail", { requirementLevel: "informative" }),
+          result("bestpracticesbadge", "fail"),
         ],
-        config({ changelog: { weight: 0, requirementLevel: "recommended" } })
+        config({ bestpracticesbadge: { weight: 0, requirementLevel: "recommended" } })
       );
 
-      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 5.5, found: 1, expected: 1 });
+      expect(ratings.aspectRatings["launch-checklist"]).toEqual({ rating: 5.5, found: 1, expected: 1 });
     });
 
     it("rates containerisation by its documents", () => {
