@@ -13,6 +13,7 @@ import { isMandatoryFromDate } from "@/lib/criteria";
 import { componentHref } from "@/lib/routes";
 import { developmentStatusOf, type MaintainedDecision, type MaintainedSla } from "@/lib/maintained";
 import { computeLifecycleStatus, openDropsOf, type LifecycleResult } from "@/lib/lifecycle";
+import { FEATURES_CHECK_ID, readFeatureReport } from "@/lib/features/read";
 import type { CheckReport, CheckResult, Endorsement, OpenTrackMeasures, StarRating } from "@/lib/types";
 import type { MaintenanceDrop, RepoMeta } from "@/generated/openapi-client";
 
@@ -141,6 +142,7 @@ export function normalizeResults(raw: unknown): CheckResult[] {
         reusedFrom: readReusedFrom(item.reusedFrom),
         declarations: item.id === "declarations" ? readDeclarations(item.declarations) : undefined,
         frameworkAnswers: readFrameworkAnswers(item.frameworkAnswers),
+        features: item.id === FEATURES_CHECK_ID ? readFeatureReport(item.features) ?? undefined : undefined,
       } satisfies CheckResult;
 
       // The open-track measures of duplication and coupling, read by shape as openTrackExtras reads them.

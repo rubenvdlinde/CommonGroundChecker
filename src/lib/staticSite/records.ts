@@ -10,6 +10,7 @@
  * no check results, no evidence, no aspect ratings.
  */
 import { sovereigntySummaryOf, type SovereigntySummary } from "../sovereignty/summary";
+import { featureSummaryOf, type FeatureSummary } from "../features/summary";
 import { sfpcSummaryOf, type SfpcSummary } from "../sfpc/summary";
 import { countIssues } from "@/lib/issues";
 import { adoptionFactsOf, withAdoptionConditions } from "@/lib/ratings";
@@ -151,6 +152,8 @@ export interface IndexLatestAnalysis extends ScannedRef {
   sovereignty: SovereigntySummary | null;
   /** The Standard for Public Code compliance per criterion; null when the analysis has none */
   sfpc: SfpcSummary | null;
+  /** The declared and verified features; null when the analysis has none */
+  features: FeatureSummary | null;
 }
 
 /** One repository in index.json: the fields of GET /api/repositories, plus what the static site adds. */
@@ -426,6 +429,7 @@ export function buildIndexEntry(source: IndexSource, now: Date): IndexEntry {
           standardsEvidence: standardsEvidenceOf(analysis.results),
           sovereignty: sovereigntySummaryOf(analysis.results),
           sfpc: sfpcSummaryOf(analysis.results),
+          features: featureSummaryOf(analysis.results),
         }
       : null,
     basisset: config.basisset === true,

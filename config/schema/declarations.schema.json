@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Declarations of a component",
-  "description": "declarations.yml at the root of a repository (or .github/declarations.yml): dated answers to the questions of a framework that the Common Ground Checker cannot measure. One section per framework, keyed by its id, for example csf for the EU Cloud Sovereignty Framework.",
+  "description": "declarations.yml at the root of a repository (or .github/declarations.yml): dated answers to the questions of a framework that the Common Ground Checker cannot measure. One section per framework, keyed by its id, for example csf for the EU Cloud Sovereignty Framework. The features section lists what the component provides.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema-version", "last-reviewed"],
@@ -36,10 +36,19 @@
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^(coverage|published|freshness|language)\\.[a-z]+$" },
       "additionalProperties": { "$ref": "#/definitions/requirementAnswer" }
+    },
+    "features": {
+      "description": "What the component provides: the GEMMA application services (ids from config/functionalities.yml) and the standards with their versions (ids from the checker's standards registry), each with public evidence. The checker verifies every entry. Features are informative: they do not count in the rating.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "functions": { "type": ["array", "null"], "items": { "$ref": "#/definitions/function" } },
+        "standards": { "type": ["array", "null"], "items": { "$ref": "#/definitions/standard" } }
+      }
     }
   },
   "patternProperties": {
-    "^(?!(csf|sfpc|docs)$)[a-z][a-z0-9]*$": {
+    "^(?!(csf|sfpc|docs|features)$)[a-z][a-z0-9]*$": {
       "description": "Answers to another framework, keyed by its question ids.",
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
@@ -85,6 +94,67 @@
         "declared-at": { "$ref": "#/definitions/date" },
         "valid-until": {
           "description": "After this day the answer counts as unanswered until it is reviewed again.",
+          "$ref": "#/definitions/date"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "function": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "description": "Id of a GEMMA application service in config/functionalities.yml, for example registreren-en-delen-van-zaken.",
+          "$ref": "#/definitions/slug"
+        },
+        "standards": {
+          "description": "Ids of the standards through which the component provides the function, for example zgw-zaken.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/slug" }
+        },
+        "evidence": {
+          "description": "Public https links that show the function: documentation or code.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        },
+        "declared-by": { "$ref": "#/definitions/text" },
+        "declared-at": { "$ref": "#/definitions/date" },
+        "valid-until": {
+          "description": "After this day the entry counts as not declared until it is reviewed again.",
+          "$ref": "#/definitions/date"
+        },
+        "note": { "type": "string" }
+      }
+    },
+    "standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": {
+          "description": "Id of the standard in the checker's registry, for example zgw-zaken, objects-api or klantinteracties-api.",
+          "$ref": "#/definitions/slug"
+        },
+        "version": {
+          "description": "The version the component implements, exact (1.5.1) or a series (2.x). Quote it.",
+          "type": "string",
+          "pattern": "^[0-9]+(\\.[0-9]+)*(\\.x)?$"
+        },
+        "openapi": {
+          "description": "Repository path of the OpenAPI file that implements the standard, when the checker cannot find it by its title or paths.",
+          "$ref": "#/definitions/text"
+        },
+        "evidence": {
+          "description": "Public https links that support the entry: documentation, code or a test report.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/evidence" }
+        },
+        "declared-by": { "$ref": "#/definitions/text" },
+        "declared-at": { "$ref": "#/definitions/date" },
+        "valid-until": {
+          "description": "After this day the entry counts as not declared until it is reviewed again.",
           "$ref": "#/definitions/date"
         },
         "note": { "type": "string" }

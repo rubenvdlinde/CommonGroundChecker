@@ -6,6 +6,11 @@ import { CSF, SEAL_LEVELS } from "@/lib/frameworks/csf";
 import { SFPC, SFPC_LEVEL_WEIGHTS, SFPC_SOURCE } from "@/lib/frameworks/sfpc";
 import { SFPC_DOC_HREF } from "@/lib/sfpc/docs";
 import { DOCS } from "@/lib/frameworks/docs";
+import { PARTLY_OPERATIONS, VERIFIED_FIELDS, VERIFIED_OPERATIONS } from "@/lib/features/claims";
+import { CONFORMANCE_SUITES } from "@/lib/features/conformance";
+import { REFERENCE_SPECS, referenceVersions } from "@/lib/features/references";
+import { FEATURES_TEMPLATE_FILE } from "@/lib/features/template";
+import { STANDARD_FAMILIES } from "@/lib/standards";
 
 export const metadata: Metadata = {
   title: "Declarations | Common Ground Component Checker",
@@ -19,6 +24,12 @@ const SFPC_TEMPLATE_HREF = `${BASE_PATH}/frameworks/sfpc-declarations-template.y
 const SFPC_STANDARD_HREF = `${BASE_PATH}/frameworks/sfpc.cdx.json`;
 const DOCS_TEMPLATE_HREF = `${BASE_PATH}/frameworks/docs-declarations-template.yml`;
 const DOCS_STANDARD_HREF = `${BASE_PATH}/frameworks/docs.cdx.json`;
+const FEATURES_TEMPLATE_HREF = `${BASE_PATH}/frameworks/${FEATURES_TEMPLATE_FILE}`;
+const COMPARED_STANDARDS = STANDARD_FAMILIES.map((family) => ({ family, versions: referenceVersions(family.id) })).filter(
+  (item) => item.versions.length > 0
+);
+const REFERENCE_SOURCES = [...new Set(REFERENCE_SPECS.map((spec) => spec.repository))];
+const percent = (share: number) => `${Math.round(share * 100)}%`;
 
 const h2 = "text-2xl font-bold text-cg-blue";
 const p = "text-gray-700";
@@ -260,6 +271,93 @@ export default function DeclarationsPage() {
           {" · "}
           <a href={DOCS_TEMPLATE_HREF} className={link} download>
             Download the documentation template
+          </a>
+        </p>
+      </section>
+
+      <section aria-labelledby="features" className="space-y-3">
+        <h2 id="features" className={h2}>The features section</h2>
+        <p className={p}>
+          List what your component provides, so it can be compared with others on the same terms. Two kinds of feature
+          go here. Functions are GEMMA application services, the list municipalities already use for their landscape.
+          Standards are the API standards you implement, with the version.
+        </p>
+        <p className={p}>
+          Features are informative. They do not count in any rating. The checker verifies each one and shows declared
+          and verified side by side, on your component page, on the compare page and on{" "}
+          <Link href="/functionalities" className={link}>
+            the functionalities page
+          </Link>
+          .
+        </p>
+        <pre className={code}>
+          <code>{`features:
+  functions:
+    - id: registreren-en-delen-van-zaken
+      standards: [zgw-zaken]
+    - id: beheren-van-zaken
+      evidence:
+        - url: https://github.com/example/component/blob/main/docs/cases.md
+          title: Handling cases
+  standards:
+    - id: zgw-zaken
+      version: "1.5.1"
+      openapi: src/zaken/openapi.yaml
+    - id: objects-api
+      version: "2.x"`}</code>
+        </pre>
+        <h3 className="text-lg font-semibold text-gray-800">How the checker verifies a standard</h3>
+        <p className={p}>
+          The checker finds your OpenAPI file of the standard by its title or its paths, or takes the file you name under{" "}
+          <code>openapi</code>. It compares that file with the official specification of the version you declare. It
+          counts the operations of the official file that yours has, and the fields the official file requires in a
+          request body.
+        </p>
+        <ul className="list-disc space-y-1 pl-5 text-gray-700">
+          <li>
+            Verified: at least {percent(VERIFIED_OPERATIONS)} of the operations and {percent(VERIFIED_FIELDS)} of the
+            required fields, and your file states the same version.
+          </li>
+          <li>Partly verified: at least {percent(PARTLY_OPERATIONS)} of the operations, or your file states another version.</li>
+          <li>Contradicted: fewer than {percent(PARTLY_OPERATIONS)} of the operations.</li>
+          <li>
+            Not verifiable: no official specification of that version, no OpenAPI file in the repository, or a
+            standard without an OpenAPI specification, such as StUF or DiWoo.
+          </li>
+        </ul>
+        <p className={p}>
+          The checker compares{" "}
+          {COMPARED_STANDARDS.map((item) => `${item.family.name} (${item.versions.join(", ")})`).join("; ")}. The
+          official files come from {REFERENCE_SOURCES.join(", ")}, each read at a fixed commit. A version such as{" "}
+          <code>2.x</code> is compared with the highest version of that series.
+        </p>
+        <p className={p}>
+          Your file can be generated at run time. Then the checker finds nothing to compare, and the standard shows as
+          not verifiable. Commit the generated file, or name it under <code>openapi</code>.
+        </p>
+        <h3 className="text-lg font-semibold text-gray-800">Conformance tests</h3>
+        <p className={p}>
+          For some standards VNG Realisatie publishes tests you can run against a working instance:{" "}
+          {CONFORMANCE_SUITES.map((suite) => suite.name).join(" and ")}, Postman collections run with Newman. The checker
+          lists them with every claim of those standards. A scan reads code and does not start your component, so the
+          benchmark runs them. A passing run verifies the claim. A failing run lowers a verified claim to partly.
+        </p>
+        <h3 className="text-lg font-semibold text-gray-800">How the checker verifies a function</h3>
+        <p className={p}>
+          A function is verified when one of its evidence links resolves, to documentation or to code. A link to a file in
+          your own repository is checked against the scanned code. A function is also verified when it goes through a
+          standard that is verified, for example registering and sharing cases through the Zaken API. Without either, it
+          shows as declared only.
+        </p>
+        <p className={p}>
+          Without a features section, the checker uses its own list of functions from the component list. It marks those
+          as curated by the checker. Your declaration replaces that list. Standards also come from{" "}
+          <code>supports</code> in publiccode.yml and from the version your OpenAPI file states, when you do not
+          declare them here.
+        </p>
+        <p className={p}>
+          <a href={FEATURES_TEMPLATE_HREF} className={link} download>
+            Download the features template
           </a>
         </p>
       </section>

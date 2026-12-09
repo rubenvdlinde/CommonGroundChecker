@@ -15,10 +15,9 @@ import {
 } from "@/lib/compare";
 import type { CompareSide } from "@/lib/compareSide";
 import { formatDate } from "@/lib/dates";
-import { standardOverlap } from "@/lib/compareSide";
-import { describeComponentStandard, type ComponentStandard } from "@/lib/componentStandards";
-import { describeOverlap, functionalityOverlap } from "@/lib/functionalities/overlap";
-import { FUNCTIONALITIES_PATH, COMPARE_PATH, functionalityHref, providerHref } from "@/lib/routes";
+import { COMPARE_PATH, providerHref } from "@/lib/routes";
+import { Panel } from "@/components/ComparePanel";
+import FeatureComparison from "@/components/FeatureComparison";
 import { SERVICE_LABELS } from "@/lib/staticSite/config";
 import SealPill from "@/components/SealPill";
 import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
@@ -133,41 +132,6 @@ function criterionText(side: CriterionSide | null): string {
   return side.rating === null ? status : `${status}, ${side.rating.toFixed(1)}`;
 }
 
-function FunctionalityList({ ids, names, empty }: { ids: string[]; names: Record<string, string>; empty: string }) {
-  if (ids.length === 0) return <p className="text-sm text-gray-500">{empty}</p>;
-  return (
-    <ul className="space-y-1 text-sm">
-      {ids.map((id) => (
-        <li key={id}>
-          <Link href={functionalityHref(id)} className="inline-flex min-h-[44px] items-center break-words text-cg-lightblue hover:underline sm:min-h-0">
-            {names[id] ?? id}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function StandardList({ standards, empty }: { standards: ComponentStandard[]; empty: string }) {
-  if (standards.length === 0) return <p className="text-sm text-gray-500">{empty}</p>;
-  return (
-    <ul className="list-disc space-y-1 pl-5 text-sm text-gray-700">
-      {standards.map((standard) => (
-        <li key={standard.id}>{describeComponentStandard(standard)}</li>
-      ))}
-    </ul>
-  );
-}
-
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="min-w-0 space-y-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-      <h3 className="text-lg font-semibold text-cg-blue">{title}</h3>
-      {children}
-    </section>
-  );
-}
-
 function ComponentPicker({ options, selectedA, selectedB }: Pick<ComparePageViewProps, "options" | "selectedA" | "selectedB">) {
   const select = (name: "a" | "b", label: string, value: string | null) => (
     <div className="flex min-w-0 max-w-full flex-col gap-1">
@@ -268,15 +232,45 @@ function SideHeading({ side }: { side: CompareSide }) {
   );
 }
 
+/** The raw features of publiccode.yml, not mapped to functionalities. */
+function PubliccodeFeatures({ a, b }: { a: CompareSide; b: CompareSide }) {
+  if (a.features.length === 0 && b.features.length === 0) return null;
+  return (
+    <details className="text-sm">
+      <summary className="min-h-[44px] cursor-pointer py-2 font-semibold text-gray-800 sm:min-h-0">
+        Features each component describes in publiccode.yml
+      </summary>
+      <p className="pb-2 text-xs text-gray-500">
+        Raw input as the components write it. It is not mapped to functionalities and does not count in the overlap.
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {[a, b].map((side) => (
+          <div key={componentKeyText(side.key)} className="min-w-0">
+            <h4 className="font-semibold text-gray-800">{side.name}</h4>
+            {side.features.length === 0 ? (
+              <p className="text-gray-500">No features listed.</p>
+            ) : (
+              <ul className="list-disc space-y-1 pl-5 text-gray-700">
+                {side.features.map((feature) => (
+                  <li key={feature} className="break-words">
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSide; functionalityNames: Record<string, string> }) {
-  const overlap = functionalityOverlap(a.functionalities, b.functionalities);
-  const standards = standardOverlap(a.standards, b.standards);
   const both = a.analysis && b.analysis;
   const categories = both ? compareCategoryRatings(a.analysis!, b.analysis!) : [];
   const aspects = both ? compareAspectRatings(a.analysis!, b.analysis!) : [];
   const criteria = both ? compareCriteria(a.analysis!, b.analysis!) : [];
   const tally = tallyWinners(criteria);
-  const draft = a.functionalitiesDraft || b.functionalitiesDraft;
 
   return (
     <>
@@ -285,97 +279,12 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
         <SideHeading side={b} />
       </div>
 
-      <Panel title="Overlap in functionalities">
-        <p className="text-sm text-gray-700">{describeOverlap(overlap, a.name, b.name)}</p>
-        <p className="text-sm text-gray-700">
-          The degree of overlap is the number of shared functionalities divided by all functionalities of the two
-          together. Partial overlap does not mean one of them can go: the part only one of them does can give each
-          a reason to exist.
-        </p>
-        {draft && (
-          <p className="text-xs text-amber-900">
-            The functionalities of {[a, b].filter((side) => side.functionalitiesDraft).map((side) => side.name).join(" and ")}{" "}
-            are a draft. The component owners still have to confirm them.
-          </p>
-        )}
-        <div className="grid gap-4 sm:grid-cols-3">
-          <div className="min-w-0 space-y-1">
-            <h4 className="text-sm font-semibold text-gray-800">Both ({overlap.shared.length})</h4>
-            <FunctionalityList ids={overlap.shared} names={functionalityNames} empty="None shared." />
-          </div>
-          <div className="min-w-0 space-y-1">
-            <h4 className="text-sm font-semibold text-gray-800">Only {a.name} ({overlap.onlyA.length})</h4>
-            <FunctionalityList ids={overlap.onlyA} names={functionalityNames} empty="Nothing of its own listed." />
-          </div>
-          <div className="min-w-0 space-y-1">
-            <h4 className="text-sm font-semibold text-gray-800">Only {b.name} ({overlap.onlyB.length})</h4>
-            <FunctionalityList ids={overlap.onlyB} names={functionalityNames} empty="Nothing of its own listed." />
-          </div>
-        </div>
-        <p className="text-xs text-gray-500">
-          Functionalities are GEMMA application services.{" "}
-          <Link href={FUNCTIONALITIES_PATH} className="text-cg-lightblue hover:underline">
-            See every functionality and which components provide it
-          </Link>
-          .
-        </p>
-        {(a.features.length > 0 || b.features.length > 0) && (
-          <details className="text-sm">
-            <summary className="min-h-[44px] cursor-pointer py-2 font-semibold text-gray-800 sm:min-h-0">
-              Features each component describes in publiccode.yml
-            </summary>
-            <p className="pb-2 text-xs text-gray-500">
-              Raw input as the components write it. It is not mapped to functionalities and does not count in the overlap.
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[a, b].map((side) => (
-                <div key={componentKeyText(side.key)} className="min-w-0">
-                  <h4 className="font-semibold text-gray-800">{side.name}</h4>
-                  {side.features.length === 0 ? (
-                    <p className="text-gray-500">No features listed.</p>
-                  ) : (
-                    <ul className="list-disc space-y-1 pl-5 text-gray-700">
-                      {side.features.map((feature) => (
-                        <li key={feature} className="break-words">
-                          {feature}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
-            </div>
-          </details>
-        )}
-      </Panel>
-
-      <Panel title="Standards">
-        {standards ? (
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="min-w-0 space-y-1">
-              <h4 className="text-sm font-semibold text-gray-800">Both ({standards.shared.length})</h4>
-              <StandardList standards={standards.shared} empty="None shared." />
-            </div>
-            <div className="min-w-0 space-y-1">
-              <h4 className="text-sm font-semibold text-gray-800">Only {a.name} ({standards.onlyA.length})</h4>
-              <StandardList standards={standards.onlyA} empty="None of its own." />
-            </div>
-            <div className="min-w-0 space-y-1">
-              <h4 className="text-sm font-semibold text-gray-800">Only {b.name} ({standards.onlyB.length})</h4>
-              <StandardList standards={standards.onlyB} empty="None of its own." />
-            </div>
-          </div>
-        ) : (
-          <p className="text-sm text-gray-500">
-            Not measured for {[a, b].filter((side) => !side.standards).map((side) => side.name).join(" and ")}: its
-            latest scan ran before the checker read standards.
-          </p>
-        )}
-        <p className="text-xs text-gray-500">
-          From the Supported standards criterion: what publiccode.yml declares under supports, and the standard APIs
-          found in the OpenAPI files of the repository.
-        </p>
-      </Panel>
+      <FeatureComparison
+        a={a}
+        b={b}
+        functionalityNames={functionalityNames}
+        publiccodeFeatures={<PubliccodeFeatures a={a} b={b} />}
+      />
 
       <Panel title="Ratings">
         {!both ? (

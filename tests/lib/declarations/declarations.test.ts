@@ -405,6 +405,7 @@ describe("the published framework files", () => {
       "sfpc-declarations-template.yml",
       "docs.cdx.json",
       "docs-declarations-template.yml",
+      "features-declarations-template.yml",
     ]);
   });
 

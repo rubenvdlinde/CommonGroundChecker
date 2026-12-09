@@ -20,6 +20,10 @@
  *     answer's number in the framework's scale ("1" to "5"), or "not-applicable"
  *     (then seal is undefined).
  *
+ *   The features section is not a framework: it lists the GEMMA application
+ *   services and the standards the component provides, each with evidence, as
+ *   Declarations.features. The features criterion verifies them.
+ *
  *   A check that measures an answer puts it on its result as
  *   CheckResult.frameworkAnswers: MeasuredAnswer[]; mergeAnswers(measured,
  *   declared) in ./merge combines both by the rule of ./precedence.
@@ -62,12 +66,46 @@ export interface DeclarationFile {
   lastReviewed?: string;
 }
 
+/** One feature a supplier declares: a GEMMA application service or a standard. */
+export interface DeclaredFeature {
+  /** The GEMMA application service id, or the standard id of the checker's registry */
+  id: string;
+  evidence: DeclaredEvidence[];
+  declaredBy: string;
+  /** YYYY-MM-DD */
+  declaredAt: string;
+  /** YYYY-MM-DD; after this day the feature counts as not declared */
+  validUntil?: string;
+  note?: string;
+  expired: boolean;
+  file: string;
+}
+
+export interface DeclaredFunction extends DeclaredFeature {
+  /** Standards (registry ids) through which the component provides the function */
+  standards: string[];
+}
+
+export interface DeclaredStandardFeature extends DeclaredFeature {
+  /** The version, exact ("1.5.1") or a series ("2.x") */
+  version: string;
+  /** The repository path of the OpenAPI file that implements it, when the supplier names one */
+  openapi?: string;
+}
+
+export interface DeclaredFeatures {
+  functions: DeclaredFunction[];
+  standards: DeclaredStandardFeature[];
+}
+
 export interface Declarations {
   /** The day expiry was judged on, YYYY-MM-DD */
   checkedOn: string;
   files: DeclarationFile[];
   /** Valid answers by framework id, then question id */
   answers: Record<string, Record<string, DeclaredAnswer>>;
+  /** The features section of the generic file; undefined when it has none */
+  features?: DeclaredFeatures;
   /** Things that do not invalidate a file, such as a framework the checker does not know */
   warnings: string[];
 }
@@ -88,6 +126,8 @@ export const DECLARATIONS_FILES = [
 export const SOVEREIGNTY_FILES = ["sovereignty.yml", "sovereignty.yaml"];
 
 const HEADER_KEYS = ["schema-version", "last-reviewed", "declared-by"];
+/** The section that lists features instead of answering a framework's questions. */
+export const FEATURES_SECTION = "features";
 
 const ajv = new Ajv({ allErrors: true });
 const validateSchema = ajv.compile(schema);
@@ -141,7 +181,76 @@ export function sovereigntyAsDeclarations(content: unknown): unknown {
 interface ParsedFile {
   file: DeclarationFile;
   answers: Record<string, Record<string, DeclaredAnswer>>;
+  features?: DeclaredFeatures;
   warnings: string[];
+}
+
+interface RawFeature {
+  id: string;
+  version?: string | number;
+  openapi?: string;
+  standards?: string[];
+  evidence?: RawAnswer["evidence"];
+  "declared-by"?: string;
+  "declared-at"?: string;
+  "valid-until"?: string;
+  note?: string;
+}
+
+function evidenceOf(raw: RawAnswer["evidence"]): DeclaredEvidence[] {
+  return (raw ?? []).map((item) => (typeof item === "string" ? { url: item } : { ...item }));
+}
+
+/** The features section: every entry dated and attributed like an answer; errors as for answers. */
+function parseFeatures(
+  path: string,
+  raw: RawFile,
+  checkedOn: string,
+  errors: string[]
+): DeclaredFeatures {
+  const section = (raw[FEATURES_SECTION] ?? {}) as { functions?: RawFeature[]; standards?: RawFeature[] };
+  const read = (kind: "functions" | "standards", item: RawFeature, index: number): DeclaredFeature | null => {
+    const where = `/${FEATURES_SECTION}/${kind}/${index}`;
+    const declaredBy = item["declared-by"] ?? raw["declared-by"];
+    if (!declaredBy) {
+      errors.push(`${where} has no declared-by, and the file has none either`);
+      return null;
+    }
+    const declaredAt = item["declared-at"] ?? raw["last-reviewed"];
+    const validUntil = item["valid-until"];
+    for (const [field, day] of [["declared-at", declaredAt], ["valid-until", validUntil]] as const) {
+      if (day !== undefined && !isDay(day)) errors.push(`${where}/${field} ${day} is not a date`);
+    }
+    if (validUntil !== undefined && validUntil < declaredAt) {
+      errors.push(`${where}/valid-until ${validUntil} is before declared-at ${declaredAt}`);
+    }
+    return {
+      id: item.id,
+      evidence: evidenceOf(item.evidence),
+      declaredBy,
+      declaredAt,
+      ...(validUntil !== undefined ? { validUntil } : {}),
+      ...(item.note !== undefined ? { note: item.note } : {}),
+      expired: isExpired(validUntil, checkedOn),
+      file: path,
+    };
+  };
+  const functions: DeclaredFunction[] = [];
+  (section.functions ?? []).forEach((item, index) => {
+    const feature = read("functions", item, index);
+    if (feature) functions.push({ ...feature, standards: [...(item.standards ?? [])] });
+  });
+  const standards: DeclaredStandardFeature[] = [];
+  (section.standards ?? []).forEach((item, index) => {
+    const feature = read("standards", item, index);
+    if (!feature) return;
+    standards.push({
+      ...feature,
+      version: String(item.version),
+      ...(item.openapi !== undefined ? { openapi: item.openapi.replace(/^\/+/, "") } : {}),
+    });
+  });
+  return { functions, standards };
 }
 
 /** Validates one file's content and reads its answers; answers only when the file is valid. */
@@ -156,8 +265,9 @@ export function parseDeclarationFile(path: string, content: unknown, checkedOn: 
   const lastReviewed = raw["last-reviewed"];
   if (!isDay(lastReviewed)) errors.push(`/last-reviewed ${lastReviewed} is not a date`);
 
+  const features = raw[FEATURES_SECTION] ? parseFeatures(path, raw, checkedOn, errors) : undefined;
   for (const [frameworkId, section] of Object.entries(raw)) {
-    if (HEADER_KEYS.includes(frameworkId) || section === null) continue;
+    if (HEADER_KEYS.includes(frameworkId) || frameworkId === FEATURES_SECTION || section === null) continue;
     const framework = getFramework(frameworkId);
     if (!framework) {
       warnings.push(`${path}: the checker does not know the framework "${frameworkId}"; its answers are not read.`);
@@ -214,7 +324,8 @@ export function parseDeclarationFile(path: string, content: unknown, checkedOn: 
     schemaVersion: raw["schema-version"],
     lastReviewed,
   };
-  return { file, answers: errors.length === 0 ? answers : {}, warnings };
+  const valid = errors.length === 0;
+  return { file, answers: valid ? answers : {}, ...(valid && features ? { features } : {}), warnings };
 }
 
 type Parsed = { content: unknown } | { error: string };
@@ -259,6 +370,7 @@ export function loadDeclarations(files: RepoFileReader, options: { today?: strin
         : parseDeclarationFile(input.path, input.parsed.content, checkedOn);
     declarations.files.push(parsed.file);
     declarations.warnings.push(...parsed.warnings);
+    if (parsed.features && !declarations.features) declarations.features = parsed.features;
     for (const [frameworkId, answers] of Object.entries(parsed.answers)) {
       const target = (declarations.answers[frameworkId] ??= {});
       for (const [questionId, answer] of Object.entries(answers)) {
@@ -311,5 +423,11 @@ export function withExpiry(decl: Declarations, on: string): Declarations {
       ),
     ])
   );
-  return { ...decl, checkedOn: on, answers };
+  const features = decl.features
+    ? {
+        functions: decl.features.functions.map((item) => ({ ...item, expired: isExpired(item.validUntil, on) })),
+        standards: decl.features.standards.map((item) => ({ ...item, expired: isExpired(item.validUntil, on) })),
+      }
+    : undefined;
+  return { ...decl, checkedOn: on, answers, ...(features ? { features } : {}) };
 }

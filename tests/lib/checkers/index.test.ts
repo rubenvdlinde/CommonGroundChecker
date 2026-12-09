@@ -110,6 +110,7 @@ const mocks = vi.hoisted(() => ({
   checkAdrValidator: vi.fn(),
   checkProjectHealth: vi.fn(),
   checkStandards: vi.fn(),
+  checkFeatures: vi.fn(),
   checkLicenceConsistency: vi.fn(),
   checkSpdxHeaders: vi.fn(),
   getActiveScoringConfig: vi.fn(),
@@ -215,6 +216,7 @@ vi.mock("@/lib/checkers/usage", () => ({ checkUsage: mocks.checkUsage }));
 vi.mock("@/lib/checkers/projectHealth", () => ({ checkProjectHealth: mocks.checkProjectHealth }));
 vi.mock("@/lib/checkers/artifactHub", () => ({ checkArtifactHub: mocks.checkArtifactHub }));
 vi.mock("@/lib/checkers/standards", () => ({ checkStandards: mocks.checkStandards }));
+vi.mock("@/lib/checkers/features", () => ({ checkFeatures: mocks.checkFeatures }));
 vi.mock("@/lib/checkers/config", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/checkers/config")>()),
   getActiveScoringConfig: mocks.getActiveScoringConfig,
@@ -314,6 +316,7 @@ describe("runChecks", () => {
 
     mocks.checkSourceCode.mockReturnValue(resultFor("sourcecode", "pass"));
     mocks.checkStandards.mockResolvedValue(resultFor("standards", "info"));
+    mocks.checkFeatures.mockResolvedValue(resultFor("features", "info"));
     mocks.checkOpenApi.mockResolvedValue(resultFor("openapi", "pass"));
     mocks.checkLicense.mockResolvedValue(resultFor("license", "pass"));
     mocks.checkEuplLicense.mockReturnValue(resultFor("eupllicense", "warn"));
@@ -539,7 +542,8 @@ describe("runChecks", () => {
     expect(report.scoringConfigId).toBe("cfg-1");
     expect(report.score).toBe(25);
     expect(mocks.checkOpenApi).not.toHaveBeenCalled();
-    expect(report.results).toHaveLength(70);
+    expect(report.results).toHaveLength(71);
+    expect(report.results.find((result) => result.id === "features")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "declarations")?.status).toBe("info");
     expect(report.results.find((result) => result.id === "licenceconsistency")?.starRating).toBe(5);
     expect(report.results.find((result) => result.id === "spdxheaders")?.starRating).toBe(4);

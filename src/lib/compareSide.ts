@@ -7,6 +7,8 @@ import { sovereigntySummaryOf, type SovereigntySummary } from "./sovereignty/sum
 import { sfpcSummaryOf, type SfpcSummary } from "./sfpc/summary";
 import type { ComparedAnalysis, ComponentKey } from "./compare";
 import { standardsOfResults, type ComponentStandard } from "./componentStandards";
+import type { FeatureReport } from "./features/claims";
+import { featureReportOf } from "./features/read";
 import { storedCategoryRatings } from "./ratings";
 import { ownerOfRepository, type RepositoryOwner } from "./repositoryOwner";
 import { componentHref } from "./routes";
@@ -35,6 +37,8 @@ export interface CompareSide {
   features: string[];
   /** Null when the analysis did not measure standards */
   standards: ComponentStandard[] | null;
+  /** The declared and verified features; null when the analysis has no features result */
+  featureReport: FeatureReport | null;
   /** The CSF SEALs of the analysis; null when it has none */
   sovereignty: SovereigntySummary | null;
   /** The Standard for Public Code compliance of the analysis; null when it has none */
@@ -105,6 +109,7 @@ export function compareSideFrom(input: CompareSideInput): CompareSide {
     functionalitiesDraft: input.functionalitiesDraft === true,
     features: publiccodeFeatures(results),
     standards: analysis ? standardsOfResults(results) : null,
+    featureReport: featureReportOf(results),
     sovereignty: sovereigntySummaryOf(results),
     sfpc: sfpcSummaryOf(results),
     provider: ownerOfRepository(input.repoUrl),
