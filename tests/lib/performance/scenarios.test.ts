@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseScenario, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
+import { chooseScenario, genericReadFailed, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
 import {
   chooseDeployment,
   composeOverride,
@@ -58,6 +58,12 @@ describe("chooseScenario", () => {
       },
     };
     expect(listPaths(document)).toEqual(["/cases"]);
+  });
+
+  it("does not measure a generic read where half or more of the requests failed", () => {
+    expect(genericReadFailed(2 / 3)).toBe(true);
+    expect(genericReadFailed(0.5)).toBe(true);
+    expect(genericReadFailed(0.01)).toBe(false);
   });
 
   it("has no scenario without an OpenAPI file", () => {

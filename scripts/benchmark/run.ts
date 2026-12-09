@@ -49,7 +49,7 @@ import {
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
 import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
-import { chooseScenario, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
+import { chooseScenario, genericReadFailed, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
 import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "../../src/lib/performance/types";
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
@@ -697,9 +697,10 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       "load"
     );
     const measured = parseK6Summary(load.summary, args.load.vus, args.load.durationSeconds);
-    if (choice.scenario.generic && measured.operations.length > 0 && overallErrorRate(measured.operations) >= 0.99) {
+    const failed = measured.operations.length > 0 ? overallErrorRate(measured.operations) : 0;
+    if (choice.scenario.generic && genericReadFailed(failed)) {
       throw new NotMeasured(
-        "every request of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log."
+        `${Math.round(failed * 100)}% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.`
       );
     }
     return {

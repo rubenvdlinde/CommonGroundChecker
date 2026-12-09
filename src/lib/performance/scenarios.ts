@@ -165,3 +165,14 @@ export function chooseScenario(openApiFiles: OpenApiFile[], nextcloudAppId: stri
   }
   return null;
 }
+
+/**
+ * Share of failed requests from which a generic read is not measured: the
+ * failures (a missing login, a wrong path) answer fast and would pass for speed.
+ */
+export const GENERIC_MAX_ERROR_RATE = 0.5;
+
+/** Whether a generic read failed too often to say anything about speed. */
+export function genericReadFailed(errorRate: number): boolean {
+  return errorRate >= GENERIC_MAX_ERROR_RATE;
+}
