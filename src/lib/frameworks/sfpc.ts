@@ -12,6 +12,7 @@
  * and a requirement is a question with three answers: met, partly met and not met.
  */
 import standard from "./sfpc.standard.json";
+import { SFPC_MEASURES } from "./sfpc.measures";
 import type { Framework, FrameworkAnswer, Measurability, RequirementKeyword } from "./types";
 
 export const SFPC_FRAMEWORK_ID = "sfpc";
@@ -178,6 +179,7 @@ export const SFPC: Framework = {
     answers: SFPC_ANSWERS,
     maxPoints: 2,
     measurability: sfpcMeasurability(requirement.id),
+    ...(SFPC_MEASURES[requirement.id] ? { measures: SFPC_MEASURES[requirement.id] } : {}),
     level: requirement.level as RequirementKeyword,
   })),
 };

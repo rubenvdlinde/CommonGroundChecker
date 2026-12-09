@@ -45,6 +45,8 @@ export interface FrameworkQuestion {
   /** False when every answer allows the highest level, so no answer can lower it */
   limitsSeal?: boolean;
   measurability: Measurability;
+  /** What the checker looks at, for a question it measures or has a signal for */
+  measures?: string;
   /** The RFC 2119 level of a requirement, for a framework of requirements such as the Standard for Public Code */
   level?: RequirementKeyword;
 }

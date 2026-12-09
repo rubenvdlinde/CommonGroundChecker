@@ -10,8 +10,9 @@
  *
  * For each repository: check out the scanned commit (from the data directory's
  * latest.json, else the default branch), start it from its own deployment (a
- * Nextcloud app in a pinned Nextcloud, else the repository's compose file,
- * built at that commit), with the same CPU and memory limits for every
+ * Nextcloud app in a pinned Nextcloud, after the Nextcloud apps it depends on
+ * at the commit their own latest scan used, else the repository's compose
+ * file, built at that commit), with the same CPU and memory limits for every
  * service, wait until the API answers, seed --objects objects through the
  * API, and run k6 inside the component's network: a warm-up that is left out,
  * then --duration seconds per number of virtual users. The run is stored in
@@ -34,13 +35,16 @@ import { addRun, checkPerformance } from "../../src/lib/performance/check";
 import { overallErrorRate } from "../../src/lib/performance/rating";
 import {
   DEFAULT_LIMITS,
+  DEPENDENCY_APPS,
   NEXTCLOUD_IMAGE,
   NEXTCLOUD_DB_IMAGE,
   chooseDeployment,
   composeOverride,
   freeSubnets,
   nextcloudCompose,
+  occFailureReason,
   pickApiService,
+  requiredNextcloudApps,
   type ComposeConfig,
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
@@ -58,6 +62,10 @@ const CURL_IMAGE = "curlimages/curl:8.11.1";
 const COMPOSER_IMAGE = "composer:2.8.12";
 const DATASET_SEED = "cgc-benchmark-1";
 const HEALTH_TIMEOUT_SECONDS = 900;
+const PROBE_TIMEOUT_MS = 60_000;
+const COMPOSER_TIMEOUT_MS = 1_200_000;
+const OCC_TIMEOUT_MS = 600_000;
+const COMPOSE_UP_TIMEOUT_MS = 600_000;
 const NO_RUN = 2;
 
 export interface BenchmarkArgs {
@@ -128,20 +136,38 @@ interface Run {
   stderr: string;
 }
 
-function run(command: string, args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv; quiet?: boolean } = {}): Promise<Run> {
+interface RunOptions {
+  cwd?: string;
+  env?: Record<string, string>;
+  /** Kill the command after this many milliseconds; it then exits with 124 */
+  timeoutMs?: number;
+}
+
+function run(command: string, args: string[], options: RunOptions = {}): Promise<Run> {
   return new Promise((resolve) => {
     const child = spawn(command, args, { cwd: options.cwd, env: { ...process.env, ...options.env }, stdio: ["ignore", "pipe", "pipe"] });
     let stdout = "";
     let stderr = "";
+    let timedOut = false;
+    const timer = options.timeoutMs
+      ? setTimeout(() => {
+          timedOut = true;
+          child.kill("SIGKILL");
+        }, options.timeoutMs)
+      : null;
     child.stdout.on("data", (chunk) => (stdout += String(chunk)));
     child.stderr.on("data", (chunk) => (stderr += String(chunk)));
     child.on("error", (error) => resolve({ code: 127, stdout, stderr: `${stderr}\n${error.message}` }));
-    child.on("close", (code, signal) => resolve({ code: code ?? (signal === "SIGBUS" ? 135 : 1), stdout, stderr }));
+    child.on("close", (code, signal) => {
+      if (timer) clearTimeout(timer);
+      if (timedOut) resolve({ code: 124, stdout, stderr: `${stderr}\ntimed out after ${Math.round(options.timeoutMs! / 1000)} s` });
+      else resolve({ code: code ?? (signal === "SIGBUS" ? 135 : 1), stdout, stderr });
+    });
   });
 }
 
 /** Docker's CLI has crashed with SIGBUS on this kind of host: such a crash is retried once after a minute. */
-async function docker(args: string[], options: { cwd?: string; env?: NodeJS.ProcessEnv } = {}): Promise<Run> {
+async function docker(args: string[], options: RunOptions = {}): Promise<Run> {
   const first = await run("docker", args, options);
   if (first.code !== 135 && first.code !== 139) return first;
   log(`docker ${args[0]} crashed (exit ${first.code}); retrying once in 60 s`);
@@ -269,15 +295,20 @@ async function httpStatus(network: string, url: string, auth?: string): Promise<
   const out = await docker([
     "run", "--rm", "--network", network, CURL_IMAGE, "-s", "-m", "10", ...(auth ? ["-u", auth] : []),
     "-H", "Host: " + new URL(url).host, "-w", "\n%{http_code}", url,
-  ]);
+  ], { timeoutMs: PROBE_TIMEOUT_MS });
   const lines = out.stdout.trimEnd().split("\n");
   return { status: Number(lines.pop()) || 0, body: lines.join("\n") };
 }
 
+/** Polls test until it holds; a probe that hangs counts against the deadline, so a stuck start gives up in time. */
 async function waitFor(what: string, test: () => Promise<boolean>, timeoutSeconds = HEALTH_TIMEOUT_SECONDS): Promise<void> {
   const deadline = Date.now() + timeoutSeconds * 1000;
   while (Date.now() < deadline) {
-    if (await test()) return;
+    let timer: NodeJS.Timeout | undefined;
+    const expired = new Promise<boolean>((resolve) => (timer = setTimeout(() => resolve(false), Math.max(0, deadline - Date.now()))));
+    const ok = await Promise.race([test().catch(() => false), expired]);
+    clearTimeout(timer);
+    if (ok) return;
     await new Promise((resolve) => setTimeout(resolve, 5000));
   }
   throw new Error(`${what} did not happen within ${timeoutSeconds} s`);
@@ -292,31 +323,97 @@ interface Started {
   down: () => Promise<void>;
 }
 
-async function startNextcloudApp(appId: string, dir: string, workDir: string, project: string, choice: ScenarioChoice): Promise<Started> {
-  if (existsSync(path.join(dir, "composer.json"))) {
-    log(`composer install --no-dev for ${appId}`);
-    await must(
-      docker([
-        "run", "--rm", "--name", `${project}-composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
-        "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
-      ]),
-      "composer install"
-    );
+/**
+ * composer install as the host user, with a composer cache kept in the work
+ * directory between runs; with GITHUB_TOKEN set, composer downloads from
+ * GitHub with it instead of anonymously.
+ */
+async function composerInstall(appId: string, dir: string, project: string, cacheDir: string): Promise<void> {
+  if (!existsSync(path.join(dir, "composer.json"))) return;
+  log(`composer install --no-dev for ${appId}`);
+  await mkdir(cacheDir, { recursive: true });
+  const token = process.env.GITHUB_TOKEN;
+  await must(
+    docker([
+      "run", "--rm", "--name", `${project}-composer`, "-u", `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
+      "-e", "COMPOSER_HOME=/composer", "-e", `COMPOSER_PROCESS_TIMEOUT=${COMPOSER_TIMEOUT_MS / 1000}`,
+      ...(token ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
+      "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
+    ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: token ? { COMPOSER_AUTH: JSON.stringify({ "github-oauth": { "github.com": token } }) } : {} }),
+    `composer install for ${appId}`
+  );
+}
+
+interface DependencyCheckout {
+  appId: string;
+  dir: string;
+  commit: string;
+  ref: string | null;
+}
+
+/**
+ * Checks out each dependency app at a pinned commit: the commit the data
+ * directory's latest scan of it used, else the head of its default branch.
+ * A checkout of that commit with its composer install done is shared by the
+ * runs of every app that needs it.
+ */
+async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, project: string): Promise<DependencyCheckout[]> {
+  const out: DependencyCheckout[] = [];
+  for (const appId of appIds) {
+    const { repoUrl } = DEPENDENCY_APPS[appId];
+    const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repositoryPath(repoUrl)));
+    const latest = JSON.parse((await readText(path.join(dataDir, "latest.json"))) ?? "null") as LatestFile | null;
+    const pinned = latest?.analysis.scannedCommit
+      ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
+      : await resolveCommit(repoUrl, null);
+    const dir = path.join(path.resolve(args.work), "dependencies", `${appId}-${pinned.commit.slice(0, 12)}`);
+    const label = `dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}`;
+    if (existsSync(path.join(dir, "vendor", "autoload.php")) || (existsSync(path.join(dir, "appinfo")) && !existsSync(path.join(dir, "composer.json")))) {
+      log(`${label}: reusing the checkout`);
+    } else {
+      log(`${label}: checking out`);
+      await checkout(repoUrl, pinned.commit, dir);
+      await composerInstall(appId, dir, project, path.join(path.resolve(args.work), "composer-cache"));
+    }
+    out.push({ appId, dir, commit: pinned.commit, ref: pinned.ref });
   }
+  return out;
+}
+
+/** occ app:enable; on failure the whole output is kept in the work directory and the reason is the exception message. */
+async function enableApp(project: string, appId: string, workDir: string): Promise<void> {
+  const result = await docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "app:enable", "--force", appId], {
+    timeoutMs: OCC_TIMEOUT_MS,
+  });
+  await writeFile(path.join(workDir, `occ-enable-${appId}.log`), `exit ${result.code}\n${result.stdout}\n${result.stderr}`);
+  if (result.code !== 0) {
+    const reason = occFailureReason(`${result.stderr}\n${result.stdout}`);
+    log(`occ app:enable ${appId} failed (exit ${result.code}): ${reason}`);
+    throw new NotMeasured(`the deployment did not start: occ app:enable ${appId} failed (exit ${result.code}): ${reason}`);
+  }
+}
+
+async function startNextcloudApp(
+  appId: string,
+  dir: string,
+  workDir: string,
+  project: string,
+  choice: ScenarioChoice,
+  dependencies: DependencyCheckout[]
+): Promise<Started> {
+  await composerInstall(appId, dir, project, path.join(path.dirname(workDir), "composer-cache"));
   const composeFile = path.join(workDir, "nextcloud.compose.yml");
   const [subnet] = freeSubnets(await usedSubnets(), project, 1);
-  await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet));
-  const compose = (args: string[]) => docker(["compose", "-p", project, "-f", composeFile, ...args]);
+  await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet, dependencies));
+  const compose = (args: string[], options: RunOptions = {}) => docker(["compose", "-p", project, "-f", composeFile, ...args], options);
   const network = `${project}-default`;
-  const down = async () => void (await compose(["down", "-v", "--remove-orphans"]));
+  const down = async () => void (await compose(["down", "-v", "--remove-orphans"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }));
   const started = Date.now();
   try {
-    await must(compose(["up", "-d"]), "docker compose up");
+    await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
-    await must(
-      docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "app:enable", "--force", appId]),
-      `occ app:enable ${appId}`
-    );
+    for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
+    await enableApp(project, appId, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
     await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
   } catch (error) {
@@ -330,7 +427,11 @@ async function startNextcloudApp(appId: string, dir: string, workDir: string, pr
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "nextcloud-app",
-      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ`,
+      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ${
+        dependencies.length > 0
+          ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
+          : ""
+      }`,
       images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE],
     },
     down,
@@ -452,6 +553,8 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
 
 interface Plan {
   deployment?: Exclude<DeploymentChoice, { path: null }>;
+  /** Nextcloud apps to install and enable before the app */
+  dependencies?: string[];
   choice?: ScenarioChoice;
   auth?: ScenarioAuth;
   scenario?: NonNullable<BenchmarkRun["scenario"]>;
@@ -466,13 +569,21 @@ async function planFor(tree: string[], read: (file: string) => Promise<string | 
   );
   const choice = chooseScenario(openApiFiles, deployment.path === "nextcloud-app" ? deployment.appId : null);
   if (deployment.path === null) return { notMeasured: deployment.reason };
+  const dependencies =
+    deployment.path === "nextcloud-app"
+      ? requiredNextcloudApps(await read("appinfo/info.xml"), tree.includes("src/manifest.json") ? await read("src/manifest.json") : null, deployment.appId)
+      : [];
+  const unknown = dependencies.filter((dep) => !DEPENDENCY_APPS[dep]);
+  if (unknown.length > 0) {
+    return { dependencies, notMeasured: `the app needs the Nextcloud app(s) ${unknown.join(", ")}, which the runner cannot install.` };
+  }
   if (!choice) return { notMeasured: "the repository has no OpenAPI file to derive a scenario from." };
   const scenario = { id: choice.scenario.id, version: choice.scenario.version, title: choice.scenario.title, generic: choice.scenario.generic };
   const auth = await credentialsFor(choice, read, tree, deployment.path === "nextcloud-app");
   if (!auth) {
     return { scenario, notMeasured: `no API credentials for the ${choice.scenario.title} scenario in the repository's development configuration.` };
   }
-  return { deployment, choice, auth, scenario, notMeasured: null };
+  return { deployment, dependencies, choice, auth, scenario, notMeasured: null };
 }
 
 /** --plan: the deployment and scenario per repository from a blobless clone, without starting anything. */
@@ -495,6 +606,7 @@ async function planOnly(urls: string[], work: string): Promise<void> {
       `${JSON.stringify({
         url,
         deployment: plan.deployment ? (plan.deployment.path === "nextcloud-app" ? `nextcloud-app ${plan.deployment.appId}` : `compose ${plan.deployment.file}`) : null,
+        dependencies: plan.dependencies ?? [],
         scenario: plan.scenario?.id ?? null,
         notMeasured: plan.notMeasured,
       })}\n`
@@ -540,13 +652,13 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   const tree = await checkout(url, resolved.commit, dir);
   const plan = await planFor(tree, (file) => readText(path.join(dir, file)));
   if (plan.notMeasured) return notMeasured(plan.notMeasured, plan.scenario ? { scenario: plan.scenario } : {});
-  const { deployment, choice, auth, scenario } = plan as Required<Plan>;
-  log(`${url}: ${deployment.path}, scenario ${choice.scenario.id} (${choice.reason})`);
+  const { deployment, choice, auth, scenario, dependencies } = plan as Required<Plan>;
+  log(`${url}: ${deployment.path}${dependencies.length > 0 ? ` needing ${dependencies.join(", ")}` : ""}, scenario ${choice.scenario.id} (${choice.reason})`);
 
   let started: Started;
   try {
     started = deployment.path === "nextcloud-app"
-      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice)
+      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project))
       : await startCompose(deployment.file, dir, workDir, project, choice, resolved.commit);
   } catch (error) {
     if (error instanceof NotMeasured) return notMeasured(error.message, { scenario });

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CATEGORY_WEIGHTS } from "@/lib/criteria";
+import { QuestionList, SourceChip, TypeCountChips } from "@/components/AnswerSource";
+import { questionList, questionTypeCounts } from "@/lib/frameworks/answerSource";
 import { CSF } from "@/lib/frameworks/csf";
 import { SOVEREIGNTY_PATH } from "@/lib/routes";
 import { CSF_SOURCES } from "@/lib/ratingDocs";
@@ -15,13 +17,17 @@ function percent(weight: number): string {
   return `${Math.round(weight * 100)}%`;
 }
 
-function countBy(objectiveId: string, measurability: string): number {
-  return CSF.questions.filter((question) => question.objectiveId === objectiveId && question.measurability === measurability).length;
+/** The objectives with at least one fully measured question: SOV-4 to SOV-7. */
+function measuredObjectives(): string[] {
+  return CSF.objectives
+    .filter((objective) => CSF.questions.some((question) => question.objectiveId === objective.id && question.measurability === "measurable"))
+    .map((objective) => objective.id);
 }
 
 /** The About section on sovereignty: the framework, Soeverein, what is measured and declared, and how it counts. */
 export default function AboutSovereignty() {
-  const total = (measurability: string) => CSF.questions.filter((question) => question.measurability === measurability).length;
+  const total = questionTypeCounts(CSF.questions);
+  const groups = questionList(CSF);
   return (
     <div className="space-y-4">
       <p className={TEXT}>
@@ -39,13 +45,13 @@ export default function AboutSovereignty() {
         </p>
         <div className="relative overflow-x-auto" role="region" aria-label="The eight CSF objectives" tabIndex={0}>
           <table className={TABLE}>
-            <caption className="text-left text-gray-600 pb-1">The objectives, what they cover and how the checker answers them</caption>
+            <caption className="text-left text-gray-600 pb-1">The objectives, what they cover and how the checker answers their questions</caption>
             <thead className="bg-cg-gray">
               <tr>
                 <th scope="col" className="px-2 py-1">Objective</th>
                 <th scope="col" className="px-2 py-1">What it covers</th>
                 <th scope="col" className="px-2 py-1">Weight</th>
-                <th scope="col" className="px-2 py-1">Questions: measured, partly, declared</th>
+                <th scope="col" className="px-2 py-1">Questions</th>
               </tr>
             </thead>
             <tbody>
@@ -58,14 +64,61 @@ export default function AboutSovereignty() {
                   </th>
                   <td className="px-2 py-1 text-gray-700">{objective.description}</td>
                   <td className="px-2 py-1">{percent(objective.weight)}</td>
-                  <td className="px-2 py-1 whitespace-nowrap">
-                    {countBy(objective.id, "measurable")}, {countBy(objective.id, "partly")}, {countBy(objective.id, "declaration")}
+                  <td className="px-2 py-1">
+                    <TypeCountChips counts={groups.find((group) => group.objective.id === objective.id)!.counts} />
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <h3 className={H3}>What the checker measures, and what suppliers declare</h3>
+        <p className={TEXT}>
+          The checker answers {total.measured + total.signal} of the {CSF.questions.length} questions from the
+          repository: {total.measured} in full and {total.signal} as a signal. Only {total.declared} rest on what the
+          supplier declares.
+        </p>
+        <p className={TEXT}>
+          The full measurements sit in {measuredObjectives().join(", ")}: operations, supply chain, technology and
+          security. SOV-1, SOV-2, SOV-3 and SOV-8 are about the supplier and the hosting. A repository cannot show
+          those, so there the checker has a signal at most.
+        </p>
+        <ul className="space-y-1 text-gray-700">
+          <li>
+            <SourceChip source="measured" count={total.measured} />{" "}
+            The repository shows the answer. Where it is hosted, its licence, an SBOM and a security policy are
+            examples.
+          </li>
+          <li>
+            <SourceChip source="signal" count={total.signal} />{" "}
+            The repository points to an answer but does not prove it. Contributor origin from email domains and public
+            profile locations is an example. The checker picks the lowest answer the signal supports.
+          </li>
+          <li>
+            <SourceChip source="declared" label="declared only" count={total.declared} />{" "}
+            Only the supplier knows: where the company is based, who owns it, where support staff work, how much
+            energy the data centre uses.
+          </li>
+        </ul>
+        <p className={TEXT}>
+          Suppliers answer in a{" "}
+          <Link href="/docs/declarations" className={LINK}>
+            declarations.yml
+          </Link>{" "}
+          in their repository: one dated answer per question, with evidence and a valid-until date. Where the checker
+          fully measures a question, the measurement counts. A declaration that says otherwise stays visible as a
+          contradiction. Where the checker only has a signal, the declaration counts and the signal shows next to it.
+          The Standard for Public Code follows the same rule. An expired answer does not count.
+        </p>
+        <QuestionList groups={groups} summary={`Show all ${CSF.questions.length} questions and what the checker looks at`} />
+        <p className={TEXT}>
+          The checker can write the framework as a CycloneDX standard, and a component&apos;s measured and declared
+          answers as a CycloneDX attestation against it. Tools that read CycloneDX can then use the answers without
+          retyping them.
+        </p>
       </div>
 
       <div className="space-y-2">
@@ -108,43 +161,6 @@ export default function AboutSovereignty() {
             sovereignty matrix
           </Link>{" "}
           mirrors it: set a minimum SEAL per objective and see which components meet it. The address keeps your profile.
-        </p>
-      </div>
-
-      <div className="space-y-2">
-        <h3 className={H3}>What the checker measures, and what suppliers declare</h3>
-        <p className={TEXT}>
-          The framework was written for cloud services. About a third of its questions are about the software itself.
-          The checker sorts the {CSF.questions.length} questions into three groups:
-        </p>
-        <ul className="list-disc pl-6 space-y-1 text-gray-700">
-          <li>
-            <strong>Measured ({total("measurable")}).</strong> The repository shows the answer, for example where it is
-            hosted, whether it has an open source licence, an SBOM or a security policy.
-          </li>
-          <li>
-            <strong>Partly measured ({total("partly")}).</strong> The repository gives a signal, not proof. Contributor
-            origin from email domains and public profile locations is an example. The checker then picks the lowest answer the signal supports.
-          </li>
-          <li>
-            <strong>Declared ({total("declaration")}).</strong> Only the supplier knows: where the company is based, who
-            owns it, where support staff work, how much energy the data centre uses.
-          </li>
-        </ul>
-        <p className={TEXT}>
-          Suppliers answer in a{" "}
-          <Link href="/docs/declarations" className={LINK}>
-            declarations.yml
-          </Link>{" "}
-          in their repository: one dated answer per question, with evidence and a valid-until date. Where the checker
-          fully measures a question, the measurement counts. A declaration that says otherwise stays visible as a
-          contradiction. Where the checker only has a signal, the declaration counts and the signal shows next to it.
-          The Standard for Public Code follows the same rule. An expired answer does not count.
-        </p>
-        <p className={TEXT}>
-          The checker can write the framework as a CycloneDX standard, and a component&apos;s measured and declared
-          answers as a CycloneDX attestation against it. Tools that read CycloneDX can then use the answers without
-          retyping them.
         </p>
       </div>
 

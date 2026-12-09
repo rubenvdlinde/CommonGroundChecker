@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseScenario, listPaths } from "@/lib/performance/scenarios";
+import { chooseScenario, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
 import {
   chooseDeployment,
   composeOverride,
@@ -35,6 +35,29 @@ describe("chooseScenario", () => {
     expect(choice.scenario.generic).toBe(true);
     expect(choice.paths).toEqual(["/items"]);
     expect(listPaths({ paths: { "/a": { post: {} } } })).toEqual([]);
+  });
+
+  it("puts the path of the first server URL before each list path", () => {
+    const document = {
+      servers: [{ url: "https://{host}/index.php/apps/dossiq/api/v1/", variables: { host: { default: "localhost" } } }],
+      paths: { "/cases": { get: {} } },
+    };
+    expect(serverPathPrefix(document)).toBe("/index.php/apps/dossiq/api/v1");
+    expect(listPaths(document)).toEqual(["/index.php/apps/dossiq/api/v1/cases"]);
+    expect(listPaths({ servers: [{ url: "/api/v2" }], paths: { "/objects": { get: {} } } })).toEqual(["/api/v2/objects"]);
+    expect(serverPathPrefix({ servers: [{ url: "http://{unknown}:8000" }] })).toBe("");
+    expect(serverPathPrefix({})).toBe("");
+  });
+
+  it("leaves out GET endpoints with a required parameter", () => {
+    const document = {
+      paths: {
+        "/ai/audit": { get: { parameters: [{ name: "caseId", in: "query", required: true }] } },
+        "/cases": { get: { parameters: [{ name: "page", in: "query" }] } },
+        "/reports": { parameters: [{ name: "X-Tenant", in: "header", required: true }], get: {} },
+      },
+    };
+    expect(listPaths(document)).toEqual(["/cases"]);
   });
 
   it("has no scenario without an OpenAPI file", () => {
