@@ -5,6 +5,8 @@ import type { CodeSignals } from "./sovereignty/codeSignals";
 import type { RepoSignals } from "./sfpc/repoSignals";
 import type { Declarations } from "./declarations";
 import type { MeasuredAnswer } from "./declarations/merge";
+import type { DocumentationSignals } from "./documentation/signals";
+import type { DocsLinkReport } from "./documentation/links";
 
 export type CheckStatus = "pass" | "fail" | "warn" | "info";
 export type RequirementLevel = "mandatory" | "recommended" | "informative";
@@ -69,6 +71,8 @@ export interface CheckResult {
   scorecardChecks?: ScorecardCheck[];
   /** For a Standard for Public Code criterion: its requirements as a scan answered them */
   sfpc?: SfpcCriterionResult;
+  /** For a documentation criterion: its questions as a scan answered them and the facts behind its rating */
+  docs?: DocumentationPartResult;
   /** For the declarations criterion: the files read and the declared answers */
   declarations?: Declarations;
   /** Answers to a framework's questions this check measured, such as CSF answers */
@@ -172,6 +176,29 @@ export interface SfpcRequirementResult {
   declared: SovereigntyQuestionResult["declared"];
   /** Set when the declaration and the measurement disagree */
   contradiction: string | null;
+}
+
+/** One question of the documentation framework as a scan answered it. */
+export type DocumentationQuestionResult = Omit<SfpcRequirementResult, "level" | "text"> & { title: string };
+
+/** One part of the documentation measure as a scan rated it. */
+export interface DocumentationPartResult {
+  part: "coverage" | "published" | "freshness" | "language";
+  questions: DocumentationQuestionResult[];
+  /** On the coverage criterion only: the documentation signals of the commit, so a scan of an unchanged commit can reuse them */
+  signals?: DocumentationSignals;
+  /** On the published criterion: the sites and links visited */
+  links?: DocsLinkReport | null;
+  /** On the published criterion: links counted, broken among them and the share */
+  linkHealth?: { counted: number; broken: number; share: number | null };
+  /** On the freshness criterion: the dates it compares */
+  freshness?: {
+    lastDocsChange: string | null;
+    lastCodeChange: string | null;
+    lastRelease: { tag: string; publishedAt: string } | null;
+    /** Days the documentation is older than the code; null when it did not change in the window */
+    lagDays: number | null;
+  };
 }
 
 /** One criterion of the Standard for Public Code as a scan rated it. */

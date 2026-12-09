@@ -61,10 +61,10 @@ describe("criterion freshness", () => {
   });
 
   it("measures the outside-world criteria on every run", () => {
-    for (const id of ["dockerimage", "usage", "maintenance", "semver", "opensourcehealth", "openssfscorecard", "projecthealth", "artifacthub"]) {
+    for (const id of ["dockerimage", "usage", "maintenance", "semver", "opensourcehealth", "openssfscorecard", "projecthealth", "artifacthub", "documentation", "docspublished", "docsfreshness", "docslanguage"]) {
       expect(criterionFreshness(id)).toBe("per-run");
     }
-    for (const id of ["complexity", "maintainability", "duplication", "coupling", "size", "owaspsecurecoding", "secretscanning", "publiccode", "docker", "helmchart", "documentation", "tests", "spdxheaders"]) {
+    for (const id of ["complexity", "maintainability", "duplication", "coupling", "size", "owaspsecurecoding", "secretscanning", "publiccode", "docker", "helmchart", "tests", "spdxheaders"]) {
       expect(criterionFreshness(id)).toBe("per-commit");
     }
   });

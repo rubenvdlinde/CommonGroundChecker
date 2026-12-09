@@ -74,6 +74,9 @@ export const RESULT_ORDER_BY_ID: string[] = [
   "sbom",
   "artifacthub",
   "documentation",
+  "docspublished",
+  "docsfreshness",
+  "docslanguage",
   "changelog",
   "tests",
   "coverage",
@@ -148,6 +151,9 @@ export const RESULT_CATEGORY_BY_ID: Record<string, CriteriaCategory> = {
   sbom: "Software Quality",
   artifacthub: "Security",
   documentation: "Software Quality",
+  docspublished: "Software Quality",
+  docsfreshness: "Software Quality",
+  docslanguage: "Software Quality",
   changelog: "Software Quality",
   tests: "Software Quality",
   coverage: "Software Quality",
@@ -217,7 +223,7 @@ export function criterionDocHref(id: string): string {
  * and weights. A change accepted through the change process gets a new
  * version, and every analysis records the version it was measured against.
  */
-export const CHECKLIST_VERSION = "2026.3";
+export const CHECKLIST_VERSION = "2026.4";
 
 /** The issue form for a proposal to change the checklist. */
 export const CHECKLIST_CHANGE_PROPOSAL_URL =
@@ -279,6 +285,9 @@ export const CRITERION_VERSIONS: CriterionVersions = {
   sbom: { introducedIn: "2026.1" },
   artifacthub: { introducedIn: "2026.2", mandatoryFrom: "2027-05-19" },
   documentation: { introducedIn: "2026.1" },
+  docspublished: { introducedIn: "2026.4" },
+  docsfreshness: { introducedIn: "2026.4" },
+  docslanguage: { introducedIn: "2026.4" },
   changelog: { introducedIn: "2026.1" },
   tests: { introducedIn: "2026.1" },
   coverage: { introducedIn: "2026.1" },

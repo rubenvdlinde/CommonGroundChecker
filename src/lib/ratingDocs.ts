@@ -1,3 +1,4 @@
+import { DOCUMENTATION_RATING } from "./documentation/docs";
 import { CSF } from "./frameworks/csf";
 import { SFPC, SFPC_SOURCE } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
@@ -225,6 +226,10 @@ const SOURCES = {
   publicCodeDocument: {
     title: "Standard for Public Code: document the code",
     url: "https://standard.publiccode.net/criteria/document-the-code.html",
+  },
+  publicCodePlainEnglish: {
+    title: "Standard for Public Code: use plain English",
+    url: "https://standard.publiccode.net/criteria/use-plain-english.html",
   },
   publicCodeCi: {
     title: "Standard for Public Code: use continuous integration",
@@ -836,6 +841,21 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
         counted: true,
         sources: [SOURCES.testCodeRatio, SOURCES.iso25010],
       },
+      {
+        id: "documentation",
+        title: "Documentation",
+        meaning:
+          "Whether others can install, run, use and take over the component from its documentation: which kinds exist, whether it is published and its links work, whether it keeps up with the code, and whether it is available in Dutch and English.",
+        criteria: [
+          { checkId: "documentation", name: "Documentation coverage", tool: "the paths and headings of the documentation files and publiccode.yml" },
+          { checkId: "docspublished", name: "Documentation published and working", tool: "a visit to the documentation site and a bounded check of the links in the documentation" },
+          { checkId: "docsfreshness", name: "Documentation freshness", tool: "the git history of the documentation and the code, and the last release" },
+          { checkId: "docslanguage", name: "Documentation language", tool: "locale paths and the language of the documentation text, and publiccode.yml descriptions" },
+        ],
+        rating: DOCUMENTATION_RATING,
+        counted: true,
+        sources: [SOURCES.publicCodeDocument, SOURCES.publicCodePlainEnglish],
+      },
       SIZE_DOC,
     ],
   },
@@ -904,9 +924,8 @@ export const RATING_DOCS: RatingCategoryDoc[] = [
         id: "community-documents",
         title: "Community documents",
         meaning:
-          "Whether the project has the documents that let other people use it and take part: documentation, a contributing guide, a code of conduct, a security policy and a changelog.",
+          "Whether the project has the documents that let other people take part: a contributing guide, a code of conduct, a security policy and a changelog. The documentation itself is rated under Software Quality.",
         criteria: [
-          { checkId: "documentation", name: "README and documentation", tool: "a search for a README, a docs folder or a documentation link" },
           { checkId: "contributing", name: "CONTRIBUTING", tool: "a search for the file" },
           { checkId: "codeofconduct", name: "CODE_OF_CONDUCT", tool: "a search for the file" },
           { checkId: "security", name: "SECURITY", tool: "a search for the file" },

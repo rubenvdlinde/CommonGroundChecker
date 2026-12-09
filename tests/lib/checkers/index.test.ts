@@ -171,7 +171,16 @@ vi.mock("@/lib/checkers/dockerImage", () => ({
 }));
 vi.mock("@/lib/checkers/ciConfig", () => ({ checkCiConfig: mocks.checkCiConfig }));
 vi.mock("@/lib/checkers/sbom", () => ({ checkSbom: mocks.checkSbom }));
-vi.mock("@/lib/checkers/documentation", () => ({ checkDocumentation: mocks.checkDocumentation }));
+vi.mock("@/lib/checkers/documentation", () => ({
+  checkDocumentationQuality: () => [mocks.checkDocumentation()],
+  docsSiteCandidates: () => [],
+  storedDocumentationSignals: () => null,
+}));
+vi.mock("@/lib/documentation/signals", () => ({
+  readDocumentationSignals: async () => ({}),
+  collectDocumentationSignals: () => ({}),
+}));
+vi.mock("@/lib/documentation/links", () => ({ checkDocsLinks: async () => ({ sites: [], links: [], checkedAt: "" }) }));
 vi.mock("@/lib/checkers/contributing", () => ({ checkContributing: mocks.checkContributing }));
 vi.mock("@/lib/checkers/codeofconduct", () => ({ checkCodeOfConduct: mocks.checkCodeOfConduct }));
 vi.mock("@/lib/checkers/security", () => ({ checkSecurity: mocks.checkSecurity }));

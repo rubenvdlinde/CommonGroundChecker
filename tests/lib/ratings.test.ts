@@ -307,7 +307,6 @@ describe("computeRatings", () => {
     it("rates the share of passing documents and reports the count", () => {
       const ratings = computeRatings(
         [
-          result("documentation", "pass"),
           result("contributing", "pass"),
           result("codeofconduct", "pass"),
           result("security", "pass"),
@@ -316,13 +315,12 @@ describe("computeRatings", () => {
         config()
       );
 
-      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 4, found: 4, expected: 5 });
+      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 3, found: 3, expected: 4 });
     });
 
     it("counts only the inputs that were measured and count", () => {
       const ratings = computeRatings(
         [
-          result("documentation", "pass"),
           result("contributing", "pass"),
           result("codeofconduct", "info"),
           result("security", "fail", { requirementLevel: "informative" }),
@@ -331,7 +329,7 @@ describe("computeRatings", () => {
         config({ changelog: { weight: 0, requirementLevel: "recommended" } })
       );
 
-      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 5.5, found: 2, expected: 2 });
+      expect(ratings.aspectRatings["community-documents"]).toEqual({ rating: 5.5, found: 1, expected: 1 });
     });
 
     it("rates containerisation by its documents", () => {

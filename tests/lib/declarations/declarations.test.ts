@@ -403,6 +403,8 @@ describe("the published framework files", () => {
       "csf-declarations-template.yml",
       "sfpc.cdx.json",
       "sfpc-declarations-template.yml",
+      "docs.cdx.json",
+      "docs-declarations-template.yml",
     ]);
   });
 

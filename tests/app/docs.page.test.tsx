@@ -27,7 +27,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "secure-coding",
     "supply-chain",
   ],
-  maintainability: ["analysability", "modifiability", "testability", "modularity", "reusability", "testing", "size"],
+  maintainability: ["analysability", "modifiability", "testability", "modularity", "reusability", "testing", "documentation", "size"],
   governance: ["licensing", "ownership", "maintenance", "community-documents", "usage-and-ecosystem", "project-health"],
   "deployment-operations": ["containerisation", "release-management"],
   architecture: ["api", "layering", "standards"],

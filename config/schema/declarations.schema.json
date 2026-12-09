@@ -30,10 +30,16 @@
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^[a-z]+(-[a-z]+)*\\.[1-9][0-9]?$" },
       "additionalProperties": { "$ref": "#/definitions/requirementAnswer" }
+    },
+    "docs": {
+      "description": "Answers about documentation the checker cannot see in the repository, such as a separate documentation repository or portal, keyed by question id <part>.<key>, for example coverage.install or published.site: met, partly, not-met or not-applicable.",
+      "type": ["object", "null"],
+      "propertyNames": { "pattern": "^(coverage|published|freshness|language)\\.[a-z]+$" },
+      "additionalProperties": { "$ref": "#/definitions/requirementAnswer" }
     }
   },
   "patternProperties": {
-    "^(?!(csf|sfpc)$)[a-z][a-z0-9]*$": {
+    "^(?!(csf|sfpc|docs)$)[a-z][a-z0-9]*$": {
       "description": "Answers to another framework, keyed by its question ids.",
       "type": ["object", "null"],
       "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
