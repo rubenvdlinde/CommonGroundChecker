@@ -55,32 +55,28 @@
   "scannedRefKind": "branch",
   "scannedCommit": "0db22da4585ef4175db26ab7fa82d4ebcd13363e",
   "score": 97,
-  "rating": 4.6,
+  "rating": 4.1,
   "categoryRatings": {
-   "Governance": 5.4,
-   "Security": 4.2,
-   "Architecture": 4.3,
-   "Software Quality": 4.5,
-   "Deployment & Operations": 5.5,
+   "Governance": 4.9,
+   "Security": 4,
+   "Architecture": 4,
+   "Software Quality": 4.4,
+   "Deployment & Operations": 5.3,
    "Sovereignty (CSF)": 3.9,
    "Standard for Public Code": 3.5,
-   "Performance": null,
+   "developer.overheid.nl": 5.5,
+   "Performance": 1.8,
    "AI readiness": 4.6
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 5.1
+    "rating": 4.8
    },
    "ownership": {
-    "rating": 5.5
+    "rating": 5
    },
    "maintenance": {
-    "rating": 5.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
+    "rating": 5
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -107,19 +103,19 @@
     "rating": null
    },
    "secrets": {
-    "rating": 5.5
+    "rating": 5
    },
    "secure-coding": {
-    "rating": 5.5
+    "rating": 5
    },
    "supply-chain": {
-    "rating": 5.5
+    "rating": 5
    },
    "api": {
-    "rating": 4.3
+    "rating": 4
    },
    "layering": {
-    "rating": 5.5
+    "rating": 5
    },
    "standards": {
     "rating": null
@@ -140,7 +136,7 @@
     "rating": 3.2
    },
    "testing": {
-    "rating": 5.3
+    "rating": 5
    },
    "documentation": {
     "rating": 4.7
@@ -154,7 +150,7 @@
     "expected": 3
    },
    "release-management": {
-    "rating": 5.5
+    "rating": 5
    },
    "sov-1": {
     "rating": 4.5
@@ -228,11 +224,24 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
-   "response-time": {
+   "repository-rules": {
+    "rating": 5.5,
+    "found": 4,
+    "expected": 4
+   },
+   "dependency-advisories": {
     "rating": null
    },
+   "launch-checklist": {
+    "rating": null,
+    "found": 0,
+    "expected": 0
+   },
+   "response-time": {
+    "rating": 0.5
+   },
    "error-rate": {
-    "rating": null
+    "rating": 5.5
    },
    "resources": {
     "rating": null
@@ -258,7 +267,7 @@
   },
   "issueCounts": {
    "errors": 0,
-   "warnings": 19
+   "warnings": 20
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -8337,9 +8346,92 @@
     "title": "Performance benchmark",
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
-    "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
-    "evidence": [],
+    "status": "warn",
+    "rating": 1.8,
+    "starRating": 2,
+    "aspectRatings": {
+     "response-time": 0.5,
+     "error-rate": 5.5
+    },
+    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 3437 ms; 0.00% of all requests failed. Measured on commit 3be71ca, not the scanned commit.",
+    "evidence": [
+     "list: p50 2485 ms, p95 3437 ms, p99 4142 ms, 4.2 req/s, 0.00% failed"
+    ],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.0.0",
+     "repoUrl": "https://github.com/ConductionNL/filinq",
+     "ref": "development",
+     "commit": "3be71ca7b0ff2274e9c2295e378eb1f9b70796b4",
+     "measuredAt": "2026-12-09T14:58:43.245Z",
+     "notMeasured": null,
+     "scenario": {
+      "id": "generic-openapi-get",
+      "version": "1",
+      "title": "Generic read (GET list endpoints from the OpenAPI file)",
+      "generic": true
+     },
+     "deployment": {
+      "path": "nextcloud-app",
+      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app filinq from the checkout (composer install --no-dev), enabled with occ after openregister main 30b341f57a29",
+      "images": [
+       "nextcloud:34.0.6-apache",
+       "postgres:16.16-alpine"
+      ]
+     },
+     "dataset": {
+      "objects": 0,
+      "seed": "cgc-benchmark-1"
+     },
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10
+      ]
+     },
+     "machine": {
+      "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+      "cpus": 14,
+      "memoryMb": 24033,
+      "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+      "docker": "29.1.3",
+      "k6": "1.4.2",
+      "loadAverage": 0.3
+     },
+     "startupSeconds": 133,
+     "memory": {
+      "atRestMb": 480,
+      "underLoadMb": 1195
+     },
+     "operations": [
+      {
+       "operation": "list",
+       "vus": 1,
+       "requests": 180,
+       "throughput": 3,
+       "errorRate": 0,
+       "p50Ms": 330,
+       "p95Ms": 397.6,
+       "p99Ms": 907.5
+      },
+      {
+       "operation": "list",
+       "vus": 10,
+       "requests": 249,
+       "throughput": 4.15,
+       "errorRate": 0,
+       "p50Ms": 2485.3,
+       "p95Ms": 3437.3,
+       "p99Ms": 4142.1
+      }
+     ]
+    },
     "requirementLevel": "recommended"
    }
   ],

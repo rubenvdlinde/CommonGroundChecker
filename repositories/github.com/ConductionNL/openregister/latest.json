@@ -59,32 +59,28 @@
   "scannedRefKind": "branch",
   "scannedCommit": "2fa5dca7fd8c56870d04a6ef46c5196844523072",
   "score": 94,
-  "rating": 4.7,
+  "rating": 4.3,
   "categoryRatings": {
-   "Governance": 5.5,
+   "Governance": 5,
    "Security": 3.9,
-   "Architecture": 5.5,
-   "Software Quality": 4.6,
-   "Deployment & Operations": 5.5,
+   "Architecture": 5,
+   "Software Quality": 4.5,
+   "Deployment & Operations": 5.3,
    "Sovereignty (CSF)": 3.9,
    "Standard for Public Code": 3.6,
-   "Performance": null,
+   "developer.overheid.nl": 5.5,
+   "Performance": 2.1,
    "AI readiness": 5.3
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 5.4
+    "rating": 5
    },
    "ownership": {
-    "rating": 5.5
+    "rating": 5
    },
    "maintenance": {
-    "rating": 5.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
+    "rating": 5
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -111,19 +107,19 @@
     "rating": null
    },
    "secrets": {
-    "rating": 5.5
+    "rating": 5
    },
    "secure-coding": {
     "rating": 3
    },
    "supply-chain": {
-    "rating": 4.8
+    "rating": 4.5
    },
    "api": {
-    "rating": 5.5
+    "rating": 5
    },
    "layering": {
-    "rating": 5.5
+    "rating": 5
    },
    "standards": {
     "rating": null
@@ -144,7 +140,7 @@
     "rating": 4.8
    },
    "testing": {
-    "rating": 5.3
+    "rating": 5
    },
    "documentation": {
     "rating": 4.6
@@ -158,7 +154,7 @@
     "expected": 3
    },
    "release-management": {
-    "rating": 5.5
+    "rating": 5
    },
    "sov-1": {
     "rating": 4.5
@@ -232,11 +228,24 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
-   "response-time": {
+   "repository-rules": {
+    "rating": 5.5,
+    "found": 4,
+    "expected": 4
+   },
+   "dependency-advisories": {
     "rating": null
    },
+   "launch-checklist": {
+    "rating": null,
+    "found": 0,
+    "expected": 0
+   },
+   "response-time": {
+    "rating": 1
+   },
    "error-rate": {
-    "rating": null
+    "rating": 5.5
    },
    "resources": {
     "rating": null
@@ -262,7 +271,7 @@
   },
   "issueCounts": {
    "errors": 0,
-   "warnings": 18
+   "warnings": 19
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -8695,9 +8704,155 @@
     "title": "Performance benchmark",
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
-    "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
-    "evidence": [],
+    "status": "warn",
+    "rating": 2.1,
+    "starRating": 2,
+    "aspectRatings": {
+     "response-time": 1,
+     "error-rate": 5.5
+    },
+    "message": "OpenRegister objects API, 1000 objects, 10 virtual users: list p95 5793 ms, search p95 10924 ms, read p95 903 ms, create p95 1305 ms; 0.00% of all requests failed. Measured on commit 30b341f, not the scanned commit.",
+    "evidence": [
+     "list: p50 5285 ms, p95 5793 ms, p99 5990 ms, 0.7 req/s, 0.00% failed",
+     "search: p50 10197 ms, p95 10924 ms, p99 11072 ms, 0.7 req/s, 0.00% failed",
+     "read: p50 697 ms, p95 903 ms, p99 1021 ms, 0.7 req/s, 0.00% failed",
+     "create: p50 781 ms, p95 1305 ms, p99 1637 ms, 0.7 req/s, 0.00% failed"
+    ],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.0.0",
+     "repoUrl": "https://github.com/ConductionNL/openregister",
+     "ref": "main",
+     "commit": "30b341f57a2950a0e2b140f1868a4e74ba643977",
+     "measuredAt": "2026-12-09T07:41:24.357Z",
+     "notMeasured": null,
+     "scenario": {
+      "id": "openregister-objects",
+      "version": "1",
+      "title": "OpenRegister objects API",
+      "generic": false
+     },
+     "deployment": {
+      "path": "nextcloud-app",
+      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app openregister from the checkout (composer install --no-dev), enabled with occ",
+      "images": [
+       "nextcloud:34.0.6-apache",
+       "postgres:16.16-alpine"
+      ]
+     },
+     "dataset": {
+      "objects": 1000,
+      "seed": "cgc-benchmark-1"
+     },
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10
+      ]
+     },
+     "machine": {
+      "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+      "cpus": 14,
+      "memoryMb": 24033,
+      "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+      "docker": "29.1.3",
+      "k6": "1.4.2",
+      "loadAverage": 1.5
+     },
+     "startupSeconds": 114,
+     "memory": {
+      "atRestMb": 623,
+      "underLoadMb": 1302
+     },
+     "operations": [
+      {
+       "operation": "list",
+       "vus": 1,
+       "requests": 25,
+       "throughput": 0.42,
+       "errorRate": 0,
+       "p50Ms": 708.9,
+       "p95Ms": 783.3,
+       "p99Ms": 828.3
+      },
+      {
+       "operation": "search",
+       "vus": 1,
+       "requests": 25,
+       "throughput": 0.42,
+       "errorRate": 0,
+       "p50Ms": 1310.3,
+       "p95Ms": 1568.7,
+       "p99Ms": 1673.9
+      },
+      {
+       "operation": "read",
+       "vus": 1,
+       "requests": 25,
+       "throughput": 0.42,
+       "errorRate": 0,
+       "p50Ms": 155.6,
+       "p95Ms": 200.6,
+       "p99Ms": 210.8
+      },
+      {
+       "operation": "create",
+       "vus": 1,
+       "requests": 25,
+       "throughput": 0.42,
+       "errorRate": 0,
+       "p50Ms": 188,
+       "p95Ms": 253.2,
+       "p99Ms": 265.7
+      },
+      {
+       "operation": "list",
+       "vus": 10,
+       "requests": 40,
+       "throughput": 0.67,
+       "errorRate": 0,
+       "p50Ms": 5285.3,
+       "p95Ms": 5792.6,
+       "p99Ms": 5990.1
+      },
+      {
+       "operation": "search",
+       "vus": 10,
+       "requests": 40,
+       "throughput": 0.67,
+       "errorRate": 0,
+       "p50Ms": 10197.4,
+       "p95Ms": 10923.5,
+       "p99Ms": 11071.7
+      },
+      {
+       "operation": "read",
+       "vus": 10,
+       "requests": 40,
+       "throughput": 0.67,
+       "errorRate": 0,
+       "p50Ms": 696.7,
+       "p95Ms": 902.7,
+       "p99Ms": 1021.4
+      },
+      {
+       "operation": "create",
+       "vus": 10,
+       "requests": 40,
+       "throughput": 0.67,
+       "errorRate": 0,
+       "p50Ms": 780.7,
+       "p95Ms": 1304.6,
+       "p99Ms": 1636.6
+      }
+     ]
+    },
     "requirementLevel": "recommended"
    }
   ],

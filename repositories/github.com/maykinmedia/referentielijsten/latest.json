@@ -59,30 +59,26 @@
   "score": 80,
   "rating": 3.3,
   "categoryRatings": {
-   "Governance": 3.3,
-   "Security": 3.2,
+   "Governance": 2.7,
+   "Security": 3.3,
    "Architecture": 3,
    "Software Quality": 4.4,
-   "Deployment & Operations": 4.3,
+   "Deployment & Operations": 4,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 2.5,
+   "developer.overheid.nl": 5.5,
    "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 4.4
+    "rating": 4
    },
    "ownership": {
     "rating": 3
    },
    "maintenance": {
-    "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
+    "rating": 1
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -106,13 +102,13 @@
     "rating": 1.4
    },
    "container-images": {
-    "rating": 0.5
+    "rating": 1
    },
    "secrets": {
-    "rating": 0.5
+    "rating": 1
    },
    "secure-coding": {
-    "rating": 5.5
+    "rating": 5
    },
    "supply-chain": {
     "rating": 3
@@ -142,7 +138,7 @@
     "rating": 3.4
    },
    "testing": {
-    "rating": 4.3
+    "rating": 4
    },
    "documentation": {
     "rating": 5.2
@@ -156,7 +152,7 @@
     "expected": 3
    },
    "release-management": {
-    "rating": 5.5
+    "rating": 5
    },
    "sov-1": {
     "rating": 1.6
@@ -229,6 +225,19 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
+   },
+   "repository-rules": {
+    "rating": 5.5,
+    "found": 4,
+    "expected": 4
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": null,
+    "found": 0,
+    "expected": 0
    },
    "response-time": {
     "rating": null
@@ -6547,8 +6556,57 @@
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
     "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
+    "message": "Not measured: every request of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
     "evidence": [],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.0.0",
+     "repoUrl": "https://github.com/maykinmedia/referentielijsten",
+     "ref": "0.7.5",
+     "commit": "27a6ac78f4c93e8795977f0714ba09c9b1ddb0de",
+     "measuredAt": "2026-12-09T14:13:40.933Z",
+     "notMeasured": "every request of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
+     "scenario": {
+      "id": "generic-openapi-get",
+      "version": "1",
+      "title": "Generic read (GET list endpoints from the OpenAPI file)",
+      "generic": true
+     },
+     "deployment": {
+      "path": "repository-compose",
+      "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+      "images": [
+       "postgres:17@27aa017e1766",
+       "pubdec09-maykinmedia-referentielijsten-web:27a6ac78f4c9@1bb8401c790f",
+       "redis:latest@0c5aa71b4cd1"
+      ]
+     },
+     "dataset": null,
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10
+      ]
+     },
+     "machine": {
+      "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+      "cpus": 14,
+      "memoryMb": 24033,
+      "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+      "docker": "29.1.3",
+      "k6": "1.4.2",
+      "loadAverage": 1.7
+     },
+     "startupSeconds": 20,
+     "memory": null,
+     "operations": []
+    },
     "requirementLevel": "recommended"
    }
   ],

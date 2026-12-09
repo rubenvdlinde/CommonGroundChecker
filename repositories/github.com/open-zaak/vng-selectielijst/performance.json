@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/open-zaak/vng-selectielijst",
+   "ref": "1.0.6",
+   "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b",
+   "measuredAt": "2026-12-09T16:02:17.082Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+    "images": [
+     "postgres:17@27aa017e1766",
+     "pubdec09-open-zaak-vng-selectielijst-web:latest@64d6382bbd42",
+     "redis:latest@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": {
+    "objects": 0,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "cpus": 14,
+    "memoryMb": 24033,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "docker": "29.1.3",
+    "k6": "1.4.2",
+    "loadAverage": 3.3
+   },
+   "startupSeconds": 130,
+   "memory": {
+    "atRestMb": 160,
+    "underLoadMb": 354
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 6335,
+     "throughput": 105.58,
+     "errorRate": 0,
+     "p50Ms": 8.3,
+     "p95Ms": 12.4,
+     "p99Ms": 14.6
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 14944,
+     "throughput": 249.07,
+     "errorRate": 0,
+     "p50Ms": 27.8,
+     "p95Ms": 68.8,
+     "p99Ms": 79.7
+    }
+   ]
+  }
+ ]
+}

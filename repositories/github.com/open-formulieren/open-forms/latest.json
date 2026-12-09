@@ -62,32 +62,28 @@
   "scannedRefKind": "declared-version",
   "scannedCommit": "f1cf0ee90eb8c1233c4b62066b4818df5c59f233",
   "score": 73,
-  "rating": 2.9,
+  "rating": 3,
   "categoryRatings": {
-   "Governance": 3.7,
-   "Security": 2.5,
+   "Governance": 3,
+   "Security": 2.6,
    "Architecture": 3,
    "Software Quality": 3.5,
    "Deployment & Operations": 3,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 3.1,
+   "developer.overheid.nl": 5.5,
    "Performance": null,
    "AI readiness": 2.4
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 4.4
+    "rating": 4
    },
    "ownership": {
-    "rating": 4.3
+    "rating": 4
    },
    "maintenance": {
-    "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
+    "rating": 1
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -111,10 +107,10 @@
     "rating": 4.5
    },
    "container-images": {
-    "rating": 0.5
+    "rating": 1
    },
    "secrets": {
-    "rating": 0.5
+    "rating": 1
    },
    "secure-coding": {
     "rating": 3
@@ -147,7 +143,7 @@
     "rating": 2.8
    },
    "testing": {
-    "rating": 5.3
+    "rating": 5
    },
    "documentation": {
     "rating": 5.5
@@ -234,6 +230,19 @@
    },
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
+   },
+   "repository-rules": {
+    "rating": 5.5,
+    "found": 4,
+    "expected": 4
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": null,
+    "found": 0,
+    "expected": 0
    },
    "response-time": {
     "rating": null
@@ -7427,8 +7436,61 @@
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
     "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
+    "message": "Not measured: 96% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
     "evidence": [],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.0.0",
+     "repoUrl": "https://github.com/open-formulieren/open-forms",
+     "ref": "4.1.0-alpha.3",
+     "commit": "f1cf0ee90eb8c1233c4b62066b4818df5c59f233",
+     "measuredAt": "2026-12-09T15:48:54.705Z",
+     "notMeasured": "96% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
+     "scenario": {
+      "id": "generic-openapi-get",
+      "version": "1",
+      "title": "Generic read (GET list endpoints from the OpenAPI file)",
+      "generic": true
+     },
+     "deployment": {
+      "path": "repository-compose",
+      "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+      "images": [
+       "busybox:latest@aaef90e06523",
+       "clamav/clamav:1.5@79663bcf65da",
+       "namshi/smtp:latest@56bd3496dfd8",
+       "postgres:15@fa54b64892b3",
+       "pubdec09-open-formulieren-open-forms-nginx:latest@82b70ce418d5",
+       "pubdec09-open-formulieren-open-forms-web-init:f1cf0ee90eb8@6cb4535c260e",
+       "redis:8@0c5aa71b4cd1"
+      ]
+     },
+     "dataset": null,
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10
+      ]
+     },
+     "machine": {
+      "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+      "cpus": 14,
+      "memoryMb": 24033,
+      "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+      "docker": "29.1.3",
+      "k6": "1.4.2",
+      "loadAverage": 2.6
+     },
+     "startupSeconds": 77,
+     "memory": null,
+     "operations": []
+    },
     "requirementLevel": "recommended"
    }
   ],

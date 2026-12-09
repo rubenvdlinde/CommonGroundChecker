@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/maykinmedia/open-vtb",
+   "ref": "0.2.0",
+   "commit": "83972bfe288e5d2f7f4345e4e891529b4a1d0535",
+   "measuredAt": "2026-12-09T15:43:05.303Z",
+   "notMeasured": "every request of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+    "images": [
+     "postgis/postgis:17-3.5@2ed748fc602d",
+     "pubdec09-maykinmedia-open-vtb-web:83972bfe288e@5acf028905dd",
+     "redis:8@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "cpus": 14,
+    "memoryMb": 24033,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "docker": "29.1.3",
+    "k6": "1.4.2",
+    "loadAverage": 1.7
+   },
+   "startupSeconds": 41,
+   "memory": null,
+   "operations": []
+  }
+ ]
+}

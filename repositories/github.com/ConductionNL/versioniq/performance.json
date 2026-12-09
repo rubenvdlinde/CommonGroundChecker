@@ -1,0 +1,80 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/ConductionNL/versioniq",
+   "ref": "development",
+   "commit": "4f84ed7987c83e3d7e69a8a046f1463841705e0d",
+   "measuredAt": "2026-12-09T16:31:55.024Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app versioniq from the checkout (composer install --no-dev), enabled with occ",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 0,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "cpus": 14,
+    "memoryMb": 24033,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "docker": "29.1.3",
+    "k6": "1.4.2",
+    "loadAverage": 4.3
+   },
+   "startupSeconds": 46,
+   "memory": {
+    "atRestMb": 373,
+    "underLoadMb": 1016
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 212,
+     "throughput": 3.53,
+     "errorRate": 0.4339622641509434,
+     "p50Ms": 281.2,
+     "p95Ms": 306.7,
+     "p99Ms": 363.7
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 252,
+     "throughput": 4.2,
+     "errorRate": 0.5238095238095238,
+     "p50Ms": 2407.4,
+     "p95Ms": 3676.2,
+     "p99Ms": 4247.8
+    }
+   ]
+  }
+ ]
+}
