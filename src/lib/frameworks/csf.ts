@@ -10,6 +10,7 @@
  * measurability is the checker's own judgement and lives here.
  */
 import calculator from "./csf.calculator.json";
+import { CSF_MEASURES } from "./csf.measures";
 import type { Framework, FrameworkLevel, Measurability } from "./types";
 
 export const CSF_FRAMEWORK_ID = "csf";
@@ -112,6 +113,7 @@ export const CSF: Framework = {
   questions: calculator.questions.map((question) => ({
     ...question,
     measurability: csfMeasurability(question.id),
+    ...(CSF_MEASURES[question.id] ? { measures: CSF_MEASURES[question.id] } : {}),
   })),
 };
 
