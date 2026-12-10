@@ -242,6 +242,7 @@ jobs:
             sleep 10
           done
           curl_in http://nextcloud/status.php
+          docker exec -u www-data "$PROJECT-nextcloud" php occ config:system:set ratelimit.protection.enabled --value=false --type=boolean
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:enable --force openregister
           for i in $(seq 1 60); do
             status=$(curl_in -o /dev/null -w '%{http_code}' -u admin:admin -H 'OCS-APIRequest: true' http://nextcloud/index.php/apps/openregister/api/registers)
