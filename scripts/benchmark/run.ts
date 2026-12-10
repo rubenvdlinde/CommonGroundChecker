@@ -401,6 +401,20 @@ async function enableApp(project: string, appId: string, workDir: string): Promi
 }
 
 /**
+ * Turns Nextcloud's rate limiter off: the seed and every virtual user run as
+ * one user, so a per-user limit such as 300 creates a minute would answer 429
+ * and time the limiter instead of the component.
+ */
+async function disableRateLimiter(project: string, workDir: string): Promise<void> {
+  const result = await docker(
+    ["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "config:system:set", "ratelimit.protection.enabled", "--value=false", "--type=boolean"],
+    { timeoutMs: OCC_TIMEOUT_MS }
+  );
+  await writeFile(path.join(workDir, "occ-ratelimit.log"), redactor.redact(`exit ${result.code}\n${result.stdout}\n${result.stderr}`));
+  if (result.code !== 0) throw new NotMeasured(`the deployment did not start: occ could not turn the rate limiter off (exit ${result.code}).`);
+}
+
+/**
  * Creates an app password for the admin account once per run, so the load
  * logs in with a token as an API client should: Nextcloud then checks the
  * token instead of hashing the login password, and creates no session token
@@ -441,6 +455,7 @@ async function startNextcloudApp(
   try {
     await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
+    await disableRateLimiter(project, workDir);
     for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
     await enableApp(project, appId, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
@@ -457,7 +472,7 @@ async function startNextcloudApp(
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "nextcloud-app",
-      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ${
+      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ, rate limiter off${
         dependencies.length > 0
           ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
           : ""
