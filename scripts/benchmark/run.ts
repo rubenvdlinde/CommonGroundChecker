@@ -49,7 +49,7 @@ import {
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
 import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
-import { chooseScenario, genericReadFailed, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
+import { chooseScenario, genericReadFailed, isEmptyListBody, type ScenarioAuth, type ScenarioChoice } from "../../src/lib/performance/scenarios";
 import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "../../src/lib/performance/types";
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
@@ -291,9 +291,10 @@ async function memoryMb(project: string): Promise<number | null> {
   return Math.round(out.stdout.split("\n").filter(Boolean).reduce((sum, line) => sum + parseMemoryMb(line), 0));
 }
 
-async function httpStatus(network: string, url: string, auth?: string): Promise<{ status: number; body: string }> {
+async function httpStatus(network: string, url: string, auth?: string, headers: string[] = []): Promise<{ status: number; body: string }> {
   const out = await docker([
     "run", "--rm", "--network", network, CURL_IMAGE, "-s", "-m", "10", ...(auth ? ["-u", auth] : []),
+    ...headers.flatMap((header) => ["-H", header]),
     "-H", "Host: " + new URL(url).host, "-w", "\n%{http_code}", url,
   ], { timeoutMs: PROBE_TIMEOUT_MS });
   const lines = out.stdout.trimEnd().split("\n");
@@ -521,6 +522,43 @@ async function startCompose(file: string, dir: string, workDir: string, project:
 
 class NotMeasured extends Error {}
 
+/**
+ * Calls each endpoint of a generic read once before the load and logs what
+ * it answers. Nothing is seeded for a generic read, so when every endpoint
+ * that answers 2xx answers without data, or not with JSON, the load would
+ * time empty answers or a proxy or login page: the run is not measured.
+ */
+async function probeGenericRead(url: string, started: Started, paths: string[], auth: ScenarioAuth): Promise<void> {
+  const basic = auth.type === "basic" ? `${auth.user}:${auth.password}` : undefined;
+  const headers = auth.type === "basic" ? ["OCS-APIRequest: true", "Accept: application/json"] : ["Accept: application/json"];
+  const answers: Array<{ path: string; status: number; body: string }> = [];
+  for (const endpoint of paths) {
+    const answer = await httpStatus(started.network, `${started.baseUrl}${endpoint}`, basic, headers);
+    answers.push({ path: endpoint, ...answer });
+    log(`${url}: probe ${endpoint}: HTTP ${answer.status}, ${answer.body.length} bytes: ${answer.body.replace(/\s+/g, " ").slice(0, 120)}`);
+  }
+  const ok = answers.filter((answer) => answer.status >= 200 && answer.status < 300);
+  if (ok.length === 0) return;
+  const isJson = (body: string) => {
+    try {
+      JSON.parse(body);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  if (ok.every((answer) => isEmptyListBody(answer.body))) {
+    throw new NotMeasured(
+      `the endpoints of the generic read (${ok.map((answer) => answer.path).join(", ")}) answered without data; nothing is seeded for a generic read, so the run would time empty answers.`
+    );
+  }
+  if (ok.every((answer) => !isJson(answer.body))) {
+    throw new NotMeasured(
+      `the endpoints of the generic read (${ok.map((answer) => answer.path).join(", ")}) did not answer with JSON (a login or proxy page?), so the run would not time the API.`
+    );
+  }
+}
+
 async function k6(started: Started, workDir: string, env: Record<string, string>, label: string): Promise<{ summary: unknown; peakMb: number | null }> {
   const outDir = path.join(workDir, `k6-${label}`);
   await rm(outDir, { recursive: true, force: true });
@@ -673,6 +711,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       OPERATIONS: JSON.stringify(choice.scenario.operations),
       PATHS: JSON.stringify(choice.paths ?? []),
     };
+    if (choice.scenario.generic) await probeGenericRead(url, started, choice.paths ?? [], auth);
     log(`${url}: seeding ${common.OBJECTS} objects`);
     const seed = await k6(started, workDir, { ...common, MODE: "seed" }, "seed");
     const seeded = parseK6Summary(seed.summary, []);

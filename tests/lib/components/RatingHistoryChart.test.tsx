@@ -193,9 +193,8 @@ describe("RatingHistoryChart rendering", () => {
       ["3.0", "Passes"],
       ["4.2", "Passes"],
     ]);
-    expect(within(rows[0]).getAllByRole("cell")[0].textContent).toBe(
-      new Date("2026-01-01T12:00:00Z").toLocaleString("nl-NL")
-    );
+    // Dates are shown in Amsterdam time whatever the time zone of the machine: 12:00 UTC is 13:00 in winter
+    expect(within(rows[0]).getAllByRole("cell")[0].textContent).toBe("1-1-2026, 13:00:00");
     expect(rows[2].getAttribute("aria-current")).toBe("true");
   });
 });

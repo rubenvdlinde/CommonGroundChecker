@@ -190,13 +190,16 @@ describe("readDocsHistory", () => {
   it("dates the last documentation change without the changelog, and the last code change", async () => {
     const { history, error } = await readDocsHistory(root, "HEAD", new Date("2026-06-01T00:00:00Z"));
     expect(error).toBeUndefined();
-    expect(history).toEqual({ lastDocsChange: "2026-01-10T10:00:00+00:00", lastCodeChange: "2026-03-01T10:00:00+00:00", windowStart: null });
+    // git writes UTC as "+00:00" or, since 2.56, as "Z"; the instant is what counts
+    expect(history?.windowStart).toBeNull();
+    expect(Date.parse(history?.lastDocsChange ?? "")).toBe(Date.parse("2026-01-10T10:00:00Z"));
+    expect(Date.parse(history?.lastCodeChange ?? "")).toBe(Date.parse("2026-03-01T10:00:00Z"));
   });
 
   it("reads the history as part of the signals", async () => {
     const signals = await readDocumentationSignals(root, ["docs/install.md", "CHANGELOG.md", "src/app.ts"], { fetchRef: "HEAD", now: new Date() });
     expect(signals.kinds.install).toEqual(["docs/install.md"]);
-    expect(signals.history?.lastDocsChange).toBe("2026-01-10T10:00:00+00:00");
+    expect(Date.parse(signals.history?.lastDocsChange ?? "")).toBe(Date.parse("2026-01-10T10:00:00Z"));
     const without = await readDocumentationSignals(root, ["docs/install.md"]);
     expect(without.history).toBeNull();
     expect(without.historyError).toBe("the history was not read");

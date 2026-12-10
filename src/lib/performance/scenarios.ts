@@ -134,7 +134,7 @@ export function listPaths(document: unknown, limit = 3): string[] {
     .map(([path]) => path)
     .sort()
     .slice(0, limit)
-    .map((path) => `${prefix}${path}`);
+    .map((path) => (prefix && !path.startsWith(`${prefix}/`) ? `${prefix}${path}` : path));
 }
 
 /**
@@ -175,4 +175,26 @@ export const GENERIC_MAX_ERROR_RATE = 0.5;
 /** Whether a generic read failed too often to say anything about speed. */
 export function genericReadFailed(errorRate: number): boolean {
   return errorRate >= GENERIC_MAX_ERROR_RATE;
+}
+
+/**
+ * Whether a list endpoint's answer holds no data: an empty body, or JSON
+ * whose arrays (at the top or one level down) are all empty and that has at
+ * least one, such as `[]` or `{"results": [], "count": 0}`.
+ */
+export function isEmptyListBody(body: string): boolean {
+  if (body.trim() === "") return true;
+  let value: unknown;
+  try {
+    value = JSON.parse(body);
+  } catch {
+    return false;
+  }
+  const arrays: unknown[][] = [];
+  const collect = (node: unknown, depth: number) => {
+    if (Array.isArray(node)) arrays.push(node);
+    else if (node && typeof node === "object" && depth < 2) for (const child of Object.values(node)) collect(child, depth + 1);
+  };
+  collect(value, 0);
+  return arrays.length > 0 && arrays.every((array) => array.length === 0);
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseScenario, genericReadFailed, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
+import { chooseScenario, genericReadFailed, isEmptyListBody, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
 import {
   chooseDeployment,
   composeOverride,
@@ -64,6 +64,21 @@ describe("chooseScenario", () => {
     expect(genericReadFailed(2 / 3)).toBe(true);
     expect(genericReadFailed(0.5)).toBe(true);
     expect(genericReadFailed(0.01)).toBe(false);
+  });
+
+  it("does not put the server path twice before a path that already starts with it", () => {
+    expect(listPaths({ servers: [{ url: "/api/v1" }], paths: { "/api/v1/tabellen": { get: {} } } })).toEqual(["/api/v1/tabellen"]);
+  });
+
+  it("tells an empty list answer from one with data", () => {
+    expect(isEmptyListBody("")).toBe(true);
+    expect(isEmptyListBody("[]")).toBe(true);
+    expect(isEmptyListBody('{"results":[],"count":0,"page":1}')).toBe(true);
+    expect(isEmptyListBody('{"ocs":{"meta":{"status":"ok"},"data":[]}}')).toBe(true);
+    expect(isEmptyListBody('[{"id":1}]')).toBe(false);
+    expect(isEmptyListBody('{"results":[{"id":1}],"count":1}')).toBe(false);
+    expect(isEmptyListBody('{"enabled":true}')).toBe(false);
+    expect(isEmptyListBody("<html>login</html>")).toBe(false);
   });
 
   it("has no scenario without an OpenAPI file", () => {
