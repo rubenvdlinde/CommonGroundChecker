@@ -335,15 +335,20 @@ async function composerInstall(appId: string, dir: string, project: string, cach
   const token = process.env.GITHUB_TOKEN;
   const auth = token ? composerAuth(token) : null;
   redactor.add(token, auth);
-  await must(
+  const install = (withAuth: boolean, prefer: "--prefer-dist" | "--prefer-source") =>
     docker([
       "run", "--rm", "--name", `${project}-composer`, "-u", `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
       "-e", "COMPOSER_HOME=/composer", "-e", `COMPOSER_PROCESS_TIMEOUT=${COMPOSER_TIMEOUT_MS / 1000}`,
-      ...(auth ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
-      "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
-    ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: auth ? { COMPOSER_AUTH: auth } : {} }),
-    `composer install for ${appId}`
-  );
+      ...(withAuth ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
+      "install", "--no-dev", "--no-interaction", "--no-progress", prefer, "--ignore-platform-reqs",
+    ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: withAuth && auth ? { COMPOSER_AUTH: auth } : {} });
+  if (auth) {
+    const first = await install(true, "--prefer-dist");
+    if (first.code === 0) return;
+    log(`composer install with the GitHub token failed for ${appId} (exit ${first.code}); retrying without it from git sources`);
+  }
+  // Without a token, git clones of the public packages avoid the anonymous GitHub API limit.
+  await must(install(false, auth ? "--prefer-source" : "--prefer-dist"), `composer install for ${appId}`);
 }
 
 interface DependencyCheckout {

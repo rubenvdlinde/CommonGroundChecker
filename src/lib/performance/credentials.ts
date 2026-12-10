@@ -1,14 +1,15 @@
 import type { ScenarioAuth } from "./scenarios";
 
 /**
- * COMPOSER_AUTH for downloads from GitHub with a token. The token goes in as
- * http-basic with the password `x-oauth-basic`, which is what composer turns a
- * github-oauth entry into: composer 2.8 rejects a github-oauth token with
- * characters outside [.A-Za-z0-9_] (such as the `-` in a GitHub Actions token)
- * and then prints the whole token in its error.
+ * COMPOSER_AUTH for downloads from GitHub with a token, as a bearer token for
+ * api.github.com. composer 2.8 rejects a github-oauth token with characters
+ * outside [.A-Za-z0-9_] (such as the `-` in a GitHub Actions token) and prints
+ * the whole token in its error; it also turns an http-basic entry for
+ * github.com with the password `x-oauth-basic` into such a github-oauth token,
+ * so only the bearer form avoids that check.
  */
 export function composerAuth(githubToken: string): string {
-  return JSON.stringify({ "http-basic": { "github.com": { username: githubToken, password: "x-oauth-basic" } } });
+  return JSON.stringify({ bearer: { "api.github.com": githubToken } });
 }
 
 /** The app password `occ user:add-app-password` printed, or null. */

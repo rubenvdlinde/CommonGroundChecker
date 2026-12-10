@@ -5,11 +5,12 @@ const zgwConfig = { vng_api_common_credentials: { items: [{ identifier: "open-za
 const tokenConfig = { tokenauth: { items: [{ token: "fake-api-token" }] } };
 
 describe("composerAuth", () => {
-  it("passes a GitHub Actions token as http-basic, which composer does not reject for its characters", () => {
+  it("passes a GitHub Actions token as a bearer token, which composer does not turn into a github-oauth token", () => {
     const token = "ghs_fake-token.with-dashes_and.dots";
     const auth = JSON.parse(composerAuth(token));
-    expect(auth).toEqual({ "http-basic": { "github.com": { username: token, password: "x-oauth-basic" } } });
+    expect(auth).toEqual({ bearer: { "api.github.com": token } });
     expect(auth["github-oauth"]).toBeUndefined();
+    expect(auth["http-basic"]).toBeUndefined();
   });
 });
 
