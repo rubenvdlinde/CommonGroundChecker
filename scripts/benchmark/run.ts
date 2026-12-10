@@ -49,6 +49,18 @@ import {
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
 import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
+import {
+  appObjectTarget,
+  findAppRegisterConfigs,
+  findLiveRegister,
+  listItems,
+  objectCandidates,
+  registerConfigCandidates,
+  type LiveRegister,
+  type LiveSchema,
+  type ObjectCandidate,
+  type RejectedSchema,
+} from "../../src/lib/performance/appObjects";
 import { chooseScenario, genericReadFailed, splitProbedEndpoints, type ScenarioAuth, type ScenarioChoice, type SkippedEndpoint } from "../../src/lib/performance/scenarios";
 import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "../../src/lib/performance/types";
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
@@ -224,6 +236,15 @@ async function checkout(url: string, commit: string, dir: string): Promise<strin
 async function readText(file: string): Promise<string | null> {
   try {
     return await readFile(file, "utf-8");
+  } catch {
+    return null;
+  }
+}
+
+function parseJson(text: string | null): unknown {
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
   } catch {
     return null;
   }
@@ -604,6 +625,43 @@ async function probeGenericRead(
   return split;
 }
 
+/**
+ * The schemas of the app's own register the seed can use, read from
+ * OpenRegister after the app is enabled: the register its configuration
+ * defines, imported by the app on enable, and that register's schemas as
+ * OpenRegister holds them, so fragments merged at import time count.
+ */
+async function appObjectCandidates(
+  url: string,
+  started: Started,
+  register: NonNullable<ScenarioChoice["register"]>,
+  auth: ScenarioAuth
+): Promise<{ candidates: ObjectCandidate[]; rejected: RejectedSchema[] }> {
+  const basic = auth.type === "basic" ? `${auth.user}:${auth.password}` : undefined;
+  const headers = ["OCS-APIRequest: true", "Accept: application/json"];
+  const api = `${started.baseUrl}/index.php/apps/openregister/api`;
+  const get = async (endpoint: string): Promise<unknown> => {
+    const answer = await httpStatus(started.network, `${api}${endpoint}`, basic, headers);
+    if (answer.status !== 200) throw new Error(`GET ${endpoint}: HTTP ${answer.status} ${answer.body.slice(0, 200)}`);
+    return JSON.parse(answer.body) as unknown;
+  };
+  const registers = listItems(await get("/registers?_limit=1000")) as LiveRegister[];
+  const live = findLiveRegister(registers, register.slug);
+  if (!live) {
+    throw new NotMeasured(
+      `the app did not import its register ${register.slug} (${register.config}) into OpenRegister on enable; OpenRegister holds ${registers.map((entry) => entry.slug).join(", ") || "no registers"}.`
+    );
+  }
+  const schemas = listItems(await get(`/registers/${live.id}/schemas`)) as LiveSchema[];
+  const found = objectCandidates(live, schemas);
+  log(`${url}: register ${register.slug} (id ${live.id}) has ${schemas.length} schemas; candidates ${found.candidates.map((c) => `${c.schemaSlug} (${c.propertyCount} properties, search on ${c.searchField})`).join(", ") || "none"}`);
+  for (const skip of found.rejected) log(`${url}: schema ${skip.schema} left out: ${skip.reason}`);
+  if (found.candidates.length === 0) {
+    throw new NotMeasured(`no schema of the register ${register.slug} has required properties the runner can generate (${found.rejected.map((r) => `${r.schema}: ${r.reason}`).join("; ").slice(0, 600)}).`);
+  }
+  return found;
+}
+
 async function k6(started: Started, workDir: string, env: Record<string, string>, label: string): Promise<{ summary: unknown; peakMb: number | null }> {
   const outDir = path.join(workDir, `k6-${label}`);
   await rm(outDir, { recursive: true, force: true });
@@ -652,12 +710,21 @@ async function planFor(tree: string[], read: (file: string) => Promise<string | 
   const openApiFiles = await Promise.all(
     findOpenApiFiles(tree).slice(0, 25).map(async (file) => ({ path: file, document: parseDocument(await read(file)) }))
   );
-  const choice = chooseScenario(openApiFiles, deployment.path === "nextcloud-app" ? deployment.appId : null);
+  const appId = deployment.path === "nextcloud-app" ? deployment.appId : null;
+  const registerConfigs = appId
+    ? findAppRegisterConfigs(
+        await Promise.all(registerConfigCandidates(tree).map(async (file) => ({ path: file, document: parseJson(await read(file)) }))),
+        appId
+      )
+    : [];
+  const choice = chooseScenario(openApiFiles, appId, registerConfigs);
   if (deployment.path === null) return { notMeasured: deployment.reason };
   const dependencies =
     deployment.path === "nextcloud-app"
       ? requiredNextcloudApps(await read("appinfo/info.xml"), tree.includes("src/manifest.json") ? await read("src/manifest.json") : null, deployment.appId)
       : [];
+  // The app's own register lives in OpenRegister, also when the app declares OpenRegister optional.
+  if (choice?.register && !dependencies.includes("openregister")) dependencies.unshift("openregister");
   const unknown = dependencies.filter((dep) => !DEPENDENCY_APPS[dep]);
   if (unknown.length > 0) {
     return { dependencies, notMeasured: `the app needs the Nextcloud app(s) ${unknown.join(", ")}, which the runner cannot install.` };
@@ -693,6 +760,7 @@ async function planOnly(urls: string[], work: string): Promise<void> {
         deployment: plan.deployment ? (plan.deployment.path === "nextcloud-app" ? `nextcloud-app ${plan.deployment.appId}` : `compose ${plan.deployment.file}`) : null,
         dependencies: plan.dependencies ?? [],
         scenario: plan.scenario?.id ?? null,
+        register: plan.choice?.register ?? null,
         notMeasured: plan.notMeasured,
       })}\n`
     );
@@ -756,6 +824,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   log(`${url}: logging in with ${authUsed}`);
   try {
     const probed = choice.scenario.generic ? await probeGenericRead(url, started, choice.paths ?? [], login) : null;
+    const appObjects = choice.register ? await appObjectCandidates(url, started, choice.register, login) : null;
     const common = {
       SCENARIO: choice.scenario.id,
       AUTH: JSON.stringify(login),
@@ -764,9 +833,17 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       PATHS: JSON.stringify(probed?.load ?? choice.paths ?? []),
     };
     log(`${url}: seeding ${common.OBJECTS} objects`);
-    const seed = await k6(started, workDir, { ...common, MODE: "seed" }, "seed");
+    const seed = await k6(started, workDir, { ...common, MODE: "seed", CANDIDATES: JSON.stringify(appObjects?.candidates ?? []) }, "seed");
     const seeded = parseK6Summary(seed.summary, []);
-    if (seeded.setupData === null) throw new NotMeasured("the scenario setup failed; see the k6 log of the seed run.");
+    if (seeded.setupData === null) {
+      throw new NotMeasured(
+        choice.register
+          ? "no candidate schema of the app's register accepted a generated object; see the k6 log of the seed run."
+          : "the scenario setup failed; see the k6 log of the seed run."
+      );
+    }
+    const target = choice.register && appObjects ? appObjectTarget(seeded.setupData, choice.register.config, appObjects.rejected) : null;
+    if (target) log(`${url}: objects go into ${target.register}/${target.schema}, search on ${target.searchField}`);
     if (seeded.seedErrorRate !== null && seeded.seedErrorRate > 0.01) {
       throw new NotMeasured(`seeding failed: ${(seeded.seedErrorRate * 100).toFixed(1)}% of the create requests failed.`);
     }
@@ -800,6 +877,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       auth: authUsed,
       ...(probed && probed.skipped.length > 0 ? { skippedEndpoints: probed.skipped } : {}),
       dataset: { objects: Number(common.OBJECTS), seed: DATASET_SEED },
+      ...(target ? { target } : {}),
       startupSeconds: started.startupSeconds,
       memory: atRestMb !== null && load.peakMb !== null ? { atRestMb, underLoadMb: load.peakMb } : null,
       operations: measured.operations,
