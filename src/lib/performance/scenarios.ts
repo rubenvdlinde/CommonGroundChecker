@@ -1,4 +1,5 @@
 import { matchOpenApiDocument } from "../standards";
+import { mainRegisterSlug, type AppRegisterConfig } from "./appObjects";
 import type { BenchmarkOperation } from "./types";
 
 /** How the load generator authenticates against the API. */
@@ -56,6 +57,16 @@ export const SCENARIOS: Record<string, ScenarioDefinition> = {
     healthPath: "/index.php/apps/openregister/api/registers",
     healthStatus: [200, 401],
   },
+  "openregister-app-objects": {
+    id: "openregister-app-objects",
+    version: "1",
+    title: "OpenRegister objects API on the app's own register",
+    standard: "OpenRegister objects API",
+    generic: false,
+    operations: ["list", "search", "read", "create"],
+    healthPath: "/index.php/apps/openregister/api/registers",
+    healthStatus: [200, 401],
+  },
   "generic-openapi-get": {
     id: "generic-openapi-get",
     version: "1",
@@ -74,6 +85,8 @@ export interface ScenarioChoice {
   reason: string;
   /** For the generic scenario: the GET list paths it reads */
   paths?: string[];
+  /** For the app's own register: its slug and the configuration file that defines it */
+  register?: { slug: string; config: string };
 }
 
 /** An OpenAPI document as found in the checkout. */
@@ -138,14 +151,29 @@ export function listPaths(document: unknown, limit = 3): string[] {
 }
 
 /**
- * The scenario for a component: OpenRegister for the OpenRegister app, a
- * standard scenario for an OpenAPI file of a standard the runner has one for,
- * else the generic read over the GET list endpoints of its OpenAPI files.
- * Null when there is no OpenAPI file to derive a scenario from.
+ * The scenario for a component: OpenRegister for the OpenRegister app, the
+ * OpenRegister objects API on the app's own register for a Nextcloud app that
+ * ships a register configuration, a standard scenario for an OpenAPI file of
+ * a standard the runner has one for, else the generic read over the GET list
+ * endpoints of its OpenAPI files. Null when there is nothing to derive a
+ * scenario from.
  */
-export function chooseScenario(openApiFiles: OpenApiFile[], nextcloudAppId: string | null): ScenarioChoice | null {
+export function chooseScenario(
+  openApiFiles: OpenApiFile[],
+  nextcloudAppId: string | null,
+  registerConfigs: AppRegisterConfig[] = []
+): ScenarioChoice | null {
   if (nextcloudAppId === "openregister") {
     return { scenario: SCENARIOS["openregister-objects"], reason: "the Nextcloud app openregister" };
+  }
+  const register = nextcloudAppId ? mainRegisterSlug(registerConfigs, nextcloudAppId) : null;
+  if (register) {
+    const config = registerConfigs.find((entry) => entry.registers.includes(register))!.path;
+    return {
+      scenario: SCENARIOS["openregister-app-objects"],
+      reason: `the register ${register} in ${config}`,
+      register: { slug: register, config },
+    };
   }
   for (const file of openApiFiles) {
     if (matchOpenApiDocument(file.document, file.path).some((found) => found.family.id === "zgw-zaken")) {

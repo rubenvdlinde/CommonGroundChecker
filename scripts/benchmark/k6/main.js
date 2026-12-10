@@ -5,12 +5,14 @@ import { OBJECTS } from "./lib.js";
 import * as zgwZaken from "./scenarios/zgw-zaken.js";
 import * as klantinteracties from "./scenarios/klantinteracties-partijen.js";
 import * as openregister from "./scenarios/openregister-objects.js";
+import * as openregisterApp from "./scenarios/openregister-app-objects.js";
 import * as generic from "./scenarios/generic-openapi-get.js";
 
 const SCENARIOS = {
   "zgw-zaken": zgwZaken,
   "klantinteracties-partijen": klantinteracties,
   "openregister-objects": openregister,
+  "openregister-app-objects": openregisterApp,
   "generic-openapi-get": generic,
 };
 const scenario = SCENARIOS[__ENV.SCENARIO];

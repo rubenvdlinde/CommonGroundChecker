@@ -80,6 +80,18 @@ export interface BenchmarkRun {
   /** Endpoints of a generic read the probe left out of the load, with the reason */
   skippedEndpoints?: Array<{ path: string; status: number; reason: string }>;
   dataset: { objects: number; seed: string } | null;
+  /** For a Nextcloud app on OpenRegister: the register and schema the objects went into, and the rule that chose them */
+  target?: {
+    register: string;
+    schema: string;
+    /** The string property the search operation filters on */
+    searchField: string;
+    /** The configuration file the register comes from */
+    config: string;
+    rule: string;
+    /** Schemas the rule passed over, with the reason */
+    skippedSchemas: Array<{ schema: string; reason: string }>;
+  };
   limits: BenchmarkLimits;
   load: BenchmarkLoad;
   machine: MachineInfo | null;
