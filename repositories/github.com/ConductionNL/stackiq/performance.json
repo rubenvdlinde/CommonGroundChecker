@@ -7,13 +7,13 @@
    "repoUrl": "https://github.com/ConductionNL/stackiq",
    "ref": "development",
    "commit": "ad74826de1e8d0882893ffc831fb36671e5a0708",
-   "measuredAt": "2026-12-10T13:47:40.923Z",
-   "notMeasured": "no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/stackiq/api/v1/aanbod: no data, /index.php/apps/stackiq/api/v1/aanbod/claimed: no data, /index.php/apps/stackiq/api/v1/aangeboden-gebruik/afnemer: no data); nothing is seeded for a generic read, so the run would time errors or empty answers.",
+   "measuredAt": "2026-12-10T14:01:05.100Z",
+   "notMeasured": null,
    "scenario": {
-    "id": "generic-openapi-get",
+    "id": "openregister-app-objects",
     "version": "1",
-    "title": "Generic read (GET list endpoints from the OpenAPI file)",
-    "generic": true
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
    },
    "deployment": {
     "path": "nextcloud-app",
@@ -23,7 +23,10 @@
      "postgres:16.16-alpine"
     ]
    },
-   "dataset": null,
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
    "limits": {
     "cpus": 2,
     "memoryMb": 2048
@@ -37,18 +40,195 @@
     ]
    },
    "machine": {
-    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
     "cpus": 4,
-    "memoryMb": 15988,
-    "os": "Linux 7.0.0-1020-azure",
+    "memoryMb": 15702,
+    "os": "Linux 7.0.0-1018-aws",
     "docker": "28.0.4",
     "k6": "1.4.2",
-    "loadAverage": 1.3
+    "loadAverage": 1.2
    },
-   "startupSeconds": 71,
-   "memory": null,
-   "operations": [],
-   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)"
+   "startupSeconds": 42,
+   "memory": {
+    "atRestMb": 529,
+    "underLoadMb": 708
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 165,
+     "throughput": 2.75,
+     "errorRate": 0,
+     "p50Ms": 75.3,
+     "p95Ms": 77.9,
+     "p99Ms": 80.1
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 165,
+     "throughput": 2.75,
+     "errorRate": 0,
+     "p50Ms": 55,
+     "p95Ms": 57.6,
+     "p99Ms": 60.1
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 165,
+     "throughput": 2.75,
+     "errorRate": 0,
+     "p50Ms": 69,
+     "p95Ms": 72.2,
+     "p99Ms": 74.5
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 165,
+     "throughput": 2.75,
+     "errorRate": 0,
+     "p50Ms": 164.9,
+     "p95Ms": 170.4,
+     "p99Ms": 174.1
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 425,
+     "throughput": 7.08,
+     "errorRate": 0,
+     "p50Ms": 286.9,
+     "p95Ms": 367.2,
+     "p99Ms": 387.4
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 425,
+     "throughput": 7.08,
+     "errorRate": 0,
+     "p50Ms": 207.7,
+     "p95Ms": 272.9,
+     "p99Ms": 310.1
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 425,
+     "throughput": 7.08,
+     "errorRate": 0,
+     "p50Ms": 276.8,
+     "p95Ms": 342.7,
+     "p99Ms": 373.8
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 425,
+     "throughput": 7.08,
+     "errorRate": 0,
+     "p50Ms": 669.2,
+     "p95Ms": 817.5,
+     "p99Ms": 899.3
+    }
+   ],
+   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)",
+   "target": {
+    "register": "stackiq",
+    "schema": "module",
+    "searchField": "name",
+    "config": "lib/Settings/softwarecatalogus_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "catalogService",
+      "reason": "required property name is a reference to another object"
+     },
+     {
+      "schema": "vulnerability",
+      "reason": "required property modules is a reference to another object"
+     },
+     {
+      "schema": "usage",
+      "reason": "required property consumer is a reference to another object"
+     },
+     {
+      "schema": "catalogContract",
+      "reason": "required property usage is a reference to another object"
+     },
+     {
+      "schema": "sbomComponent",
+      "reason": "required property moduleVersion is a reference to another object"
+     },
+     {
+      "schema": "maintenanceWindow",
+      "reason": "required property module is a reference to another object"
+     },
+     {
+      "schema": "attestationRound",
+      "reason": "required property scopeOrganisation is a reference to another object"
+     },
+     {
+      "schema": "attestationRequest",
+      "reason": "required property round is a reference to another object"
+     },
+     {
+      "schema": "complianceDocument",
+      "reason": "required property module is a reference to another object"
+     },
+     {
+      "schema": "technologyComponent",
+      "reason": "required property organization is a reference to another object"
+     },
+     {
+      "schema": "applicationInterface",
+      "reason": "required property module is a reference to another object"
+     },
+     {
+      "schema": "scenario",
+      "reason": "required property organisation is a reference to another object"
+     },
+     {
+      "schema": "scenarioChange",
+      "reason": "required property scenario is a reference to another object"
+     },
+     {
+      "schema": "processStep",
+      "reason": "required property process is a reference to another object"
+     },
+     {
+      "schema": "catalogOrganization",
+      "reason": "required property organization is a reference to another object"
+     },
+     {
+      "schema": "view-version",
+      "reason": "required property view is a reference to another object"
+     },
+     {
+      "schema": "element",
+      "reason": "required property identifier is a reference to another object"
+     },
+     {
+      "schema": "view",
+      "reason": "required property connections is a reference to another object"
+     },
+     {
+      "schema": "model",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "property-definition",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "relation",
+      "reason": "required property identifier is a reference to another object"
+     }
+    ]
+   }
   }
  ]
 }

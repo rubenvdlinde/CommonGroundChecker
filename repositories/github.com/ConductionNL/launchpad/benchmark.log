@@ -1,11 +1,19 @@
-13:38:30 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
-13:38:34 https://github.com/ConductionNL/launchpad: nextcloud-app, scenario generic-openapi-get (GET list endpoints in openapi.json)
-13:38:34 composer install --no-dev for launchpad
-13:39:28 https://github.com/ConductionNL/launchpad: up in 49 s
-13:39:28 https://github.com/ConductionNL/launchpad: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
-13:39:28 https://github.com/ConductionNL/launchpad: probe /index.php/apps/launchpad/api/v1/acknowledgements/pending: HTTP 404, 0 bytes: 
-13:39:28 https://github.com/ConductionNL/launchpad: probe /index.php/apps/launchpad/api/v1/acknowledgements/widgets: HTTP 404, 0 bytes: 
-13:39:28 https://github.com/ConductionNL/launchpad: probe /index.php/apps/launchpad/api/v1/activity-report: HTTP 404, 0 bytes: 
-13:39:28 https://github.com/ConductionNL/launchpad: removing the containers
-13:39:32 https://github.com/ConductionNL/launchpad: not measured: no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/launchpad/api/v1/acknowledgements/pending: HTTP 404, /index.php/apps/launchpad/api/v1/acknowledgements/widgets: HTTP 404, /index.php/apps/launchpad/api/v1/activity-report: HTTP 404); nothing is seeded for a generic read, so the run would time errors or empty answers.
-13:39:32 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.2 (Performance not measured)
+14:01:06 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
+14:01:10 https://github.com/ConductionNL/launchpad: nextcloud-app needing openregister, scenario openregister-app-objects (the register launchpad in lib/Settings/launchpad_register.json)
+14:01:10 dependency openregister at 2fa5dca7fd8c (main): checking out
+14:01:25 composer install --no-dev for openregister
+14:01:44 composer install --no-dev for launchpad
+14:02:43 https://github.com/ConductionNL/launchpad: up in 58 s
+14:02:43 https://github.com/ConductionNL/launchpad: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+14:02:43 https://github.com/ConductionNL/launchpad: register launchpad (id 28) has 11 schemas; candidates dashboard (12 properties, search on title), embed_usage_event (10 properties, search on tokenId), status_report (8 properties, search on summary), signing_key (8 properties, search on kid), tenant_theme (6 properties, search on name), render_target (3 properties, search on filenamePattern)
+14:02:43 https://github.com/ConductionNL/launchpad: schema scheduled_export left out: required property recipients is array items: an object with required properties
+14:02:43 https://github.com/ConductionNL/launchpad: schema recipient left out: no plain string property to search on
+14:02:43 https://github.com/ConductionNL/launchpad: schema scheduled_export_run left out: required property exportId is a reference to another object
+14:02:43 https://github.com/ConductionNL/launchpad: schema filter_event left out: required property dashboardId is a reference to another object
+14:02:43 https://github.com/ConductionNL/launchpad: schema embed_token left out: required property scope is an object with required properties
+14:02:43 https://github.com/ConductionNL/launchpad: seeding 1000 objects
+14:03:44 https://github.com/ConductionNL/launchpad: objects go into launchpad/dashboard, search on title
+14:03:57 https://github.com/ConductionNL/launchpad: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+14:06:43 https://github.com/ConductionNL/launchpad: removing the containers
+14:06:49 https://github.com/ConductionNL/launchpad: list@1 p95 104 ms, search@1 p95 82 ms, read@1 p95 91 ms, create@1 p95 111 ms, list@10 p95 518 ms, search@10 p95 436 ms, read@10 p95 465 ms, create@10 p95 564 ms
+14:06:49 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.1 (Performance 3.6)

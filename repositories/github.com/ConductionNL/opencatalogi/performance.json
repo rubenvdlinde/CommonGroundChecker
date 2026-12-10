@@ -7,13 +7,13 @@
    "repoUrl": "https://github.com/ConductionNL/opencatalogi",
    "ref": "development",
    "commit": "20bd0f8b2a8bb3f8604099c24504fb6c0a827813",
-   "measuredAt": "2026-12-10T13:47:16.315Z",
+   "measuredAt": "2026-12-10T14:01:14.425Z",
    "notMeasured": null,
    "scenario": {
-    "id": "generic-openapi-get",
+    "id": "openregister-app-objects",
     "version": "1",
-    "title": "Generic read (GET list endpoints from the OpenAPI file)",
-    "generic": true
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
    },
    "deployment": {
     "path": "nextcloud-app",
@@ -24,7 +24,7 @@
     ]
    },
    "dataset": {
-    "objects": 0,
+    "objects": 1000,
     "seed": "cgc-benchmark-1"
    },
    "limits": {
@@ -46,43 +46,173 @@
     "os": "Linux 7.0.0-1018-aws",
     "docker": "28.0.4",
     "k6": "1.4.2",
-    "loadAverage": 1.2
+    "loadAverage": 1
    },
-   "startupSeconds": 109,
+   "startupSeconds": 55,
    "memory": {
-    "atRestMb": 359,
-    "underLoadMb": 702
+    "atRestMb": 520,
+    "underLoadMb": 718
    },
    "operations": [
     {
      "operation": "list",
      "vus": 1,
-     "requests": 1000,
-     "throughput": 16.67,
+     "requests": 200,
+     "throughput": 3.33,
      "errorRate": 0,
-     "p50Ms": 60.2,
-     "p95Ms": 68.3,
-     "p99Ms": 70.9
+     "p50Ms": 64.2,
+     "p95Ms": 67.4,
+     "p99Ms": 69.9
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 200,
+     "throughput": 3.33,
+     "errorRate": 0,
+     "p50Ms": 50.8,
+     "p95Ms": 53.6,
+     "p99Ms": 55.8
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 200,
+     "throughput": 3.33,
+     "errorRate": 0,
+     "p50Ms": 63.5,
+     "p95Ms": 68.2,
+     "p99Ms": 69.1
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 200,
+     "throughput": 3.33,
+     "errorRate": 0,
+     "p50Ms": 120.4,
+     "p95Ms": 127.1,
+     "p99Ms": 128
     },
     {
      "operation": "list",
      "vus": 10,
-     "requests": 2262,
-     "throughput": 37.7,
+     "requests": 492,
+     "throughput": 8.2,
      "errorRate": 0,
-     "p50Ms": 264.9,
-     "p95Ms": 360.8,
-     "p99Ms": 391.7
+     "p50Ms": 263.1,
+     "p95Ms": 331.7,
+     "p99Ms": 357.6
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 492,
+     "throughput": 8.2,
+     "errorRate": 0,
+     "p50Ms": 211.8,
+     "p95Ms": 275.6,
+     "p99Ms": 294.4
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 492,
+     "throughput": 8.2,
+     "errorRate": 0,
+     "p50Ms": 277.7,
+     "p95Ms": 351.2,
+     "p99Ms": 371
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 492,
+     "throughput": 8.2,
+     "errorRate": 0,
+     "p50Ms": 484.4,
+     "p95Ms": 600.4,
+     "p99Ms": 641.5
     }
    ],
    "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)",
-   "skippedEndpoints": [
-    {
-     "path": "/index.php/apps/opencatalogi/api/v1/glossary",
-     "status": 200,
-     "reason": "no data"
-    }
-   ]
+   "target": {
+    "register": "publication",
+    "schema": "publication",
+    "searchField": "title",
+    "config": "lib/Settings/publication_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "listing",
+      "reason": "required property catalogusId is a reference to another object"
+     },
+     {
+      "schema": "usageCounter",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "attachmentReading",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "tableView",
+      "reason": "required property table is a reference to another object"
+     },
+     {
+      "schema": "feedConsumer",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "course",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "program",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "offering",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "publishedTable",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "documentReference",
+      "reason": "required property format is a pattern"
+     },
+     {
+      "schema": "publicationVersion",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "serviceCatalogueEntry",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "noticeBoard",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "wooCategoryMapping",
+      "reason": "required property informatiecategorie is a pattern"
+     },
+     {
+      "schema": "withheldDocument",
+      "reason": "required property grounds is array items: an object with required properties"
+     },
+     {
+      "schema": "informationCategory",
+      "reason": "required property code is a pattern"
+     },
+     {
+      "schema": "metadataSuggestion",
+      "reason": "required property publication is a reference to another object"
+     }
+    ]
+   }
   }
  ]
 }
