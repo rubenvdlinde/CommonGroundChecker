@@ -157,7 +157,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
-      # The same images, limits, login and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
+      # The same images, limits, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
       NEXTCLOUD_IMAGE: nextcloud:34.0.6-apache
       NEXTCLOUD_DB_IMAGE: postgres:16.16-alpine
       COMPOSER_IMAGE: composer:2.8.12
@@ -251,6 +251,13 @@ jobs:
           [ "$status" = 200 ]
           echo "STARTUP_SECONDS=$(( $(date +%s) - started ))" >> "$GITHUB_ENV"
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:list --enabled | head -60
+      - name: Create an app password for the load
+        # As the runner does for a Nextcloud app: one app password per run, so the load logs in with a token and not with the login password on every request. Secrets go through the environment, never on a command line.
+        run: |
+          app_password=$(NC_PASS=admin docker exec -e NC_PASS -u www-data "$PROJECT-nextcloud" php occ user:add-app-password --password-from-env --name cgc-benchmark admin | sed -n '/^app password:/{n;p;}')
+          [ -n "$app_password" ] || { echo "occ user:add-app-password printed no app password"; exit 1; }
+          echo "::add-mask::$app_password"
+          echo "APP_PASSWORD=$app_password" >> "$GITHUB_ENV"
       - name: Load the generic Nextcloud endpoints
         run: |
           mkdir -p "$RUNNER_TEMP/baseline"
@@ -261,13 +268,15 @@ jobs:
             out="$RUNNER_TEMP/baseline/k6-$index"
             mkdir -p "$out"
             # Each endpoint is called once before the load, so the review sees what it answered.
-            docker run --rm --network "$PROJECT-default" "$CURL_IMAGE" -s -m 30 -u admin:admin -H 'OCS-APIRequest: true' -H 'Accept: application/json' \
+            CGC_LOGIN="admin:$APP_PASSWORD" docker run --rm --network "$PROJECT-default" -e CGC_LOGIN "$CURL_IMAGE" -s -m 30 \
+              --variable %CGC_LOGIN --expand-user '{{CGC_LOGIN}}' -H 'OCS-APIRequest: true' -H 'Accept: application/json' \
               -o /dev/null -w "probe $endpoint: %{http_code}, %{size_download} bytes\n" "http://nextcloud$endpoint" < /dev/null | tee "$out/probe.txt"
+            AUTH=$(jq -cn --arg password "$APP_PASSWORD" '{type: "basic", user: "admin", password: $password}') \
             docker run --rm --name "$PROJECT-k6-$index" --network "$PROJECT-default" --cpus 2 --memory 1g -u "$(id -u)" \
               -v "$PWD/scripts/benchmark/k6:/scripts:ro" -v "$out:/out" \
               -e MODE=load -e SCENARIO=generic-openapi-get -e OBJECTS=0 -e OPERATIONS='["list"]' \
               -e WARMUP=30 -e DURATION=60 -e VUS='[1,10]' \
-              -e AUTH='{"type":"basic","user":"admin","password":"admin"}' \
+              -e AUTH \
               -e PATHS="$(jq -cn --arg p "$endpoint" '[$p]')" \
               -e BASE_URL=http://nextcloud -e SEED=cgc-benchmark-1 \
               "$K6_IMAGE" run --quiet --no-color --summary-export=/out/export.json /scripts/main.js < /dev/null > "$out/k6.log" 2>&1 || true
@@ -307,7 +316,7 @@ jobs:
                   "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
                   "startupSeconds": int(os.environ.get("STARTUP_SECONDS") or 0) or None,
               },
-              "auth": "basic admin:admin with OCS-APIRequest, as the runner logs into a Nextcloud app",
+              "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
               "limits": {"cpus": 2, "memoryMb": 2048},
               "load": {"warmupSeconds": 30, "durationSeconds": 60, "vus": [1, 10], "k6": os.environ["K6_IMAGE"].split(":")[1]},
               "runner": json.loads((tmp / "runner.json").read_text()),

@@ -75,6 +75,8 @@ export interface BenchmarkRun {
     /** The images that ran, with their digest where known */
     images: string[];
   } | null;
+  /** How the load logged in, without the secret, such as "Nextcloud app password (HTTP Basic, OCS-APIRequest)" */
+  auth?: string;
   dataset: { objects: number; seed: string } | null;
   limits: BenchmarkLimits;
   load: BenchmarkLoad;
