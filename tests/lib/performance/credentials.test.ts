@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { authSecrets, composerAuth, credentialsFromSetupConfiguration, describeAuth, parseAppPassword } from "@/lib/performance/credentials";
 
-const zgwConfig = { vng_api_common_credentials: { items: [{ identifier: "open-zaak", secret: "G2LIVfXal1J93puQkV3O" }] } };
-const tokenConfig = { tokenauth: { items: [{ token: "18b63b0e4d4ac3a5c21f19a0f4bff5c1" }] } };
+const zgwConfig = { vng_api_common_credentials: { items: [{ identifier: "open-zaak", secret: "fake-client-secret" }] } };
+const tokenConfig = { tokenauth: { items: [{ token: "fake-api-token" }] } };
 
 describe("composerAuth", () => {
   it("passes a GitHub Actions token as http-basic, which composer does not reject for its characters", () => {
@@ -31,7 +31,7 @@ describe("credentialsFromSetupConfiguration", () => {
     expect(credentialsFromSetupConfiguration("zgw-zaken", [tokenConfig, zgwConfig])).toEqual({
       type: "zgw-jwt",
       clientId: "open-zaak",
-      secret: "G2LIVfXal1J93puQkV3O",
+      secret: "fake-client-secret",
     });
     expect(credentialsFromSetupConfiguration("zgw-zaken", [tokenConfig])).toBeNull();
   });
@@ -41,7 +41,7 @@ describe("credentialsFromSetupConfiguration", () => {
       type: "token",
       header: "Authorization",
       prefix: "Token ",
-      token: "18b63b0e4d4ac3a5c21f19a0f4bff5c1",
+      token: "fake-api-token",
     });
   });
 
