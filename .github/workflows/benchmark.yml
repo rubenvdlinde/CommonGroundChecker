@@ -1,92 +1,335 @@
-# Benchmarks the components once a week, separate from the nightly scan.
+# Benchmarks the startable components on GitHub-hosted runners, plus a
+# Nextcloud baseline, and stores the results on the `benchmark-results`
+# branch for review. Nothing is written to `data`: results reach the site
+# only after they are reviewed and moved there.
 #
 # Each component runs in its own job (scripts/benchmark/run.ts): it starts
 # from its own deployment under fixed limits, gets the same dataset and the
-# same k6 load. The runs land in performance.json on the `data` branch, the
-# latest analyses are rated again and the index is rebuilt; the next nightly
-# scan publishes the site. Saturday 06:00 UTC is after the nightly scan.
+# same k6 load. The baseline job starts the same pinned Nextcloud with only
+# OpenRegister enabled and loads generic Nextcloud endpoints with the same
+# login and the same k6 script, so the time an app adds can be told apart
+# from Nextcloud's own overhead. Every result is stored with the runner type
+# and CPU model it ran on.
 name: Benchmark
 
 on:
-  schedule:
-    - cron: "0 6 * * 6"
   workflow_dispatch:
     inputs:
       only:
-        description: "Benchmark only these repository URLs, separated by spaces (empty: all)"
+        description: "Benchmark only these repository URLs, separated by spaces (empty: every startable component of the plan)"
         required: false
         default: ""
+      baseline:
+        description: "Run the Nextcloud + OpenRegister baseline"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
 
+# Shares the group of the static-site workflow, so a benchmark never runs
+# while the site is scanned or built, and the other way round.
 concurrency:
-  group: benchmark
+  group: static-site
   cancel-in-progress: false
 
+env:
+  RESULTS_BRANCH: benchmark-results
+
 jobs:
-  list:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     outputs:
-      repositories: ${{ steps.list.outputs.repositories }}
+      repositories: ${{ steps.plan.outputs.repositories }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v6.0.0
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
-      - id: list
+      - id: plan
         env:
           ONLY: ${{ inputs.only }}
         run: |
           if [ -n "$ONLY" ]; then
-            echo "repositories=$(printf '%s\n' $ONLY | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+            set -- $(for url in $ONLY; do printf -- '--only %s ' "$url"; done)
           else
-            echo "repositories=$(npm run --silent benchmark -- --list)" >> "$GITHUB_OUTPUT"
+            set --
           fi
+          npm run --silent benchmark -- --plan --work "$RUNNER_TEMP/plan" "$@" | grep '^{' > plan.jsonl
+          cat plan.jsonl
+          repositories=$(jq -c 'select(.deployment != null and .notMeasured == null) | .url' plan.jsonl | jq -cs .)
+          echo "Startable: $repositories"
+          echo "repositories=$repositories" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: plan
+          path: plan.jsonl
+          retention-days: 14
 
   benchmark:
-    needs: list
+    needs: plan
+    if: needs.plan.outputs.repositories != '[]'
     runs-on: ubuntu-24.04
-    # Building an image, seeding and three load periods take 10 to 30 minutes per component.
-    timeout-minutes: 60
+    # Building an image, seeding and three load periods take 10 to 30 minutes per component; a Nextcloud app with OpenRegister can take longer.
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
-        repository: ${{ fromJSON(needs.list.outputs.repositories) }}
+        repository: ${{ fromJSON(needs.plan.outputs.repositories) }}
     steps:
       - uses: actions/checkout@v7.0.1
+      - name: Free disk space for component images
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - uses: actions/setup-node@v6.0.0
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
-      - name: Check out the data branch
+      - name: Check out the results branch
         run: |
-          git fetch --depth 1 origin data
+          git fetch --depth 1 origin "$RESULTS_BRANCH"
           git worktree add data FETCH_HEAD
+      - name: Describe the runner
+        run: |
+          jq -n \
+            --arg label "ubuntu-24.04" \
+            --arg name "$RUNNER_NAME" \
+            --arg environment "$RUNNER_ENVIRONMENT" \
+            --arg arch "$RUNNER_ARCH" \
+            --arg image "${ImageOS:-unknown}" \
+            --arg imageVersion "${ImageVersion:-unknown}" \
+            --arg cpuModel "$(lscpu | sed -n 's/^Model name: *//p' | head -1)" \
+            --argjson cpus "$(nproc)" \
+            --argjson memoryMb "$(free -m | awk '/^Mem:/ {print $2}')" \
+            --arg runId "$GITHUB_RUN_ID" \
+            '{label: $label, name: $name, environment: $environment, arch: $arch, image: $image, imageVersion: $imageVersion, cpuModel: $cpuModel, cpus: $cpus, memoryMb: $memoryMb, runId: $runId}' \
+            > "$RUNNER_TEMP/runner.json"
+          cat "$RUNNER_TEMP/runner.json"
       - name: Benchmark
         env:
           REPOSITORY: ${{ matrix.repository }}
-        run: npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" --no-rate
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" | tee "$RUNNER_TEMP/benchmark.log"
+      - name: Keep the runner description and log with the result
+        if: always()
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+        run: |
+          dir="data/repositories/${REPOSITORY#https://}"
+          mkdir -p "$dir"
+          cp "$RUNNER_TEMP/runner.json" "$dir/runner.json"
+          [ -f "$RUNNER_TEMP/benchmark.log" ] && cp "$RUNNER_TEMP/benchmark.log" "$dir/benchmark.log"
+          ls -la "$dir"
       - name: Name the artifact
+        if: always()
         id: name
         env:
           REPOSITORY: ${{ matrix.repository }}
-        run: echo "name=performance-$(echo "$REPOSITORY" | sed 's#https://##; s#[^A-Za-z0-9]#-#g')" >> "$GITHUB_OUTPUT"
+        run: echo "name=$(echo "$REPOSITORY" | sed 's#https://##; s#[^A-Za-z0-9]#-#g')" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7.0.2
+        if: always()
         with:
-          name: ${{ steps.name.outputs.name }}
-          # index.json keeps data/ as the root of the artifact, so the paths stay intact.
+          name: performance-${{ steps.name.outputs.name }}
+          # The results branch's index.json keeps data/ as the root of the artifact, so the paths stay intact.
           path: |
             data/repositories/**/performance.json
+            data/repositories/**/runner.json
+            data/repositories/**/benchmark.log
             data/index.json
-          retention-days: 7
+          retention-days: 14
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: logs-${{ steps.name.outputs.name }}
+          path: ${{ runner.temp }}/benchmark/**/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  baseline:
+    if: inputs.baseline
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # The same images, limits, login and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
+      NEXTCLOUD_IMAGE: nextcloud:34.0.6-apache
+      NEXTCLOUD_DB_IMAGE: postgres:16.16-alpine
+      COMPOSER_IMAGE: composer:2.8.12
+      CURL_IMAGE: curlimages/curl:8.11.1
+      K6_IMAGE: grafana/k6:1.4.2
+      PROJECT: benchmark-baseline
+      # Generic Nextcloud endpoints: the PHP entry point without the app framework, an OCS call through the full login, the logged-in user, and an OpenRegister list route through the app framework.
+      ENDPOINTS: >-
+        ["/status.php",
+        "/ocs/v2.php/cloud/capabilities?format=json",
+        "/ocs/v2.php/cloud/user?format=json",
+        "/index.php/apps/openregister/api/registers"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Describe the runner
+        run: |
+          jq -n \
+            --arg label "ubuntu-24.04" \
+            --arg name "$RUNNER_NAME" \
+            --arg environment "$RUNNER_ENVIRONMENT" \
+            --arg arch "$RUNNER_ARCH" \
+            --arg image "${ImageOS:-unknown}" \
+            --arg imageVersion "${ImageVersion:-unknown}" \
+            --arg cpuModel "$(lscpu | sed -n 's/^Model name: *//p' | head -1)" \
+            --argjson cpus "$(nproc)" \
+            --argjson memoryMb "$(free -m | awk '/^Mem:/ {print $2}')" \
+            --arg runId "$GITHUB_RUN_ID" \
+            '{label: $label, name: $name, environment: $environment, arch: $arch, image: $image, imageVersion: $imageVersion, cpuModel: $cpuModel, cpus: $cpus, memoryMb: $memoryMb, runId: $runId}' \
+            > "$RUNNER_TEMP/runner.json"
+          cat "$RUNNER_TEMP/runner.json"
+      - name: Check out OpenRegister at the commit of its latest scan
+        run: |
+          git fetch --depth 1 origin "$RESULTS_BRANCH"
+          commit=$(git show FETCH_HEAD:repositories/github.com/ConductionNL/openregister/latest.json | jq -r '.analysis.scannedCommit // empty')
+          [ -n "$commit" ] || commit=$(git ls-remote https://github.com/ConductionNL/openregister refs/heads/main | cut -f1)
+          echo "OPENREGISTER_COMMIT=$commit" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/openregister"
+          cd "$RUNNER_TEMP/openregister"
+          git init -q && git remote add origin https://github.com/ConductionNL/openregister
+          git fetch -q --depth 1 origin "$commit" && git checkout -q FETCH_HEAD
+          docker run --rm -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -v "$PWD:/app" -w /app "$COMPOSER_IMAGE" \
+            install --no-dev --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
+      - name: Start Nextcloud with OpenRegister
+        run: |
+          cat > "$RUNNER_TEMP/baseline.compose.yml" <<EOF
+          services:
+            db:
+              image: $NEXTCLOUD_DB_IMAGE
+              container_name: $PROJECT-db
+              cpus: 2
+              mem_limit: 2048m
+              environment:
+                POSTGRES_DB: nextcloud
+                POSTGRES_USER: nextcloud
+                POSTGRES_PASSWORD: nextcloud
+            nextcloud:
+              image: $NEXTCLOUD_IMAGE
+              container_name: $PROJECT-nextcloud
+              cpus: 2
+              mem_limit: 2048m
+              depends_on: [db]
+              environment:
+                POSTGRES_HOST: db
+                POSTGRES_DB: nextcloud
+                POSTGRES_USER: nextcloud
+                POSTGRES_PASSWORD: nextcloud
+                NEXTCLOUD_ADMIN_USER: admin
+                NEXTCLOUD_ADMIN_PASSWORD: admin
+                NEXTCLOUD_TRUSTED_DOMAINS: nextcloud
+              volumes:
+                - $RUNNER_TEMP/openregister:/var/www/html/custom_apps/openregister
+          networks:
+            default:
+              name: $PROJECT-default
+          EOF
+          started=$(date +%s)
+          docker compose -p "$PROJECT" -f "$RUNNER_TEMP/baseline.compose.yml" up -d
+          curl_in() { docker run --rm --network "$PROJECT-default" "$CURL_IMAGE" -s -m 10 "$@"; }
+          for i in $(seq 1 90); do
+            curl_in http://nextcloud/status.php | grep -q '"installed":true' && break
+            sleep 10
+          done
+          curl_in http://nextcloud/status.php
+          docker exec -u www-data "$PROJECT-nextcloud" php occ app:enable --force openregister
+          for i in $(seq 1 60); do
+            status=$(curl_in -o /dev/null -w '%{http_code}' -u admin:admin -H 'OCS-APIRequest: true' http://nextcloud/index.php/apps/openregister/api/registers)
+            [ "$status" = 200 ] && break
+            sleep 10
+          done
+          echo "OpenRegister answered $status"
+          [ "$status" = 200 ]
+          echo "STARTUP_SECONDS=$(( $(date +%s) - started ))" >> "$GITHUB_ENV"
+          docker exec -u www-data "$PROJECT-nextcloud" php occ app:list --enabled | head -60
+      - name: Load the generic Nextcloud endpoints
+        run: |
+          mkdir -p "$RUNNER_TEMP/baseline"
+          index=0
+          echo "$ENDPOINTS" | jq -r '.[]' > "$RUNNER_TEMP/endpoints.txt"
+          while IFS= read -r endpoint; do
+            index=$((index + 1))
+            out="$RUNNER_TEMP/baseline/k6-$index"
+            mkdir -p "$out"
+            # Each endpoint is called once before the load, so the review sees what it answered.
+            docker run --rm --network "$PROJECT-default" "$CURL_IMAGE" -s -m 30 -u admin:admin -H 'OCS-APIRequest: true' -H 'Accept: application/json' \
+              -o /dev/null -w "probe $endpoint: %{http_code}, %{size_download} bytes\n" "http://nextcloud$endpoint" < /dev/null | tee "$out/probe.txt"
+            docker run --rm --name "$PROJECT-k6-$index" --network "$PROJECT-default" --cpus 2 --memory 1g -u "$(id -u)" \
+              -v "$PWD/scripts/benchmark/k6:/scripts:ro" -v "$out:/out" \
+              -e MODE=load -e SCENARIO=generic-openapi-get -e OBJECTS=0 -e OPERATIONS='["list"]' \
+              -e WARMUP=30 -e DURATION=60 -e VUS='[1,10]' \
+              -e AUTH='{"type":"basic","user":"admin","password":"admin"}' \
+              -e PATHS="$(jq -cn --arg p "$endpoint" '[$p]')" \
+              -e BASE_URL=http://nextcloud -e SEED=cgc-benchmark-1 \
+              "$K6_IMAGE" run --quiet --no-color --summary-export=/out/export.json /scripts/main.js < /dev/null > "$out/k6.log" 2>&1 || true
+            tail -5 "$out/k6.log"
+          done < "$RUNNER_TEMP/endpoints.txt"
+      - name: Write the baseline result
+        if: always()
+        run: |
+          mkdir -p baseline-result
+          python3 - <<'PY'
+          import json, os, pathlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          endpoints = json.loads(os.environ["ENDPOINTS"])
+          rows = []
+          for index, endpoint in enumerate(endpoints, start=1):
+              out = tmp / "baseline" / f"k6-{index}"
+              probe = (out / "probe.txt").read_text().strip() if (out / "probe.txt").exists() else None
+              summary = out / "summary.json"
+              metrics = json.loads(summary.read_text())["metrics"] if summary.exists() else {}
+              for vus in (1, 10):
+                  tag = f"{{phase:vus{vus},op:list}}"
+                  duration = metrics.get(f"http_req_duration{tag}", {}).get("values", {})
+                  reqs = metrics.get(f"http_reqs{tag}", {}).get("values", {})
+                  failed = metrics.get(f"http_req_failed{tag}", {}).get("values", {})
+                  rows.append({
+                      "endpoint": endpoint, "probe": probe, "vus": vus,
+                      "requests": reqs.get("count"), "throughput": reqs.get("rate"),
+                      "errorRate": failed.get("rate"),
+                      "p50Ms": duration.get("p(50)"), "p95Ms": duration.get("p(95)"), "p99Ms": duration.get("p(99)"),
+                  })
+          result = {
+              "schemaVersion": 1,
+              "kind": "nextcloud-baseline",
+              "measuredAt": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
+              "deployment": {
+                  "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"]],
+                  "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
+                  "startupSeconds": int(os.environ.get("STARTUP_SECONDS") or 0) or None,
+              },
+              "auth": "basic admin:admin with OCS-APIRequest, as the runner logs into a Nextcloud app",
+              "limits": {"cpus": 2, "memoryMb": 2048},
+              "load": {"warmupSeconds": 30, "durationSeconds": 60, "vus": [1, 10], "k6": os.environ["K6_IMAGE"].split(":")[1]},
+              "runner": json.loads((tmp / "runner.json").read_text()),
+              "endpoints": rows,
+          }
+          pathlib.Path("baseline-result/performance.json").write_text(json.dumps(result, indent=1) + "\n")
+          print(json.dumps(rows, indent=1))
+          PY
+          cp -r "$RUNNER_TEMP/baseline" baseline-result/logs
+      - name: Stop Nextcloud
+        if: always()
+        run: docker compose -p "$PROJECT" -f "$RUNNER_TEMP/baseline.compose.yml" down -v --remove-orphans || true
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: baseline
+          path: baseline-result
+          retention-days: 14
 
   store:
-    needs: benchmark
-    if: always()
+    needs: [plan, benchmark, baseline]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
@@ -97,30 +340,101 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
-      - name: Check out the data branch
+      - name: Check out the results branch
         run: |
-          git fetch --depth 1 origin data
+          git fetch --depth 1 origin "$RESULTS_BRANCH"
           git worktree add data FETCH_HEAD
-          git -C data switch -c data
+          git -C data switch -c "$RESULTS_BRANCH"
       - uses: actions/download-artifact@v8.0.2
         with:
           pattern: performance-*
           path: data
           merge-multiple: true
-      - name: Rate the latest analyses again and rebuild the index
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: baseline
+          path: baseline-result
+        continue-on-error: true
+      - uses: actions/download-artifact@v8.0.2
+        with:
+          name: plan
+          path: plan
+      - name: Rate a copy, to show what the results would do to the ratings
         run: |
-          npm run --silent benchmark -- --apply-only --data data
-          npm run --silent scan:static -- --data data --index-only
-      - name: Commit the data files
+          cp -r data "$RUNNER_TEMP/rated"
+          npm run --silent benchmark -- --apply-only --data "$RUNNER_TEMP/rated" | tee "$RUNNER_TEMP/rated.log"
+      - name: Write the summary
+        run: |
+          day=$(date -u +%Y-%m-%d)
+          out="data/benchmarks/$day-run-$GITHUB_RUN_ID"
+          mkdir -p "$out"
+          cp plan/plan.jsonl "$out/plan.jsonl"
+          [ -f baseline-result/performance.json ] && mkdir -p "$out/baseline" && cp baseline-result/performance.json "$out/baseline/performance.json"
+          cp "$RUNNER_TEMP/rated.log" "$out/rating-preview.log"
+          OUT="$out" python3 - <<'PY'
+          import json, os, pathlib
+          data = pathlib.Path("data")
+          rated = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rated"
+          out = pathlib.Path(os.environ["OUT"])
+          plan = [json.loads(line) for line in (out / "plan.jsonl").read_text().splitlines() if line.strip()]
+          rows = []
+          for entry in plan:
+              if entry.get("deployment") is None or entry.get("notMeasured"):
+                  continue
+              rel = "repositories/" + entry["url"].split("://", 1)[1]
+              perf_file = data / rel / "performance.json"
+              runner_file = data / rel / "runner.json"
+              run = json.loads(perf_file.read_text())["runs"][0] if perf_file.exists() else None
+              runner = json.loads(runner_file.read_text()) if runner_file.exists() else None
+              before = after = None
+              if (data / rel / "latest.json").exists():
+                  before = json.loads((data / rel / "latest.json").read_text())["analysis"]
+              if (rated / rel / "latest.json").exists():
+                  after = json.loads((rated / rel / "latest.json").read_text())["analysis"]
+              ops = {f"{o['operation']}@{o['vus']}": o for o in (run or {}).get("operations", [])}
+              rows.append({
+                  "url": entry["url"],
+                  "deployment": entry["deployment"],
+                  "scenario": entry.get("scenario"),
+                  "notMeasured": (run or {}).get("notMeasured") if run else "no result (job failed or timed out)",
+                  "p95": {key: round(o["p95Ms"]) for key, o in ops.items()},
+                  "errorRate": {key: round(o["errorRate"], 3) for key, o in ops.items()},
+                  "performance": (after or {}).get("categoryRatings", {}).get("Performance") if run and not run.get("notMeasured") else None,
+                  "ratingBefore": (before or {}).get("rating"),
+                  "ratingAfter": (after or {}).get("rating"),
+                  "runner": runner and {k: runner.get(k) for k in ("label", "environment", "image", "imageVersion", "cpuModel", "cpus", "memoryMb")},
+                  "machineCpu": (run or {}).get("machine", {}) and run["machine"].get("cpuModel"),
+              })
+          baseline_file = out / "baseline" / "performance.json"
+          baseline = json.loads(baseline_file.read_text()) if baseline_file.exists() else None
+          (out / "summary.json").write_text(json.dumps({"components": rows, "baseline": baseline}, indent=1) + "\n")
+          lines = [f"# Benchmark run {os.environ['GITHUB_RUN_ID']}", "", "Not reviewed. These results are not on the data branch.", ""]
+          if baseline:
+              lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
+                        "| endpoint | VUs | p95 ms | error rate | req/s | probe |", "|---|---|---|---|---|---|"]
+              for r in baseline["endpoints"]:
+                  p95 = "-" if r["p95Ms"] is None else round(r["p95Ms"])
+                  lines.append(f"| {r['endpoint']} | {r['vus']} | {p95} | {r['errorRate']} | {r['throughput'] and round(r['throughput'], 1)} | {r['probe']} |")
+              lines.append("")
+          lines += ["## Components", "", "| component | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |", "|---|---|---|---|---|---|---|---|"]
+          for r in rows:
+              p95 = ", ".join(f"{k} {v}" for k, v in r["p95"].items()) or "-"
+              err = ", ".join(f"{k} {v}" for k, v in r["errorRate"].items()) or "-"
+              cpu = (r["runner"] or {}).get("cpuModel") or r["machineCpu"] or "-"
+              lines.append(f"| {r['url']} | {r['scenario']} | {p95} | {err} | {r['performance']} | {r['ratingBefore']} -> {r['ratingAfter']} | {cpu} | {r['notMeasured'] or ''} |")
+          (out / "summary.md").write_text("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+          cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the results to the results branch
         run: |
           cd data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          git add -A repositories benchmarks
           if git diff --cached --quiet; then
-            echo "No data changes."
+            echo "No results."
           else
-            git commit -q -m "chore(data): benchmark of $(date -u +%Y-%m-%d)"
-            git pull -q --rebase origin data
-            git push origin HEAD:data
+            git commit -q -m "chore(benchmark): results of run $GITHUB_RUN_ID for review"
+            git push origin "HEAD:$RESULTS_BRANCH"
           fi
