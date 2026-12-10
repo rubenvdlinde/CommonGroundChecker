@@ -77,6 +77,8 @@ export interface BenchmarkRun {
   } | null;
   /** How the load logged in, without the secret, such as "Nextcloud app password (HTTP Basic, OCS-APIRequest)" */
   auth?: string;
+  /** Endpoints of a generic read the probe left out of the load, with the reason */
+  skippedEndpoints?: Array<{ path: string; status: number; reason: string }>;
   dataset: { objects: number; seed: string } | null;
   limits: BenchmarkLimits;
   load: BenchmarkLoad;

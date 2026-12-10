@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseScenario, genericReadFailed, isEmptyListBody, listPaths, serverPathPrefix } from "@/lib/performance/scenarios";
+import { chooseScenario, genericReadFailed, isEmptyListBody, listPaths, serverPathPrefix, splitProbedEndpoints } from "@/lib/performance/scenarios";
 import {
   chooseDeployment,
   composeOverride,
@@ -149,5 +149,30 @@ describe("compose", () => {
     expect(first).toHaveLength(2);
     expect(freeSubnets(first, "bench", 1)[0]).not.toBe(first[0]);
     expect(first.every((subnet) => /^10\.247\.\d+\.0\/24$/.test(subnet))).toBe(true);
+  });
+});
+
+describe("splitProbedEndpoints", () => {
+  it("loads only the endpoints that answered 2xx with JSON holding data", () => {
+    const split = splitProbedEndpoints([
+      { path: "/style", status: 200, body: '{"tokenSet":{"id":"nextcloud"}}' },
+      { path: "/dark-logo", status: 404, body: "" },
+      { path: "/feed", status: 401, body: '{"title":"Unauthorized"}' },
+      { path: "/report", status: 400, body: '{"detail":"The period needs a first and a last day"}' },
+      { path: "/requests", status: 200, body: '{"requests":[]}' },
+      { path: "/page", status: 200, body: "<html></html>" },
+    ]);
+    expect(split.load).toEqual(["/style"]);
+    expect(split.skipped).toEqual([
+      { path: "/dark-logo", status: 404, reason: "HTTP 404" },
+      { path: "/feed", status: 401, reason: "HTTP 401" },
+      { path: "/report", status: 400, reason: "HTTP 400" },
+      { path: "/requests", status: 200, reason: "no data" },
+      { path: "/page", status: 200, reason: "not JSON" },
+    ]);
+  });
+
+  it("loads nothing when no endpoint answered usably", () => {
+    expect(splitProbedEndpoints([{ path: "/a", status: 500, body: "" }]).load).toEqual([]);
   });
 });
