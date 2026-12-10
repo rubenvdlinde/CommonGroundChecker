@@ -7,8 +7,8 @@
    "repoUrl": "https://github.com/ConductionNL/opencatalogi",
    "ref": "development",
    "commit": "20bd0f8b2a8bb3f8604099c24504fb6c0a827813",
-   "measuredAt": "2026-12-10T13:39:20.550Z",
-   "notMeasured": "89% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.",
+   "measuredAt": "2026-12-10T13:47:16.315Z",
+   "notMeasured": null,
    "scenario": {
     "id": "generic-openapi-get",
     "version": "1",
@@ -17,13 +17,16 @@
    },
    "deployment": {
     "path": "nextcloud-app",
-    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app opencatalogi from the checkout (composer install --no-dev), enabled with occ after openregister main 2fa5dca7fd8c",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app opencatalogi from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
     "images": [
      "nextcloud:34.0.6-apache",
      "postgres:16.16-alpine"
     ]
    },
-   "dataset": null,
+   "dataset": {
+    "objects": 0,
+    "seed": "cgc-benchmark-1"
+   },
    "limits": {
     "cpus": 2,
     "memoryMb": 2048
@@ -45,10 +48,41 @@
     "k6": "1.4.2",
     "loadAverage": 1.2
    },
-   "startupSeconds": 56,
-   "memory": null,
-   "operations": [],
-   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)"
+   "startupSeconds": 109,
+   "memory": {
+    "atRestMb": 359,
+    "underLoadMb": 702
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 1000,
+     "throughput": 16.67,
+     "errorRate": 0,
+     "p50Ms": 60.2,
+     "p95Ms": 68.3,
+     "p99Ms": 70.9
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 2262,
+     "throughput": 37.7,
+     "errorRate": 0,
+     "p50Ms": 264.9,
+     "p95Ms": 360.8,
+     "p99Ms": 391.7
+    }
+   ],
+   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)",
+   "skippedEndpoints": [
+    {
+     "path": "/index.php/apps/opencatalogi/api/v1/glossary",
+     "status": 200,
+     "reason": "no data"
+    }
+   ]
   }
  ]
 }

@@ -7,7 +7,7 @@
    "repoUrl": "https://github.com/ConductionNL/dossiq",
    "ref": "development",
    "commit": "90c106b382744fbc39f502a4f22811731c6a6bb3",
-   "measuredAt": "2026-12-10T13:39:32.869Z",
+   "measuredAt": "2026-12-10T13:46:46.114Z",
    "notMeasured": "no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/dossiq/api/v1/advisory-bodies: no data, /index.php/apps/dossiq/api/v1/advisory-bodies/search: no data, /index.php/apps/dossiq/api/v1/ai/audit: HTTP 400); nothing is seeded for a generic read, so the run would time errors or empty answers.",
    "scenario": {
     "id": "generic-openapi-get",
@@ -17,7 +17,7 @@
    },
    "deployment": {
     "path": "nextcloud-app",
-    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app dossiq from the checkout (composer install --no-dev), enabled with occ after openregister main 2fa5dca7fd8c",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app dossiq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
     "images": [
      "nextcloud:34.0.6-apache",
      "postgres:16.16-alpine"
@@ -37,15 +37,15 @@
     ]
    },
    "machine": {
-    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
     "cpus": 4,
-    "memoryMb": 15702,
-    "os": "Linux 7.0.0-1018-aws",
+    "memoryMb": 15984,
+    "os": "Linux 7.0.0-1020-azure",
     "docker": "28.0.4",
     "k6": "1.4.2",
-    "loadAverage": 1.2
+    "loadAverage": 1.4
    },
-   "startupSeconds": 86,
+   "startupSeconds": 148,
    "memory": null,
    "operations": [],
    "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)"

@@ -1,0 +1,243 @@
+{
+ "components": [
+  {
+   "url": "https://github.com/ConductionNL/openregister",
+   "deployment": "nextcloud-app openregister",
+   "scenario": "openregister-objects",
+   "notMeasured": null,
+   "p95": {
+    "list@1": 73,
+    "search@1": 59,
+    "read@1": 70,
+    "create@1": 89,
+    "list@10": 409,
+    "search@10": 338,
+    "read@10": 415,
+    "create@10": 508
+   },
+   "errorRate": {
+    "list@1": 0,
+    "search@1": 0,
+    "read@1": 0,
+    "create@1": 0,
+    "list@10": 0,
+    "search@10": 0,
+    "read@10": 0,
+    "create@10": 0
+   },
+   "performance": 3.9,
+   "ratingBefore": 4.7,
+   "ratingAfter": 4.5,
+   "runner": {
+    "label": "ubuntu-24.04",
+    "environment": "github-hosted",
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "memoryMb": 15701
+   },
+   "machineCpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  {
+   "url": "https://github.com/ConductionNL/opencatalogi",
+   "deployment": "nextcloud-app opencatalogi",
+   "scenario": "generic-openapi-get",
+   "notMeasured": null,
+   "p95": {
+    "list@1": 68,
+    "list@10": 361
+   },
+   "errorRate": {
+    "list@1": 0,
+    "list@10": 0
+   },
+   "performance": 4,
+   "ratingBefore": 4.5,
+   "ratingAfter": 4.3,
+   "runner": {
+    "label": "ubuntu-24.04",
+    "environment": "github-hosted",
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "memoryMb": 15701
+   },
+   "machineCpu": "Intel(R) Xeon(R) 6975P-C"
+  },
+  {
+   "url": "https://github.com/ConductionNL/stackiq",
+   "deployment": "nextcloud-app stackiq",
+   "scenario": "generic-openapi-get",
+   "notMeasured": "no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/stackiq/api/v1/aanbod: no data, /index.php/apps/stackiq/api/v1/aanbod/claimed: no data, /index.php/apps/stackiq/api/v1/aangeboden-gebruik/afnemer: no data); nothing is seeded for a generic read, so the run would time errors or empty answers.",
+   "p95": {},
+   "errorRate": {},
+   "performance": null,
+   "ratingBefore": 4.6,
+   "ratingAfter": 4.4,
+   "runner": {
+    "label": "ubuntu-24.04",
+    "environment": "github-hosted",
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 4,
+    "memoryMb": 15988
+   },
+   "machineCpu": "AMD EPYC 9V74 80-Core Processor"
+  },
+  {
+   "url": "https://github.com/ConductionNL/dossiq",
+   "deployment": "nextcloud-app dossiq",
+   "scenario": "generic-openapi-get",
+   "notMeasured": "no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/dossiq/api/v1/advisory-bodies: no data, /index.php/apps/dossiq/api/v1/advisory-bodies/search: no data, /index.php/apps/dossiq/api/v1/ai/audit: HTTP 400); nothing is seeded for a generic read, so the run would time errors or empty answers.",
+   "p95": {},
+   "errorRate": {},
+   "performance": null,
+   "ratingBefore": 4.6,
+   "ratingAfter": 4.5,
+   "runner": {
+    "label": "ubuntu-24.04",
+    "environment": "github-hosted",
+    "image": "ubuntu24",
+    "imageVersion": "20261129.29.1",
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "cpus": 4,
+    "memoryMb": 15983
+   },
+   "machineCpu": "AMD EPYC 7763 64-Core Processor"
+  }
+ ],
+ "baseline": {
+  "schemaVersion": 1,
+  "kind": "nextcloud-baseline",
+  "measuredAt": "2026-12-10T13:56:58Z",
+  "deployment": {
+   "images": [
+    "nextcloud:34.0.6-apache",
+    "postgres:16.16-alpine"
+   ],
+   "apps": {
+    "openregister": "2fa5dca7fd8c56870d04a6ef46c5196844523072"
+   },
+   "startupSeconds": 52
+  },
+  "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
+  "limits": {
+   "cpus": 2,
+   "memoryMb": 2048
+  },
+  "load": {
+   "warmupSeconds": 30,
+   "durationSeconds": 60,
+   "vus": [
+    1,
+    10
+   ],
+   "k6": "1.4.2"
+  },
+  "runner": {
+   "label": "ubuntu-24.04",
+   "name": "GitHub Actions 1000000922",
+   "environment": "github-hosted",
+   "arch": "X64",
+   "image": "ubuntu24",
+   "imageVersion": "20261129.29.1",
+   "cpuModel": "AMD EPYC 9V45 96-Core Processor",
+   "cpus": 4,
+   "memoryMb": 15983,
+   "runId": "48558950451"
+  },
+  "endpoints": [
+   {
+    "endpoint": "/status.php",
+    "probe": "probe /status.php: 200, 170 bytes",
+    "vus": 1,
+    "requests": 3477,
+    "throughput": 21.72557345553681,
+    "errorRate": 0,
+    "p50Ms": 16.763899,
+    "p95Ms": 18.136707199999996,
+    "p99Ms": 23.60218871999995
+   },
+   {
+    "endpoint": "/status.php",
+    "probe": "probe /status.php: 200, 170 bytes",
+    "vus": 10,
+    "requests": 6338,
+    "throughput": 39.602152591657266,
+    "errorRate": 0,
+    "p50Ms": 95.0522055,
+    "p95Ms": 143.66800584999993,
+    "p99Ms": 163.58522044000003
+   },
+   {
+    "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+    "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+    "vus": 1,
+    "requests": 901,
+    "throughput": 5.6254851692074785,
+    "errorRate": 0,
+    "p50Ms": 65.751056,
+    "p95Ms": 74.568875,
+    "p99Ms": 86.552387
+   },
+   {
+    "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+    "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+    "vus": 10,
+    "requests": 2003,
+    "throughput": 12.505934288482331,
+    "errorRate": 0,
+    "p50Ms": 298.967862,
+    "p95Ms": 381.3281584,
+    "p99Ms": 429.61850368000006
+   },
+   {
+    "endpoint": "/ocs/v2.php/cloud/user?format=json",
+    "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+    "vus": 1,
+    "requests": 1268,
+    "throughput": 7.919402906955659,
+    "errorRate": 0,
+    "p50Ms": 45.942201499999996,
+    "p95Ms": 57.99415754999993,
+    "p99Ms": 72.05884188999995
+   },
+   {
+    "endpoint": "/ocs/v2.php/cloud/user?format=json",
+    "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+    "vus": 10,
+    "requests": 2655,
+    "throughput": 16.582030534674505,
+    "errorRate": 0,
+    "p50Ms": 223.097063,
+    "p95Ms": 301.120585,
+    "p99Ms": 389.57649214
+   },
+   {
+    "endpoint": "/index.php/apps/openregister/api/registers",
+    "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+    "vus": 1,
+    "requests": 1195,
+    "throughput": 7.457261336054668,
+    "errorRate": 0,
+    "p50Ms": 48.096552,
+    "p95Ms": 56.1514799,
+    "p99Ms": 91.4202069
+   },
+   {
+    "endpoint": "/index.php/apps/openregister/api/registers",
+    "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+    "vus": 10,
+    "requests": 2648,
+    "throughput": 16.52454227437051,
+    "errorRate": 0,
+    "p50Ms": 214.5418885,
+    "p95Ms": 324.05272715000007,
+    "p99Ms": 505.48407631000026
+   }
+  ]
+ }
+}
