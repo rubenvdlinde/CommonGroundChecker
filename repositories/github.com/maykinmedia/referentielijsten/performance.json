@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/maykinmedia/referentielijsten",
+   "ref": "0.7.5",
+   "commit": "27a6ac78f4c93e8795977f0714ba09c9b1ddb0de",
+   "measuredAt": "2026-12-10T10:44:55.663Z",
+   "notMeasured": "the endpoints of the generic read (/api/v1/tabellen) answered without data; nothing is seeded for a generic read, so the run would time empty answers.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+    "images": [
+     "benchmark-maykinmedia-referentielijsten-web:27a6ac78f4c9@bf25a04a7cf0",
+     "postgres:17@27aa017e1766",
+     "redis:latest@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "cpus": 4,
+    "memoryMb": 15984,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.2
+   },
+   "startupSeconds": 14,
+   "memory": null,
+   "operations": []
+  }
+ ]
+}
