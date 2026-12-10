@@ -127,6 +127,12 @@ jobs:
           cp "$RUNNER_TEMP/runner.json" "$dir/runner.json"
           [ -f "$RUNNER_TEMP/benchmark.log" ] && cp "$RUNNER_TEMP/benchmark.log" "$dir/benchmark.log"
           ls -la "$dir"
+          # Only this component's files go into the artifact: the store job merges every artifact into one tree,
+          # so a stale copy of another component's result would overwrite that component's fresh one.
+          own="$RUNNER_TEMP/artifact/repositories/${REPOSITORY#https://}"
+          mkdir -p "$own"
+          for f in performance.json runner.json benchmark.log; do [ -f "$dir/$f" ] && cp "$dir/$f" "$own/"; done
+          ls -la "$own"
       - name: Name the artifact
         if: always()
         id: name
@@ -137,12 +143,7 @@ jobs:
         if: always()
         with:
           name: performance-${{ steps.name.outputs.name }}
-          # The results branch's index.json keeps data/ as the root of the artifact, so the paths stay intact.
-          path: |
-            data/repositories/**/performance.json
-            data/repositories/**/runner.json
-            data/repositories/**/benchmark.log
-            data/index.json
+          path: ${{ runner.temp }}/artifact
           retention-days: 14
       - uses: actions/upload-artifact@v7.0.2
         if: always()
