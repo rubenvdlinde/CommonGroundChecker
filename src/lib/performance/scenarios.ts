@@ -177,6 +177,44 @@ export function genericReadFailed(errorRate: number): boolean {
   return errorRate >= GENERIC_MAX_ERROR_RATE;
 }
 
+/** An endpoint of a generic read the probe left out of the load, and why. */
+export interface SkippedEndpoint {
+  path: string;
+  status: number;
+  reason: string;
+}
+
+/**
+ * Splits the probed endpoints of a generic read into the ones to load and the
+ * ones to leave out. Only an endpoint that answered 2xx with JSON holding data
+ * is loaded: one that needs a parameter, a resource that is not there or
+ * another kind of session fails for the runner's choice, not for the
+ * component, and an empty answer times nothing.
+ */
+export function splitProbedEndpoints(answers: Array<{ path: string; status: number; body: string }>): {
+  load: string[];
+  skipped: SkippedEndpoint[];
+} {
+  const load: string[] = [];
+  const skipped: SkippedEndpoint[] = [];
+  for (const { path, status, body } of answers) {
+    if (status < 200 || status >= 300) skipped.push({ path, status, reason: `HTTP ${status}` });
+    else if (!isJson(body)) skipped.push({ path, status, reason: "not JSON" });
+    else if (isEmptyListBody(body)) skipped.push({ path, status, reason: "no data" });
+    else load.push(path);
+  }
+  return { load, skipped };
+}
+
+function isJson(body: string): boolean {
+  try {
+    JSON.parse(body);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Whether a list endpoint's answer holds no data: an empty body, or JSON
  * whose arrays (at the top or one level down) are all empty and that has at
