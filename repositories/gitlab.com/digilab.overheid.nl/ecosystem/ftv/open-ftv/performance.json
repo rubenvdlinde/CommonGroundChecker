@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://gitlab.com/digilab.overheid.nl/ecosystem/ftv/open-ftv",
+   "ref": "v0.10.0",
+   "commit": "ff59dcd2bdd2908082a9f9352c23e9ca59acdb3e",
+   "measuredAt": "2026-12-10T10:49:18.151Z",
+   "notMeasured": "the endpoints of the generic read (/v1/attributes, /v1/entities, /v1/relations) answered without data; nothing is seeded for a generic read, so the run would time empty answers.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker/compose.yaml from the repository, services with a build section built at the commit, API on caddy:8080",
+    "images": [
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-rdw-api-gateway:latest@daa991477b5d",
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-rdw-keycloak:latest@28c689353794",
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-rvig-api-gateway:latest@daa991477b5d",
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-rvig-keycloak:latest@63980156ec19",
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-vlierdam-api-gateway:latest@daa991477b5d",
+     "benchmark-digilab-overheid-nl-ecosystem-ftv-open-f-vlierdam-keycloak:latest@8cbb6b6ded71",
+     "caddy:@aac61abc4024",
+     "ghcr.io/fluxcd/flux-cli:@c3a245125f6a",
+     "postgres:15@fa54b64892b3"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD EPYC 7763 64-Core Processor",
+    "cpus": 4,
+    "memoryMb": 15984,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.4
+   },
+   "startupSeconds": 49,
+   "memory": null,
+   "operations": []
+  }
+ ]
+}

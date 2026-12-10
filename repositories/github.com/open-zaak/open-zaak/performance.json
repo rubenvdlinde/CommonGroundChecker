@@ -1,0 +1,142 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/open-zaak/open-zaak",
+   "ref": "1.31.0",
+   "commit": "1e06c19d9a701bbdb9de9260185514c3455b3a5c",
+   "measuredAt": "2026-12-10T10:46:13.637Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "zgw-zaken",
+    "version": "1",
+    "title": "ZGW Zaken API",
+    "generic": false
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web.local:8000",
+    "images": [
+     "benchmark-open-zaak-open-zaak-web-local:1e06c19d9a70@785d53b2d420",
+     "nginx:latest@6bbe1989cba4",
+     "postgis/postgis:17-3.5@2ed748fc602d",
+     "redis:8@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "memoryMb": 15702,
+    "os": "Linux 7.0.0-1018-aws",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.3
+   },
+   "startupSeconds": 70,
+   "memory": {
+    "atRestMb": 1825,
+    "underLoadMb": 1999
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 332,
+     "throughput": 5.53,
+     "errorRate": 0,
+     "p50Ms": 65.1,
+     "p95Ms": 271.2,
+     "p99Ms": 308
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 332,
+     "throughput": 5.53,
+     "errorRate": 0,
+     "p50Ms": 22.6,
+     "p95Ms": 25.9,
+     "p99Ms": 181.3
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 332,
+     "throughput": 5.53,
+     "errorRate": 0,
+     "p50Ms": 30.7,
+     "p95Ms": 33.7,
+     "p99Ms": 36.8
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 332,
+     "throughput": 5.53,
+     "errorRate": 0,
+     "p50Ms": 32,
+     "p95Ms": 35.5,
+     "p99Ms": 37
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 436,
+     "throughput": 7.27,
+     "errorRate": 0,
+     "p50Ms": 403.7,
+     "p95Ms": 1182.7,
+     "p99Ms": 1501.8
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 436,
+     "throughput": 7.27,
+     "errorRate": 0,
+     "p50Ms": 170.9,
+     "p95Ms": 732.3,
+     "p99Ms": 1027.2
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 436,
+     "throughput": 7.27,
+     "errorRate": 0,
+     "p50Ms": 208.5,
+     "p95Ms": 853,
+     "p99Ms": 1131.8
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 436,
+     "throughput": 7.27,
+     "errorRate": 0,
+     "p50Ms": 258.9,
+     "p95Ms": 1004.7,
+     "p99Ms": 1293.7
+    }
+   ]
+  }
+ ]
+}

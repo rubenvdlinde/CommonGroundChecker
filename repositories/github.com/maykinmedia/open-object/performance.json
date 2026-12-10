@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/maykinmedia/open-object",
+   "ref": "4.3.0",
+   "commit": "57c89ac26584155153b53409fa038277411d87ce",
+   "measuredAt": "2026-12-10T10:45:31.746Z",
+   "notMeasured": "the endpoints of the generic read (/api/v2/permissions) answered without data; nothing is seeded for a generic read, so the run would time empty answers.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+    "images": [
+     "benchmark-maykinmedia-open-object-web:57c89ac26584@57acb7ef1f25",
+     "postgis/postgis:17-3.5@2ed748fc602d",
+     "redis:8@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "memoryMb": 15702,
+    "os": "Linux 7.0.0-1018-aws",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 2
+   },
+   "startupSeconds": 19,
+   "memory": null,
+   "operations": []
+  }
+ ]
+}

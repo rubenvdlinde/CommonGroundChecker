@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/open-zaak/vng-selectielijst",
+   "ref": "1.0.6",
+   "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b",
+   "measuredAt": "2026-12-10T10:46:18.432Z",
+   "notMeasured": "the endpoints of the generic read (/api/v1/procestypen, /api/v1/resultaattypeomschrijvingen, /api/v1/resultaten) answered without data; nothing is seeded for a generic read, so the run would time empty answers.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+    "images": [
+     "benchmark-open-zaak-vng-selectielijst-web:latest@df5cdc2f69ca",
+     "postgres:17@27aa017e1766",
+     "redis:latest@0c5aa71b4cd1"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpus": 4,
+    "memoryMb": 15983,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 2
+   },
+   "startupSeconds": 83,
+   "memory": null,
+   "operations": []
+  }
+ ]
+}
