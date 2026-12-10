@@ -36,10 +36,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:51:58.547Z",
+  "lastCheckedAt": "2026-12-10T17:28:24.698Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:02:54.638Z",
-  "updatedAt": "2026-12-09T14:51:58.547Z",
+  "updatedAt": "2026-12-10T17:28:24.698Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -50,26 +50,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-09T14-51-58-547Z",
+  "id": "2026-12-10T17-28-24-698Z",
   "repoId": "github.com/wearefrank/zaakbrug",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:51:58.547Z",
-  "createdAt": "2026-12-09T14:51:58.547Z",
+  "checkedAt": "2026-12-10T17:28:24.698Z",
+  "createdAt": "2026-12-10T17:28:24.698Z",
   "version": "v1.27.4",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "v1.27.4",
   "scannedRefKind": "release",
   "scannedCommit": "ebcc5b0842d1d528c373bed494a5e5a6d531e67a",
-  "score": 78,
-  "rating": 3.4,
+  "score": 83,
+  "rating": 3.5,
   "categoryRatings": {
-   "Governance": 2.6,
+   "Governance": 2.8,
    "Security": 3.5,
    "Architecture": 3,
    "Software Quality": 4.1,
    "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 1.8,
    "Standard for Public Code": 2.8,
+   "developer.overheid.nl": 4.1,
    "Performance": null,
    "AI readiness": 1.9
   },
@@ -82,11 +83,6 @@
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -234,6 +230,19 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
+   "repository-rules": {
+    "rating": 4.1,
+    "found": 5,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 0,
+    "expected": 4
+   },
    "response-time": {
     "rating": null
    },
@@ -266,7 +275,7 @@
   },
   "issueCounts": {
    "errors": 1,
-   "warnings": 35
+   "warnings": 39
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -510,7 +519,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -857,7 +866,7 @@
       "history": {
        "lastDocsChange": "2026-11-19T13:31:52+01:00",
        "lastCodeChange": "2026-11-25T15:51:50+00:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1105,7 +1114,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-09T14:52:55.848Z"
+      "checkedAt": "2026-12-10T17:29:26.341Z"
      },
      "linkHealth": {
       "counted": 34,
@@ -1265,12 +1274,12 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.md",
-    "evidence": [
-     "changelog.md"
-    ],
     "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "pass",
+    "message": "CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
+    "evidence": [
+     "CHANGELOG.md"
+    ],
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2273,14 +2282,13 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
-    "status": "pass",
-    "message": "Contributing guide found.",
-    "evidence": [
-     "CONTRIBUTING.md",
-     "docusaurus/docs/zaakbrug/_developer-guide/contributing.md"
-    ],
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
     "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+    "status": "pass",
+    "message": "CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
+    "evidence": [
+     "CONTRIBUTING.md"
+    ],
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2288,22 +2296,105 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
-    "status": "warn",
-    "message": "No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
-    "evidence": [],
     "referenceUrl": "https://opensource.guide/code-of-conduct/",
+    "status": "warn",
+    "message": "No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
     "starRating": 3
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
-    "status": "warn",
-    "message": "No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
-    "evidence": [],
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
     "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+    "status": "warn",
+    "message": "No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
+    "starRating": 3
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "pass",
+    "message": "README.md found. This passes MISSING_README_FILE of developer.overheid.nl.",
+    "evidence": [
+     "README.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENSE.md found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENSE.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "pass",
+    "message": "publiccode.yaml found. This passes MISSING_PUBLICCODE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "publiccode.yaml"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "warn",
+    "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
     "starRating": 3
    },
    {
@@ -2313,8 +2404,8 @@
     "status": "fail",
     "message": "Gitleaks found 2 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml.",
     "evidence": [
-     "jwt: src/main/configurations/Translate/Configuration_Translate_GeefZaakdetails_Lv01.xml:14",
-     "jwt: src/main/configurations/Translate/DeploymentSpecifics.properties:153"
+     "jwt: src/main/configurations/Translate/DeploymentSpecifics.properties:153",
+     "jwt: src/main/configurations/Translate/Configuration_Translate_GeefZaakdetails_Lv01.xml:14"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -2390,8 +2481,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub wearefrank/zaakbrug: 8 stars, 6 forks, 4 watchers (2026-12-09)",
-     "GitHub commits wearefrank/zaakbrug: 11 contributors, 3 from the owning organisation, 3 from other organisations, 5 unknown (2026-12-09)"
+     "GitHub wearefrank/zaakbrug: 8 stars, 6 forks, 4 watchers (2026-12-10)",
+     "GitHub commits wearefrank/zaakbrug: 11 contributors, 3 from the owning organisation, 3 from other organisations, 5 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2401,7 +2492,7 @@
        "source": "GitHub",
        "subject": "wearefrank/zaakbrug",
        "url": "https://github.com/wearefrank/zaakbrug",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2425,7 +2516,7 @@
        "subject": "wearefrank/zaakbrug",
        "url": "https://github.com/wearefrank/zaakbrug/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (wearefrank.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -2495,7 +2586,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 3.4 days",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 11 latest change requests opened by people between 2026-09-10 and 2026-12-02. 6 got a response; 5 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 11 latest change requests opened by people between 2026-09-11 and 2026-12-03. 6 got a response; 5 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -2506,7 +2597,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 23.3 hours",
-      "explanation": "The median time to the first comment by someone other than the author, over the 12 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 11 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 12 latest issues opened by people between 2026-09-11 and 2026-12-03. 1 got a response; 11 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": true
@@ -2526,8 +2617,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "bug",
@@ -4444,7 +4535,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -4534,7 +4625,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards."
+         "Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4559,7 +4650,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -4604,7 +4695,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
+      "rationale": "Measured: Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -4683,7 +4774,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4699,7 +4790,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4742,7 +4833,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -4751,7 +4842,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -5641,7 +5732,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5769,7 +5860,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6294,7 +6385,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.md"
+         "Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6360,7 +6451,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.md",
+      "rationale": "Measured: Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6396,10 +6487,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 61.7,
+  "durationSeconds": 67.1,
   "scanMode": "full",
   "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

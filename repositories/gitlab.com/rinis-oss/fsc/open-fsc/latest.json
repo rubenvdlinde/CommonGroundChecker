@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:53:30.922Z",
+  "lastCheckedAt": "2026-12-10T17:30:03.426Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:04:15.013Z",
-  "updatedAt": "2026-12-09T14:53:30.922Z",
+  "updatedAt": "2026-12-10T17:30:03.426Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,26 +42,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-09T14-53-30-922Z",
+  "id": "2026-12-10T17-30-03-426Z",
   "repoId": "gitlab.com/rinis-oss/fsc/open-fsc",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:53:30.922Z",
-  "createdAt": "2026-12-09T14:53:30.922Z",
+  "checkedAt": "2026-12-10T17:30:03.426Z",
+  "createdAt": "2026-12-10T17:30:03.426Z",
   "version": "v2.10.0",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "v2.10.0",
   "scannedRefKind": "release",
   "scannedCommit": "03d774ba450f6ad42b9c2fcc207512ee003b6970",
-  "score": 60,
-  "rating": 2.7,
+  "score": 59,
+  "rating": 2.8,
   "categoryRatings": {
-   "Governance": 2.3,
+   "Governance": 3.3,
    "Security": 2.2,
    "Architecture": 3,
    "Software Quality": 4.2,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 1.5,
    "Standard for Public Code": 2.3,
+   "developer.overheid.nl": 3.4,
    "Performance": null,
    "AI readiness": 2.1
   },
@@ -70,15 +71,10 @@
     "rating": 3.8
    },
    "ownership": {
-    "rating": 3
+    "rating": 5.5
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -226,6 +222,19 @@
    "sfpc-document-codebase-maturity": {
     "rating": 2.3
    },
+   "repository-rules": {
+    "rating": 3.4,
+    "found": 4,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 0,
+    "expected": 4
+   },
    "response-time": {
     "rating": null
    },
@@ -262,7 +271,7 @@
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 36
+   "warnings": 41
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -398,6 +407,7 @@
     "message": "No publiccode.yml file found. This file is mandatory for reuse in the Dutch public sector.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
+    "countedUnder": "publiccodefile",
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -407,7 +417,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -760,7 +770,7 @@
       "history": {
        "lastDocsChange": "2026-12-02T15:43:20+01:00",
        "lastCodeChange": "2026-12-09T08:46:48+00:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1102,7 +1112,7 @@
         "detail": "host not found"
        }
       ],
-      "checkedAt": "2026-12-09T14:53:36.279Z"
+      "checkedAt": "2026-12-10T17:30:09.420Z"
      },
      "linkHealth": {
       "counted": 46,
@@ -1262,12 +1272,12 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.md",
-    "evidence": [
-     "changelog.md"
-    ],
     "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "pass",
+    "message": "CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
+    "evidence": [
+     "CHANGELOG.md"
+    ],
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -1315,12 +1325,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 3.74 (threshold: 15)",
      "Max CCN: 63.00 (threshold: 30)",
-     "3      1     15      0       3 Error@19-21@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
-     "3      1     15      0       3 ErrorType@23-25@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
-     "6      1     21      1       6 NewIncorrectInputError@27-32@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/app/errors/errors.go",
-     "3      1     23      0       3 Error@1630-1632@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
-     "3      1     31      0       3 Error@1643-1645@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
-     "3      1     23      0       3 Error@1655-1657@/tmp/cgchecker-repo-Ubix7m/repo/txlog-api/ports/rest/api/server/rest-server.gen.go"
+     "3      1     15      0       3 Error@19-21@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/app/errors/errors.go",
+     "3      1     15      0       3 ErrorType@23-25@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/app/errors/errors.go",
+     "6      1     21      1       6 NewIncorrectInputError@27-32@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/app/errors/errors.go",
+     "3      1     23      0       3 Error@1630-1632@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
+     "3      1     31      0       3 Error@1643-1645@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/ports/rest/api/server/rest-server.gen.go",
+     "3      1     23      0       3 Error@1655-1657@/tmp/cgchecker-repo-XNn5YI/repo/txlog-api/ports/rest/api/server/rest-server.gen.go"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -2224,13 +2234,13 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "status": "pass",
-    "message": "Contributing guide found.",
+    "message": "CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
     "evidence": [
      "CONTRIBUTING.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2238,22 +2248,105 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
-    "status": "warn",
-    "message": "No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
-    "evidence": [],
     "referenceUrl": "https://opensource.guide/code-of-conduct/",
+    "status": "warn",
+    "message": "No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
     "starRating": 3
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
-    "status": "warn",
-    "message": "No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
-    "evidence": [],
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
     "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+    "status": "warn",
+    "message": "No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Found .gitlab/ci/security, which their rule does not see. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
+    "evidence": [
+     ".gitlab/ci/security"
+    ],
     "requirementLevel": "mandatory",
+    "starRating": 3
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "pass",
+    "message": "README.md found. This passes MISSING_README_FILE of developer.overheid.nl.",
+    "evidence": [
+     "README.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENSE found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENSE"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "warn",
+    "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
+    "evidence": [],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "warn",
+    "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
     "starRating": 3
    },
    {
@@ -2264,20 +2357,20 @@
     "message": "Gitleaks found 96 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 3 in tests, 0 in example data, 0 in documentation; they are listed so you can check them.",
     "evidence": [
      "kubernetes-secret-yaml: helm/deploy/gemeente-riemer/templates/internal-ca-secret.yaml:2",
-     "private-key: helm/deploy/rvrd/values.yaml:224",
-     "private-key: helm/deploy/rvrd/values.yaml:341",
-     "generic-api-key: helm/deploy/rvrd/values.yaml:563",
      "private-key: helm/deploy/vergunningsoftware-bv/values.yaml:197",
      "private-key: helm/deploy/vergunningsoftware-bv/values.yaml:314",
-     "kubernetes-secret-yaml: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:2",
-     "private-key: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:9",
      "private-key: helm/deploy/gemeente-riemer/values.yaml:131",
      "private-key: helm/deploy/gemeente-riemer/values.yaml:249",
+     "private-key: helm/deploy/shared/values.yaml:238",
+     "private-key: helm/deploy/shared/values.yaml:355",
+     "jwt: manager/ports/ext/rest/api/core.yaml:496",
+     "jwt: manager/ports/ext/rest/api/core.yaml:598",
+     "kubernetes-secret-yaml: helm/deploy/gemeente-stijns/templates/secret-outway-2-server-tls.yaml:2",
      "... and 86 more",
      "Not counted: 3 in tests, 0 in example data, 0 in documentation.",
+     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/cleanup_test.go:22 (tests, not counted)",
      "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:38 (tests, not counted)",
-     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:120 (tests, not counted)",
-     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/cleanup_test.go:22 (tests, not counted)"
+     "generic-api-key: controller/ports/administration/ui/authentication/oidc/pgsessionstore/pgessionstore_test.go:120 (tests, not counted)"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -2391,7 +2484,7 @@
     "status": "info",
     "message": "Usage from 1 source. Shown for information; never rated or compared.",
     "evidence": [
-     "gitlab.com rinis-oss/fsc/open-fsc: 7 stars, 10 forks (2026-12-09)"
+     "gitlab.com rinis-oss/fsc/open-fsc: 7 stars, 10 forks (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2401,7 +2494,7 @@
        "source": "gitlab.com",
        "subject": "rinis-oss/fsc/open-fsc",
        "url": "https://gitlab.com/rinis-oss/fsc/open-fsc",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2441,8 +2534,8 @@
       "id": "organizational-diversity",
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
-      "value": "4 organisations; largest 63%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (269 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 63% of the 81 commits whose organisation is known; 70% of the commits come from 2 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "value": "4 organisations; largest 64%",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (268 commits by people, after the .mailmap) and, the forge does not say which account made a commit, so personal and hidden addresses stay unknown. The largest is an organisation with one author, with 64% of the 80 commits whose organisation is known; 70% of the commits come from 2 of 6 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -2452,8 +2545,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "1.01",
-      "explanation": "123 change requests were closed (merged or not) and 122 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "1.04",
+      "explanation": "129 change requests were closed (merged or not) and 124 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2495,8 +2588,8 @@
     ],
     "sla": {
      "notMeasured": "issue response and fix times are read from GitHub only",
-     "from": "2026-12-09",
-     "to": "2026-12-09",
+     "from": "2026-12-10",
+     "to": "2026-12-10",
      "categories": [],
      "openBreaches": [],
      "openBreachCount": 0,
@@ -2505,7 +2598,7 @@
      "notes": []
     },
     "contributorOrigin": {
-     "eu": 80,
+     "eu": 79,
      "nonEu": 0,
      "unknown": 189,
      "scope": "the commits of the last 12 months",
@@ -2894,7 +2987,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -2924,7 +3017,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      }
     ],
@@ -3102,7 +3195,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3174,7 +3267,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3261,7 +3354,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3341,7 +3434,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: Open source: its development is public. 79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3433,7 +3526,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence.",
-         "80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3486,7 +3579,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence. 80 of 80 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence. 79 of 79 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 189 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -4074,7 +4167,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Organizational diversity of recent commits: 4 organisations; largest 63%."
+         "Organizational diversity of recent commits: 4 organisations; largest 64%."
         ]
        },
        "declared": null,
@@ -4158,7 +4251,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-make-the-codebase-reusable-and-portable",
-      "rationale": "Partly measured: Organizational diversity of recent commits: 4 organisations; largest 63%.",
+      "rationale": "Partly measured: Organizational diversity of recent commits: 4 organisations; largest 64%.",
       "confidence": "partial"
      },
      {
@@ -4226,7 +4319,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -4310,7 +4403,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards."
+         "Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4326,7 +4419,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -4362,7 +4455,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
+      "rationale": "Measured: Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -4435,7 +4528,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Found .gitlab/ci/security, which their rule does not see. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4451,7 +4544,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Found .gitlab/ci/security, which their rule does not see. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4485,7 +4578,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Found .gitlab/ci/security, which their rule does not see. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -4494,7 +4587,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Found .gitlab/ci/security, which their rule does not see. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -5353,7 +5446,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5481,7 +5574,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6006,7 +6099,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.md"
+         "Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6072,7 +6165,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.md",
+      "rationale": "Measured: Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6108,10 +6201,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 28,
+  "durationSeconds": 27.3,
   "scanMode": "full",
-  "scanModeReason": "the code changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "scanModeReason": "the checklist version changed",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

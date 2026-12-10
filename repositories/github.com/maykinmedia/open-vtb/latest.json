@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:39:58.479Z",
+  "lastCheckedAt": "2026-12-10T17:16:28.400Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:00:31.398Z",
-  "updatedAt": "2026-12-09T14:39:58.479Z",
+  "updatedAt": "2026-12-10T17:16:28.400Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,17 +42,17 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-09T14-39-58-479Z",
+  "id": "2026-12-10T17-16-28-400Z",
   "repoId": "github.com/maykinmedia/open-vtb",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:39:58.479Z",
-  "createdAt": "2026-12-09T14:39:58.479Z",
+  "checkedAt": "2026-12-10T17:16:28.400Z",
+  "createdAt": "2026-12-10T17:16:28.400Z",
   "version": "v0.2.0",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "0.2.0",
   "scannedRefKind": "tag",
   "scannedCommit": "83972bfe288e5d2f7f4345e4e891529b4a1d0535",
-  "score": 80,
+  "score": 81,
   "rating": 3.2,
   "categoryRatings": {
    "Governance": 3,
@@ -62,6 +62,7 @@
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.6,
    "Standard for Public Code": 2.4,
+   "developer.overheid.nl": 3.4,
    "Performance": null,
    "AI readiness": 2.4
   },
@@ -70,15 +71,10 @@
     "rating": 3.1
    },
    "ownership": {
-    "rating": 3
+    "rating": 5.5
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -224,7 +220,20 @@
     "rating": 4
    },
    "sfpc-document-codebase-maturity": {
-    "rating": 2.3
+    "rating": 2.1
+   },
+   "repository-rules": {
+    "rating": 3.4,
+    "found": 4,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 0,
+    "expected": 4
    },
    "response-time": {
     "rating": null
@@ -261,7 +270,7 @@
   },
   "issueCounts": {
    "errors": 3,
-   "warnings": 29
+   "warnings": 36
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -404,6 +413,7 @@
     "message": "No publiccode.yml file found. This file is mandatory for reuse in the Dutch public sector.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
+    "countedUnder": "publiccodefile",
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -413,7 +423,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -793,7 +803,7 @@
       "history": {
        "lastDocsChange": "2026-10-06T11:54:28+02:00",
        "lastCodeChange": "2026-10-06T11:54:28+02:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1151,7 +1161,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-09T14:41:00.499Z"
+      "checkedAt": "2026-12-10T17:17:32.070Z"
      },
      "linkHealth": {
       "counted": 50,
@@ -1310,15 +1320,15 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.rst, docs/changelog.rst",
+    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "warn",
+    "message": "No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
     "evidence": [
-     "changelog.rst",
+     "CHANGELOG.rst",
      "docs/changelog.rst"
     ],
-    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
     "requirementLevel": "recommended",
-    "starRating": 5
+    "starRating": 3
    },
    {
     "id": "tests",
@@ -2672,13 +2682,13 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "status": "pass",
-    "message": "Contributing guide found.",
+    "message": "CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
     "evidence": [
      "CONTRIBUTING.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2686,27 +2696,111 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
+    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "status": "pass",
-    "message": "Code of Conduct file found.",
+    "message": "CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
     "evidence": [
      "CODE_OF_CONDUCT.md"
     ],
-    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "status": "pass",
-    "message": "Security policy file found.",
+    "message": "SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
     "evidence": [
      "SECURITY.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "requirementLevel": "mandatory",
     "starRating": 5
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "warn",
+    "message": "No README.md where developer.overheid.nl looks, so MISSING_README_FILE fails. Found README.rst, docker/observability/README.md, log/README.rst, src/openvtb/conf/locale/README, which their rule does not see. Their rule looks for README.md in the root, exactly so named.",
+    "evidence": [
+     "README.rst",
+     "docker/observability/README.md",
+     "log/README.rst",
+     "src/openvtb/conf/locale/README"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENSE.md found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENSE.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "warn",
+    "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
+    "evidence": [],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "warn",
+    "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "secretscanning",
@@ -2721,14 +2815,39 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:1114",
      "generic-api-key: docker/keycloak/data/test-realm.json:1180",
      "Not counted: 107 in tests, 0 in example data, 0 in documentation.",
-     "generic-api-key: src/openvtb/components/berichten/api/tests/test_auth.py:44 (tests, not counted)",
-     "generic-api-key: src/openvtb/components/taken/api/tests/test_auth.py:44 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
      "generic-api-key: src/openvtb/accounts/tests/factories.py:54 (tests, not counted)",
-     "generic-api-key: src/openvtb/components/verzoeken/api/tests/test_auth.py:51 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:60 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:60 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:98 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:136 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:174 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:212 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:250 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:288 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:326 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
+     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:139 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:250 (tests, not counted)",
+     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:47 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:95 (tests, not counted)",
+     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:132 (tests, not counted)",
      "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
      "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
      "generic-api-key: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
@@ -2740,31 +2859,6 @@
      "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
-     "jwt: src/openvtb/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:98 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:136 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:174 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:212 (tests, not counted)",
-     "jwt: src/openvtb/components/verzoeken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_get.yaml:250 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_oidc_create_user_false.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/berichten/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:21 (tests, not counted)",
-     "jwt: src/openvtb/components/taken/api/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token_username_password.yaml:60 (tests, not counted)",
      "... and 7 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2857,9 +2951,9 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub maykinmedia/open-vtb: 8,021 pulls in total (2026-12-09)",
-     "GitHub maykinmedia/open-vtb: 3 stars, 1 forks, 0 watchers (2026-12-09)",
-     "GitHub commits maykinmedia/open-vtb: 7 contributors, 5 from the owning organisation, 1 from other organisations, 1 unknown (2026-12-09)"
+     "Docker Hub maykinmedia/open-vtb: 8,032 pulls in total (2026-12-10)",
+     "GitHub maykinmedia/open-vtb: 3 stars, 1 forks, 0 watchers (2026-12-10)",
+     "GitHub commits maykinmedia/open-vtb: 7 contributors, 5 from the owning organisation, 1 from other organisations, 1 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2870,11 +2964,11 @@
        "subject": "maykinmedia/open-vtb",
        "url": "https://hub.docker.com/r/maykinmedia/open-vtb",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 8021
+         "value": 8032
         }
        ]
       },
@@ -2884,7 +2978,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/open-vtb",
        "url": "https://github.com/maykinmedia/open-vtb",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2908,7 +3002,7 @@
        "subject": "maykinmedia/open-vtb",
        "url": "https://github.com/maykinmedia/open-vtb/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -2978,7 +3072,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 7 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 11 got a response; 4 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-11 and 2026-12-03. 11 got a response; 4 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2989,7 +3083,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 10.0 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 14 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-11 and 2026-12-03. 1 got a response; 14 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -3009,8 +3103,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "feature-request",
@@ -4885,7 +4979,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -4969,7 +5063,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct pass. Code of Conduct file found."
+         "Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -4994,7 +5088,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -5030,7 +5124,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct pass. Code of Conduct file found.",
+      "rationale": "Measured: Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -5125,7 +5219,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy pass. Security policy file found."
+         "Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5177,7 +5271,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy pass. Security policy file found.",
+      "rationale": "Measured: Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -6037,7 +6131,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6165,7 +6259,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6629,13 +6723,13 @@
     "title": "Document codebase maturity",
     "description": "Clearly signalling a codebase's maturity helps others decide whether to use and contribute to it. A codebase version's maturity includes the maturity of its dependencies. Understanding how a codebase has evolved is key to understanding the codebase and how to contribute to it.",
     "status": "fail",
-    "rating": 2.32,
-    "message": "36% compliant (MUST weighs 3, SHOULD 1, MAY 0). 3 met, 0 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
+    "rating": 2.09,
+    "message": "32% compliant (MUST weighs 3, SHOULD 1, MAY 0). 2 met, 1 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/document-codebase-maturity.html",
     "sfpc": {
      "criterionId": "document-codebase-maturity",
-     "compliance": 0.36363636363636365,
+     "compliance": 0.3181818181818182,
      "mustsMet": false,
      "requirements": [
       {
@@ -6684,13 +6778,13 @@
        "id": "document-codebase-maturity.4",
        "level": "SHOULD",
        "text": "The codebase SHOULD contain a log of changes from version to version, for example in the `CHANGELOG`.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst"
+         "Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -6753,10 +6847,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "document-codebase-maturity.4",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst",
+      "rationale": "Measured: Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -6792,10 +6886,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 64.8,
+  "durationSeconds": 66.6,
   "scanMode": "full",
   "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

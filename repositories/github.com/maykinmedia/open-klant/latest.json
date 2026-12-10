@@ -32,10 +32,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:34:37.884Z",
+  "lastCheckedAt": "2026-12-10T17:11:07.571Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:59:57.462Z",
-  "updatedAt": "2026-12-09T14:34:37.884Z",
+  "updatedAt": "2026-12-10T17:11:07.571Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -48,18 +48,18 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-09T14-34-37-884Z",
+  "id": "2026-12-10T17-11-07-571Z",
   "repoId": "github.com/maykinmedia/open-klant",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:34:37.884Z",
-  "createdAt": "2026-12-09T14:34:37.884Z",
+  "checkedAt": "2026-12-10T17:11:07.571Z",
+  "createdAt": "2026-12-10T17:11:07.571Z",
   "version": "v2.19.2",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "2.19.2",
   "scannedRefKind": "tag",
   "scannedCommit": "ac8b824d1e00c1d2db58d8f8f2015b29a8e20210",
-  "score": 80,
-  "rating": 3.1,
+  "score": 81,
+  "rating": 3.2,
   "categoryRatings": {
    "Governance": 3,
    "Security": 3.2,
@@ -68,7 +68,8 @@
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.8,
    "Standard for Public Code": 2.5,
-   "Performance": null,
+   "developer.overheid.nl": 3.4,
+   "Performance": 3.6,
    "AI readiness": 2.4
   },
   "aspectRatings": {
@@ -76,15 +77,10 @@
     "rating": 3.1
    },
    "ownership": {
-    "rating": 3
+    "rating": 5.5
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -230,13 +226,26 @@
     "rating": 4
    },
    "sfpc-document-codebase-maturity": {
-    "rating": 2.3
+    "rating": 2.1
+   },
+   "repository-rules": {
+    "rating": 3.4,
+    "found": 4,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 0,
+    "expected": 4
    },
    "response-time": {
-    "rating": null
+    "rating": 2.9
    },
    "error-rate": {
-    "rating": null
+    "rating": 5.5
    },
    "resources": {
     "rating": null
@@ -268,7 +277,7 @@
   },
   "issueCounts": {
    "errors": 3,
-   "warnings": 31
+   "warnings": 38
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -408,6 +417,7 @@
     "message": "No publiccode.yml file found. This file is mandatory for reuse in the Dutch public sector.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
+    "countedUnder": "publiccodefile",
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -417,7 +427,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -793,7 +803,7 @@
       "history": {
        "lastDocsChange": "2026-10-30T10:57:20+01:00",
        "lastCodeChange": "2026-10-30T10:57:20+01:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1151,7 +1161,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-09T14:35:34.769Z"
+      "checkedAt": "2026-12-10T17:12:06.296Z"
      },
      "linkHealth": {
       "counted": 49,
@@ -1308,15 +1318,15 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.rst, docs/changelog.rst",
+    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "warn",
+    "message": "No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
     "evidence": [
-     "changelog.rst",
+     "CHANGELOG.rst",
      "docs/changelog.rst"
     ],
-    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
     "requirementLevel": "recommended",
-    "starRating": 5
+    "starRating": 3
    },
    {
     "id": "tests",
@@ -1364,7 +1374,7 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 3.06 (threshold: 15)",
      "Max CCN: 37.00 (threshold: 30)",
-     "24      6    115      2      34 _prevent_protected_error_for_self_contained_identificatoren@296-329@/tmp/cgchecker-repo-YJ48EN/repo/src/openklant/management/commands/delete_klantcontacten_not_related_to_zaken.py",
+     "24      6    115      2      34 _prevent_protected_error_for_self_contained_identificatoren@296-329@/tmp/cgchecker-repo-i2qCqo/repo/src/openklant/management/commands/delete_klantcontacten_not_related_to_zaken.py",
      "!!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
@@ -2656,13 +2666,13 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "status": "pass",
-    "message": "Contributing guide found.",
+    "message": "CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
     "evidence": [
      "CONTRIBUTING.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2670,27 +2680,111 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
+    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "status": "pass",
-    "message": "Code of Conduct file found.",
+    "message": "CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
     "evidence": [
      "CODE_OF_CONDUCT.md"
     ],
-    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "status": "pass",
-    "message": "Security policy file found.",
+    "message": "SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
     "evidence": [
      "SECURITY.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "requirementLevel": "mandatory",
     "starRating": 5
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "warn",
+    "message": "No README.md where developer.overheid.nl looks, so MISSING_README_FILE fails. Found README.rst, docker/observability/README.md, docker/setup_configuration/Readme.md, src/openklant/conf/locale/README, which their rule does not see. Their rule looks for README.md in the root, exactly so named.",
+    "evidence": [
+     "README.rst",
+     "docker/observability/README.md",
+     "docker/setup_configuration/Readme.md",
+     "src/openklant/conf/locale/README"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENSE.md found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENSE.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "warn",
+    "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
+    "evidence": [],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "warn",
+    "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "secretscanning",
@@ -2705,33 +2799,30 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:756",
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 85 in tests, 0 in example data, 34 in documentation.",
-     "generic-api-key: src/openklant/accounts/tests/factories.py:78 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_not_yet_valid_due_to_future_begin.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_no_begin_with_future_end.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_within_geldigheid_window.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_patch_with_valid_kanaal.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_put_with_invalid_kanaal.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_put_with_valid_kanaal.yaml:10 (tests, not counted)",
      "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_referentielijsten_returns_empty_list.yaml:10 (tests, not counted)",
      "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_valid_kanaal.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_open_ended_eind.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_patch_with_invalid_kanaal.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_begin_in_past_no_end.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_put_with_invalid_kanaal.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_put_with_valid_kanaal.yaml:10 (tests, not counted)",
      "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_invalid_kanaal.yaml:10 (tests, not counted)",
      "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_expired_due_to_past_eind.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_status_check_connection_failed.yaml:10 (tests, not counted)",
-     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_success.yaml:10 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_all_fields.yaml:5 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_all_fields.yaml:13 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_empty_database.yaml:10 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_existing_tokens.yaml:5 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_existing_tokens.yaml:10 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_idempotent.yaml:13 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_email.yaml:5 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_email.yaml:13 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_identifier.yaml:5 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_identifier.yaml:13 (tests, not counted)",
-     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_token.yaml:13 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_not_yet_valid_due_to_future_begin.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_begin_in_past_no_end.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_within_geldigheid_window.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_no_begin_with_future_end.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_kanaal_valid_open_ended_eind.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_patch_with_invalid_kanaal.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/components/klantinteracties/api/tests/files/vcr_cassettes/KanaalValidatorAPITestCase/test_patch_with_valid_kanaal.yaml:10 (tests, not counted)",
+     "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:257 (tests, not counted)",
      "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
      "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
      "generic-api-key: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
@@ -2743,12 +2834,15 @@
      "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openklant/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:257 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:13 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:19 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:25 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:43 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:46 (tests, not counted)",
-     "generic-api-key: src/openklant/components/token/tests/test_migrations.py:52 (tests, not counted)",
+     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_status_check_ok_returns_http_status_and_items.yaml:10 (tests, not counted)",
+     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_status_check_ok_returns_http_status_and_items.yaml:60 (tests, not counted)",
+     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_status_check_ok_returns_http_status_and_items.yaml:105 (tests, not counted)",
+     "jwt: src/openklant/config/tests/files/vcr_cassettes/ReferentielijstenConfigAdminTests/test_success.yaml:10 (tests, not counted)",
+     "generic-api-key: src/openklant/setup_configuration/tests/files/token_all_fields.yaml:5 (tests, not counted)",
+     "generic-api-key: src/openklant/setup_configuration/tests/files/token_all_fields.yaml:13 (tests, not counted)",
+     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_token.yaml:13 (tests, not counted)",
+     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_email.yaml:5 (tests, not counted)",
+     "generic-api-key: src/openklant/setup_configuration/tests/files/token_invalid_email.yaml:13 (tests, not counted)",
      "... and 7 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2852,10 +2946,10 @@
     "status": "info",
     "message": "Usage from 4 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "npm Open Klant: not measured: HTTP 405 (2026-12-09)",
-     "Docker Hub maykinmedia/open-klant: 220,072 pulls in total (2026-12-09)",
-     "GitHub maykinmedia/open-klant: 7 stars, 5 forks, 5 watchers (2026-12-09)",
-     "GitHub commits maykinmedia/open-klant: 10 contributors, 7 from the owning organisation, 2 from other organisations, 1 unknown (2026-12-09)"
+     "npm Open Klant: not measured: HTTP 405 (2026-12-10)",
+     "Docker Hub maykinmedia/open-klant: 220,419 pulls in total (2026-12-10)",
+     "GitHub maykinmedia/open-klant: 7 stars, 5 forks, 5 watchers (2026-12-10)",
+     "GitHub commits maykinmedia/open-klant: 10 contributors, 7 from the owning organisation, 2 from other organisations, 1 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2866,7 +2960,7 @@
        "subject": "Open Klant",
        "url": "https://www.npmjs.com/package/Open Klant",
        "caveat": "Counts every download of the package, including CI builds and mirrors, not installations.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [],
        "notMeasured": "HTTP 405"
       },
@@ -2877,11 +2971,11 @@
        "subject": "maykinmedia/open-klant",
        "url": "https://hub.docker.com/r/maykinmedia/open-klant",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 220072
+         "value": 220419
         }
        ]
       },
@@ -2891,7 +2985,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/open-klant",
        "url": "https://github.com/maykinmedia/open-klant",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2915,7 +3009,7 @@
        "subject": "maykinmedia/open-klant",
        "url": "https://github.com/maykinmedia/open-klant/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -2963,7 +3057,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": "3 organisations; largest 99%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (281 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykinmedia.nl (7 authors), with 99% of the 277 commits whose organisation is known; 1% of the commits come from 1 of 10 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (278 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykinmedia.nl (7 authors), with 99% of the 274 commits whose organisation is known; 1% of the commits come from 1 of 10 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -2973,8 +3067,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "0.95",
-      "explanation": "20 change requests were closed (merged or not) and 21 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "0.90",
+      "explanation": "19 change requests were closed (merged or not) and 21 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -2985,7 +3079,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 6 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 15 got a response; 0 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-11 and 2026-12-03. 15 got a response; 0 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2996,7 +3090,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 24.0 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 14 latest issues opened by people between 2026-09-10 and 2026-12-02. 2 got a response; 12 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-11 and 2026-12-03. 2 got a response; 13 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -3016,8 +3110,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "bug",
@@ -3175,7 +3269,7 @@
      ]
     },
     "contributorOrigin": {
-     "eu": 277,
+     "eu": 274,
      "nonEu": 0,
      "unknown": 4,
      "scope": "the commits of the last 12 months",
@@ -3625,7 +3719,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3655,7 +3749,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      }
     ],
@@ -3823,7 +3917,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3904,7 +3998,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -3991,7 +4085,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+         "274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
          "Owner Maykin (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile."
         ],
         "maxAnswerId": "5"
@@ -4073,7 +4167,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months. Owner Maykin (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
+      "rationale": "Partly measured: Open source: its development is public. 274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months. Owner Maykin (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
       "confidence": "partial"
      },
      {
@@ -4179,7 +4273,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence.",
-         "277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -4250,7 +4344,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence. 277 of 277 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence. 274 of 274 commits of known origin come from the EU/EEA (100%), read from country-code email domains and, for 2 commits, from the location on the author's public profile; 4 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -4976,7 +5070,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5060,7 +5154,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct pass. Code of Conduct file found."
+         "Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5085,7 +5179,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -5121,7 +5215,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct pass. Code of Conduct file found.",
+      "rationale": "Measured: Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -5216,7 +5310,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy pass. Security policy file found."
+         "Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -5268,7 +5362,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy pass. Security policy file found.",
+      "rationale": "Measured: Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -6128,7 +6222,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6256,7 +6350,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6720,13 +6814,13 @@
     "title": "Document codebase maturity",
     "description": "Clearly signalling a codebase's maturity helps others decide whether to use and contribute to it. A codebase version's maturity includes the maturity of its dependencies. Understanding how a codebase has evolved is key to understanding the codebase and how to contribute to it.",
     "status": "fail",
-    "rating": 2.32,
-    "message": "36% compliant (MUST weighs 3, SHOULD 1, MAY 0). 3 met, 0 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
+    "rating": 2.09,
+    "message": "32% compliant (MUST weighs 3, SHOULD 1, MAY 0). 2 met, 1 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/document-codebase-maturity.html",
     "sfpc": {
      "criterionId": "document-codebase-maturity",
-     "compliance": 0.36363636363636365,
+     "compliance": 0.3181818181818182,
      "mustsMet": false,
      "requirements": [
       {
@@ -6775,13 +6869,13 @@
        "id": "document-codebase-maturity.4",
        "level": "SHOULD",
        "text": "The codebase SHOULD contain a log of changes from version to version, for example in the `CHANGELOG`.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst"
+         "Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -6844,10 +6938,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "document-codebase-maturity.4",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst",
+      "rationale": "Measured: Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -6877,16 +6971,163 @@
     "title": "Performance benchmark",
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
-    "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
-    "evidence": [],
+    "status": "pass",
+    "rating": 3.6,
+    "starRating": 4,
+    "aspectRatings": {
+     "response-time": 2.9,
+     "error-rate": 5.5
+    },
+    "message": "Klantinteracties API (partijen), 1000 objects, 10 virtual users: list p95 998 ms, search p95 275 ms, read p95 401 ms, create p95 617 ms; 0.00% of all requests failed.",
+    "evidence": [
+     "list: p50 575 ms, p95 998 ms, p99 1198 ms, 9.4 req/s, 0.00% failed",
+     "search: p50 68 ms, p95 275 ms, p99 394 ms, 9.4 req/s, 0.00% failed",
+     "read: p50 112 ms, p95 401 ms, p99 508 ms, 9.4 req/s, 0.00% failed",
+     "create: p50 199 ms, p95 617 ms, p99 728 ms, 9.4 req/s, 0.00% failed"
+    ],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.0.0",
+     "repoUrl": "https://github.com/maykinmedia/open-klant",
+     "ref": "2.19.2",
+     "commit": "ac8b824d1e00c1d2db58d8f8f2015b29a8e20210",
+     "measuredAt": "2026-12-10T10:45:47.673Z",
+     "notMeasured": null,
+     "scenario": {
+      "id": "klantinteracties-partijen",
+      "version": "1",
+      "title": "Klantinteracties API (partijen)",
+      "generic": false
+     },
+     "deployment": {
+      "path": "repository-compose",
+      "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000",
+      "images": [
+       "benchmark-maykinmedia-open-klant-web:ac8b824d1e00@dca59b9d8cd0",
+       "postgres:17@27aa017e1766",
+       "redis:8@0c5aa71b4cd1"
+      ]
+     },
+     "dataset": {
+      "objects": 1000,
+      "seed": "cgc-benchmark-1"
+     },
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10
+      ]
+     },
+     "machine": {
+      "cpuModel": "AMD EPYC 7763 64-Core Processor",
+      "cpus": 4,
+      "memoryMb": 15984,
+      "os": "Linux 7.0.0-1020-azure",
+      "docker": "28.0.4",
+      "k6": "1.4.2",
+      "loadAverage": 1.3
+     },
+     "startupSeconds": 21,
+     "memory": {
+      "atRestMb": 564,
+      "underLoadMb": 674
+     },
+     "operations": [
+      {
+       "operation": "list",
+       "vus": 1,
+       "requests": 356,
+       "throughput": 5.93,
+       "errorRate": 0,
+       "p50Ms": 123,
+       "p95Ms": 216,
+       "p99Ms": 228.7
+      },
+      {
+       "operation": "search",
+       "vus": 1,
+       "requests": 356,
+       "throughput": 5.93,
+       "errorRate": 0,
+       "p50Ms": 8.8,
+       "p95Ms": 10.3,
+       "p99Ms": 13
+      },
+      {
+       "operation": "read",
+       "vus": 1,
+       "requests": 356,
+       "throughput": 5.93,
+       "errorRate": 0,
+       "p50Ms": 14.4,
+       "p95Ms": 17,
+       "p99Ms": 20.6
+      },
+      {
+       "operation": "create",
+       "vus": 1,
+       "requests": 356,
+       "throughput": 5.93,
+       "errorRate": 0,
+       "p50Ms": 17.8,
+       "p95Ms": 21.1,
+       "p99Ms": 107.7
+      },
+      {
+       "operation": "list",
+       "vus": 10,
+       "requests": 562,
+       "throughput": 9.37,
+       "errorRate": 0,
+       "p50Ms": 575.1,
+       "p95Ms": 998.1,
+       "p99Ms": 1198
+      },
+      {
+       "operation": "search",
+       "vus": 10,
+       "requests": 562,
+       "throughput": 9.37,
+       "errorRate": 0,
+       "p50Ms": 68.4,
+       "p95Ms": 274.5,
+       "p99Ms": 393.8
+      },
+      {
+       "operation": "read",
+       "vus": 10,
+       "requests": 562,
+       "throughput": 9.37,
+       "errorRate": 0,
+       "p50Ms": 111.9,
+       "p95Ms": 400.7,
+       "p99Ms": 508
+      },
+      {
+       "operation": "create",
+       "vus": 10,
+       "requests": 562,
+       "throughput": 9.37,
+       "errorRate": 0,
+       "p50Ms": 199.4,
+       "p95Ms": 616.5,
+       "p99Ms": 728.4
+      }
+     ]
+    },
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 60.3,
+  "durationSeconds": 61.3,
   "scanMode": "full",
   "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

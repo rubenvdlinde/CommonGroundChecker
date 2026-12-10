@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:04:47.118Z",
+  "lastCheckedAt": "2026-12-10T16:18:01.042Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:53:26.722Z",
-  "updatedAt": "2026-12-09T14:04:47.118Z",
+  "updatedAt": "2026-12-10T16:18:01.042Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,26 +44,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-09T14-04-47-118Z",
+  "id": "2026-12-10T16-18-01-042Z",
   "repoId": "github.com/ConductionNL/dossiq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:04:47.118Z",
-  "createdAt": "2026-12-09T14:04:47.118Z",
+  "checkedAt": "2026-12-10T16:18:01.042Z",
+  "createdAt": "2026-12-10T16:18:01.042Z",
   "version": "v0.4.0",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "development",
   "scannedRefKind": "branch",
-  "scannedCommit": "90c106b382744fbc39f502a4f22811731c6a6bb3",
-  "score": 97,
-  "rating": 4.6,
+  "scannedCommit": "63df45ba8725f1051da8ca7c6ca966fccaa181d9",
+  "score": 93,
+  "rating": 4.4,
   "categoryRatings": {
    "Governance": 5.4,
    "Security": 4.4,
-   "Architecture": 4.3,
+   "Architecture": 3,
    "Software Quality": 4.9,
    "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 3.9,
    "Standard for Public Code": 3.5,
+   "developer.overheid.nl": 5.5,
    "Performance": null,
    "AI readiness": 5.1
   },
@@ -76,11 +77,6 @@
    },
    "maintenance": {
     "rating": 5.5
-   },
-   "community-documents": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -116,7 +112,7 @@
     "rating": 4.3
    },
    "api": {
-    "rating": 4.3
+    "rating": 3
    },
    "layering": {
     "rating": 5.5
@@ -228,6 +224,19 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
+   "repository-rules": {
+    "rating": 5.5,
+    "found": 7,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 1,
+    "expected": 4
+   },
    "response-time": {
     "rating": null
    },
@@ -253,13 +262,14 @@
   "endorsement": {
    "passed": false,
    "reasons": [
+    "Mandatory criterion fails: API Design Rules",
     "publiccode.yml developmentStatus is beta; Suitable needs stable",
     "publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"
    ]
   },
   "issueCounts": {
-   "errors": 0,
-   "warnings": 18
+   "errors": 1,
+   "warnings": 20
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -270,7 +280,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 419,992 lines of code, 36,929 functions, 36,868 files analyzed.",
+    "message": "Code metrics: 427,469 lines of code, 37,709 functions, 37,643 files analyzed.",
     "evidence": [
      ".php-cs-fixer.dist.php",
      "appinfo/routes.php",
@@ -283,9 +293,9 @@
      "docs/src/components/HomepageFeatures/index.js",
      "docs/src/pages/compare.js",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 419,992",
-     "Function count: 36,929",
-     "Files analyzed: 36,868"
+     "Total lines of code (NLOC): 427,469",
+     "Function count: 37,709",
+     "Files analyzed: 37,643"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -366,7 +376,7 @@
     "referenceUrl": "https://reuse.software/spec/",
     "status": "pass",
     "starRating": 4,
-    "message": "99.9% of 9327 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+    "message": "99.9% of 9405 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "scripts/packages/handelsregister/inschrijving.py",
      "scripts/packages/handelsregister/kvklib.py",
@@ -579,7 +589,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [
       {
        "path": "declarations.yml",
@@ -1260,7 +1270,7 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 5.5,
-    "message": "7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5853 documentation files, built with Docusaurus.",
+    "message": "7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5854 documentation files, built with Docusaurus.",
     "evidence": [
      "Installation and deployment: docs/Installation/demo-environment.md",
      "Installation and deployment: docs/i18n/nl/docusaurus-plugin-content-docs/current/installation.md",
@@ -1432,7 +1442,7 @@
       }
      ],
      "signals": {
-      "docFiles": 5853,
+      "docFiles": 5854,
       "kinds": {
        "install": [
         "docs/Installation/demo-environment.md",
@@ -1561,9 +1571,9 @@
       },
       "sampled": 60,
       "history": {
-       "lastDocsChange": "2026-12-09T04:41:41+00:00",
-       "lastCodeChange": "2026-12-09T08:56:02+01:00",
-       "windowStart": "2025-12-09"
+       "lastDocsChange": "2026-12-10T15:59:54+00:00",
+       "lastCodeChange": "2026-12-10T16:02:23+00:00",
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1641,8 +1651,8 @@
     "description": "The documentation is published on a site that answers, and the links in it work.",
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "rating": 4.58,
-    "message": "Documentation site answers: https://dossiq.conduction.nl. 18 of 196 links broken (9%): 36 external links checked, 163 links within the repository. 3 external links refused the checker or did not answer in time; they do not count.",
+    "rating": 4.59,
+    "message": "Documentation site answers: https://dossiq.conduction.nl. 18 of 197 links broken (9%): 36 external links checked, 163 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: https://dossiq.conduction.nl answers (200)",
      "Broken link: https://forumstandaardisatie.nl/open-standaarden/nl-gov-cloudevents (404)",
@@ -1724,8 +1734,8 @@
        },
        {
         "url": "https://codeberg.org/Conduction/dossiq",
-        "outcome": "unreachable",
-        "detail": "timed out"
+        "outcome": "ok",
+        "detail": "200"
        },
        {
         "url": "https://github.com/ConductionNL/dossiq.git",
@@ -1873,12 +1883,12 @@
         "detail": "host not found"
        }
       ],
-      "checkedAt": "2026-12-09T14:05:49.050Z"
+      "checkedAt": "2026-12-10T16:19:02.836Z"
      },
      "linkHealth": {
-      "counted": 196,
+      "counted": 197,
       "broken": 18,
-      "share": 0.09183673469387756
+      "share": 0.09137055837563451
      }
     },
     "frameworkAnswers": [
@@ -1902,9 +1912,9 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 5.5,
-    "message": "Documentation last changed 2026-12-09, code 2026-12-09 (0 days apart).",
+    "message": "Documentation last changed 2026-12-10, code 2026-12-10 (0 days apart).",
     "evidence": [
-     "Up to date: Documentation last changed 2026-12-09, code 2026-12-09 (0 days apart)."
+     "Up to date: Documentation last changed 2026-12-10, code 2026-12-10 (0 days apart)."
     ],
     "docs": {
      "part": "freshness",
@@ -1917,7 +1927,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Documentation last changed 2026-12-09, code 2026-12-09 (0 days apart)."
+         "Documentation last changed 2026-12-10, code 2026-12-10 (0 days apart)."
         ]
        },
        "declared": null,
@@ -1926,8 +1936,8 @@
       }
      ],
      "freshness": {
-      "lastDocsChange": "2026-12-09T04:41:41+00:00",
-      "lastCodeChange": "2026-12-09T08:56:02+01:00",
+      "lastDocsChange": "2026-12-10T15:59:54+00:00",
+      "lastCodeChange": "2026-12-10T16:02:23+00:00",
       "lastRelease": null,
       "lagDays": 0
      }
@@ -1939,7 +1949,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "docsfreshness",
-      "rationale": "Measured: Documentation last changed 2026-12-09, code 2026-12-09 (0 days apart).",
+      "rationale": "Measured: Documentation last changed 2026-12-10, code 2026-12-10 (0 days apart).",
       "confidence": "measured"
      }
     ],
@@ -2036,12 +2046,12 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.md",
-    "evidence": [
-     "changelog.md"
-    ],
     "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "pass",
+    "message": "CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
+    "evidence": [
+     "CHANGELOG.md"
+    ],
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2091,12 +2101,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.66 (threshold: 15)",
      "Max CCN: 27.00 (threshold: 30)",
-     "2      1      9      1       2 getError@20-21@/tmp/cgchecker-repo-L4DloW/repo/src/store/modules/settings.js",
-     "2      1      9      1       2 getError@14-15@/tmp/cgchecker-repo-L4DloW/repo/src/store/modules/zgwMapping.js",
-     "13      2     40      1      14 failedActionsWarning@40-53@/tmp/cgchecker-repo-L4DloW/repo/src/utils/transitionOutcome.js",
-     "10      3     32      1      10 getDurationError@89-98@/tmp/cgchecker-repo-L4DloW/repo/src/utils/durationHelpers.js",
-     "4      1      9      0       5 script.onerror@62-66@/tmp/cgchecker-repo-L4DloW/repo/src/utils/filinqCompare.js",
-     "30      6     90      1      32 assistantErrorMessage@55-86@/tmp/cgchecker-repo-L4DloW/repo/src/utils/assistantHelpers.js"
+     "2      1      9      1       2 getError@20-21@/tmp/cgchecker-repo-iO3lfr/repo/src/store/modules/settings.js",
+     "2      1      9      1       2 getError@14-15@/tmp/cgchecker-repo-iO3lfr/repo/src/store/modules/zgwMapping.js",
+     "13      2     40      1      14 failedActionsWarning@40-53@/tmp/cgchecker-repo-iO3lfr/repo/src/utils/transitionOutcome.js",
+     "10      3     32      1      10 getDurationError@89-98@/tmp/cgchecker-repo-iO3lfr/repo/src/utils/durationHelpers.js",
+     "4      1      9      0       5 script.onerror@62-66@/tmp/cgchecker-repo-iO3lfr/repo/src/utils/filinqCompare.js",
+     "30      6     90      1      32 assistantErrorMessage@55-86@/tmp/cgchecker-repo-iO3lfr/repo/src/utils/assistantHelpers.js"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -2108,7 +2118,7 @@
     "referenceUrl": "https://github.com/Software-Improvement-Group/sigridci/blob/main/docs/reference/sig-quality-models.md",
     "status": "pass",
     "starRating": 5,
-    "rating": 4.75,
+    "rating": 4.744999999999999,
     "aspectRatings": {
      "analysability": 4.52,
      "modifiability": 4.82,
@@ -2185,7 +2195,7 @@
        },
        {
         "label": "PHP, more than 15 lines",
-        "value": "35.3%",
+        "value": "35.4%",
         "thresholds": {
          "4": "≤ 48.0%"
         },
@@ -2267,7 +2277,7 @@
        },
        {
         "label": "PHP, complexity above 5",
-        "value": "11.3%",
+        "value": "11.4%",
         "thresholds": {
          "4": "≤ 20.7%"
         },
@@ -2348,7 +2358,7 @@
        },
        {
         "label": "PHP, 3 or more parameters",
-        "value": "16.2%",
+        "value": "16.3%",
         "thresholds": {
          "4": "≤ 15.4%"
         },
@@ -2422,7 +2432,7 @@
        },
        {
         "label": "PHP, fan-in above 50",
-        "value": "0.2%",
+        "value": "0.3%",
         "thresholds": {
          "4": "≤ 1.8%"
         },
@@ -2506,7 +2516,7 @@
       ]
      }
     ],
-    "message": "Estimated maintainability rating 4.72 to 4.78 (5 of 5 stars) over 3630 file(s). 4 stars or more passes, 3 stars warns.",
+    "message": "Estimated maintainability rating 4.72 to 4.77 (5 of 5 stars) over 3636 file(s). 4 stars or more passes, 3 stars warns.",
     "evidence": [
      "Duplication: ★★★★☆ 4.5 (javascript 5.2, php 4.5, vue 4.0)",
      "Unit size: ★★★★★ 4.6 (javascript 4.9, php 4.5, vue 4.7)",
@@ -2515,12 +2525,12 @@
      "Module coupling: ★★★★★ 5.2 (php 5.2, js/ts/vue 5.5)",
      "Component independence: ★★★★★ 5.5 (js/ts/vue 5.5)",
      "Component entanglement: ★★★★★ 5.5 (js/ts/vue 5.5)",
-     "Not rated (php): all 3203 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
-     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 4.72 to 4.78, modularity 5.41 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 2 components, exposed 0.0%, violation degree 0). The score uses this one.",
-     "Rating with directory components: 4.05 to 4.12, modularity 3.88 (php 30 components, exposed 13.4%, violation degree 0.0316; js/ts/vue 12 components, exposed 74.7%, violation degree 0.0685).",
-     "Lever: unit interfacing in php, about 2646 lines to fix for half a star",
+     "Not rated (php): all 3209 modules fall into one component (lib, sigrid.yaml component_base_dirs [\"\"]), so component independence and entanglement are trivial; neither is rated.",
+     "Rating with declared functional components (sigrid.yaml component_base_dirs [\"\"]): 4.72 to 4.77, modularity 5.41 (php 1 components, exposed 0.0%, violation degree 0; js/ts/vue 2 components, exposed 0.0%, violation degree 0). The score uses this one.",
+     "Rating with directory components: 4.05 to 4.11, modularity 3.88 (php 30 components, exposed 13.4%, violation degree 0.0318; js/ts/vue 12 components, exposed 74.7%, violation degree 0.0685).",
+     "Lever: unit interfacing in php, about 2732 lines to fix for half a star",
      "Lever: duplication in vue",
-     "Lever: duplication in php, about 5077 lines to fix for half a star",
+     "Lever: duplication in php, about 5090 lines to fix for half a star",
      "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 1.1% against 1.1%, php 2.6% against 3.5%, vue not measured (Simian has no support for this language) against 4.5%"
     ],
     "requirementLevel": "recommended"
@@ -2552,7 +2562,7 @@
        },
        {
         "label": "All languages, more than 42 lines",
-        "value": "0.4%",
+        "value": "0.5%",
         "thresholds": {
          "2": "≤ 46.7%",
          "3": "≤ 24.3%",
@@ -2592,7 +2602,7 @@
        },
        {
         "label": "All languages, complexity above 7",
-        "value": "3.1%",
+        "value": "3.2%",
         "thresholds": {
          "2": "≤ 38.1%",
          "3": "≤ 23.9%",
@@ -2621,7 +2631,7 @@
       "rows": [
        {
         "label": "All languages, 3 or more parameters",
-        "value": "14.5%",
+        "value": "14.6%",
         "thresholds": {
          "2": "≤ 31.4%",
          "3": "≤ 21.6%",
@@ -2751,9 +2761,9 @@
     ],
     "message": "Open-track rating 4.0 of 5, the mean of 7 rated properties. Open thresholds from a public benchmark, not a SIG rating; shown for information and not counted.",
     "evidence": [
-     "Unit size: ★★★★☆ 2.3% / 0.4% / 0.0% of the code above 29 / 42 / 71 lines",
-     "Unit complexity: ★★★★☆ 11.6% / 3.1% / 0.3% of the code above 5 / 7 / 10 complexity",
-     "Unit interfacing: ★★★☆☆ 14.5% / 7.1% / 3.4% of the code above 2 / 3 / 4 parameters",
+     "Unit size: ★★★★☆ 2.3% / 0.5% / 0.0% of the code above 29 / 42 / 71 lines",
+     "Unit complexity: ★★★★☆ 11.6% / 3.2% / 0.3% of the code above 5 / 7 / 10 complexity",
+     "Unit interfacing: ★★★☆☆ 14.6% / 7.1% / 3.4% of the code above 2 / 3 / 4 parameters",
      "Duplication: ★★★☆☆ 8.2% duplicated lines",
      "Module coupling: ★★★★☆ 13.0% / 8.5% / 4.1% of the code above 2 / 3 / 5 fan-in",
      "Component independence: ★★★★★ 100.0% of the code hidden from other components",
@@ -2768,11 +2778,11 @@
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "pass",
     "starRating": 5,
-    "message": "Test code ratio 144.0% (5 of 5 stars).",
+    "message": "Test code ratio 145.9% (5 of 5 stars).",
     "evidence": [
-     "Test code ratio: 144.0%",
-     "Test code: 551,873 lines in 5,607 files",
-     "Production code: 383,300 lines in 3,708 files",
+     "Test code ratio: 145.9%",
+     "Test code: 560,497 lines in 5,679 files",
+     "Production code: 384,065 lines in 3,714 files",
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
@@ -3051,14 +3061,14 @@
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
-     "files": 3638,
-     "loc": 282933,
+     "files": 3644,
+     "loc": 283636,
      "languages": [
       {
        "language": "PHP",
        "family": "php",
-       "files": 3207,
-       "loc": 222285
+       "files": 3213,
+       "loc": 222988
       },
       {
        "language": "Vue",
@@ -3086,15 +3096,15 @@
       }
      ]
     },
-    "message": "282,933 lines of production code in 3,638 file(s), counted with scc 4.1.0. Rebuild effort about 25.1 person-years (open estimate).",
+    "message": "283,636 lines of production code in 3,644 file(s), counted with scc 4.1.0. Rebuild effort about 25.2 person-years (open estimate).",
     "evidence": [
-     "PHP: 222,285 lines in 3,207 file(s)",
+     "PHP: 222,988 lines in 3,213 file(s)",
      "Vue: 42,601 lines in 183 file(s)",
      "JavaScript: 17,811 lines in 240 file(s)",
      "Sass: 196 lines in 6 file(s)",
      "CSS: 40 lines in 2 file(s)",
-     "Rebuild effort, open estimate: 6,022 function points, 25.1 person-years (proxies: PHP and Vue use the JavaScript factor; CSS uses the HTML factor)",
-     "SIG-style volume, context, not part of the 2026 rating: 30.4 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
+     "Rebuild effort, open estimate: 6,037 function points, 25.2 person-years (proxies: PHP and Vue use the JavaScript factor; CSS uses the HTML factor)",
+     "SIG-style volume, context, not part of the 2026 rating: 30.5 person-years (proxies: PHP, Vue and CSS use the JavaScript factor)"
     ]
    },
    {
@@ -3103,10 +3113,10 @@
     "description": "Duplicated lines per language as jscpd reports them, over the production code the maintainability estimate rates. Informative: the raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "referenceUrl": "https://github.com/kucherenko/jscpd",
     "status": "info",
-    "message": "jscpd 5.4.2 duplicated lines: 8.2% overall (javascript 0.8%, php 9.7%, vue 1.6%) over 3630 file(s). Shown for information; it does not count towards the score.",
+    "message": "jscpd 5.4.2 duplicated lines: 8.2% overall (javascript 0.8%, php 9.7%, vue 1.6%) over 3636 file(s). Shown for information; it does not count towards the score.",
     "evidence": [
      "javascript: 0.8% (325 of 38482 lines, 28 clone(s) in 240 file(s))",
-     "php: 9.7% (57559 of 591321 lines, 3272 clone(s) in 3207 file(s))",
+     "php: 9.7% (57749 of 592977 lines, 3278 clone(s) in 3213 file(s))",
      "vue: 1.6% (1572 of 98703 lines, 196 clone(s) in 183 file(s))",
      "Clone of 112 lines: lib/Repair/MigrateAppConfigKeys.php:1-112 and lib/Repair/RetireImapCredentials.php:1-70",
      "Clone of 72 lines: lib/Repair/RenameDutchColumns.php:1-72 and lib/Repair/RenameDutchDeadlineColumns.php:1-84",
@@ -3117,10 +3127,10 @@
     "openTrack": {
      "duplication": {
       "tool": "jscpd 5.4.2",
-      "percentage": 8.16,
+      "percentage": 8.17,
       "languages": {
        "javascript": 0.84,
-       "php": 9.73,
+       "php": 9.74,
        "vue": 1.59
       },
       "largestClones": [
@@ -3237,8 +3247,8 @@
     "status": "info",
     "message": "Measured the module structure of PHP, JavaScript, TypeScript and Vue. The raw figures are shown here and rated by \"Maintainability, open track\" when that rating is available.",
     "evidence": [
-     "PHP (pdepend 3.0.0): 3,203 modules, 6,929 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 97.6% / 1.4% / 0.9% / 0.1% of code at 0-10 / 11-20 / 21-50 / over 50; 107 modules in 36 cycles, largest component cycle 0",
-     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 3203 files under lib/ (composer.json PSR-4)",
+     "PHP (pdepend 3.0.0): 3,209 modules, 6,951 edges, 1 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 97.6% / 1.4% / 0.8% / 0.2% of code at 0-10 / 11-20 / 21-50 / over 50; 107 modules in 36 cycles, largest component cycle 0",
+     "PHP components: sigrid.yaml component_base_dirs [\"\"]; 3209 files under lib/ (composer.json PSR-4)",
      "PHP with directory components (directories below lib/ (a level is descended while one directory holds more than 80% of the modules)): 30 components; independence 87.7%, entanglement 0.034 (density 4.03), largest component cycle 25. The figures above use the declared components.",
      "JavaScript, TypeScript and Vue (dependency-cruiser 17.4.3): 423 modules, 671 edges, 2 components; independence 100.0%, entanglement 0.000 (density 0.00); fan-in profile 99.9% / 0.0% / 0.1% / 0.0% of code at 0-10 / 11-20 / 21-50 / over 50; 0 modules in 0 cycles, largest component cycle 0",
      "JavaScript, TypeScript and Vue components: sigrid.yaml component_base_dirs [\"\"]",
@@ -3251,10 +3261,10 @@
        "php": {
         "measured": true,
         "tool": "pdepend 3.0.0",
-        "scope": "3203 files under lib/ (composer.json PSR-4)",
-        "modules": 3203,
-        "edges": 6929,
-        "loc": 223693,
+        "scope": "3209 files under lib/ (composer.json PSR-4)",
+        "modules": 3209,
+        "edges": 6951,
+        "loc": 224398,
         "componentDefinition": "sigrid.yaml component_base_dirs [\"\"]",
         "componentDefinitionKind": "declared",
         "components": 1,
@@ -3272,30 +3282,30 @@
           50
          ],
          "riskProfile": {
-          "low": 0.9764,
+          "low": 0.9763,
           "moderate": 0.0136,
-          "high": 0.0086,
-          "veryHigh": 0.0014
+          "high": 0.0084,
+          "veryHigh": 0.0016
          },
          "above": [
-          0.0236,
+          0.0237,
           0.01,
-          0.0014
+          0.0016
          ],
          "fanInHistogram": {
-          "0": 75566,
-          "1": 87050,
-          "2": 27163,
-          "3": 11233,
-          "4": 6683,
-          "5": 5087,
-          "6": 2186,
-          "7": 1664,
-          "8": 763,
-          "9": 727,
+          "0": 75921,
+          "1": 87023,
+          "2": 27482,
+          "3": 11190,
+          "4": 6727,
+          "5": 5090,
+          "6": 2196,
+          "7": 1663,
+          "8": 777,
+          "9": 731,
           "10": 289,
-          "11": 1135,
-          "12": 1038,
+          "11": 861,
+          "12": 1339,
           "13": 191,
           "14": 34,
           "15": 405,
@@ -3303,22 +3313,24 @@
           "18": 6,
           "19": 71,
           "20": 37,
-          "21": 250,
-          "22": 70,
-          "23": 279,
-          "24": 154,
+          "21": 240,
+          "22": 26,
+          "23": 289,
+          "24": 183,
           "25": 222,
+          "26": 15,
           "30": 12,
           "31": 6,
           "34": 98,
           "38": 89,
           "39": 313,
-          "40": 165,
+          "41": 165,
           "47": 216,
-          "49": 56,
+          "49": 22,
+          "51": 34,
           "107": 12,
-          "175": 38,
-          "226": 21,
+          "178": 38,
+          "228": 21,
           "390": 7,
           "397": 238
          },
@@ -3333,11 +3345,11 @@
           },
           {
            "module": "lib/Kernel/Contracts/SettingsServiceInterface.php",
-           "fanIn": 226
+           "fanIn": 228
           },
           {
            "module": "lib/Exception/RefusedException.php",
-           "fanIn": 175
+           "fanIn": 178
           },
           {
            "module": "lib/Kernel/Contracts/CaseAccessQuestionInterface.php",
@@ -3348,7 +3360,7 @@
         "cycles": {
          "moduleCycles": 36,
          "modulesInCycles": 107,
-         "locShareInCycles": 0.0591,
+         "locShareInCycles": 0.059,
          "largestModuleCycle": 13,
          "componentCycles": 0,
          "largestComponentCycle": 0
@@ -3358,7 +3370,7 @@
          "components": 30,
          "componentIndependence": 0.8766,
          "componentEntanglement": {
-          "violationDegree": 0.0336,
+          "violationDegree": 0.0337,
           "density": 4.03,
           "communicationLines": 121,
           "violations": {
@@ -3481,7 +3493,7 @@
     "title": "OWASP Secure Coding",
     "description": "Performs a heuristic static scan for common risky coding patterns aligned with OWASP secure coding concerns.",
     "status": "pass",
-    "message": "No obvious OWASP-style risky coding patterns were detected in 3708 scanned source files.",
+    "message": "No obvious OWASP-style risky coding patterns were detected in 3714 scanned source files.",
     "evidence": [
      ".php-cs-fixer.dist.php",
      "appinfo/routes.php",
@@ -3502,43 +3514,44 @@
     "id": "adrvalidator",
     "title": "API Design Rules",
     "description": "The component should comply with the Common Ground API Design Rules (ADR).",
-    "status": "warn",
-    "message": "API Design Rules warnings found across 1 specification(s): 0 error(s), 16 warning(s), 0 info, 0 hint(s).",
+    "status": "fail",
+    "message": "API Design Rules violations found across 1 specification(s): 1 error(s), 16 warning(s), 0 info, 0 hint(s).",
     "evidence": [
-     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json",
+     "API specification was auto-discovered by the checker: https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json",
      "Discovery source: auto-discovered",
      "Spectral ruleset source: https://static.developer.overheid.nl/adr/ruleset.yaml",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/year/{year}/progress.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/{id}/progress.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/{id}/schedule-proposal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/year/{year}/schedule-proposal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/files/{fileId}/editor.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/starting-documents.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/starting-documents/{documentTypeId}.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./cases/{caseId}/related-facts.get.responses.503.content (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{id}/checklist-runs/external.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/inspectie/checklist.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring/matrix.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/case-meeting.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/planned-map.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)",
-     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./case-objects/types.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/90c106b382744fbc39f502a4f22811731c6a6bb3/openapi.json)"
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/year/{year}/progress.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/{id}/progress.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/{id}/schedule-proposal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/year/{year}/schedule-proposal.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/files/{fileId}/editor.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/starting-documents.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/starting-documents/{documentTypeId}.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [use-problem-schema] The content type of an error response should be application/problem+json or application/problem+xml to match RFC 9457. @ paths./cases/{caseId}/related-facts.get.responses.503.content (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{id}/checklist-runs/external.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./portal/inspectie/checklist.post.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/scoring/matrix.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./cases/{caseId}/case-meeting.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./supervision-plans/planned-map.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "WARNING [operation-tag-defined] Operation tags must be defined in global tags. @ paths./case-objects/types.get.tags.0 (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)",
+     "ERROR [oas3-schema] \"type\" property must be equal to one of the allowed values: \"array\", \"boolean\", \"integer\", \"number\", \"object\", \"string\". @ paths./starter/case-types/{caseTypeId}/steps.post.requestBody.content.application/json.schema.properties.leadTimeDays.type (https://raw.githubusercontent.com/ConductionNL/dossiq/63df45ba8725f1051da8ca7c6ca966fccaa181d9/openapi.json)"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
     "requirementLevel": "mandatory",
-    "starRating": 3
+    "starRating": 1
    },
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "status": "pass",
-    "message": "Contributing guide found.",
+    "message": "CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
     "evidence": [
      "CONTRIBUTING.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -3546,27 +3559,112 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
+    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "status": "pass",
-    "message": "Code of Conduct file found.",
+    "message": "CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
     "evidence": [
      "CODE_OF_CONDUCT.md"
     ],
-    "referenceUrl": "https://opensource.guide/code-of-conduct/",
     "requirementLevel": "mandatory",
     "starRating": 5
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
+    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "status": "pass",
-    "message": "Security policy file found.",
+    "message": "SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
     "evidence": [
      "SECURITY.md"
     ],
-    "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
     "requirementLevel": "mandatory",
     "starRating": 5
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "pass",
+    "message": "README.md found. This passes MISSING_README_FILE of developer.overheid.nl.",
+    "evidence": [
+     "README.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENSE found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENSE"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "pass",
+    "message": "publiccode.yml found. This passes MISSING_PUBLICCODE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "publiccode.yml"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "pass",
+    "message": "Support file found. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [
+     "SUPPORT.md"
+    ],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
    },
    {
     "id": "secretscanning",
@@ -3791,11 +3889,11 @@
     "status": "info",
     "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store dossiq: 0 ratings given (2026-12-09)",
-     "GitHub releases: 2,054 release file downloads, 500 most recent releases with files (2026-12-09)",
-     "GitHub Container Registry conductionnl/dossiq: not measured: GitHub publishes no pull count for container images through its API (2026-12-09)",
-     "GitHub ConductionNL/dossiq: 3 stars, 1 forks, 0 watchers (2026-12-09)",
-     "GitHub commits ConductionNL/dossiq: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-09)"
+     "Nextcloud App Store dossiq: 0 ratings given (2026-12-10)",
+     "GitHub releases: 2,054 release file downloads, 500 most recent releases with files (2026-12-10)",
+     "GitHub Container Registry conductionnl/dossiq: not measured: GitHub publishes no pull count for container images through its API (2026-12-10)",
+     "GitHub ConductionNL/dossiq: 3 stars, 1 forks, 0 watchers (2026-12-10)",
+     "GitHub commits ConductionNL/dossiq: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -3806,7 +3904,7 @@
        "subject": "dossiq",
        "url": "https://apps.nextcloud.com/apps/dossiq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "ratings given",
@@ -3821,7 +3919,7 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/dossiq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "release file downloads",
@@ -3839,7 +3937,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/dossiq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/dossiq",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -3850,7 +3948,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/dossiq",
        "url": "https://github.com/ConductionNL/dossiq",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -3874,7 +3972,7 @@
        "subject": "ConductionNL/dossiq",
        "url": "https://github.com/ConductionNL/dossiq/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -3933,7 +4031,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.99",
-      "explanation": "5,726 change requests were closed (merged or not) and 5,793 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "5,721 change requests were closed (merged or not) and 5,786 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -3944,7 +4042,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-11 and 2026-12-03 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -3955,7 +4053,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 21.9 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-10 and 2026-12-02. 1 got a response; 14 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-11 and 2026-12-03. 1 got a response; 14 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -3966,7 +4064,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "5 in 12 months",
-      "explanation": "5 final releases were published in the last 12 months, about one every 73 days, counted from the GitHub releases. The latest final release is from 2026-09-06. Besides these, 1,213 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "5 final releases were published in the last 12 months, about one every 73 days, counted from the GitHub releases. The latest final release is from 2026-09-06. Besides these, 1,214 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -3975,8 +4073,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "bug",
@@ -3992,11 +4090,11 @@
         "waiting": 174
        },
        "fix": {
-        "measured": 1,
-        "median": 18.2,
-        "worst": 18.2,
+        "measured": 0,
+        "median": null,
+        "worst": null,
         "breaches": 0,
-        "waiting": 173
+        "waiting": 174
        }
       },
       {
@@ -4019,13 +4117,13 @@
        "label": "Feature request",
        "respondDays": 10,
        "fixDays": null,
-       "count": 15,
+       "count": 12,
        "response": {
         "measured": 1,
         "median": 0,
         "worst": 0,
-        "breaches": 14,
-        "waiting": 14
+        "breaches": 11,
+        "waiting": 11
        },
        "fix": null
       },
@@ -4034,18 +4132,18 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 200,
+       "count": 203,
        "response": {
         "measured": 0,
         "median": null,
         "worst": null,
-        "breaches": 195,
-        "waiting": 200
+        "breaches": 198,
+        "waiting": 203
        },
        "fix": null
       }
      ],
-     "openBreachCount": 198,
+     "openBreachCount": 197,
      "openBreaches": [
       {
        "title": "[OpenSpec] e2e-citation-integrity",
@@ -4189,7 +4287,7 @@
       }
      ],
      "fixesByRelease": 0,
-     "fixesByClose": 1,
+     "fixesByClose": 0,
      "notes": [
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
@@ -4255,7 +4353,7 @@
     "description": "Specifications in a known layout (OpenSpec, Spec Kit or Kiro) tell a coding agent what the code must do and which changes are under way.",
     "status": "pass",
     "rating": 5.5,
-    "message": "417 specifications and 1221 changes found.",
+    "message": "418 specifications and 1221 changes found.",
     "evidence": [
      "openspec/specs/accruing-amount/spec.md",
      "openspec/specs/add-work-queue/spec.md",
@@ -4307,7 +4405,7 @@
      "openspec/specs/case-access-purpose/spec.md",
      "openspec/specs/case-access/spec.md",
      "openspec/specs/case-appointment-via-calendar-leaf/spec.md",
-     "... and 367 more"
+     "... and 368 more"
     ],
     "referenceUrl": "https://agents.md/",
     "requirementLevel": "informative"
@@ -6492,7 +6590,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6582,7 +6680,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct pass. Code of Conduct file found."
+         "Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6607,7 +6705,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -6652,7 +6750,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct pass. Code of Conduct file found.",
+      "rationale": "Measured: Code of conduct: Code of Conduct pass. CODE_OF_CONDUCT.md found. This passes MISSING_CODE_OF_CONDUCT_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -6747,7 +6845,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy pass. Security policy file found."
+         "Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -6799,7 +6897,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy pass. Security policy file found.",
+      "rationale": "Measured: Security policy: Security policy pass. SECURITY.md found. This passes MISSING_SECURITY_FILE of developer.overheid.nl.",
       "confidence": "measured"
      }
     ],
@@ -7231,7 +7329,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5853 documentation files, built with Docusaurus. publiccode.yml lists the features."
+         "Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5854 documentation files, built with Docusaurus. publiccode.yml lists the features."
         ]
        },
        "declared": null,
@@ -7363,7 +7461,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5853 documentation files, built with Docusaurus. publiccode.yml lists the features.",
+      "rationale": "Partly measured: Documentation: 7 of 7 kinds of documentation (100%): installation and deployment, administration and configuration, user guide, API reference, architecture and design, contributing, changelog. 5854 documentation files, built with Docusaurus. publiccode.yml lists the features.",
       "confidence": "partial"
      },
      {
@@ -7779,7 +7877,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -7907,7 +8005,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide pass. CONTRIBUTING.md found. This passes MISSING_CONTRIBUTING_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -8038,7 +8136,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "SPDX headers: 99.9% of 9327 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
+         "SPDX headers: 99.9% of 9405 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
         ]
        },
        "declared": null,
@@ -8100,7 +8198,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-publish-with-an-open-license",
-      "rationale": "Measured: SPDX headers: 99.9% of 9327 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+      "rationale": "Measured: SPDX headers: 99.9% of 9405 source files carry an SPDX header (4 of 5 stars). 5 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
       "confidence": "measured"
      }
     ],
@@ -8477,7 +8575,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.md"
+         "Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl."
         ]
        },
        "declared": null,
@@ -8543,7 +8641,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.md",
+      "rationale": "Measured: Changelog: Changelog presence pass. CHANGELOG.md found. This passes MISSING_CHANGELOG_FILE of developer.overheid.nl.",
       "confidence": "measured"
      },
      {
@@ -8579,10 +8677,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 67.2,
+  "durationSeconds": 66.1,
   "scanMode": "full",
   "scanModeReason": "the code changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

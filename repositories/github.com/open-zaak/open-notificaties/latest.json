@@ -35,10 +35,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:44:28.035Z",
+  "lastCheckedAt": "2026-12-10T17:20:54.963Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:09.221Z",
-  "updatedAt": "2026-12-09T14:44:28.035Z",
+  "updatedAt": "2026-12-10T17:20:54.963Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -51,26 +51,27 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-09T14-44-28-035Z",
+  "id": "2026-12-10T17-20-54-963Z",
   "repoId": "github.com/open-zaak/open-notificaties",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:44:28.035Z",
-  "createdAt": "2026-12-09T14:44:28.035Z",
+  "checkedAt": "2026-12-10T17:20:54.963Z",
+  "createdAt": "2026-12-10T17:20:54.963Z",
   "version": "v1.17.0",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "1.17.0",
   "scannedRefKind": "declared-version",
   "scannedCommit": "e119155f5353a982a1948ea839f2c26f8e1f32e4",
-  "score": 73,
+  "score": 77,
   "rating": 3.2,
   "categoryRatings": {
-   "Governance": 2.8,
+   "Governance": 3,
    "Security": 3.8,
    "Architecture": 3,
    "Software Quality": 3.7,
    "Deployment & Operations": 4.3,
    "Sovereignty (CSF)": 1.1,
-   "Standard for Public Code": 2.8,
+   "Standard for Public Code": 2.7,
+   "developer.overheid.nl": 2,
    "Performance": null,
    "AI readiness": 2.4
   },
@@ -83,11 +84,6 @@
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 2,
-    "found": 2,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -197,7 +193,7 @@
     "rating": 3.9
    },
    "sfpc-welcome-contributors": {
-    "rating": 3.6
+    "rating": 3
    },
    "sfpc-make-contributing-easy": {
     "rating": 2
@@ -221,7 +217,7 @@
     "rating": 1.8
    },
    "sfpc-use-continuous-integration": {
-    "rating": 4.7
+    "rating": 4.2
    },
    "sfpc-publish-with-an-open-license": {
     "rating": 2.8
@@ -233,7 +229,20 @@
     "rating": 4
    },
    "sfpc-document-codebase-maturity": {
-    "rating": 3.7
+    "rating": 3.5
+   },
+   "repository-rules": {
+    "rating": 2,
+    "found": 2,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 1,
+    "expected": 4
    },
    "response-time": {
     "rating": null
@@ -269,7 +278,7 @@
   },
   "issueCounts": {
    "errors": 2,
-   "warnings": 34
+   "warnings": 40
   },
   "declaredUsers": [
    "Gemeente Utrecht",
@@ -569,7 +578,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -972,7 +981,7 @@
       "history": {
        "lastDocsChange": "2026-10-02T16:22:52+02:00",
        "lastCodeChange": "2026-10-02T16:22:52+02:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -1343,7 +1352,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-09T14:45:22.440Z"
+      "checkedAt": "2026-12-10T17:21:53.769Z"
      },
      "linkHealth": {
       "counted": 47,
@@ -1506,15 +1515,15 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.rst, docs/changelog.rst",
+    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "warn",
+    "message": "No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
     "evidence": [
-     "changelog.rst",
+     "CHANGELOG.rst",
      "docs/changelog.rst"
     ],
-    "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
     "requirementLevel": "recommended",
-    "starRating": 5
+    "starRating": 3
    },
    {
     "id": "tests",
@@ -1561,7 +1570,7 @@
      "Analyzer: lizard",
      "Average CCN: 2.32 (threshold: 15)",
      "Max CCN: 13.00 (threshold: 30)",
-     "24      9    145      1      40 get_error_responses@57-96@/tmp/cgchecker-repo-3F07S2/repo/src/nrc/utils/schema.py",
+     "24      9    145      1      40 get_error_responses@57-96@/tmp/cgchecker-repo-6pVqUc/repo/src/nrc/utils/schema.py",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
@@ -2810,36 +2819,125 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
-    "status": "pass",
-    "message": "Contributing guide found.",
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
+    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+    "status": "warn",
+    "message": "No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Found docs/development/contributing.rst, which their rule does not see. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
     "evidence": [
      "docs/development/contributing.rst"
     ],
-    "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
     "requirementLevel": "mandatory",
-    "starRating": 5
+    "starRating": 3
    },
    {
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
-    "status": "warn",
-    "message": "No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
-    "evidence": [],
     "referenceUrl": "https://opensource.guide/code-of-conduct/",
+    "status": "warn",
+    "message": "No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
     "starRating": 3
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
-    "status": "warn",
-    "message": "No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
-    "evidence": [],
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
     "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+    "status": "warn",
+    "message": "No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
+    "starRating": 3
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "warn",
+    "message": "No README.md where developer.overheid.nl looks, so MISSING_README_FILE fails. Found README.rst, certs/README.md, docker/observability/README.md, log/README.rst, src/nrc/conf/includes/locale/README, which their rule does not see. Their rule looks for README.md in the root, exactly so named.",
+    "evidence": [
+     "README.rst",
+     "certs/README.md",
+     "docker/observability/README.md",
+     "log/README.rst",
+     "src/nrc/conf/includes/locale/README"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENCE.md found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENCE.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "pass",
+    "message": "publiccode.yaml found. This passes MISSING_PUBLICCODE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "publiccode.yaml"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "pass",
+    "message": "Support file found. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [
+     "docs/support"
+    ],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
     "starRating": 3
    },
    {
@@ -2849,8 +2947,8 @@
     "status": "fail",
     "message": "Gitleaks found 10 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 38 in tests, 0 in example data, 0 in documentation; they are listed so you can check them.",
     "evidence": [
-     "private-key: certs/openzaak.key:4",
      "private-key: certs/mocks.key:4",
+     "private-key: certs/openzaak.key:4",
      "generic-api-key: docker/setup_configuration/data.yaml:17",
      "generic-api-key: docker/setup_configuration/data.yaml:54",
      "generic-api-key: docker/setup_configuration/data.yaml:63",
@@ -2861,9 +2959,19 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 38 in tests, 0 in example data, 0 in documentation.",
      "generic-api-key: src/nrc/accounts/tests/factories.py:78 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:10 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:48 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:108 (tests, not counted)",
+     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:146 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
@@ -2873,10 +2981,12 @@
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:10 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:48 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:108 (tests, not counted)",
-     "jwt: src/nrc/tests/files/vcr_cassettes/ViewConfigTestCase/test_get_domain.yaml:146 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
+     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -2885,19 +2995,7 @@
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:250 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
-     "generic-api-key: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:139 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
-     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)"
+     "jwt: src/nrc/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
     "requirementLevel": "recommended",
@@ -2979,10 +3077,10 @@
     "status": "info",
     "message": "Usage from 4 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "publiccode.yml usedBy: 3 organisations named (2026-12-09)",
-     "Docker Hub openzaak/open-notificaties: 779,717 pulls in total (2026-12-09)",
-     "GitHub open-zaak/open-notificaties: 3 stars, 10 forks, 0 watchers (2026-12-09)",
-     "GitHub commits open-zaak/open-notificaties: 8 contributors, 8 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-09)"
+     "publiccode.yml usedBy: 3 organisations named (2026-12-10)",
+     "Docker Hub openzaak/open-notificaties: 781,711 pulls in total (2026-12-10)",
+     "GitHub open-zaak/open-notificaties: 3 stars, 10 forks, 0 watchers (2026-12-10)",
+     "GitHub commits open-zaak/open-notificaties: 8 contributors, 8 from the owning organisation, 0 from other organisations, 0 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2992,7 +3090,7 @@
        "source": "publiccode.yml usedBy",
        "subject": null,
        "url": null,
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Self-declared by the maintainers and not verified.",
        "figures": [
         {
@@ -3013,11 +3111,11 @@
        "subject": "openzaak/open-notificaties",
        "url": "https://hub.docker.com/r/openzaak/open-notificaties",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 779717
+         "value": 781711
         }
        ]
       },
@@ -3027,7 +3125,7 @@
        "source": "GitHub",
        "subject": "open-zaak/open-notificaties",
        "url": "https://github.com/open-zaak/open-notificaties",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -3051,7 +3149,7 @@
        "subject": "open-zaak/open-notificaties",
        "url": "https://github.com/open-zaak/open-notificaties/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykin.nl, maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -3099,7 +3197,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": "2 organisations; largest 100%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (247 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykinmedia.nl (7 authors), with 100% of the 247 commits whose organisation is known; 0% of the commits come from 0 of 8 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (259 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is maykinmedia.nl (7 authors), with 100% of the 259 commits whose organisation is known; 0% of the commits come from 0 of 8 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -3110,7 +3208,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.92",
-      "explanation": "22 change requests were closed (merged or not) and 24 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "23 change requests were closed (merged or not) and 25 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -3121,7 +3219,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 2.0 hours",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-10 and 2026-12-02. 13 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-11 and 2026-12-03. 13 got a response; 2 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -3132,7 +3230,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 8.9 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 4 latest issues opened by people between 2026-09-10 and 2026-12-02. 2 got a response; 2 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 5 latest issues opened by people between 2026-09-11 and 2026-12-03. 2 got a response; 3 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -3152,8 +3250,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "bug",
@@ -3211,18 +3309,18 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 4,
+       "count": 5,
        "response": {
         "measured": 0,
         "median": null,
         "worst": null,
         "breaches": 3,
-        "waiting": 4
+        "waiting": 5
        },
        "fix": null
       }
      ],
-     "openBreachCount": 5,
+     "openBreachCount": 4,
      "openBreaches": [
       {
        "title": "Additional examples django setup configuration",
@@ -3251,13 +3349,6 @@
        "category": "unclassified",
        "kind": "response",
        "due": "2026-02-24T09:43:21.000Z"
-      },
-      {
-       "title": "Add type checking with pyright",
-       "url": "https://github.com/open-zaak/open-notificaties/issues/400",
-       "category": "feature-request",
-       "kind": "response",
-       "due": "2026-07-07T08:56:18.000Z"
       }
      ],
      "fixesByRelease": 0,
@@ -3269,7 +3360,7 @@
      ]
     },
     "contributorOrigin": {
-     "eu": 247,
+     "eu": 259,
      "nonEu": 0,
      "unknown": 0,
      "scope": "the commits of the last 12 months",
@@ -3669,7 +3760,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3699,7 +3790,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      }
     ],
@@ -3860,7 +3951,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -3934,7 +4025,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: 259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -4021,7 +4112,7 @@
         "confidence": "partial",
         "evidence": [
          "The source is public.",
-         "247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
+         "259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -4103,7 +4194,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: The source is public. 247 of 247 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
+      "rationale": "Partly measured: The source is public. 259 of 259 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 0 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -5005,13 +5096,13 @@
     "title": "Welcome contributors",
     "description": "The atmosphere in a codebase community helps users decide to use one codebase over another. Welcoming anyone as a contributor enables the community to grow and sustain itself over time. A community where contributors have clear ways to influence codebase and community goals and progress is less likely to split and end up in diverging communities. Newcomers need to understand and trust the codebase community’s governance.",
     "status": "warn",
-    "rating": 3.58,
-    "message": "62% compliant (MUST weighs 3, SHOULD 1, MAY 0). 4 met, 1 partly, 2 not met, 1 unknown of 8 requirements. MUST not met: welcome-contributors.3. 7 measured, 0 declared.",
+    "rating": 3,
+    "message": "50% compliant (MUST weighs 3, SHOULD 1, MAY 0). 3 met, 2 partly, 2 not met, 1 unknown of 8 requirements. MUST not met: welcome-contributors.2, welcome-contributors.3. 7 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/welcome-contributors.html",
     "sfpc": {
      "criterionId": "welcome-contributors",
-     "compliance": 0.6153846153846154,
+     "compliance": 0.5,
      "mustsMet": false,
      "requirements": [
       {
@@ -5034,13 +5125,13 @@
        "id": "welcome-contributors.2",
        "level": "MUST",
        "text": "The codebase MUST include contribution guidelines explaining what kinds of contributions are welcome and how contributors can get involved, for example in a `CONTRIBUTING` file.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Found docs/development/contributing.rst, which their rule does not see. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5130,7 +5221,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards."
+         "Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5152,10 +5243,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "welcome-contributors.2",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Found docs/development/contributing.rst, which their rule does not see. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -5200,7 +5291,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
+      "rationale": "Measured: Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -5279,7 +5370,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5295,7 +5386,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5338,7 +5429,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -5347,7 +5438,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -6201,13 +6292,13 @@
     "title": "Use continuous integration",
     "description": "Asynchronous collaboration is enabled by developers merging their work to a shared branch frequently, verified by automated tests. The more frequent the merging and the smaller the contribution, the easier it is to resolve merge conflicts. Automated testing of all functionality provides confidence that contributions are working as intended and have not introduced errors, and allows reviewers to focus on the structure and approach of the contribution. The more focused the test, the easier it is to clearly identify and understand errors as they arise. Documenting a codebase's continuous integration workflow helps contributors understand the expectations of contributions. Continuous integration allows for an easier monitoring of the state of the codebase.",
     "status": "warn",
-    "rating": 4.67,
-    "message": "83% compliant (MUST weighs 3, SHOULD 1, MAY 0). 5 met, 1 partly, 1 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.2. 7 measured, 0 declared.",
+    "rating": 4.17,
+    "message": "73% compliant (MUST weighs 3, SHOULD 1, MAY 0). 4 met, 2 partly, 1 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.2, use-continuous-integration.3. 7 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/use-continuous-integration.html",
     "sfpc": {
      "criterionId": "use-continuous-integration",
-     "compliance": 0.8333333333333334,
+     "compliance": 0.7333333333333333,
      "mustsMet": false,
      "requirements": [
       {
@@ -6246,13 +6337,13 @@
        "id": "use-continuous-integration.3",
        "level": "MUST",
        "text": "The codebase MUST have guidelines explaining how to structure contributions.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide pass. Contributing guide found."
+         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Found docs/development/contributing.rst, which their rule does not see. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/."
         ]
        },
        "declared": null,
@@ -6377,10 +6468,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "use-continuous-integration.3",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide pass. Contributing guide found.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Found docs/development/contributing.rst, which their rule does not see. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -6844,13 +6935,13 @@
     "title": "Document codebase maturity",
     "description": "Clearly signalling a codebase's maturity helps others decide whether to use and contribute to it. A codebase version's maturity includes the maturity of its dependencies. Understanding how a codebase has evolved is key to understanding the codebase and how to contribute to it.",
     "status": "warn",
-    "rating": 3.68,
-    "message": "64% compliant (MUST weighs 3, SHOULD 1, MAY 0). 4 met, 0 partly, 1 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.3. 5 measured, 0 declared.",
+    "rating": 3.45,
+    "message": "59% compliant (MUST weighs 3, SHOULD 1, MAY 0). 3 met, 1 partly, 1 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/document-codebase-maturity.html",
     "sfpc": {
      "criterionId": "document-codebase-maturity",
-     "compliance": 0.6363636363636364,
+     "compliance": 0.5909090909090909,
      "mustsMet": false,
      "requirements": [
       {
@@ -6899,13 +6990,13 @@
        "id": "document-codebase-maturity.4",
        "level": "SHOULD",
        "text": "The codebase SHOULD contain a log of changes from version to version, for example in the `CHANGELOG`.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst"
+         "Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -6968,10 +7059,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "document-codebase-maturity.4",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.rst, docs/changelog.rst",
+      "rationale": "Measured: Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, docs/changelog.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -7007,10 +7098,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 57.2,
+  "durationSeconds": 61.3,
   "scanMode": "full",
   "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

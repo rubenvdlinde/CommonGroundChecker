@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-09T14:46:31.452Z",
+  "lastCheckedAt": "2026-12-10T17:23:02.963Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:45.329Z",
-  "updatedAt": "2026-12-09T14:46:31.452Z",
+  "updatedAt": "2026-12-10T17:23:02.963Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,26 +42,27 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-09T14-46-31-452Z",
+  "id": "2026-12-10T17-23-02-963Z",
   "repoId": "github.com/open-zaak/vng-selectielijst",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-09T14:46:31.452Z",
-  "createdAt": "2026-12-09T14:46:31.452Z",
+  "checkedAt": "2026-12-10T17:23:02.963Z",
+  "createdAt": "2026-12-10T17:23:02.963Z",
   "version": "v1.0.6",
-  "checklistVersion": "2026.4",
+  "checklistVersion": "2026.5",
   "scannedRef": "1.0.6",
   "scannedRefKind": "tag",
   "scannedCommit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b",
-  "score": 63,
+  "score": 69,
   "rating": 3.1,
   "categoryRatings": {
-   "Governance": 1.9,
+   "Governance": 3,
    "Security": 4.9,
    "Architecture": 3,
    "Software Quality": 4.2,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 0.9,
    "Standard for Public Code": 1.9,
+   "developer.overheid.nl": 1.2,
    "Performance": null,
    "AI readiness": 1.9
   },
@@ -70,15 +71,10 @@
     "rating": 3.1
    },
    "ownership": {
-    "rating": 3
+    "rating": 5.5
    },
    "maintenance": {
     "rating": 0.5
-   },
-   "community-documents": {
-    "rating": 1,
-    "found": 1,
-    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -224,7 +220,20 @@
     "rating": 2.5
    },
    "sfpc-document-codebase-maturity": {
-    "rating": 2.3
+    "rating": 2.1
+   },
+   "repository-rules": {
+    "rating": 1.2,
+    "found": 1,
+    "expected": 7
+   },
+   "dependency-advisories": {
+    "rating": null
+   },
+   "launch-checklist": {
+    "rating": 1,
+    "found": 0,
+    "expected": 4
    },
    "response-time": {
     "rating": null
@@ -262,7 +271,7 @@
   },
   "issueCounts": {
    "errors": 4,
-   "warnings": 35
+   "warnings": 42
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -400,6 +409,7 @@
     "message": "No publiccode.yml file found. This file is mandatory for reuse in the Dutch public sector.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
+    "countedUnder": "publiccodefile",
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -409,7 +419,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-09",
+     "checkedOn": "2026-12-10",
      "files": [],
      "answers": {},
      "warnings": []
@@ -707,7 +717,7 @@
       "history": {
        "lastDocsChange": "2026-11-03T13:54:28+01:00",
        "lastCodeChange": "2026-11-03T15:02:32+01:00",
-       "windowStart": "2025-12-09"
+       "windowStart": "2025-12-10"
       }
      }
     },
@@ -981,7 +991,7 @@
         "detail": "404"
        }
       ],
-      "checkedAt": "2026-12-09T14:47:31.685Z"
+      "checkedAt": "2026-12-10T17:24:02.709Z"
      },
      "linkHealth": {
       "counted": 31,
@@ -1132,14 +1142,14 @@
     "id": "changelog",
     "title": "Changelog presence",
     "description": "A changelog file helps stakeholders understand what changed between releases.",
-    "status": "pass",
-    "message": "Changelog file found: changelog.rst",
-    "evidence": [
-     "changelog.rst"
-    ],
     "referenceUrl": "https://keepachangelog.com/en/1.0.0/",
+    "status": "warn",
+    "message": "No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
+    "evidence": [
+     "CHANGELOG.rst"
+    ],
     "requirementLevel": "recommended",
-    "starRating": 5
+    "starRating": 3
    },
    {
     "id": "tests",
@@ -1186,7 +1196,7 @@
      "Analyzer: lizard",
      "Average CCN: 2.14 (threshold: 15)",
      "Max CCN: 7.00 (threshold: 30)",
-     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-edrJVa/repo/src/selectielijst/utils/views.py",
+     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-tAX18c/repo/src/selectielijst/utils/views.py",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
@@ -2205,11 +2215,11 @@
    {
     "id": "contributing",
     "title": "Contributing guide",
-    "description": "A CONTRIBUTING file should explain how external developers can propose changes, run checks, and submit pull requests.",
-    "status": "warn",
-    "message": "No CONTRIBUTING guide found. Add CONTRIBUTING.md to make contribution workflows clear.",
-    "evidence": [],
+    "description": "A CONTRIBUTING.md in the root should explain how external developers can propose changes, run checks, and submit pull requests.",
     "referenceUrl": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors",
+    "status": "warn",
+    "message": "No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2217,22 +2227,105 @@
     "id": "codeofconduct",
     "title": "Code of Conduct",
     "description": "A Code of Conduct should define expected behavior and reporting channels to maintain a safe and inclusive contribution environment.",
-    "status": "warn",
-    "message": "No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
-    "evidence": [],
     "referenceUrl": "https://opensource.guide/code-of-conduct/",
+    "status": "warn",
+    "message": "No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
     "starRating": 3
    },
    {
     "id": "security",
     "title": "Security policy",
-    "description": "A SECURITY file should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
-    "status": "warn",
-    "message": "No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
-    "evidence": [],
+    "description": "A SECURITY.md should explain how to report vulnerabilities privately, which versions are supported, and how security disclosures are handled.",
     "referenceUrl": "https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository",
+    "status": "warn",
+    "message": "No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
+    "evidence": [],
     "requirementLevel": "mandatory",
+    "starRating": 3
+   },
+   {
+    "id": "readme",
+    "title": "README.md",
+    "description": "A README.md in the root says what the component is, who it is for and how to start with it.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/standaarden/readme-md",
+    "status": "warn",
+    "message": "No README.md where developer.overheid.nl looks, so MISSING_README_FILE fails. Found README.rst, log/README.rst, src/selectielijst/conf/locale/README, which their rule does not see. Their rule looks for README.md in the root, exactly so named.",
+    "evidence": [
+     "README.rst",
+     "log/README.rst",
+     "src/selectielijst/conf/locale/README"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "licensefile",
+    "title": "Licence file",
+    "description": "A LICENSE, LICENCE or COPYING file in the root. Whether its licence is OSI-approved is the licence criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/open-source-software-licenties",
+    "status": "pass",
+    "message": "LICENCE.md found. This passes MISSING_LICENSE_FILE of developer.overheid.nl.",
+    "evidence": [
+     "LICENCE.md"
+    ],
+    "requirementLevel": "recommended",
+    "starRating": 5
+   },
+   {
+    "id": "publiccodefile",
+    "title": "publiccode.yml file",
+    "description": "A publiccode.yml or publiccode.yaml in the root. Whether it is valid is the publiccode.yml criterion under Governance.",
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/publiccode-yml-toevoegen",
+    "status": "warn",
+    "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
+    "evidence": [],
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "supportfile",
+    "title": "SUPPORT.md",
+    "description": "A SUPPORT.md says where users get help, and what the project does and does not support.",
+    "status": "warn",
+    "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "governancefile",
+    "title": "Project governance",
+    "description": "A PROJECT_GOVERNANCE.md or GOVERNANCE.md says who decides, how maintainers are chosen and how decisions are made.",
+    "status": "warn",
+    "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "dco",
+    "title": "Developer Certificate of Origin",
+    "description": "Every commit is signed off under the Developer Certificate of Origin, and a check enforces it.",
+    "status": "warn",
+    "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
+    "starRating": 3
+   },
+   {
+    "id": "bestpracticesbadge",
+    "title": "OpenSSF Best Practices badge",
+    "description": "The project holds an OpenSSF Best Practices badge from bestpractices.dev and shows it in its README.",
+    "status": "warn",
+    "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
+    "evidence": [],
+    "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
+    "requirementLevel": "recommended",
     "starRating": 3
    },
    {
@@ -2313,8 +2406,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub open-zaak/vng-selectielijst: 0 stars, 1 forks, 3 watchers (2026-12-09)",
-     "GitHub commits open-zaak/vng-selectielijst: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-09)"
+     "GitHub open-zaak/vng-selectielijst: 0 stars, 1 forks, 3 watchers (2026-12-10)",
+     "GitHub commits open-zaak/vng-selectielijst: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-10)"
     ],
     "usage": {
      "sources": [
@@ -2324,7 +2417,7 @@
        "source": "GitHub",
        "subject": "open-zaak/vng-selectielijst",
        "url": "https://github.com/open-zaak/vng-selectielijst",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2348,7 +2441,7 @@
        "subject": "open-zaak/vng-selectielijst",
        "url": "https://github.com/open-zaak/vng-selectielijst/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-09",
+       "measuredAt": "2026-12-10",
        "figures": [
         {
          "label": "contributors",
@@ -2418,7 +2511,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 4.0 hours",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 8 latest change requests opened by people between 2026-09-10 and 2026-12-02. 5 got a response; 3 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 8 latest change requests opened by people between 2026-09-11 and 2026-12-03. 5 got a response; 3 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -2429,7 +2522,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "no response",
-      "explanation": "None of the 4 latest issues opened by people between 2026-09-10 and 2026-12-02 got a comment from anyone but its author.",
+      "explanation": "None of the 4 latest issues opened by people between 2026-09-11 and 2026-12-03 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -2449,8 +2542,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-10",
-     "to": "2026-12-09",
+     "from": "2026-09-11",
+     "to": "2026-12-10",
      "categories": [
       {
        "category": "unclassified",
@@ -4074,7 +4167,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING guide found. Add CONTRIBUTING.md to make contribution workflows clear."
+         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4158,7 +4251,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards."
+         "Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4183,7 +4276,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING guide found. Add CONTRIBUTING.md to make contribution workflows clear.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -4219,7 +4312,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-welcome-contributors",
-      "rationale": "Measured: Code of conduct: Code of Conduct warn. No Code of Conduct file found. Add CODE_OF_CONDUCT.md to clarify community behavior standards.",
+      "rationale": "Measured: Code of conduct: Code of Conduct warn. No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -4298,7 +4391,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4314,7 +4407,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions."
+         "Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -4357,7 +4450,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: No security policy: No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: No security policy: No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -4366,7 +4459,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-contributing-easy",
-      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md file found. Add one to document responsible vulnerability disclosure and supported versions.",
+      "rationale": "Measured: Security policy: Security policy warn. No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
       "confidence": "measured"
      }
     ],
@@ -5226,7 +5319,7 @@
         "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING guide found. Add CONTRIBUTING.md to make contribution workflows clear."
+         "Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5354,7 +5447,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING guide found. Add CONTRIBUTING.md to make contribution workflows clear.",
+      "rationale": "Measured: Contribution guidelines: Contributing guide warn. No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -5818,13 +5911,13 @@
     "title": "Document codebase maturity",
     "description": "Clearly signalling a codebase's maturity helps others decide whether to use and contribute to it. A codebase version's maturity includes the maturity of its dependencies. Understanding how a codebase has evolved is key to understanding the codebase and how to contribute to it.",
     "status": "fail",
-    "rating": 2.32,
-    "message": "36% compliant (MUST weighs 3, SHOULD 1, MAY 0). 3 met, 0 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
+    "rating": 2.09,
+    "message": "32% compliant (MUST weighs 3, SHOULD 1, MAY 0). 2 met, 1 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: document-codebase-maturity.2, document-codebase-maturity.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/document-codebase-maturity.html",
     "sfpc": {
      "criterionId": "document-codebase-maturity",
-     "compliance": 0.36363636363636365,
+     "compliance": 0.3181818181818182,
      "mustsMet": false,
      "requirements": [
       {
@@ -5873,13 +5966,13 @@
        "id": "document-codebase-maturity.4",
        "level": "SHOULD",
        "text": "The codebase SHOULD contain a log of changes from version to version, for example in the `CHANGELOG`.",
-       "answerId": "met",
+       "answerId": "partly",
        "provenance": "measured",
        "measured": {
-        "answerId": "met",
+        "answerId": "partly",
         "confidence": "measured",
         "evidence": [
-         "Changelog: Changelog presence pass. Changelog file found: changelog.rst"
+         "Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/."
         ]
        },
        "declared": null,
@@ -5942,10 +6035,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "document-codebase-maturity.4",
-      "answerId": "met",
+      "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-codebase-maturity",
-      "rationale": "Measured: Changelog: Changelog presence pass. Changelog file found: changelog.rst",
+      "rationale": "Measured: Changelog: Changelog presence warn. No CHANGELOG where developer.overheid.nl looks, so MISSING_CHANGELOG_FILE fails. Found CHANGELOG.rst, which their rule does not see. Their rule looks for CHANGELOG or CHANGELOG.md, in any case, in the root, .github/ or docs/.",
       "confidence": "measured"
      },
      {
@@ -5981,10 +6074,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 62.6,
+  "durationSeconds": 62.2,
   "scanMode": "full",
   "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:04213877f4962f8dacd18cd0c552e5ab",
+  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
