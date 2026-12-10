@@ -54,6 +54,8 @@ import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
 import { withPerformanceResult } from "../../src/lib/performance/apply";
+import { authSecrets, composerAuth, credentialsFromSetupConfiguration, describeAuth, parseAppPassword } from "../../src/lib/performance/credentials";
+import { Redactor } from "../../src/lib/performance/redact";
 import type { LatestFile } from "../../src/lib/staticSite/records";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -67,6 +69,11 @@ const COMPOSER_TIMEOUT_MS = 1_200_000;
 const OCC_TIMEOUT_MS = 600_000;
 const COMPOSE_UP_TIMEOUT_MS = 600_000;
 const NO_RUN = 2;
+/** The Nextcloud admin login the runner installs; the load uses an app password of this account instead. */
+const NEXTCLOUD_ADMIN = { user: "admin", password: "admin" };
+
+/** Every secret the runner holds; whatever it logs or stores goes through it first. */
+const redactor = new Redactor().addEnvironment(process.env);
 
 export interface BenchmarkArgs {
   mode: "run" | "list" | "apply" | "plan";
@@ -127,7 +134,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
 }
 
 function log(message: string) {
-  process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${message}\n`);
+  process.stdout.write(`${new Date().toISOString().slice(11, 19)} ${redactor.redact(message)}\n`);
 }
 
 interface Run {
@@ -178,7 +185,7 @@ async function docker(args: string[], options: RunOptions = {}): Promise<Run> {
 async function must(result: Promise<Run>, what: string): Promise<string> {
   const done = await result;
   if (done.code !== 0) {
-    const lines = `${done.stderr}\n${done.stdout}`.split("\n").filter((line) => line.trim() && !/obsolete/.test(line));
+    const lines = redactor.redact(`${done.stderr}\n${done.stdout}`).split("\n").filter((line) => line.trim() && !/obsolete/.test(line));
     throw new Error(`${what} failed (exit ${done.code}): ${lines.slice(-6).join(" ").slice(-600)}`);
   }
   return done.stdout;
@@ -238,24 +245,11 @@ async function credentialsFor(
   tree: string[],
   nextcloud: boolean
 ): Promise<ScenarioAuth | null> {
-  const id = choice.scenario.id;
-  // The runner installs Nextcloud with this admin login itself.
-  if (nextcloud) return { type: "basic", user: "admin", password: "admin" };
-  if (id === "generic-openapi-get") return { type: "none" };
+  // The runner installs Nextcloud with this admin login itself, and swaps the password for an app password once it runs.
+  if (nextcloud) return { type: "basic", ...NEXTCLOUD_ADMIN };
   const files = tree.filter((file) => /setup_configuration\/[^/]+\.ya?ml$/.test(file) && !/oidc/i.test(file));
-  for (const file of files) {
-    const data = parseDocument(await read(file)) as Record<string, unknown> | null;
-    if (!data) continue;
-    if (id === "zgw-zaken") {
-      const item = (data.vng_api_common_credentials as { items?: Array<{ identifier?: string; secret?: string }> } | undefined)?.items?.[0];
-      if (item?.identifier && item.secret) return { type: "zgw-jwt", clientId: item.identifier, secret: item.secret };
-    }
-    if (id === "klantinteracties-partijen") {
-      const item = (data.tokenauth as { items?: Array<{ token?: string }> } | undefined)?.items?.[0];
-      if (item?.token) return { type: "token", header: "Authorization", prefix: "Token ", token: item.token };
-    }
-  }
-  return null;
+  const documents = await Promise.all(files.map(async (file) => parseDocument(await read(file))));
+  return credentialsFromSetupConfiguration(choice.scenario.id, documents);
 }
 
 /** Environment the runner adds: no outgoing notifications, so a run never reaches a service outside the network. */
@@ -291,12 +285,14 @@ async function memoryMb(project: string): Promise<number | null> {
   return Math.round(out.stdout.split("\n").filter(Boolean).reduce((sum, line) => sum + parseMemoryMb(line), 0));
 }
 
+/** One request from inside the network; a login goes to curl through the environment, never on the command line. */
 async function httpStatus(network: string, url: string, auth?: string, headers: string[] = []): Promise<{ status: number; body: string }> {
   const out = await docker([
-    "run", "--rm", "--network", network, CURL_IMAGE, "-s", "-m", "10", ...(auth ? ["-u", auth] : []),
+    "run", "--rm", "--network", network, ...(auth ? ["-e", "CGC_LOGIN"] : []), CURL_IMAGE, "-s", "-m", "10",
+    ...(auth ? ["--variable", "%CGC_LOGIN", "--expand-user", "{{CGC_LOGIN}}"] : []),
     ...headers.flatMap((header) => ["-H", header]),
     "-H", "Host: " + new URL(url).host, "-w", "\n%{http_code}", url,
-  ], { timeoutMs: PROBE_TIMEOUT_MS });
+  ], { timeoutMs: PROBE_TIMEOUT_MS, env: auth ? { CGC_LOGIN: auth } : {} });
   const lines = out.stdout.trimEnd().split("\n");
   return { status: Number(lines.pop()) || 0, body: lines.join("\n") };
 }
@@ -321,26 +317,31 @@ interface Started {
   baseUrl: string;
   startupSeconds: number;
   deployment: NonNullable<BenchmarkRun["deployment"]>;
+  /** The login the load uses when the deployment made one, such as a Nextcloud app password */
+  auth?: ScenarioAuth;
   down: () => Promise<void>;
 }
 
 /**
  * composer install as the host user, with a composer cache kept in the work
  * directory between runs; with GITHUB_TOKEN set, composer downloads from
- * GitHub with it instead of anonymously.
+ * GitHub with it instead of anonymously. The token reaches the container only
+ * through the environment (COMPOSER_AUTH), never on the command line.
  */
 async function composerInstall(appId: string, dir: string, project: string, cacheDir: string): Promise<void> {
   if (!existsSync(path.join(dir, "composer.json"))) return;
   log(`composer install --no-dev for ${appId}`);
   await mkdir(cacheDir, { recursive: true });
   const token = process.env.GITHUB_TOKEN;
+  const auth = token ? composerAuth(token) : null;
+  redactor.add(token, auth);
   await must(
     docker([
       "run", "--rm", "--name", `${project}-composer`, "-u", `${process.getuid?.() ?? 0}:${process.getgid?.() ?? 0}`,
       "-e", "COMPOSER_HOME=/composer", "-e", `COMPOSER_PROCESS_TIMEOUT=${COMPOSER_TIMEOUT_MS / 1000}`,
-      ...(token ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
+      ...(auth ? ["-e", "COMPOSER_AUTH"] : []), "-v", `${cacheDir}:/composer`, "-v", `${dir}:/app`, "-w", "/app", COMPOSER_IMAGE,
       "install", "--no-dev", "--no-interaction", "--no-progress", "--prefer-dist", "--ignore-platform-reqs",
-    ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: token ? { COMPOSER_AUTH: JSON.stringify({ "github-oauth": { "github.com": token } }) } : {} }),
+    ], { timeoutMs: COMPOSER_TIMEOUT_MS, env: auth ? { COMPOSER_AUTH: auth } : {} }),
     `composer install for ${appId}`
   );
 }
@@ -386,12 +387,33 @@ async function enableApp(project: string, appId: string, workDir: string): Promi
   const result = await docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "app:enable", "--force", appId], {
     timeoutMs: OCC_TIMEOUT_MS,
   });
-  await writeFile(path.join(workDir, `occ-enable-${appId}.log`), `exit ${result.code}\n${result.stdout}\n${result.stderr}`);
+  await writeFile(path.join(workDir, `occ-enable-${appId}.log`), redactor.redact(`exit ${result.code}\n${result.stdout}\n${result.stderr}`));
   if (result.code !== 0) {
-    const reason = occFailureReason(`${result.stderr}\n${result.stdout}`);
+    const reason = redactor.redact(occFailureReason(`${result.stderr}\n${result.stdout}`));
     log(`occ app:enable ${appId} failed (exit ${result.code}): ${reason}`);
     throw new NotMeasured(`the deployment did not start: occ app:enable ${appId} failed (exit ${result.code}): ${reason}`);
   }
+}
+
+/**
+ * Creates an app password for the admin account once per run, so the load
+ * logs in with a token as an API client should: Nextcloud then checks the
+ * token instead of hashing the login password, and creates no session token
+ * per request. The login password reaches occ through NC_PASS in the
+ * environment.
+ */
+async function createAppPassword(project: string, workDir: string): Promise<ScenarioAuth> {
+  const result = await docker(
+    ["exec", "-e", "NC_PASS", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "user:add-app-password", "--password-from-env", "--name", "cgc-benchmark", NEXTCLOUD_ADMIN.user],
+    { timeoutMs: OCC_TIMEOUT_MS, env: { NC_PASS: NEXTCLOUD_ADMIN.password } }
+  );
+  const token = parseAppPassword(result.stdout);
+  redactor.add(token);
+  await writeFile(path.join(workDir, "occ-app-password.log"), redactor.redact(`exit ${result.code}\n${result.stdout}\n${result.stderr}`));
+  if (result.code !== 0 || !token) {
+    throw new NotMeasured(`the deployment did not start: occ user:add-app-password failed (exit ${result.code}); see occ-app-password.log.`);
+  }
+  return { type: "basic", user: NEXTCLOUD_ADMIN.user, password: token };
 }
 
 async function startNextcloudApp(
@@ -410,6 +432,7 @@ async function startNextcloudApp(
   const network = `${project}-default`;
   const down = async () => void (await compose(["down", "-v", "--remove-orphans"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }));
   const started = Date.now();
+  let auth: ScenarioAuth | undefined;
   try {
     await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
@@ -417,6 +440,7 @@ async function startNextcloudApp(
     await enableApp(project, appId, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
     await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
+    auth = await createAppPassword(project, workDir);
   } catch (error) {
     await down();
     throw error;
@@ -435,6 +459,7 @@ async function startNextcloudApp(
       }`,
       images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE],
     },
+    auth,
     down,
   };
 }
@@ -537,6 +562,13 @@ async function probeGenericRead(url: string, started: Started, paths: string[], 
     answers.push({ path: endpoint, ...answer });
     log(`${url}: probe ${endpoint}: HTTP ${answer.status}, ${answer.body.length} bytes: ${answer.body.replace(/\s+/g, " ").slice(0, 120)}`);
   }
+  if (answers.length > 0 && answers.every((answer) => answer.status === 401 || answer.status === 403)) {
+    throw new NotMeasured(
+      auth.type === "none"
+        ? `every endpoint of the generic read answered ${[...new Set(answers.map((answer) => answer.status))].join("/")} and the repository's development configuration (setup_configuration) has no API credential (a token or a ZGW client) to log in with.`
+        : `every endpoint of the generic read answered ${[...new Set(answers.map((answer) => answer.status))].join("/")} with the credential from the repository's development configuration (${describeAuth(auth)}).`
+    );
+  }
   const ok = answers.filter((answer) => answer.status >= 200 && answer.status < 300);
   if (ok.length === 0) return;
   const isJson = (body: string) => {
@@ -564,6 +596,7 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
   const name = `${started.project}-k6-${label}`;
+  const variables = { ...env, BASE_URL: started.baseUrl, SEED: DATASET_SEED };
   let peakMb: number | null = null;
   let sampling = true;
   const sampler = (async () => {
@@ -577,15 +610,16 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
     "run", "--rm", "--name", name, "--network", started.network, "--cpus", "2", "--memory", "1g",
     "-u", `${process.getuid?.() ?? 0}`,
     "-v", `${path.join(HERE, "k6")}:/scripts:ro`, "-v", `${outDir}:/out`,
-    ...Object.entries({ ...env, BASE_URL: started.baseUrl, SEED: DATASET_SEED }).flatMap(([key, value]) => ["-e", `${key}=${value}`]),
+    // Values go through the environment, so a login never appears on the command line.
+    ...Object.keys(variables).flatMap((key) => ["-e", key]),
     K6_IMAGE, "run", "--quiet", "--no-color", "--summary-export=/out/export.json", "/scripts/main.js",
-  ]);
+  ], { env: variables });
   sampling = false;
   await sampler;
-  await writeFile(path.join(workDir, `k6-${label}.log`), `${result.stdout}\n${result.stderr}`);
+  await writeFile(path.join(workDir, `k6-${label}.log`), redactor.redact(`${result.stdout}\n${result.stderr}`));
   // k6 can fail to run handleSummary on a loaded host; the summary export then still has the figures.
   const summary = (await readText(path.join(outDir, "summary.json"))) ?? (await readText(path.join(outDir, "export.json")));
-  if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${result.stderr.trim().slice(-600)}`);
+  if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${redactor.redact(result.stderr).trim().slice(-600)}`);
   return { summary: JSON.parse(summary), peakMb };
 }
 
@@ -703,15 +737,19 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     return notMeasured(`the deployment did not start: ${(error as Error).message.slice(0, 400)}`, { scenario });
   }
   log(`${url}: up in ${started.startupSeconds} s`);
+  const login = started.auth ?? auth;
+  redactor.add(...authSecrets(login));
+  const authUsed = describeAuth(login, started.auth !== undefined && deployment.path === "nextcloud-app");
+  log(`${url}: logging in with ${authUsed}`);
   try {
     const common = {
       SCENARIO: choice.scenario.id,
-      AUTH: JSON.stringify(auth),
+      AUTH: JSON.stringify(login),
       OBJECTS: String(choice.scenario.generic ? 0 : args.objects),
       OPERATIONS: JSON.stringify(choice.scenario.operations),
       PATHS: JSON.stringify(choice.paths ?? []),
     };
-    if (choice.scenario.generic) await probeGenericRead(url, started, choice.paths ?? [], auth);
+    if (choice.scenario.generic) await probeGenericRead(url, started, choice.paths ?? [], login);
     log(`${url}: seeding ${common.OBJECTS} objects`);
     const seed = await k6(started, workDir, { ...common, MODE: "seed" }, "seed");
     const seeded = parseK6Summary(seed.summary, []);
@@ -746,6 +784,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       ...base,
       scenario,
       deployment: started.deployment,
+      auth: authUsed,
       dataset: { objects: Number(common.OBJECTS), seed: DATASET_SEED },
       startupSeconds: started.startupSeconds,
       memory: atRestMb !== null && load.peakMb !== null ? { atRestMb, underLoadMb: load.peakMb } : null,
@@ -755,6 +794,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     return notMeasured(error instanceof NotMeasured ? error.message : `the benchmark failed: ${(error as Error).message.slice(0, 400)}`, {
       scenario,
       deployment: started.deployment,
+      auth: authUsed,
       startupSeconds: started.startupSeconds,
     });
   } finally {
@@ -805,7 +845,7 @@ async function main(argv: string[]): Promise<number> {
     const previous = JSON.parse((await readText(file)) ?? "null") as PerformanceFile | null;
     await mkdir(dataDir, { recursive: true });
     const next = addRun(previous, result);
-    await writeFile(file, `${JSON.stringify(next, null, 1)}\n`);
+    await writeFile(file, redactor.redact(`${JSON.stringify(next, null, 1)}\n`));
     log(`${url}: ${result.notMeasured ? `not measured: ${result.notMeasured}` : result.operations.map((o) => `${o.operation}@${o.vus} p95 ${Math.round(o.p95Ms)} ms`).join(", ")}`);
     if (args.rate) await applyTo(dataDir, url);
   }
