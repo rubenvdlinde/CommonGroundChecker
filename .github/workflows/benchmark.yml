@@ -24,6 +24,10 @@ on:
         type: boolean
         required: false
         default: true
+      reference:
+        description: "Reference components benchmarked after each component in the same job, on the same machine, separated by spaces (empty: none)"
+        required: false
+        default: "https://github.com/maykinmedia/open-klant https://github.com/open-zaak/open-zaak"
 
 permissions:
   contents: read
@@ -74,7 +78,8 @@ jobs:
     if: needs.plan.outputs.repositories != '[]'
     runs-on: ubuntu-24.04
     # Building an image, seeding and three load periods take 10 to 30 minutes per component; a Nextcloud app with OpenRegister can take longer.
-    timeout-minutes: 90
+    # The reference components run after the component in the same job, one after the other.
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -117,6 +122,27 @@ jobs:
         run: |
           set -o pipefail
           npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" | tee "$RUNNER_TEMP/benchmark.log"
+      - name: Benchmark the references on the same machine
+        # After the component and one at a time, so the reference and the component never share the machine.
+        # Their results go into the artifact under reference/<component>, never into the reference's own performance.json.
+        if: inputs.reference != ''
+        env:
+          REPOSITORY: ${{ matrix.repository }}
+          REFERENCE: ${{ inputs.reference }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -o pipefail
+          perf="data/repositories/${REPOSITORY#https://}/performance.json"
+          if [ ! -f "$perf" ] || [ -n "$(jq -r '.runs[0].notMeasured // empty' "$perf")" ]; then
+            echo "The component was not measured; no reference run."
+            exit 0
+          fi
+          results="$RUNNER_TEMP/artifact/reference/${REPOSITORY#https://}"
+          mkdir -p "$results"
+          for ref in $REFERENCE; do
+            [ "$ref" = "$REPOSITORY" ] && continue
+            npm run --silent benchmark -- --only "$ref" --data data --results "$results" --work "$RUNNER_TEMP/benchmark/reference" | tee -a "$results/reference.log"
+          done
       - name: Keep the runner description and log with the result
         if: always()
         env:
@@ -161,6 +187,7 @@ jobs:
       # The same images, limits, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
       NEXTCLOUD_IMAGE: nextcloud:34.0.6-apache
       NEXTCLOUD_DB_IMAGE: postgres:16.16-alpine
+      NEXTCLOUD_REDIS_IMAGE: redis:7.4.9-alpine
       COMPOSER_IMAGE: composer:2.8.12
       CURL_IMAGE: curlimages/curl:8.11.1
       K6_IMAGE: grafana/k6:1.4.2
@@ -214,13 +241,19 @@ jobs:
                 POSTGRES_DB: nextcloud
                 POSTGRES_USER: nextcloud
                 POSTGRES_PASSWORD: nextcloud
+            redis:
+              image: $NEXTCLOUD_REDIS_IMAGE
+              container_name: $PROJECT-redis
+              cpus: 2
+              mem_limit: 2048m
             nextcloud:
               image: $NEXTCLOUD_IMAGE
               container_name: $PROJECT-nextcloud
               cpus: 2
               mem_limit: 2048m
-              depends_on: [db]
+              depends_on: [db, redis]
               environment:
+                REDIS_HOST: redis
                 POSTGRES_HOST: db
                 POSTGRES_DB: nextcloud
                 POSTGRES_USER: nextcloud
@@ -243,6 +276,13 @@ jobs:
           done
           curl_in http://nextcloud/status.php
           docker exec -u www-data "$PROJECT-nextcloud" php occ config:system:set ratelimit.protection.enabled --value=false --type=boolean
+          # The production setup of the admin manual, as the runner checks it: APCu local, Redis distributed and locking.
+          local_cache=$(docker exec -u www-data "$PROJECT-nextcloud" php occ config:system:get memcache.local)
+          distributed=$(docker exec -u www-data "$PROJECT-nextcloud" php occ config:system:get memcache.distributed)
+          locking=$(docker exec -u www-data "$PROJECT-nextcloud" php occ config:system:get memcache.locking)
+          echo "memcache.local=$local_cache memcache.distributed=$distributed memcache.locking=$locking"
+          [ "$local_cache" = '\OC\Memcache\APCu' ] && [ "$distributed" = '\OC\Memcache\Redis' ] && [ "$locking" = '\OC\Memcache\Redis' ]
+          echo "CACHING=memcache.local $local_cache, memcache.distributed $distributed, memcache.locking $locking" >> "$GITHUB_ENV"
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:enable --force openregister
           for i in $(seq 1 60); do
             status=$(curl_in -o /dev/null -w '%{http_code}' -u admin:admin -H 'OCS-APIRequest: true' http://nextcloud/index.php/apps/openregister/api/registers)
@@ -314,7 +354,8 @@ jobs:
               "kind": "nextcloud-baseline",
               "measuredAt": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
               "deployment": {
-                  "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"]],
+                  "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"], os.environ["NEXTCLOUD_REDIS_IMAGE"]],
+                  "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), OpenRegister enabled with occ, rate limiter off",
                   "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
                   "startupSeconds": int(os.environ.get("STARTUP_SECONDS") or 0) or None,
               },
@@ -375,12 +416,15 @@ jobs:
           cp -r data "$RUNNER_TEMP/rated"
           npm run --silent benchmark -- --apply-only --data "$RUNNER_TEMP/rated" | tee "$RUNNER_TEMP/rated.log"
       - name: Write the summary
+        env:
+          REFERENCE: ${{ inputs.reference }}
         run: |
           day=$(date -u +%Y-%m-%d)
           out="data/benchmarks/$day-run-$GITHUB_RUN_ID"
           mkdir -p "$out"
           cp plan/plan.jsonl "$out/plan.jsonl"
           [ -f baseline-result/performance.json ] && mkdir -p "$out/baseline" && cp baseline-result/performance.json "$out/baseline/performance.json"
+          if [ -d data/reference ]; then rm -rf "$out/reference"; mv data/reference "$out/reference"; fi
           cp "$RUNNER_TEMP/rated.log" "$out/rating-preview.log"
           OUT="$out" python3 - <<'PY'
           import json, os, pathlib
@@ -422,6 +466,7 @@ jobs:
           lines = [f"# Benchmark run {os.environ['GITHUB_RUN_ID']}", "", "Not reviewed. These results are not on the data branch.", ""]
           if baseline:
               lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
+                        f"Setup: {baseline['deployment'].get('detail') or ', '.join(baseline['deployment'].get('images', []))}", "",
                         "| endpoint | VUs | p95 ms | error rate | req/s | probe |", "|---|---|---|---|---|---|"]
               for r in baseline["endpoints"]:
                   p95 = "-" if r["p95Ms"] is None else round(r["p95Ms"])
@@ -436,6 +481,12 @@ jobs:
           (out / "summary.md").write_text("\n".join(lines) + "\n")
           print("\n".join(lines))
           PY
+          if [ -d "$out/reference" ] && [ -n "$REFERENCE" ]; then
+            set -- $(jq -r 'select(.deployment != null and .notMeasured == null) | "--component " + .url' "$out/plan.jsonl")
+            for ref in $REFERENCE; do set -- "$@" --with "$ref"; done
+            { echo; echo "## Same machine: components against the references"; echo; npx tsx scripts/benchmark/reference-summary.ts --data data --reference "$out/reference" "$@"; } > "$RUNNER_TEMP/reference.md"
+            cat "$RUNNER_TEMP/reference.md" >> "$out/summary.md"
+          fi
           cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the results to the results branch
         run: |

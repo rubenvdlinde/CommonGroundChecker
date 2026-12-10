@@ -8,6 +8,7 @@ import {
   nextcloudAppId,
   nextcloudCompose,
   pickApiService,
+  cachingMismatches,
 } from "@/lib/performance/deployment";
 
 const zaken = { path: "src/zaken/openapi.yaml", document: { info: { title: "Zaken API", version: "1.5.1" }, paths: {} } };
@@ -142,6 +143,27 @@ describe("compose", () => {
     expect(yaml).toContain("image: nextcloud:34.0.6-apache");
     expect(yaml).toContain('"/work/checkout:/var/www/html/custom_apps/openregister"');
     expect(yaml).toContain('- subnet: "10.247.9.0/24"');
+  });
+
+  it("runs Nextcloud with Redis under the same limits, switched on through REDIS_HOST", () => {
+    const yaml = nextcloudCompose("openregister", "/work/checkout", "bench-or", { cpus: 2, memoryMb: 2048 });
+    const redis = yaml.slice(yaml.indexOf("  redis:"), yaml.indexOf("  nextcloud:"));
+    expect(redis).toContain("image: redis:7.4.9-alpine");
+    expect(redis).toContain('container_name: "bench-or-redis"');
+    expect(redis).toContain("cpus: 2");
+    expect(redis).toContain("mem_limit: 2048m");
+    expect(yaml).toContain("depends_on: [db, redis]");
+    expect(yaml).toContain("REDIS_HOST: redis");
+  });
+
+  it("names the caching settings that differ from the production setup", () => {
+    const good = { "memcache.local": "\\OC\\Memcache\\APCu", "memcache.distributed": "\\OC\\Memcache\\Redis", "memcache.locking": "\\OC\\Memcache\\Redis\n" };
+    expect(cachingMismatches(good)).toEqual([]);
+    expect(cachingMismatches({ ...good, "memcache.local": "OC\\Memcache\\APCu" })).toEqual([]);
+    expect(cachingMismatches({ "memcache.local": good["memcache.local"], "memcache.distributed": null, "memcache.locking": "" })).toEqual([
+      "memcache.distributed: not set (expected \\OC\\Memcache\\Redis)",
+      "memcache.locking: not set (expected \\OC\\Memcache\\Redis)",
+    ]);
   });
 
   it("picks free subnets", () => {

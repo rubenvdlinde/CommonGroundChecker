@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryWeightText } from "@/lib/criteria";
-import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE } from "@/lib/performance/deployment";
+import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE, NEXTCLOUD_REDIS_IMAGE } from "@/lib/performance/deployment";
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
 import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
@@ -26,7 +26,9 @@ export default function AboutPerformance() {
         <ul className={`${TEXT} list-disc pl-5 space-y-1`}>
           <li>
             The runner starts the component from its own deployment. A Nextcloud app runs in a pinned Nextcloud ({NEXTCLOUD_IMAGE}{" "}
-            with {NEXTCLOUD_DB_IMAGE}). Anything else runs from the compose file in its repository, built at the scanned commit.
+            with {NEXTCLOUD_DB_IMAGE}) set up as the Nextcloud admin manual recommends for production: APCu as the local cache
+            and Redis ({NEXTCLOUD_REDIS_IMAGE}) for the distributed cache and file locking. Anything else runs from the compose
+            file in its repository, built at the scanned commit.
           </li>
           <li>
             Every service gets {DEFAULT_LIMITS.cpus} CPUs and {DEFAULT_LIMITS.memoryMb} MB. The load generator runs inside the

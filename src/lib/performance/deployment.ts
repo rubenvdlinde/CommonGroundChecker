@@ -4,6 +4,15 @@ import type { BenchmarkLimits } from "./types";
 export const NEXTCLOUD_IMAGE = "nextcloud:34.0.6-apache";
 /** Its database, also an exact tag. */
 export const NEXTCLOUD_DB_IMAGE = "postgres:16.16-alpine";
+/** Redis for Nextcloud's distributed cache and file locking, as the admin manual recommends for production; an exact tag. */
+export const NEXTCLOUD_REDIS_IMAGE = "redis:7.4.9-alpine";
+/**
+ * The caching the runner's Nextcloud runs with, the admin manual's production
+ * setup: APCu for the local cache (the image's apcu.config.php, with
+ * apc.enable_cli on so occ works), Redis for the distributed cache and for
+ * file locking (the image's redis.config.php, switched on by REDIS_HOST).
+ */
+export const NEXTCLOUD_CACHING = { "memcache.local": "\\OC\\Memcache\\APCu", "memcache.distributed": "\\OC\\Memcache\\Redis", "memcache.locking": "\\OC\\Memcache\\Redis" };
 
 /** Every service runs under these limits, so runs of different components compare. */
 export const DEFAULT_LIMITS: BenchmarkLimits = { cpus: 2, memoryMb: 2048 };
@@ -61,6 +70,13 @@ export function requiredNextcloudApps(infoXml: string | null, manifestJson: stri
   }
   if (appId) found.delete(appId);
   return [...found].sort();
+}
+
+/** The caching settings that differ from NEXTCLOUD_CACHING, as "key: found (expected)"; empty when the instance runs as intended. */
+export function cachingMismatches(found: Record<string, string | null>): string[] {
+  return Object.entries(NEXTCLOUD_CACHING)
+    .filter(([key, expected]) => (found[key] ?? "").trim().replace(/^\\+/, "") !== expected.replace(/^\\+/, ""))
+    .map(([key, expected]) => `${key}: ${found[key]?.trim() || "not set"} (expected ${expected})`);
 }
 
 /** The lines of a failed occ command that say why: the message, without the stack trace. */
@@ -174,7 +190,7 @@ export function composeOverride(
   return `${lines.join("\n")}\n`;
 }
 
-/** The compose file for a Nextcloud app: the pinned Nextcloud and database, the app and its dependency apps mounted from their checkouts. */
+/** The compose file for a Nextcloud app: the pinned Nextcloud, database and Redis, the app and its dependency apps mounted from their checkouts. */
 export function nextcloudCompose(
   appId: string,
   appDir: string,
@@ -194,12 +210,17 @@ export function nextcloudCompose(
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
     "      POSTGRES_PASSWORD: nextcloud",
+    "  redis:",
+    `    image: ${NEXTCLOUD_REDIS_IMAGE}`,
+    `    container_name: ${quote(`${project}-redis`)}`,
+    ...limit,
     "  nextcloud:",
     `    image: ${NEXTCLOUD_IMAGE}`,
     `    container_name: ${quote(`${project}-nextcloud`)}`,
     ...limit,
-    "    depends_on: [db]",
+    "    depends_on: [db, redis]",
     "    environment:",
+    "      REDIS_HOST: redis",
     "      POSTGRES_HOST: db",
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
