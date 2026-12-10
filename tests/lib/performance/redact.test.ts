@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { REDACTED, Redactor } from "@/lib/performance/redact";
 
-const fixture = readFileSync(path.join(__dirname, "../../fixtures/benchmark/composer-token-error.log"), "utf-8");
+const fixture = readFileSync(path.join(__dirname, "../../fixtures/benchmark/composer-token-error.txt"), "utf-8");
 const APP_PASSWORD = "FAKEappPASSWORDfakeAPPpasswordFAKEappPASSWORDfakeAPPpasswordFAKEapp12345";
 
 describe("Redactor", () => {
