@@ -111,6 +111,7 @@ describe("valueFor", () => {
     expect(valueFor({ type: "object", objectConfiguration: { handling: "related-object" } })).toEqual({ reason: "a reference to another object" });
     expect(valueFor({ type: "array", items: { $ref: "x" }, minItems: 1 })).toEqual({ reason: "a reference to another object" });
     expect(valueFor({ type: "string", inversedBy: "cases" })).toEqual({ reason: "a reference to another object" });
+    expect(valueFor({ type: "string", format: "uuid" })).toEqual({ reason: "a reference to another object" });
   });
 
   it("fills arrays and objects only when they can be built", () => {
@@ -213,7 +214,7 @@ describe("objectCandidates", () => {
   });
 
   it("reads schema ids from ids and objects", () => {
-    expect(registerSchemaIds({ id: 1, schemas: [1, "2", { id: 3 }, { slug: "x" }, null] })).toEqual(["1", "2", "3"]);
+    expect(registerSchemaIds({ id: 1, schemas: [1, "2", { id: 3 }, { slug: "x" }, null, 1] })).toEqual(["1", "2", "3"]);
     expect(registerSchemaIds({ id: 1 })).toEqual([]);
   });
 });

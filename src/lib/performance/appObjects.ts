@@ -104,12 +104,13 @@ export function findLiveRegister(registers: LiveRegister[], slug: string): LiveR
   return registers.find((register) => (register.slug ?? "").toLowerCase() === slug.toLowerCase()) ?? null;
 }
 
-/** The schema ids of a register, in the order it lists them. */
+/** The schema ids of a register, in the order it lists them, each once. */
 export function registerSchemaIds(register: LiveRegister): string[] {
   return (register.schemas ?? [])
     .map((entry) => (entry && typeof entry === "object" ? (entry as { id?: unknown }).id : entry))
     .filter((id): id is string | number => typeof id === "string" || typeof id === "number")
-    .map(String);
+    .map(String)
+    .filter((id, index, ids) => ids.indexOf(id) === index);
 }
 
 type PropertySpec = Record<string, unknown>;
@@ -146,7 +147,6 @@ const FORMAT_VALUES: Record<string, string> = {
   hostname: "example.org",
   ipv4: "192.0.2.1",
   ipv6: "2001:db8::1",
-  uuid: "6f1e0d2c-3b4a-4c5d-8e6f-7a8b9c0d1e2f",
 };
 
 function numberIn(spec: PropertySpec, integer: boolean): number {
@@ -184,6 +184,8 @@ export function valueFor(spec: unknown): { value: unknown } | { reason: string }
   if (type === "string") {
     if (typeof s.pattern === "string") return { reason: "a pattern" };
     const format = typeof s.format === "string" ? s.format : null;
+    // A required uuid points at another object, which the runner does not create.
+    if (format === "uuid") return { reason: "a reference to another object" };
     if (format && FORMAT_VALUES[format]) return { value: FORMAT_VALUES[format] };
     if (format && !["text", "textarea", "markdown", "html"].includes(format)) return { reason: `format ${format}` };
     return { value: stringOfLength(s) };
