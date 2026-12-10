@@ -55,28 +55,32 @@
   "scannedRefKind": "branch",
   "scannedCommit": "441d42fbfc81b8e2d9718e141cf7fb438eac5230",
   "score": 93,
-  "rating": 4,
+  "rating": 4.4,
   "categoryRatings": {
-   "Governance": 4.9,
-   "Security": 4.5,
+   "Governance": 5.4,
+   "Security": 4.7,
    "Architecture": 3,
    "Software Quality": 4.2,
-   "Deployment & Operations": 5.3,
+   "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 3.9,
    "Standard for Public Code": 3.6,
-   "developer.overheid.nl": 5.5,
-   "Performance": 1.8,
+   "Performance": null,
    "AI readiness": 5.3
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 4.8
+    "rating": 5.1
    },
    "ownership": {
-    "rating": 5
+    "rating": 5.5
    },
    "maintenance": {
-    "rating": 5
+    "rating": 5.5
+   },
+   "community-documents": {
+    "rating": 5.5,
+    "found": 4,
+    "expected": 4
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -103,19 +107,19 @@
     "rating": null
    },
    "secrets": {
-    "rating": 5
+    "rating": 5.5
    },
    "secure-coding": {
-    "rating": 5
+    "rating": 5.5
    },
    "supply-chain": {
-    "rating": 5
+    "rating": 5.5
    },
    "api": {
     "rating": 3
    },
    "layering": {
-    "rating": 5
+    "rating": 5.5
    },
    "standards": {
     "rating": null
@@ -136,7 +140,7 @@
     "rating": 2.8
    },
    "testing": {
-    "rating": 5
+    "rating": 5.3
    },
    "documentation": {
     "rating": 4.8
@@ -150,7 +154,7 @@
     "expected": 3
    },
    "release-management": {
-    "rating": 5
+    "rating": 5.5
    },
    "sov-1": {
     "rating": 4.5
@@ -224,24 +228,11 @@
    "sfpc-document-codebase-maturity": {
     "rating": 4.1
    },
-   "repository-rules": {
-    "rating": 5.5,
-    "found": 4,
-    "expected": 4
-   },
-   "dependency-advisories": {
+   "response-time": {
     "rating": null
    },
-   "launch-checklist": {
-    "rating": null,
-    "found": 0,
-    "expected": 0
-   },
-   "response-time": {
-    "rating": 0.5
-   },
    "error-rate": {
-    "rating": 5.5
+    "rating": null
    },
    "resources": {
     "rating": null
@@ -268,7 +259,7 @@
   },
   "issueCounts": {
    "errors": 1,
-   "warnings": 17
+   "warnings": 16
   },
   "declaredUsers": [],
   "declaredUserCount": 0,
@@ -8230,92 +8221,9 @@
     "title": "Performance benchmark",
     "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
     "referenceUrl": "/docs/performance",
-    "status": "warn",
-    "rating": 1.8,
-    "starRating": 2,
-    "aspectRatings": {
-     "response-time": 0.5,
-     "error-rate": 5.5
-    },
-    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 4539 ms; 0.00% of all requests failed. Measured on commit 3c9b23d, not the scanned commit.",
-    "evidence": [
-     "list: p50 2602 ms, p95 4539 ms, p99 5420 ms, 3.9 req/s, 0.00% failed"
-    ],
-    "performance": {
-     "schemaVersion": 1,
-     "runnerVersion": "1.0.0",
-     "repoUrl": "https://github.com/ConductionNL/integriq",
-     "ref": "development",
-     "commit": "3c9b23d223c3482c5010b98093a6216931126ecb",
-     "measuredAt": "2026-12-09T15:05:29.371Z",
-     "notMeasured": null,
-     "scenario": {
-      "id": "generic-openapi-get",
-      "version": "1",
-      "title": "Generic read (GET list endpoints from the OpenAPI file)",
-      "generic": true
-     },
-     "deployment": {
-      "path": "nextcloud-app",
-      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app integriq from the checkout (composer install --no-dev), enabled with occ after openregister main 30b341f57a29",
-      "images": [
-       "nextcloud:34.0.6-apache",
-       "postgres:16.16-alpine"
-      ]
-     },
-     "dataset": {
-      "objects": 0,
-      "seed": "cgc-benchmark-1"
-     },
-     "limits": {
-      "cpus": 2,
-      "memoryMb": 2048
-     },
-     "load": {
-      "warmupSeconds": 30,
-      "durationSeconds": 60,
-      "vus": [
-       1,
-       10
-      ]
-     },
-     "machine": {
-      "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
-      "cpus": 14,
-      "memoryMb": 24033,
-      "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
-      "docker": "29.1.3",
-      "k6": "1.4.2",
-      "loadAverage": 1.3
-     },
-     "startupSeconds": 100,
-     "memory": {
-      "atRestMb": 362,
-      "underLoadMb": 1181
-     },
-     "operations": [
-      {
-       "operation": "list",
-       "vus": 1,
-       "requests": 217,
-       "throughput": 3.62,
-       "errorRate": 0,
-       "p50Ms": 275.3,
-       "p95Ms": 303.2,
-       "p99Ms": 341.2
-      },
-      {
-       "operation": "list",
-       "vus": 10,
-       "requests": 235,
-       "throughput": 3.92,
-       "errorRate": 0,
-       "p50Ms": 2602.3,
-       "p95Ms": 4538.8,
-       "p99Ms": 5419.9
-      }
-     ]
-    },
+    "status": "info",
+    "message": "Not measured: no benchmark has run for this repository yet.",
+    "evidence": [],
     "requirementLevel": "recommended"
    }
   ],
