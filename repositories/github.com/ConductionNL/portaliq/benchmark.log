@@ -1,6 +1,17 @@
-10:43:44 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
-10:43:48 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario generic-openapi-get (GET list endpoints in openapi.json)
-10:43:48 dependency openregister at 2fa5dca7fd8c (main): checking out
-10:44:04 composer install --no-dev for openregister
-10:44:15 https://github.com/ConductionNL/portaliq: not measured: the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A
-10:44:15 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.7 (Performance not measured)
+13:39:30 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
+13:39:33 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario generic-openapi-get (GET list endpoints in openapi.json)
+13:39:33 dependency openregister at 2fa5dca7fd8c (main): checking out
+13:39:48 composer install --no-dev for openregister
+13:40:02 composer install --no-dev for portaliq
+13:40:45 https://github.com/ConductionNL/portaliq: up in 42 s
+13:40:45 https://github.com/ConductionNL/portaliq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/access-requests: HTTP 200, 15 bytes: {"requests":[]}
+13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/accounts/for-object: HTTP 200, 31 bytes: {"available":false,"portal":""}
+13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/activities/feed: HTTP 401, 80 bytes: {"type":"about:blank","title":"Unauthorized","status":401,"authenticated":false}
+13:40:46 https://github.com/ConductionNL/portaliq: leaving /index.php/apps/portaliq/api/v1/access-requests out of the load: no data
+13:40:46 https://github.com/ConductionNL/portaliq: leaving /index.php/apps/portaliq/api/v1/activities/feed out of the load: HTTP 401
+13:40:46 https://github.com/ConductionNL/portaliq: seeding 0 objects
+13:41:06 https://github.com/ConductionNL/portaliq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+13:43:51 https://github.com/ConductionNL/portaliq: removing the containers
+13:43:52 https://github.com/ConductionNL/portaliq: list@1 p95 39 ms, list@10 p95 282 ms
+13:43:52 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.7 (Performance 4.3)

@@ -7,15 +7,22 @@
    "repoUrl": "https://github.com/ConductionNL/openregister",
    "ref": "main",
    "commit": "2fa5dca7fd8c56870d04a6ef46c5196844523072",
-   "measuredAt": "2026-12-10T10:43:13.534Z",
-   "notMeasured": "the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]\"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A",
+   "measuredAt": "2026-12-10T13:38:29.433Z",
+   "notMeasured": "seeding failed: 70.2% of the create requests failed.",
    "scenario": {
     "id": "openregister-objects",
     "version": "1",
     "title": "OpenRegister objects API",
     "generic": false
    },
-   "deployment": null,
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app openregister from the checkout (composer install --no-dev), enabled with occ",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine"
+    ]
+   },
    "dataset": null,
    "limits": {
     "cpus": 2,
@@ -36,11 +43,12 @@
     "os": "Linux 7.0.0-1020-azure",
     "docker": "28.0.4",
     "k6": "1.4.2",
-    "loadAverage": 1.7
+    "loadAverage": 1.3
    },
-   "startupSeconds": null,
+   "startupSeconds": 53,
    "memory": null,
-   "operations": []
+   "operations": [],
+   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)"
   }
  ]
 }
