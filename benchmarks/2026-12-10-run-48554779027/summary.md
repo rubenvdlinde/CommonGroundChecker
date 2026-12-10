@@ -1,0 +1,15 @@
+# Benchmark run 48554779027
+
+Not reviewed. These results are not on the data branch.
+
+## Components
+
+| component | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |
+|---|---|---|---|---|---|---|---|
+| https://github.com/ConductionNL/openregister | openregister-objects | - | - | None | 4.7 -> 4.5 | AMD EPYC 7763 64-Core Processor | the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A |
+| https://github.com/ConductionNL/opencatalogi | generic-openapi-get | - | - | None | 4.5 -> 4.3 | AMD EPYC 7763 64-Core Processor | the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A |
+| https://github.com/ConductionNL/portaliq | generic-openapi-get | - | - | None | 4.9 -> 4.7 | AMD EPYC 9V74 80-Core Processor | the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A |
+| https://github.com/ConductionNL/stackiq | generic-openapi-get | - | - | None | 4.6 -> 4.4 | AMD EPYC 7763 64-Core Processor | the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A |
+| https://github.com/ConductionNL/dossiq | generic-openapi-get | - | - | None | 4.6 -> 4.5 | AMD EPYC 9V74 80-Core Processor | the deployment did not start: composer install for openregister failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format A |
+| https://github.com/ConductionNL/launchpad | generic-openapi-get | list@1 133, list@10 320 | list@1 0.333, list@10 0.333 | 2.9 | 4.3 -> 4.1 | AMD EPYC 9V74 80-Core Processor |  |
+| https://github.com/ConductionNL/thematiq | generic-openapi-get | - | - | None | 5 -> 4.8 | AMD EPYC 7763 64-Core Processor | the deployment did not start: composer install for thematiq failed (exit 1): [redacted credential]"      install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT |
