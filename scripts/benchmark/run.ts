@@ -3,7 +3,7 @@
  *
  *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
  *       [--objects N] [--warmup S] [--duration S] [--vus 1,10] [--ref REF]
- *       [--project-prefix NAME] [--keep] [--no-rate]
+ *       [--project-prefix NAME] [--keep] [--no-rate] [--results DIR]
  *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
  *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
  *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
@@ -18,7 +18,9 @@
  * then --duration seconds per number of virtual users. The run is stored in
  * <data>/repositories/<host>/<owner>/<repo>/performance.json and, unless
  * --no-rate, the performance criterion and the ratings in latest.json are
- * updated. A component that cannot be started or has no scenario is stored
+ * updated. With --results DIR the run goes to DIR/repositories/... instead and
+ * nothing is rated, so a reference run on another component's machine never
+ * replaces the reference's own result. A component that cannot be started or has no scenario is stored
  * as not measured, with the reason. Everything it started is removed again
  * unless --keep. Needs Docker with compose; nothing runs on the host but git.
  * Exit codes: 0 done (also with components not measured), 2 could not run.
@@ -38,6 +40,12 @@ import {
   DEPENDENCY_APPS,
   NEXTCLOUD_IMAGE,
   NEXTCLOUD_DB_IMAGE,
+  NEXTCLOUD_REDIS_IMAGE,
+  cachingMismatches,
+  dockerArch,
+  lscpuModelName,
+  manifestArchitectures,
+  sourceBuildFor,
   chooseDeployment,
   composeOverride,
   freeSubnets,
@@ -91,6 +99,8 @@ export interface BenchmarkArgs {
   mode: "run" | "list" | "apply" | "plan";
   only: string[];
   data: string;
+  /** Where performance.json goes instead of the data directory, which is then only read; nothing is rated */
+  results: string | null;
   work: string;
   objects: number;
   load: BenchmarkLoad;
@@ -105,6 +115,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     mode: "run",
     only: [],
     data: "data",
+    results: null,
     work: path.join(os.tmpdir(), "cgc-benchmark"),
     objects: DEFAULT_OBJECTS,
     load: { ...DEFAULT_LOAD, vus: [...DEFAULT_LOAD.vus] },
@@ -127,6 +138,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     const a = argv[i];
     if (a === "--only") args.only.push(value(i++, a));
     else if (a === "--data") args.data = value(i++, a);
+    else if (a === "--results") args.results = value(i++, a);
     else if (a === "--work") args.work = value(i++, a);
     else if (a === "--objects") args.objects = whole(value(i++, a), a, 0);
     else if (a === "--warmup") args.load.warmupSeconds = whole(value(i++, a), a, 0);
@@ -205,8 +217,11 @@ async function must(result: Promise<Run>, what: string): Promise<string> {
 
 async function machineInfo(): Promise<MachineInfo> {
   const version = await docker(["version", "--format", "{{.Server.Version}}"]);
+  // On arm64, /proc/cpuinfo (which Node reads) names no model; lscpu does.
+  const nodeModel = os.cpus()[0]?.model.trim();
+  const cpuModel = nodeModel && nodeModel !== "unknown" ? nodeModel : lscpuModelName((await run("lscpu", [])).stdout) ?? "unknown";
   return {
-    cpuModel: os.cpus()[0]?.model.trim() ?? "unknown",
+    cpuModel,
     cpus: os.cpus().length,
     memoryMb: Math.round(os.totalmem() / 1024 / 1024),
     os: `${os.type()} ${os.release()}`,
@@ -436,6 +451,25 @@ async function disableRateLimiter(project: string, workDir: string): Promise<voi
 }
 
 /**
+ * Checks that the instance caches as intended (APCu local, Redis distributed
+ * and locking), so every Nextcloud app is measured on the production setup
+ * and not on a fallback the image chose.
+ */
+async function checkCaching(project: string, workDir: string): Promise<void> {
+  const found: Record<string, string | null> = {};
+  const output: string[] = [];
+  for (const key of ["memcache.local", "memcache.distributed", "memcache.locking"]) {
+    const result = await docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", "config:system:get", key], { timeoutMs: OCC_TIMEOUT_MS });
+    found[key] = result.code === 0 ? result.stdout.trim() : null;
+    output.push(`${key}: exit ${result.code} ${result.stdout.trim()} ${result.stderr.trim()}`);
+  }
+  await writeFile(path.join(workDir, "occ-caching.log"), redactor.redact(output.join("\n")));
+  const wrong = cachingMismatches(found);
+  if (wrong.length > 0) throw new NotMeasured(`the deployment did not start as intended: ${wrong.join("; ")}.`);
+  log(`caching: ${Object.entries(found).map(([key, value]) => `${key} ${value}`).join(", ")}`);
+}
+
+/**
  * Creates an app password for the admin account once per run, so the load
  * logs in with a token as an API client should: Nextcloud then checks the
  * token instead of hashing the login password, and creates no session token
@@ -477,6 +511,7 @@ async function startNextcloudApp(
     await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
     await disableRateLimiter(project, workDir);
+    await checkCaching(project, workDir);
     for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
     await enableApp(project, appId, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
@@ -493,12 +528,12 @@ async function startNextcloudApp(
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "nextcloud-app",
-      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, app ${appId} from the checkout (composer install --no-dev), enabled with occ, rate limiter off${
+      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, APCu local cache, Redis (${NEXTCLOUD_REDIS_IMAGE}) distributed cache and file locking, app ${appId} from the checkout (composer install --no-dev), enabled with occ, rate limiter off${
         dependencies.length > 0
           ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
           : ""
       }`,
-      images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE],
+      images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_REDIS_IMAGE],
     },
     auth,
     down,
@@ -525,26 +560,51 @@ async function startCompose(file: string, dir: string, workDir: string, project:
       service.image && renamed[service.image] ? [[name, renamed[service.image]]] : []
     )
   );
+  // Every pulled image must have a build for this machine's architecture; emulation would time the emulator.
+  const arch = dockerArch(process.arch);
+  const builds: Record<string, string> = {};
+  for (const [name, service] of Object.entries(config.services)) {
+    if (images[name] || !service.image) continue;
+    const inspected = await docker(["manifest", "inspect", "--verbose", service.image], { timeoutMs: PROBE_TIMEOUT_MS });
+    if (inspected.code !== 0) {
+      log(`could not read the manifest of ${service.image} (exit ${inspected.code}); pulling it as it is`);
+      continue;
+    }
+    let architectures: string[] = [];
+    try {
+      architectures = manifestArchitectures(JSON.parse(inspected.stdout));
+    } catch {
+      continue;
+    }
+    if (architectures.includes(arch)) continue;
+    const source = sourceBuildFor(service.image);
+    if (!source) {
+      throw new NotMeasured(`no ${arch} image: service ${name} runs ${service.image}, which is published for ${architectures.join(", ") || "no linux architecture"} only, and the runner does not emulate.`);
+    }
+    builds[name] = source;
+    images[name] = `${project}-${name.replace(/[^a-z0-9-]/gi, "-")}-source:${arch}`.toLowerCase();
+    log(`${service.image} has no ${arch} image; building it from its source ${source}`);
+  }
   const overrideFile = path.join(workDir, "benchmark.override.yml");
   const networkNames = Object.keys(config.networks ?? {}).sort();
   const free = freeSubnets(await usedSubnets(), project, networkNames.length);
   const subnets = Object.fromEntries(networkNames.map((name, index) => [name, free[index]]));
   await writeFile(
     overrideFile,
-    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, subnets })
+    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, builds, subnets })
   );
 
   const compose = (args: string[]) =>
     docker(["compose", "-p", project, "-f", composePath, "-f", overrideFile, ...args], { cwd: path.dirname(composePath) });
   const down = async () => {
     await compose(["down", "-v", "--remove-orphans"]);
-    for (const image of new Set(Object.values(renamed))) await docker(["image", "rm", image]);
+    for (const image of new Set([...Object.values(renamed), ...Object.keys(builds).map((name) => images[name])])) await docker(["image", "rm", image]);
   };
   const networkKey = Object.keys(config.services[api.service].networks ?? {})[0] ?? "default";
   const network = `${project}-${networkKey}`;
   try {
-    if (Object.keys(renamed).length > 0) {
-      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)}`);
+    if (Object.keys(renamed).length > 0 || Object.keys(builds).length > 0) {
+      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)} and ${Object.keys(builds).length} from upstream source`);
       await must(compose(["build"]), "docker compose build");
     }
     const toPull = Object.keys(config.services).filter((name) => !images[name]);
@@ -579,7 +639,11 @@ async function startCompose(file: string, dir: string, workDir: string, project:
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "repository-compose",
-      detail: `${file} from the repository, services with a build section built at the commit, API on ${api.service}:${api.port}`,
+      detail: `${file} from the repository, services with a build section built at the commit${
+        Object.keys(builds).length > 0
+          ? `, ${Object.entries(builds).map(([name, source]) => `${name} built for ${arch} from ${source} (${config.services[name].image} has no ${arch} image)`).join(", ")}`
+          : ""
+      }, API on ${api.service}:${api.port}, ${arch}`,
       images: [...new Set(imageList)].sort(),
     },
     down,
@@ -925,7 +989,7 @@ async function main(argv: string[]): Promise<number> {
   for (const raw of args.only) {
     const url = normalizeRepositoryUrl(raw);
     const repoPath = repositoryPath(url);
-    const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
+    const dataDir = path.join(path.resolve(args.results ?? args.data), repositoryDataDir(repoPath));
     let result: BenchmarkRun;
     try {
       result = await benchmark(url, args, await machineInfo());
@@ -939,7 +1003,7 @@ async function main(argv: string[]): Promise<number> {
     const next = addRun(previous, result);
     await writeFile(file, redactor.redact(`${JSON.stringify(next, null, 1)}\n`));
     log(`${url}: ${result.notMeasured ? `not measured: ${result.notMeasured}` : result.operations.map((o) => `${o.operation}@${o.vus} p95 ${Math.round(o.p95Ms)} ms`).join(", ")}`);
-    if (args.rate) await applyTo(dataDir, url);
+    if (args.rate && !args.results) await applyTo(dataDir, url);
   }
   return 0;
 }

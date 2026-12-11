@@ -4,6 +4,15 @@ import type { BenchmarkLimits } from "./types";
 export const NEXTCLOUD_IMAGE = "nextcloud:34.0.6-apache";
 /** Its database, also an exact tag. */
 export const NEXTCLOUD_DB_IMAGE = "postgres:16.16-alpine";
+/** Redis for Nextcloud's distributed cache and file locking, as the admin manual recommends for production; an exact tag. */
+export const NEXTCLOUD_REDIS_IMAGE = "redis:7.4.9-alpine";
+/**
+ * The caching the runner's Nextcloud runs with, the admin manual's production
+ * setup: APCu for the local cache (the image's apcu.config.php, with
+ * apc.enable_cli on so occ works), Redis for the distributed cache and for
+ * file locking (the image's redis.config.php, switched on by REDIS_HOST).
+ */
+export const NEXTCLOUD_CACHING = { "memcache.local": "\\OC\\Memcache\\APCu", "memcache.distributed": "\\OC\\Memcache\\Redis", "memcache.locking": "\\OC\\Memcache\\Redis" };
 
 /** Every service runs under these limits, so runs of different components compare. */
 export const DEFAULT_LIMITS: BenchmarkLimits = { cpus: 2, memoryMb: 2048 };
@@ -61,6 +70,13 @@ export function requiredNextcloudApps(infoXml: string | null, manifestJson: stri
   }
   if (appId) found.delete(appId);
   return [...found].sort();
+}
+
+/** The caching settings that differ from NEXTCLOUD_CACHING, as "key: found (expected)"; empty when the instance runs as intended. */
+export function cachingMismatches(found: Record<string, string | null>): string[] {
+  return Object.entries(NEXTCLOUD_CACHING)
+    .filter(([key, expected]) => (found[key] ?? "").trim().replace(/^\\+/, "") !== expected.replace(/^\\+/, ""))
+    .map(([key, expected]) => `${key}: ${found[key]?.trim() || "not set"} (expected ${expected})`);
 }
 
 /** The lines of a failed occ command that say why: the message, without the stack trace. */
@@ -142,6 +158,8 @@ export function composeOverride(
   options: {
     environment?: Record<string, Record<string, string>>;
     images?: Record<string, string>;
+    /** A build context per service, for an image built from its own source on this machine */
+    builds?: Record<string, string>;
     /** A subnet per network, for a Docker host whose default address pools are used up */
     subnets?: Record<string, string>;
   } = {}
@@ -152,6 +170,8 @@ export function composeOverride(
     lines.push(`    container_name: ${quote(`${project}-${name.replace(/[^a-zA-Z0-9_.-]/g, "-")}`)}`);
     const image = options.images?.[name];
     if (image) lines.push(`    image: ${quote(image)}`);
+    const build = options.builds?.[name];
+    if (build) lines.push(`    build: ${quote(build)}`);
     lines.push(`    cpus: ${limits.cpus}`);
     lines.push(`    mem_limit: ${limits.memoryMb}m`);
     lines.push("    ports: !reset []");
@@ -174,7 +194,7 @@ export function composeOverride(
   return `${lines.join("\n")}\n`;
 }
 
-/** The compose file for a Nextcloud app: the pinned Nextcloud and database, the app and its dependency apps mounted from their checkouts. */
+/** The compose file for a Nextcloud app: the pinned Nextcloud, database and Redis, the app and its dependency apps mounted from their checkouts. */
 export function nextcloudCompose(
   appId: string,
   appDir: string,
@@ -194,12 +214,17 @@ export function nextcloudCompose(
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
     "      POSTGRES_PASSWORD: nextcloud",
+    "  redis:",
+    `    image: ${NEXTCLOUD_REDIS_IMAGE}`,
+    `    container_name: ${quote(`${project}-redis`)}`,
+    ...limit,
     "  nextcloud:",
     `    image: ${NEXTCLOUD_IMAGE}`,
     `    container_name: ${quote(`${project}-nextcloud`)}`,
     ...limit,
-    "    depends_on: [db]",
+    "    depends_on: [db, redis]",
     "    environment:",
+    "      REDIS_HOST: redis",
     "      POSTGRES_HOST: db",
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
@@ -232,4 +257,40 @@ export function freeSubnets(used: string[], project: string, count: number): str
     if (!taken.has(subnet)) found.push(subnet);
   }
   return found;
+}
+
+/** Docker's name for the architecture Node reports, such as arm64 for arm64 and amd64 for x64. */
+export function dockerArch(nodeArch: string): string {
+  return ({ x64: "amd64", arm64: "arm64", arm: "arm", ia32: "386" } as Record<string, string>)[nodeArch] ?? nodeArch;
+}
+
+/** The linux architectures of `docker manifest inspect --verbose` output: one descriptor or a list of them. */
+export function manifestArchitectures(verbose: unknown): string[] {
+  const entries = Array.isArray(verbose) ? verbose : [verbose];
+  const found = new Set<string>();
+  for (const entry of entries) {
+    const platform = (entry as { Descriptor?: { platform?: { architecture?: unknown; os?: unknown } } } | null)?.Descriptor?.platform;
+    if (platform && platform.os === "linux" && typeof platform.architecture === "string") found.add(platform.architecture);
+  }
+  return [...found].sort();
+}
+
+/**
+ * The upstream source an image without a build for this machine's
+ * architecture can be built from: the git build context of its own
+ * Dockerfile. Only images whose Dockerfile builds on any architecture are
+ * listed; null for any other image, which is then not measured rather than
+ * emulated (emulation would time the emulator).
+ */
+export function sourceBuildFor(image: string): string | null {
+  const postgis = /^(?:docker\.io\/)?postgis\/postgis:(\d+-\d+\.\d+)$/.exec(image);
+  if (postgis) return `https://github.com/postgis/docker-postgis.git#master:${postgis[1]}`;
+  return null;
+}
+
+/** The "Model name" line of lscpu, such as Neoverse-N2 on an arm64 host whose /proc/cpuinfo names no model; null without one. */
+export function lscpuModelName(lscpu: string): string | null {
+  const match = /^Model name:\s*(.+)$/m.exec(lscpu);
+  const name = match?.[1].trim();
+  return name && name !== "-" ? name : null;
 }

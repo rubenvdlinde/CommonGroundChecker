@@ -3,7 +3,7 @@
  * Raise it when the runner, the limits, the load or a threshold changes:
  * only runs with the same runner version count and compare.
  */
-export const BENCHMARK_RUNNER_VERSION = "1.0.0";
+export const BENCHMARK_RUNNER_VERSION = "1.1.0";
 
 /** A benchmark of an earlier commit still counts this many days: a weekly run plus a day. */
 export const BENCHMARK_VALID_DAYS = 8;
