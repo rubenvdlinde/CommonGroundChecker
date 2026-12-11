@@ -1,0 +1,38 @@
+name: Benchmark retry
+
+# A measuring job that lands on a runner with another CPU than EXPECTED_CPU_MODEL stops at once. When a
+# benchmark run failed only for that reason, its failed jobs are run again, at most three times, so every
+# figure still comes from the one processor.
+on:
+  workflow_run:
+    workflows: [Benchmark]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Rerun the failed jobs when every failure was another CPU
+        run: |
+          failed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion == "failure") | .id')
+          [ -n "$failed" ] || { echo "No failed job."; exit 0; }
+          for job in $failed; do
+            if ! gh api "repos/$GITHUB_REPOSITORY/check-runs/$job/annotations" --jq '.[].message' \
+              | grep -q "its figures would not compare"; then
+              echo "Job $job failed for another reason than the CPU; not rerunning."
+              exit 0
+            fi
+          done
+          echo "Every failed job landed on another CPU; rerunning them (attempt $((ATTEMPT + 1)) of at most 4)."
+          gh run rerun "$RUN_ID" --failed --repo "$GITHUB_REPOSITORY"
