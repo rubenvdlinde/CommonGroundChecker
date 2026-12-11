@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-10T17:07:53.370Z",
+  "lastCheckedAt": "2026-12-11T18:49:43.107Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:59:33.323Z",
-  "updatedAt": "2026-12-10T17:07:53.370Z",
+  "updatedAt": "2026-12-11T18:49:43.107Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -44,11 +44,11 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-10T17-07-53-370Z",
+  "id": "2026-12-11T18-49-43-107Z",
   "repoId": "github.com/maykinmedia/open-archiefbeheer",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-10T17:07:53.370Z",
-  "createdAt": "2026-12-10T17:07:53.370Z",
+  "checkedAt": "2026-12-11T18:49:43.107Z",
+  "createdAt": "2026-12-11T18:49:43.107Z",
   "version": "v2.2.0",
   "checklistVersion": "2026.5",
   "scannedRef": "2.2.0",
@@ -283,7 +283,7 @@
     "title": "Actual Source Code",
     "description": "The repository must contain actual source code files, not just documentation, configuration, or configuration templates.",
     "status": "pass",
-    "message": "Code metrics: 162 lines of code, 30 functions, 30 files analyzed.",
+    "message": "Code metrics: 22,327 lines of code, 1,248 functions, 1,247 files analyzed.",
     "evidence": [
      "backend/bin/celery_beat.sh",
      "backend/bin/celery_flower.sh",
@@ -296,9 +296,9 @@
      "backend/bin/liveness_celery.sh",
      "backend/bin/make_translations.sh",
      "Analyzer: lizard",
-     "Total lines of code (NLOC): 162",
-     "Function count: 30",
-     "Files analyzed: 30"
+     "Total lines of code (NLOC): 22,327",
+     "Function count: 1,248",
+     "Files analyzed: 1,247"
     ],
     "referenceUrl": "https://commonground.nl",
     "requirementLevel": "mandatory",
@@ -415,7 +415,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-10",
+     "checkedOn": "2026-12-11",
      "files": [],
      "answers": {},
      "warnings": []
@@ -796,7 +796,7 @@
       "history": {
        "lastDocsChange": "2026-11-20T11:53:01+01:00",
        "lastCodeChange": "2026-11-20T11:53:05+01:00",
-       "windowStart": "2025-12-10"
+       "windowStart": "2025-12-11"
       }
      }
     },
@@ -1160,7 +1160,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-10T17:08:52.765Z"
+      "checkedAt": "2026-12-11T18:50:43.808Z"
      },
      "linkHealth": {
       "counted": 48,
@@ -1372,15 +1372,18 @@
     "title": "Cyclomatic complexity (Lizard)",
     "description": "The repository should be analyzed with Lizard to track cyclomatic complexity across supported languages.",
     "status": "pass",
-    "message": "Lizard analysis executed successfully. Avg CCN 1.27 <= 15 and Max CCN 2.00 <= 30.",
+    "message": "Lizard analysis executed successfully. Avg CCN 2.19 <= 15 and Max CCN 19.00 <= 30.",
     "evidence": [
      "Analyzer: lizard",
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
-     "Average CCN: 1.27 (threshold: 15)",
-     "Max CCN: 2.00 (threshold: 30)",
-     "Error: Fail to parse file '/tmp/cgchecker-repo-gUjtiT/repo/frontend/src/components/Logo/Logo.tsx'",
-     "warning_count = printer(result, options, schema, AllResult)",
-     "IndexError: list index out of range"
+     "Average CCN: 2.19 (threshold: 15)",
+     "Max CCN: 19.00 (threshold: 30)",
+     "7      1     48      2      14 handle_processing_error@134-147@/tmp/cgchecker-repo-WXBjQm/repo/backend/src/openarchiefbeheer/destruction/tasks.py",
+     "7      2     36      2       7 log_errors.log_errors.decorator_func.wrapper_func@8-14@/tmp/cgchecker-repo-WXBjQm/repo/backend/src/openarchiefbeheer/zaken/decorators.py",
+     "4      1     20      1      11 log_errors.decorator_func@6-16@/tmp/cgchecker-repo-WXBjQm/repo/backend/src/openarchiefbeheer/zaken/decorators.py",
+     "3      1     13      1      14 log_errors@5-18@/tmp/cgchecker-repo-WXBjQm/repo/backend/src/openarchiefbeheer/zaken/decorators.py",
+     "17      6    117      0      27 (anonymous)@13-39@/tmp/cgchecker-repo-WXBjQm/repo/frontend/src/hooks/useAlertOnError.ts",
+     "4      1     25      1      30 useAlertOnError@11-40@/tmp/cgchecker-repo-WXBjQm/repo/frontend/src/hooks/useAlertOnError.ts"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -2745,56 +2748,56 @@
     "status": "fail",
     "message": "Gitleaks found 2 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 616 in tests, 0 in example data, 0 in documentation; they are listed so you can check them.",
     "evidence": [
-     "generic-api-key: backend/docker-services/objecten/setup_configuration/data.yaml:11",
      "generic-api-key: backend/docker-services/openklant/setup_configuration/data.yaml:5",
+     "generic-api-key: backend/docker-services/objecten/setup_configuration/data.yaml:11",
      "Not counted: 616 in tests, 0 in example data, 0 in documentation.",
      "jwt: backend/src/openarchiefbeheer/config/tests/vcr/cassettes/TestConfigurationHealthChecks.test_correctly_configured.yaml:10 (tests, not counted)",
      "jwt: backend/src/openarchiefbeheer/config/tests/vcr/cassettes/TestConfigurationHealthChecks.test_correctly_configured.yaml:56 (tests, not counted)",
      "jwt: backend/src/openarchiefbeheer/config/tests/vcr/cassettes/TestConfigurationHealthChecks.test_correctly_configured.yaml:102 (tests, not counted)",
      "jwt: backend/src/openarchiefbeheer/config/tests/vcr/cassettes/TestConfigurationHealthChecks.test_correctly_configured.yaml:148 (tests, not counted)",
      "jwt: backend/src/openarchiefbeheer/config/tests/vcr/cassettes/TestConfigurationHealthChecks.test_correctly_configured.yaml:194 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:13 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:86 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:154 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:222 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:287 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:352 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:416 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:489 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:557 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:625 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:690 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:755 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:820 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:886 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:952 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1017 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1080 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1138 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1196 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1257 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/InformatieobjecttypenChoicesViewTests.test_retrieve_all_choices.yaml:1318 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:13 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:87 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:155 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:223 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:288 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:353 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:416 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:487 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:555 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:623 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:688 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:753 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:816 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ExternalZaaktypenChoicesViewTests.test_retrieve_all_choices_multiple_versions.yaml:877 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:13 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:87 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:155 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:223 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:288 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:353 (tests, not counted)",
-     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:416 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:13 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:87 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:155 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:223 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:288 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:353 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:416 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:478 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:552 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:620 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:688 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:753 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:818 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:881 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/StatustypenChoicesViewTests.test_retrieve_all_choices.yaml:942 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:13 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:87 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:155 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:223 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:288 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:353 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:416 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:478 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:552 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:620 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:688 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:753 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:818 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:881 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/cassettes/ResultaattypenChoicesViewTests.test_retrieve_choices_with_filters.yaml:942 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/destruction/tests/pytest_vcr/files/vcr_cassettes/test_delete_item_zaak_not_found.yaml:10 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/destruction/tests/pytest_vcr/files/vcr_cassettes/test_delete_item_zaak_not_found.yaml:63 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/destruction/tests/pytest_vcr/files/vcr_cassettes/test_delete_item_zaak_not_found.yaml:116 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:13 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:86 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:154 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:222 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:290 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:358 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:423 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:488 (tests, not counted)",
+     "jwt: backend/src/openarchiefbeheer/config/tests/pytest_vcr/files/vcr_cassettes/test_retrieve_zaaktypen_shortprocess.yaml:551 (tests, not counted)",
      "... and 4 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -2909,9 +2912,9 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub maykinmedia/open-archiefbeheer: 34,031 pulls in total (2026-12-10)",
-     "GitHub maykinmedia/open-archiefbeheer: 1 stars, 1 forks, 2 watchers (2026-12-10)",
-     "GitHub commits maykinmedia/open-archiefbeheer: 10 contributors, 5 from the owning organisation, 0 from other organisations, 5 unknown (2026-12-10)"
+     "Docker Hub maykinmedia/open-archiefbeheer: 34,104 pulls in total (2026-12-11)",
+     "GitHub maykinmedia/open-archiefbeheer: 1 stars, 1 forks, 2 watchers (2026-12-11)",
+     "GitHub commits maykinmedia/open-archiefbeheer: 10 contributors, 5 from the owning organisation, 0 from other organisations, 5 unknown (2026-12-11)"
     ],
     "usage": {
      "sources": [
@@ -2922,11 +2925,11 @@
        "subject": "maykinmedia/open-archiefbeheer",
        "url": "https://hub.docker.com/r/maykinmedia/open-archiefbeheer",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-10",
+       "measuredAt": "2026-12-11",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 34031
+         "value": 34104
         }
        ]
       },
@@ -2936,7 +2939,7 @@
        "source": "GitHub",
        "subject": "maykinmedia/open-archiefbeheer",
        "url": "https://github.com/maykinmedia/open-archiefbeheer",
-       "measuredAt": "2026-12-10",
+       "measuredAt": "2026-12-11",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -2960,7 +2963,7 @@
        "subject": "maykinmedia/open-archiefbeheer",
        "url": "https://github.com/maykinmedia/open-archiefbeheer/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-10",
+       "measuredAt": "2026-12-11",
        "figures": [
         {
          "label": "contributors",
@@ -3018,8 +3021,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "0.95",
-      "explanation": "37 change requests were closed (merged or not) and 39 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "0.97",
+      "explanation": "37 change requests were closed (merged or not) and 38 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -3030,7 +3033,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 4 minutes",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-11 and 2026-12-03. 15 got a response; 0 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-12 and 2026-12-04. 15 got a response; 0 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": true
@@ -3041,7 +3044,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 9.5 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-11 and 2026-12-03. 6 got a response; 9 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-12 and 2026-12-04. 6 got a response; 9 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -3061,8 +3064,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-11",
-     "to": "2026-12-10",
+     "from": "2026-09-12",
+     "to": "2026-12-11",
      "categories": [
       {
        "category": "bug",
@@ -4580,8 +4583,8 @@
        "ruff.toml (Ruff)"
       ],
       "styleInCi": [
-       ".github/workflows/code_quality.yml (Python linter)",
-       ".github/workflows/ci.yml (ESLint or lint script)"
+       ".github/workflows/ci.yml (ESLint or lint script)",
+       ".github/workflows/code_quality.yml (Python linter)"
       ],
       "styleGuideMentions": [],
       "commentRules": [],
@@ -6619,7 +6622,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Style checks in CI: .github/workflows/code_quality.yml (Python linter), .github/workflows/ci.yml (ESLint or lint script)."
+         "Style checks in CI: .github/workflows/ci.yml (ESLint or lint script), .github/workflows/code_quality.yml (Python linter)."
         ]
        },
        "declared": null,
@@ -6664,7 +6667,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-a-coherent-style",
-      "rationale": "Measured: Style checks in CI: .github/workflows/code_quality.yml (Python linter), .github/workflows/ci.yml (ESLint or lint script).",
+      "rationale": "Measured: Style checks in CI: .github/workflows/ci.yml (ESLint or lint script), .github/workflows/code_quality.yml (Python linter).",
       "confidence": "measured"
      }
     ],
@@ -6839,10 +6842,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 62.3,
+  "durationSeconds": 63.2,
   "scanMode": "full",
-  "scanModeReason": "the checklist version changed",
-  "toolFingerprint": "sha256:d29e3e6ea77888d0ddfdf989baff27b8",
+  "scanModeReason": "the checker or its tools changed",
+  "toolFingerprint": "sha256:65fe757ce44b6e0bde56add64ec9aedc",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
