@@ -13,6 +13,7 @@ import {
   lscpuModelName,
   manifestArchitectures,
   sourceBuildFor,
+  upstreamRepoFor,
 } from "@/lib/performance/deployment";
 
 const zaken = { path: "src/zaken/openapi.yaml", document: { info: { title: "Zaken API", version: "1.5.1" }, paths: {} } };
@@ -222,19 +223,25 @@ describe("architectures", () => {
     expect(manifestArchitectures(null)).toEqual([]);
   });
 
-  it("builds only images with a known upstream source", () => {
-    expect(sourceBuildFor("postgis/postgis:18-3.7")).toBe("https://github.com/postgis/docker-postgis.git#master:18-3.7");
-    expect(sourceBuildFor("docker.io/postgis/postgis:17-3.5")).toBe("https://github.com/postgis/docker-postgis.git#master:17-3.5");
-    expect(sourceBuildFor("postgis/postgis:latest")).toBeNull();
-    expect(sourceBuildFor("vendor/app:1.0")).toBeNull();
-  });
-
-  it("puts a source build into the override", () => {
-    const yaml = composeOverride({ services: { db: { image: "postgis/postgis:18-3.7" } } }, "bench", { cpus: 2, memoryMb: 2048 }, {
-      images: { db: "bench-db-source:arm64" },
-      builds: { db: "https://github.com/postgis/docker-postgis.git#master:18-3.7" },
+  it("builds an image from its own upstream Dockerfile, else the newest PostGIS for the same PostgreSQL", () => {
+    const dirs = ["14-3.7", "17-3.7", "17-3.6", "17-master", "18-3.7", "README.md"];
+    expect(upstreamRepoFor("postgis/postgis:17-3.5")).toBe("https://github.com/postgis/docker-postgis");
+    expect(upstreamRepoFor("vendor/app:1.0")).toBeNull();
+    expect(sourceBuildFor("postgis/postgis:18-3.7", dirs)).toEqual({
+      repo: "https://github.com/postgis/docker-postgis",
+      dir: "18-3.7",
+      image: "postgis/postgis:18-3.7",
+      substitution: null,
     });
-    expect(yaml).toContain('    image: "bench-db-source:arm64"\n    build: "https://github.com/postgis/docker-postgis.git#master:18-3.7"');
+    expect(sourceBuildFor("docker.io/postgis/postgis:17-3.5", dirs)).toEqual({
+      repo: "https://github.com/postgis/docker-postgis",
+      dir: "17-3.7",
+      image: "docker.io/postgis/postgis:17-3.5",
+      substitution: "PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds",
+    });
+    expect(sourceBuildFor("postgis/postgis:16-3.4", dirs)).toBeNull();
+    expect(sourceBuildFor("postgis/postgis:latest", dirs)).toBeNull();
+    expect(sourceBuildFor("vendor/app:1.0", dirs)).toBeNull();
   });
 });
 

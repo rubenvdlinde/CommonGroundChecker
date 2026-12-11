@@ -158,8 +158,6 @@ export function composeOverride(
   options: {
     environment?: Record<string, Record<string, string>>;
     images?: Record<string, string>;
-    /** A build context per service, for an image built from its own source on this machine */
-    builds?: Record<string, string>;
     /** A subnet per network, for a Docker host whose default address pools are used up */
     subnets?: Record<string, string>;
   } = {}
@@ -170,8 +168,6 @@ export function composeOverride(
     lines.push(`    container_name: ${quote(`${project}-${name.replace(/[^a-zA-Z0-9_.-]/g, "-")}`)}`);
     const image = options.images?.[name];
     if (image) lines.push(`    image: ${quote(image)}`);
-    const build = options.builds?.[name];
-    if (build) lines.push(`    build: ${quote(build)}`);
     lines.push(`    cpus: ${limits.cpus}`);
     lines.push(`    mem_limit: ${limits.memoryMb}m`);
     lines.push("    ports: !reset []");
@@ -275,17 +271,50 @@ export function manifestArchitectures(verbose: unknown): string[] {
   return [...found].sort();
 }
 
+/** Where an image's own Dockerfile lives upstream, for an image without a build for this machine's architecture. */
+export interface SourceBuild {
+  /** Git repository of the image's Dockerfiles */
+  repo: string;
+  /** Directory of the Dockerfile to build */
+  dir: string;
+  /** The image the build stands in for */
+  image: string;
+  /** Set when the directory is not the image's own version: what differs */
+  substitution: string | null;
+}
+
 /**
- * The upstream source an image without a build for this machine's
- * architecture can be built from: the git build context of its own
- * Dockerfile. Only images whose Dockerfile builds on any architecture are
- * listed; null for any other image, which is then not measured rather than
- * emulated (emulation would time the emulator).
+ * The upstream Dockerfile an image without a build for this machine's
+ * architecture can be built from, given the directories the upstream
+ * repository holds now. Only images whose Dockerfile builds on any
+ * architecture are known: postgis/postgis, whose Dockerfiles install
+ * PostGIS from the PostgreSQL apt repository. When the image's own version
+ * is no longer in the repository (old Dockerfiles pin package versions the
+ * apt repository has dropped), the newest PostGIS for the same PostgreSQL
+ * major stands in, and the substitution is named. Null for any other image,
+ * which is then not measured rather than emulated.
  */
-export function sourceBuildFor(image: string): string | null {
-  const postgis = /^(?:docker\.io\/)?postgis\/postgis:(\d+-\d+\.\d+)$/.exec(image);
-  if (postgis) return `https://github.com/postgis/docker-postgis.git#master:${postgis[1]}`;
-  return null;
+const POSTGIS_IMAGE = /^(?:docker\.io\/)?postgis\/postgis:(\d+)-(\d+)\.(\d+)$/;
+
+/** The git repository holding an image's own Dockerfiles, for the images sourceBuildFor knows; null otherwise. */
+export function upstreamRepoFor(image: string): string | null {
+  return POSTGIS_IMAGE.test(image) ? "https://github.com/postgis/docker-postgis" : null;
+}
+
+export function sourceBuildFor(image: string, upstreamDirs: string[]): SourceBuild | null {
+  const postgis = POSTGIS_IMAGE.exec(image);
+  const repo = upstreamRepoFor(image);
+  if (!postgis || !repo) return null;
+  const [, pg, major, minor] = postgis;
+  const own = `${pg}-${major}.${minor}`;
+  if (upstreamDirs.includes(own)) return { repo, dir: own, image, substitution: null };
+  const sameMajor = upstreamDirs
+    .map((dir) => /^(\d+)-(\d+)\.(\d+)$/.exec(dir))
+    .filter((match): match is RegExpExecArray => match !== null && match[1] === pg && match[2] === major)
+    .sort((a, b) => Number(b[3]) - Number(a[3]));
+  if (sameMajor.length === 0) return null;
+  const dir = sameMajor[0][0];
+  return { repo, dir, image, substitution: `PostgreSQL ${pg} with PostGIS ${major}.${sameMajor[0][3]} instead of ${major}.${minor}, which upstream no longer builds` };
 }
 
 /** The "Model name" line of lscpu, such as Neoverse-N2 on an arm64 host whose /proc/cpuinfo names no model; null without one. */
