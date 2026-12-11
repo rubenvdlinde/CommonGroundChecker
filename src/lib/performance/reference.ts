@@ -90,6 +90,10 @@ function rate(value: number | null): string {
  */
 export function referenceMarkdown(componentUrl: string, component: BenchmarkRun | null, references: ReferenceRun[], vus: number[]): string {
   const lines = [`### ${shortName(componentUrl)} against the references on the same machine`, ""];
+  const machines = [component, ...references.map((reference) => reference.run)]
+    .map((entry) => entry?.machine?.cpuModel)
+    .filter((model): model is string => typeof model === "string" && model !== "");
+  if (machines.length > 0) lines.push(`CPU: ${[...new Set(machines)].join(", ")}`, "");
   if (!component || component.notMeasured) {
     lines.push(`The component was not measured${component?.notMeasured ? `: ${component.notMeasured}` : ""}.`, "");
   }

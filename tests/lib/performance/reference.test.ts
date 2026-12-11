@@ -71,6 +71,12 @@ describe("referenceMarkdown", () => {
     expect(markdown).toContain("- x/y: no result (the job failed or timed out).");
   });
 
+  it("names the CPU the runs had", () => {
+    const machine = { cpuModel: "Neoverse-N2", cpus: 4, memoryMb: 16000, os: "Linux", docker: "28", k6: "1.4.2" };
+    const markdown = referenceMarkdown("https://github.com/a/b", run({ machine }), [{ url: "https://github.com/c/d", run: run({ machine }) }], [1]);
+    expect(markdown).toContain("CPU: Neoverse-N2");
+  });
+
   it("says so when the component was not measured", () => {
     const markdown = referenceMarkdown("https://github.com/a/b", run({ notMeasured: "no scenario", operations: [] }), [{ url: "https://github.com/c/d", run: null }], [1]);
     expect(markdown).toContain("The component was not measured: no scenario.");

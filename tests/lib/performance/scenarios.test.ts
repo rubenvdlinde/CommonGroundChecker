@@ -9,6 +9,10 @@ import {
   nextcloudCompose,
   pickApiService,
   cachingMismatches,
+  dockerArch,
+  lscpuModelName,
+  manifestArchitectures,
+  sourceBuildFor,
 } from "@/lib/performance/deployment";
 
 const zaken = { path: "src/zaken/openapi.yaml", document: { info: { title: "Zaken API", version: "1.5.1" }, paths: {} } };
@@ -196,5 +200,48 @@ describe("splitProbedEndpoints", () => {
 
   it("loads nothing when no endpoint answered usably", () => {
     expect(splitProbedEndpoints([{ path: "/a", status: 500, body: "" }]).load).toEqual([]);
+  });
+});
+
+describe("architectures", () => {
+  it("names Node's architecture as Docker does", () => {
+    expect(dockerArch("arm64")).toBe("arm64");
+    expect(dockerArch("x64")).toBe("amd64");
+    expect(dockerArch("riscv64")).toBe("riscv64");
+  });
+
+  it("reads the linux architectures of a manifest list or a single manifest", () => {
+    const list = [
+      { Descriptor: { platform: { architecture: "amd64", os: "linux" } } },
+      { Descriptor: { platform: { architecture: "unknown", os: "unknown" } } },
+      { Descriptor: { platform: { architecture: "arm64", os: "linux", variant: "v8" } } },
+      { Descriptor: { platform: { architecture: "amd64", os: "windows" } } },
+    ];
+    expect(manifestArchitectures(list)).toEqual(["amd64", "arm64"]);
+    expect(manifestArchitectures({ Descriptor: { platform: { architecture: "amd64", os: "linux" } } })).toEqual(["amd64"]);
+    expect(manifestArchitectures(null)).toEqual([]);
+  });
+
+  it("builds only images with a known upstream source", () => {
+    expect(sourceBuildFor("postgis/postgis:18-3.7")).toBe("https://github.com/postgis/docker-postgis.git#master:18-3.7");
+    expect(sourceBuildFor("docker.io/postgis/postgis:17-3.5")).toBe("https://github.com/postgis/docker-postgis.git#master:17-3.5");
+    expect(sourceBuildFor("postgis/postgis:latest")).toBeNull();
+    expect(sourceBuildFor("vendor/app:1.0")).toBeNull();
+  });
+
+  it("puts a source build into the override", () => {
+    const yaml = composeOverride({ services: { db: { image: "postgis/postgis:18-3.7" } } }, "bench", { cpus: 2, memoryMb: 2048 }, {
+      images: { db: "bench-db-source:arm64" },
+      builds: { db: "https://github.com/postgis/docker-postgis.git#master:18-3.7" },
+    });
+    expect(yaml).toContain('    image: "bench-db-source:arm64"\n    build: "https://github.com/postgis/docker-postgis.git#master:18-3.7"');
+  });
+});
+
+describe("lscpuModelName", () => {
+  it("reads the model name, if any", () => {
+    expect(lscpuModelName("Architecture: aarch64\nVendor ID: ARM\nModel name: Neoverse-N2\nModel: 0\n")).toBe("Neoverse-N2");
+    expect(lscpuModelName("Model name: -\n")).toBeNull();
+    expect(lscpuModelName("Architecture: x86_64\n")).toBeNull();
   });
 });

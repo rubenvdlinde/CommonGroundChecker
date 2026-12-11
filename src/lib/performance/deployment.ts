@@ -158,6 +158,8 @@ export function composeOverride(
   options: {
     environment?: Record<string, Record<string, string>>;
     images?: Record<string, string>;
+    /** A build context per service, for an image built from its own source on this machine */
+    builds?: Record<string, string>;
     /** A subnet per network, for a Docker host whose default address pools are used up */
     subnets?: Record<string, string>;
   } = {}
@@ -168,6 +170,8 @@ export function composeOverride(
     lines.push(`    container_name: ${quote(`${project}-${name.replace(/[^a-zA-Z0-9_.-]/g, "-")}`)}`);
     const image = options.images?.[name];
     if (image) lines.push(`    image: ${quote(image)}`);
+    const build = options.builds?.[name];
+    if (build) lines.push(`    build: ${quote(build)}`);
     lines.push(`    cpus: ${limits.cpus}`);
     lines.push(`    mem_limit: ${limits.memoryMb}m`);
     lines.push("    ports: !reset []");
@@ -253,4 +257,40 @@ export function freeSubnets(used: string[], project: string, count: number): str
     if (!taken.has(subnet)) found.push(subnet);
   }
   return found;
+}
+
+/** Docker's name for the architecture Node reports, such as arm64 for arm64 and amd64 for x64. */
+export function dockerArch(nodeArch: string): string {
+  return ({ x64: "amd64", arm64: "arm64", arm: "arm", ia32: "386" } as Record<string, string>)[nodeArch] ?? nodeArch;
+}
+
+/** The linux architectures of `docker manifest inspect --verbose` output: one descriptor or a list of them. */
+export function manifestArchitectures(verbose: unknown): string[] {
+  const entries = Array.isArray(verbose) ? verbose : [verbose];
+  const found = new Set<string>();
+  for (const entry of entries) {
+    const platform = (entry as { Descriptor?: { platform?: { architecture?: unknown; os?: unknown } } } | null)?.Descriptor?.platform;
+    if (platform && platform.os === "linux" && typeof platform.architecture === "string") found.add(platform.architecture);
+  }
+  return [...found].sort();
+}
+
+/**
+ * The upstream source an image without a build for this machine's
+ * architecture can be built from: the git build context of its own
+ * Dockerfile. Only images whose Dockerfile builds on any architecture are
+ * listed; null for any other image, which is then not measured rather than
+ * emulated (emulation would time the emulator).
+ */
+export function sourceBuildFor(image: string): string | null {
+  const postgis = /^(?:docker\.io\/)?postgis\/postgis:(\d+-\d+\.\d+)$/.exec(image);
+  if (postgis) return `https://github.com/postgis/docker-postgis.git#master:${postgis[1]}`;
+  return null;
+}
+
+/** The "Model name" line of lscpu, such as Neoverse-N2 on an arm64 host whose /proc/cpuinfo names no model; null without one. */
+export function lscpuModelName(lscpu: string): string | null {
+  const match = /^Model name:\s*(.+)$/m.exec(lscpu);
+  const name = match?.[1].trim();
+  return name && name !== "-" ? name : null;
 }

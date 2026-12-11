@@ -42,6 +42,10 @@ import {
   NEXTCLOUD_DB_IMAGE,
   NEXTCLOUD_REDIS_IMAGE,
   cachingMismatches,
+  dockerArch,
+  lscpuModelName,
+  manifestArchitectures,
+  sourceBuildFor,
   chooseDeployment,
   composeOverride,
   freeSubnets,
@@ -213,8 +217,11 @@ async function must(result: Promise<Run>, what: string): Promise<string> {
 
 async function machineInfo(): Promise<MachineInfo> {
   const version = await docker(["version", "--format", "{{.Server.Version}}"]);
+  // On arm64, /proc/cpuinfo (which Node reads) names no model; lscpu does.
+  const nodeModel = os.cpus()[0]?.model.trim();
+  const cpuModel = nodeModel && nodeModel !== "unknown" ? nodeModel : lscpuModelName((await run("lscpu", [])).stdout) ?? "unknown";
   return {
-    cpuModel: os.cpus()[0]?.model.trim() ?? "unknown",
+    cpuModel,
     cpus: os.cpus().length,
     memoryMb: Math.round(os.totalmem() / 1024 / 1024),
     os: `${os.type()} ${os.release()}`,
@@ -553,26 +560,51 @@ async function startCompose(file: string, dir: string, workDir: string, project:
       service.image && renamed[service.image] ? [[name, renamed[service.image]]] : []
     )
   );
+  // Every pulled image must have a build for this machine's architecture; emulation would time the emulator.
+  const arch = dockerArch(process.arch);
+  const builds: Record<string, string> = {};
+  for (const [name, service] of Object.entries(config.services)) {
+    if (images[name] || !service.image) continue;
+    const inspected = await docker(["manifest", "inspect", "--verbose", service.image], { timeoutMs: PROBE_TIMEOUT_MS });
+    if (inspected.code !== 0) {
+      log(`could not read the manifest of ${service.image} (exit ${inspected.code}); pulling it as it is`);
+      continue;
+    }
+    let architectures: string[] = [];
+    try {
+      architectures = manifestArchitectures(JSON.parse(inspected.stdout));
+    } catch {
+      continue;
+    }
+    if (architectures.includes(arch)) continue;
+    const source = sourceBuildFor(service.image);
+    if (!source) {
+      throw new NotMeasured(`no ${arch} image: service ${name} runs ${service.image}, which is published for ${architectures.join(", ") || "no linux architecture"} only, and the runner does not emulate.`);
+    }
+    builds[name] = source;
+    images[name] = `${project}-${name.replace(/[^a-z0-9-]/gi, "-")}-source:${arch}`.toLowerCase();
+    log(`${service.image} has no ${arch} image; building it from its source ${source}`);
+  }
   const overrideFile = path.join(workDir, "benchmark.override.yml");
   const networkNames = Object.keys(config.networks ?? {}).sort();
   const free = freeSubnets(await usedSubnets(), project, networkNames.length);
   const subnets = Object.fromEntries(networkNames.map((name, index) => [name, free[index]]));
   await writeFile(
     overrideFile,
-    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, subnets })
+    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, builds, subnets })
   );
 
   const compose = (args: string[]) =>
     docker(["compose", "-p", project, "-f", composePath, "-f", overrideFile, ...args], { cwd: path.dirname(composePath) });
   const down = async () => {
     await compose(["down", "-v", "--remove-orphans"]);
-    for (const image of new Set(Object.values(renamed))) await docker(["image", "rm", image]);
+    for (const image of new Set([...Object.values(renamed), ...Object.keys(builds).map((name) => images[name])])) await docker(["image", "rm", image]);
   };
   const networkKey = Object.keys(config.services[api.service].networks ?? {})[0] ?? "default";
   const network = `${project}-${networkKey}`;
   try {
-    if (Object.keys(renamed).length > 0) {
-      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)}`);
+    if (Object.keys(renamed).length > 0 || Object.keys(builds).length > 0) {
+      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)} and ${Object.keys(builds).length} from upstream source`);
       await must(compose(["build"]), "docker compose build");
     }
     const toPull = Object.keys(config.services).filter((name) => !images[name]);
@@ -607,7 +639,11 @@ async function startCompose(file: string, dir: string, workDir: string, project:
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "repository-compose",
-      detail: `${file} from the repository, services with a build section built at the commit, API on ${api.service}:${api.port}`,
+      detail: `${file} from the repository, services with a build section built at the commit${
+        Object.keys(builds).length > 0
+          ? `, ${Object.entries(builds).map(([name, source]) => `${name} built for ${arch} from ${source} (${config.services[name].image} has no ${arch} image)`).join(", ")}`
+          : ""
+      }, API on ${api.service}:${api.port}, ${arch}`,
       images: [...new Set(imageList)].sort(),
     },
     down,

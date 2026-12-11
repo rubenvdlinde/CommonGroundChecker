@@ -40,6 +40,10 @@ concurrency:
 
 env:
   RESULTS_BRANCH: benchmark-results
+  # Every measuring job runs on GitHub's arm64 runner (Azure Cobalt 100), and fails when lscpu names another CPU,
+  # so every figure of a run comes from the same processor.
+  MEASURE_RUNNER: ubuntu-24.04-arm
+  EXPECTED_CPU_MODEL: Neoverse-N2
 
 jobs:
   plan:
@@ -76,7 +80,7 @@ jobs:
   benchmark:
     needs: plan
     if: needs.plan.outputs.repositories != '[]'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     # Building an image, seeding and three load periods take 10 to 30 minutes per component; a Nextcloud app with OpenRegister can take longer.
     # The reference components run after the component in the same job, one after the other.
     timeout-minutes: 180
@@ -102,7 +106,7 @@ jobs:
       - name: Describe the runner
         run: |
           jq -n \
-            --arg label "ubuntu-24.04" \
+            --arg label "$MEASURE_RUNNER" \
             --arg name "$RUNNER_NAME" \
             --arg environment "$RUNNER_ENVIRONMENT" \
             --arg arch "$RUNNER_ARCH" \
@@ -115,6 +119,11 @@ jobs:
             '{label: $label, name: $name, environment: $environment, arch: $arch, image: $image, imageVersion: $imageVersion, cpuModel: $cpuModel, cpus: $cpus, memoryMb: $memoryMb, runId: $runId}' \
             > "$RUNNER_TEMP/runner.json"
           cat "$RUNNER_TEMP/runner.json"
+          model=$(jq -r .cpuModel "$RUNNER_TEMP/runner.json")
+          if [ "$model" != "$EXPECTED_CPU_MODEL" ]; then
+            echo "::error::This runner has CPU $model, not $EXPECTED_CPU_MODEL; its figures would not compare, so the job stops."
+            exit 1
+          fi
       - name: Benchmark
         env:
           REPOSITORY: ${{ matrix.repository }}
@@ -181,7 +190,7 @@ jobs:
 
   baseline:
     if: inputs.baseline
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     env:
       # The same images, limits, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
@@ -203,7 +212,7 @@ jobs:
       - name: Describe the runner
         run: |
           jq -n \
-            --arg label "ubuntu-24.04" \
+            --arg label "$MEASURE_RUNNER" \
             --arg name "$RUNNER_NAME" \
             --arg environment "$RUNNER_ENVIRONMENT" \
             --arg arch "$RUNNER_ARCH" \
@@ -216,6 +225,11 @@ jobs:
             '{label: $label, name: $name, environment: $environment, arch: $arch, image: $image, imageVersion: $imageVersion, cpuModel: $cpuModel, cpus: $cpus, memoryMb: $memoryMb, runId: $runId}' \
             > "$RUNNER_TEMP/runner.json"
           cat "$RUNNER_TEMP/runner.json"
+          model=$(jq -r .cpuModel "$RUNNER_TEMP/runner.json")
+          if [ "$model" != "$EXPECTED_CPU_MODEL" ]; then
+            echo "::error::This runner has CPU $model, not $EXPECTED_CPU_MODEL; its figures would not compare, so the job stops."
+            exit 1
+          fi
       - name: Check out OpenRegister at the commit of its latest scan
         run: |
           git fetch --depth 1 origin "$RESULTS_BRANCH"
@@ -463,7 +477,8 @@ jobs:
           baseline_file = out / "baseline" / "performance.json"
           baseline = json.loads(baseline_file.read_text()) if baseline_file.exists() else None
           (out / "summary.json").write_text(json.dumps({"components": rows, "baseline": baseline}, indent=1) + "\n")
-          lines = [f"# Benchmark run {os.environ['GITHUB_RUN_ID']}", "", "Not reviewed. These results are not on the data branch.", ""]
+          lines = [f"# Benchmark run {os.environ['GITHUB_RUN_ID']}", "", "Not reviewed. These results are not on the data branch.", "",
+                   f"Measuring jobs ran on {os.environ['MEASURE_RUNNER']}, required CPU {os.environ['EXPECTED_CPU_MODEL']}; the CPU each job got is in the tables.", ""]
           if baseline:
               lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
                         f"Setup: {baseline['deployment'].get('detail') or ', '.join(baseline['deployment'].get('images', []))}", "",
