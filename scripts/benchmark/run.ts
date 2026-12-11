@@ -46,6 +46,8 @@ import {
   lscpuModelName,
   manifestArchitectures,
   sourceBuildFor,
+  upstreamRepoFor,
+  type SourceBuild,
   chooseDeployment,
   composeOverride,
   freeSubnets,
@@ -562,7 +564,7 @@ async function startCompose(file: string, dir: string, workDir: string, project:
   );
   // Every pulled image must have a build for this machine's architecture; emulation would time the emulator.
   const arch = dockerArch(process.arch);
-  const builds: Record<string, string> = {};
+  const builds: Record<string, UpstreamBuild> = {};
   for (const [name, service] of Object.entries(config.services)) {
     if (images[name] || !service.image) continue;
     const inspected = await docker(["manifest", "inspect", "--verbose", service.image], { timeoutMs: PROBE_TIMEOUT_MS });
@@ -577,13 +579,13 @@ async function startCompose(file: string, dir: string, workDir: string, project:
       continue;
     }
     if (architectures.includes(arch)) continue;
-    const source = sourceBuildFor(service.image);
+    const source = await upstreamSource(service.image, workDir);
     if (!source) {
       throw new NotMeasured(`no ${arch} image: service ${name} runs ${service.image}, which is published for ${architectures.join(", ") || "no linux architecture"} only, and the runner does not emulate.`);
     }
     builds[name] = source;
     images[name] = `${project}-${name.replace(/[^a-z0-9-]/gi, "-")}-source:${arch}`.toLowerCase();
-    log(`${service.image} has no ${arch} image; building it from its source ${source}`);
+    log(`${service.image} has no ${arch} image; building it from ${source.repo} ${source.dir}${source.substitution ? ` (${source.substitution})` : ""}`);
   }
   const overrideFile = path.join(workDir, "benchmark.override.yml");
   const networkNames = Object.keys(config.networks ?? {}).sort();
@@ -591,7 +593,7 @@ async function startCompose(file: string, dir: string, workDir: string, project:
   const subnets = Object.fromEntries(networkNames.map((name, index) => [name, free[index]]));
   await writeFile(
     overrideFile,
-    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, builds, subnets })
+    composeOverride(config, project, DEFAULT_LIMITS, { environment: extraEnvironment(choice, config, api.service), images, subnets })
   );
 
   const compose = (args: string[]) =>
@@ -603,15 +605,20 @@ async function startCompose(file: string, dir: string, workDir: string, project:
   const networkKey = Object.keys(config.services[api.service].networks ?? {})[0] ?? "default";
   const network = `${project}-${networkKey}`;
   try {
-    if (Object.keys(renamed).length > 0 || Object.keys(builds).length > 0) {
-      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)} and ${Object.keys(builds).length} from upstream source`);
-      await must(compose(["build"]), "docker compose build");
+    // Each upstream image is built on its own first, so a failure there is not hidden behind the compose build it would cancel.
+    for (const [name, source] of Object.entries(builds)) {
+      log(`building ${source.image} for ${arch} from ${source.repo} ${source.dir}`);
+      await logged(docker(["build", "-t", images[name], path.join(source.checkout, source.dir)], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), workDir, `build-${name}.log`, `docker build of ${source.image}`);
+    }
+    if (Object.keys(renamed).length > 0) {
+      log(`building ${Object.keys(renamed).length} image(s) at ${commit.slice(0, 12)}`);
+      await logged(compose(["build", ...Object.keys(config.services).filter((name) => config.services[name].build !== undefined)]), workDir, "compose-build.log", "docker compose build");
     }
     const toPull = Object.keys(config.services).filter((name) => !images[name]);
-    if (toPull.length > 0) await must(compose(["pull", "--quiet", ...toPull]), "docker compose pull");
+    if (toPull.length > 0) await logged(compose(["pull", "--quiet", ...toPull]), workDir, "compose-pull.log", "docker compose pull");
   } catch (error) {
     await down();
-    throw new NotMeasured(`the deployment in ${file} could not be built or pulled: ${(error as Error).message.slice(0, 300)}`);
+    throw new NotMeasured(`the deployment in ${file} could not be built or pulled: ${(error as Error).message.slice(0, 1500)}`);
   }
   const baseUrl = `http://${api.service}:${api.port}`;
   const started = Date.now();
@@ -641,7 +648,7 @@ async function startCompose(file: string, dir: string, workDir: string, project:
       path: "repository-compose",
       detail: `${file} from the repository, services with a build section built at the commit${
         Object.keys(builds).length > 0
-          ? `, ${Object.entries(builds).map(([name, source]) => `${name} built for ${arch} from ${source} (${config.services[name].image} has no ${arch} image)`).join(", ")}`
+          ? `, ${Object.entries(builds).map(([name, source]) => `${name} built for ${arch} from ${source.repo} ${source.dir} at ${source.commit.slice(0, 12)} (${source.image} has no ${arch} image${source.substitution ? `; ${source.substitution}` : ""})`).join(", ")}`
           : ""
       }, API on ${api.service}:${api.port}, ${arch}`,
       images: [...new Set(imageList)].sort(),
@@ -651,6 +658,40 @@ async function startCompose(file: string, dir: string, workDir: string, project:
 }
 
 class NotMeasured extends Error {}
+
+/**
+ * Runs a docker command and keeps its whole output, redacted, in the work
+ * directory (the logs artifact); on failure the error carries the last lines
+ * that say why.
+ */
+async function logged(result: Promise<Run>, workDir: string, logFile: string, what: string): Promise<string> {
+  const done = await result;
+  const output = redactor.redact(`exit ${done.code}\n${done.stdout}\n${done.stderr}`);
+  await writeFile(path.join(workDir, logFile), output);
+  if (done.code !== 0) {
+    const lines = output.split("\n").filter((line) => line.trim() && !/obsolete/.test(line));
+    const errors = lines.filter((line) => /error|failed|denied|not found|no such/i.test(line));
+    const why = (errors.length > 0 ? errors : lines).slice(-12).join(" ").slice(-1200);
+    throw new Error(`${what} failed (exit ${done.code}), see ${logFile}: ${why}`);
+  }
+  return done.stdout;
+}
+
+type UpstreamBuild = SourceBuild & { checkout: string; commit: string };
+
+/** The upstream Dockerfile directory for an image, from a fresh clone of its repository; null when the runner knows none. */
+async function upstreamSource(image: string, workDir: string): Promise<UpstreamBuild | null> {
+  const repo = upstreamRepoFor(image);
+  if (!repo) return null;
+  const checkout = path.join(workDir, "upstream", repo.replace(/^https?:\/\//, "").replace(/[^A-Za-z0-9]+/g, "-"));
+  await rm(checkout, { recursive: true, force: true });
+  await must(run("git", ["clone", "-q", "--depth", "1", repo, checkout]), `git clone ${repo}`);
+  const dirs = (await must(run("git", ["ls-tree", "-d", "--name-only", "HEAD"], { cwd: checkout }), "git ls-tree")).split("\n").filter(Boolean);
+  const chosen = sourceBuildFor(image, dirs);
+  if (!chosen) return null;
+  const commit = (await must(run("git", ["rev-parse", "HEAD"], { cwd: checkout }), "git rev-parse")).trim();
+  return { ...chosen, checkout, commit };
+}
 
 /**
  * Calls each endpoint of a generic read once before the load and logs what
