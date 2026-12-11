@@ -3,6 +3,172 @@
  "runs": [
   {
    "schemaVersion": 1,
+   "runnerVersion": "1.1.0",
+   "repoUrl": "https://github.com/ConductionNL/launchpad",
+   "ref": "main",
+   "commit": "877fc8e491d5cbc5d444360622d37e4b4f080b89",
+   "measuredAt": "2026-12-11T09:12:15.312Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, app launchpad from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1
+   },
+   "startupSeconds": 61,
+   "memory": {
+    "atRestMb": 487,
+    "underLoadMb": 680
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 159,
+     "throughput": 2.65,
+     "errorRate": 0,
+     "p50Ms": 103.8,
+     "p95Ms": 107,
+     "p99Ms": 109.4
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 159,
+     "throughput": 2.65,
+     "errorRate": 0,
+     "p50Ms": 77.3,
+     "p95Ms": 79.6,
+     "p99Ms": 81.3
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 159,
+     "throughput": 2.65,
+     "errorRate": 0,
+     "p50Ms": 87.4,
+     "p95Ms": 89.9,
+     "p99Ms": 93
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 159,
+     "throughput": 2.65,
+     "errorRate": 0,
+     "p50Ms": 107.7,
+     "p95Ms": 111.8,
+     "p99Ms": 117.9
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 485,
+     "throughput": 8.08,
+     "errorRate": 0,
+     "p50Ms": 352.1,
+     "p95Ms": 415.6,
+     "p99Ms": 432.7
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 485,
+     "throughput": 8.08,
+     "errorRate": 0,
+     "p50Ms": 259.7,
+     "p95Ms": 322.1,
+     "p99Ms": 347.9
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 485,
+     "throughput": 8.08,
+     "errorRate": 0,
+     "p50Ms": 291.2,
+     "p95Ms": 356.4,
+     "p99Ms": 384.8
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 485,
+     "throughput": 8.08,
+     "errorRate": 0,
+     "p50Ms": 353.6,
+     "p95Ms": 426.7,
+     "p99Ms": 452.7
+    }
+   ],
+   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)",
+   "target": {
+    "register": "launchpad",
+    "schema": "dashboard",
+    "searchField": "title",
+    "config": "lib/Settings/launchpad_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "scheduled_export",
+      "reason": "required property recipients is array items: an object with required properties"
+     },
+     {
+      "schema": "recipient",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "scheduled_export_run",
+      "reason": "required property exportId is a reference to another object"
+     },
+     {
+      "schema": "filter_event",
+      "reason": "required property dashboardId is a reference to another object"
+     },
+     {
+      "schema": "embed_token",
+      "reason": "required property scope is an object with required properties"
+     }
+    ]
+   }
+  },
+  {
+   "schemaVersion": 1,
    "runnerVersion": "1.0.0",
    "repoUrl": "https://github.com/ConductionNL/launchpad",
    "ref": "main",

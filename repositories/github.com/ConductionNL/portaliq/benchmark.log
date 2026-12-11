@@ -1,17 +1,15 @@
-13:39:30 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
-13:39:33 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario generic-openapi-get (GET list endpoints in openapi.json)
-13:39:33 dependency openregister at 2fa5dca7fd8c (main): checking out
-13:39:48 composer install --no-dev for openregister
-13:40:02 composer install --no-dev for portaliq
-13:40:45 https://github.com/ConductionNL/portaliq: up in 42 s
-13:40:45 https://github.com/ConductionNL/portaliq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
-13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/access-requests: HTTP 200, 15 bytes: {"requests":[]}
-13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/accounts/for-object: HTTP 200, 31 bytes: {"available":false,"portal":""}
-13:40:46 https://github.com/ConductionNL/portaliq: probe /index.php/apps/portaliq/api/v1/activities/feed: HTTP 401, 80 bytes: {"type":"about:blank","title":"Unauthorized","status":401,"authenticated":false}
-13:40:46 https://github.com/ConductionNL/portaliq: leaving /index.php/apps/portaliq/api/v1/access-requests out of the load: no data
-13:40:46 https://github.com/ConductionNL/portaliq: leaving /index.php/apps/portaliq/api/v1/activities/feed out of the load: HTTP 401
-13:40:46 https://github.com/ConductionNL/portaliq: seeding 0 objects
-13:41:06 https://github.com/ConductionNL/portaliq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-13:43:51 https://github.com/ConductionNL/portaliq: removing the containers
-13:43:52 https://github.com/ConductionNL/portaliq: list@1 p95 39 ms, list@10 p95 282 ms
-13:43:52 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.7 (Performance 4.3)
+09:12:03 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
+09:12:05 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario openregister-app-objects (the register portaliq in lib/Settings/portaliq_register.json)
+09:12:05 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:12:20 composer install --no-dev for openregister
+09:12:32 composer install --no-dev for portaliq
+09:13:17 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:13:32 https://github.com/ConductionNL/portaliq: up in 58 s
+09:13:32 https://github.com/ConductionNL/portaliq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+09:13:32 https://github.com/ConductionNL/portaliq: register portaliq (id 28) has 63 schemas; candidates portal (79 properties, search on title), portalTrafficDaily (41 properties, search on portal), portalAccount (34 properties, search on audience), portalTrafficEvent (34 properties, search on pageLocation), portalFormBinding (34 properties, search on audience), portalMessage (24 properties, search on subject), portalCase (19 properties, search on subjectRef), activityOffer (19 properties, search on title)
+09:13:32 https://github.com/ConductionNL/portaliq: seeding 1000 objects
+09:14:40 https://github.com/ConductionNL/portaliq: objects go into portaliq/portal, search on title
+09:14:53 https://github.com/ConductionNL/portaliq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:17:39 https://github.com/ConductionNL/portaliq: removing the containers
+09:17:42 https://github.com/ConductionNL/portaliq: list@1 p95 102 ms, search@1 p95 79 ms, read@1 p95 102 ms, create@1 p95 223 ms, list@10 p95 388 ms, search@10 p95 307 ms, read@10 p95 394 ms, create@10 p95 828 ms
+09:17:42 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.6 (Performance 3.7)
