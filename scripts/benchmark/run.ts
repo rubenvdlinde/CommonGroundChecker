@@ -162,7 +162,10 @@ import {
   describeEntryCounts,
   leanRewriteRule,
   describeLeanOperation,
+  entryTag,
   leanVerdict,
+  mainReason,
+  notApplicableLabel,
   parseReasonLog,
   reasonCounts,
   splitHttpResponse,
@@ -1600,8 +1603,14 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       const token = signHs256Jwt(login.clientId, login.secret, Math.floor(Date.now() / 1000));
       const v1 = await httpBearerHeaders(started.network, `${started.baseUrl}/index.php/apps/openregister/api/objects/${String(ctx.register)}/${String(ctx.schema)}?_limit=5`, token);
       const v2 = await httpBearerHeaders(started.network, `${started.baseUrl}/apps/openregister/api/v2/objects/${String(ctx.register)}/${String(ctx.schema)}?_limit=5`, token);
-      leanProbe = { difference: compareV1V2(v1, v2), v2Entry: v2.headers["x-openregister-entry"] ?? "none" };
-      log(`${url}: lean probe: v1 HTTP ${v1.status}, v2 HTTP ${v2.status} with X-OpenRegister-Entry ${leanProbe.v2Entry}; ${leanProbe.difference ?? "same status and body shape"}`);
+      leanProbe = {
+        difference: compareV1V2(v1, v2),
+        v2Entry: entryTag(v2.headers["x-openregister-entry"]),
+        v2Reason: v2.headers["x-openregister-lean-reason"]?.trim().slice(0, 80) || null,
+      };
+      log(`${url}: lean probe: v1 HTTP ${v1.status}, v2 HTTP ${v2.status} with X-OpenRegister-Entry ${leanProbe.v2Entry}${leanProbe.v2Reason ? ` (reason: ${leanProbe.v2Reason})` : ""}; ${leanProbe.difference ?? "same status and body shape"}`);
+      // full: lean.php is reached and hands this app's requests to the full stack on purpose; the run goes on and says so.
+      if (leanProbe.v2Entry === "full") log(`${url}: ${notApplicableLabel(leanProbe.v2Reason ?? "no reason header")}; the load measures the full stack through v2`);
       if (leanProbe.difference) throw new NotMeasured(`the lean entry answers differently from v1: ${leanProbe.difference}.`);
       if (leanProbe.v2Entry === "none") {
         throw new NotMeasured(
@@ -1644,12 +1653,23 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       const verdict = leanVerdict(entryCounts, reasons);
       log(`${url}: X-OpenRegister-Entry per operation: ${Object.entries(entryCounts).map(([operation, count]) => describeLeanOperation(operation, count!, reasons)).join("; ") || "none counted"}`);
       if (verdict.deviations.length > 0) log(`${url}: not as the guide says: ${verdict.deviations.join("; ")}`);
-      if (!verdict.inEffect) {
+      if (!verdict.inEffect && !verdict.notApplicable) {
         throw new NotMeasured(
           `the lean entry did not take effect: ${verdict.leanShare === null ? "no answer was counted" : `${Math.round(verdict.leanShare * 100)}% of the answers carried X-OpenRegister-Entry`} (${describeEntryCounts(entryCounts)}); the probe before the load answered ${leanProbe?.v2Entry ?? "nothing"}, so lean.php fell back under load (a switch or a preflight condition); see lean-entry.log.`
         );
       }
-      deploymentVariant = { ...started.lean, probe: leanProbe ?? { difference: null, v2Entry: "not probed" }, entryCounts, reasons, leanShare: verdict.leanShare, deviations: verdict.deviations };
+      const applicable = !verdict.notApplicable;
+      if (!applicable) log(`${url}: ${notApplicableLabel(mainReason(reasons))}: ${Math.round((verdict.fullShare ?? 0) * 100)}% of the answers were full`);
+      deploymentVariant = {
+        ...started.lean,
+        probe: leanProbe ?? { difference: null, v2Entry: "not probed" },
+        applicable,
+        ...(applicable ? {} : { notApplicableReason: mainReason(reasons) }),
+        entryCounts,
+        reasons,
+        leanShare: verdict.leanShare,
+        deviations: verdict.deviations,
+      };
     }
     const failed = measured.operations.length > 0 ? overallErrorRate(measured.operations) : 0;
     if (choice.scenario.generic && genericReadFailed(failed)) {

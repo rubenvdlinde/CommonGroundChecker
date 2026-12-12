@@ -558,7 +558,7 @@ jobs:
                   "earlier": None if verdict["measured"] else earlier_text(verdict.get("earlier")),
                   "refReason": (run or {}).get("refReason"),
                   "nextcloudConfig": (run or {}).get("nextcloudConfig") or [],
-                  "variant": ((run or {}).get("deploymentVariant") or {}).get("name"),
+                  "variant": (lambda v: None if not v else (f"lean entry set up, not applicable: {v.get('notApplicableReason') or 'no reason header'}" if v.get("applicable") is False else v.get("name")))((run or {}).get("deploymentVariant")),
                   "p95": {key: round(o["p95Ms"]) for key, o in ops.items()},
                   "errorRate": {key: round(o["errorRate"], 3) for key, o in ops.items()},
                   # A run on another setup (the lean entry, a Nextcloud setting) is never rated: the ratings keep the default run.
@@ -595,7 +595,7 @@ jobs:
               if r["requestedRef"] and r["requestedRef"] not in (r["ref"] or ""):
                   ref += f" (has no {r['requestedRef']})"
               rating = f"{r['ratingBefore']} -> {r['ratingAfter']}" if r["commit"] else f"{r['ratingBefore']} (unchanged)"
-              scenario = f"{r['scenario']} (documented lean entry, not graded)" if r["variant"] else r["scenario"]
+              scenario = f"{r['scenario']} ({r['variant']}, not graded)" if r["variant"] else r["scenario"]
               lines.append(f"| {r['url']} | {ref if r['commit'] else '-'} | {(r['commit'] or '-')[:12]} | {scenario} | {p95} | {err} | {r['performance'] if r['commit'] else '-'} | {rating} | {cpu} | {r['notMeasured'] or ''} | {r['earlier'] or '-'} |")
           lines += ["", "### What was measured and why", "", "| component | ref | why | setup | Nextcloud config |", "|---|---|---|---|---|"]
           for r in rows:
