@@ -20,3 +20,13 @@ describe("parseBenchmarkArgs --nextcloud-config", () => {
     expect(args.nextcloudConfig).toHaveLength(1);
   });
 });
+
+describe("parseBenchmarkArgs --lean-entry", () => {
+  it("turns the lean entry on, alongside a Nextcloud setting", () => {
+    const args = parseBenchmarkArgs(["--only", "https://github.com/a/b", "--lean-entry", "--nextcloud-config", "system:dbpersistent=true:boolean"]);
+    expect(args.leanEntry).toBe(true);
+    expect(args.nextcloudConfig).toHaveLength(1);
+    expect(parseBenchmarkArgs(["--only", "https://github.com/a/b"]).leanEntry).toBe(false);
+    expect(parseBenchmarkArgs(["--apply-lean-entry", "benchmark-baseline", "--work", "/tmp/x"])).toMatchObject({ mode: "apply-lean-entry", project: "benchmark-baseline" });
+  });
+});

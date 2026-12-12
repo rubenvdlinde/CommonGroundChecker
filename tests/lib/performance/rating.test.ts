@@ -84,3 +84,11 @@ describe("comparisonKey with Nextcloud settings", () => {
     expect(comparisonKey(run({ nextcloudConfig: [{ scope: "system", key: "dbpersistent", value: "true", type: "boolean" }] }))).toBe(`${plain}|config:dbpersistent=true (system)`);
   });
 });
+
+describe("comparisonKey with the lean entry", () => {
+  it("gets a suffix of its own", () => {
+    const plain = comparisonKey(run())!;
+    const variant = { name: "documented lean entry" as const, rule: [], switches: [], preflight: { leanPhp: true, trustedDomain: "", dataDirWritable: true, fullStackRequest: "" }, probe: { difference: null, v2Entry: "lean" }, entryCounts: {}, leanShare: 1, deviations: [] };
+    expect(comparisonKey(run({ deploymentVariant: variant }))).toBe(`${plain}|variant:documented lean entry`);
+  });
+});

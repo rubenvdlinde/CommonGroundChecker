@@ -32,6 +32,11 @@ on:
         description: "Measure this git ref of the components instead of their scanned commit: a branch or tag name matched exactly (refs/heads/<name>, then refs/tags/<name>), a full refs/... name, or a commit SHA (with one component in only). OpenRegister follows it as a dependency and in the baseline when it has that branch or tag. Empty: the scanned commit. The references never follow it."
         required: false
         default: ""
+      lean-entry:
+        description: "Measure OpenRegister-based components and the baseline through OpenRegister's documented lean entry (docs/Installation/lean-api-entry.md: the Apache rule, the switches, the v2 objects path). A labelled second result beside the default, never graded; the references ignore it."
+        type: boolean
+        required: false
+        default: false
       nextcloud-config:
         description: "Nextcloud settings set with occ after the apps are enabled and before seeding, in the component's Nextcloud and the baseline, separated by spaces: system:<key>=<value>:<boolean|integer|float|string> (config:system:set) or app:<appid>:<key>=<value> (config:app:set). Recorded with the result; such a run never counts as a default run. Empty: defaults."
         required: false
@@ -139,10 +144,12 @@ jobs:
           REF: ${{ inputs.ref }}
           # Passed as one argument and validated by the runner (an allow-list of characters, typed values); never interpolated into a shell command.
           NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
+          LEAN_ENTRY: ${{ inputs.lean-entry }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
           if [ -n "$REF" ]; then set -- --ref "$REF"; else set --; fi
+          if [ "$LEAN_ENTRY" = "true" ]; then set -- "$@" --lean-entry; fi
           npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" --nextcloud-config "$NEXTCLOUD_CONFIG" "$@" | tee "$RUNNER_TEMP/benchmark.log"
       - name: Benchmark the references on the same machine
         # After the component and one at a time, so the reference and the component never share the machine.
@@ -227,6 +234,7 @@ jobs:
       K6_IMAGE: grafana/k6:1.4.2
       PROJECT: benchmark-baseline
       NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
+      LEAN_ENTRY: ${{ inputs.lean-entry }}
       # The same levels of virtual users as the runner's DEFAULT_LOAD.
       VUS: "[1,10,50,100]"
       # Generic Nextcloud endpoints: the PHP entry point without the app framework, an OCS call through the full login, the logged-in user, and an OpenRegister list route through the app framework.
@@ -337,6 +345,14 @@ jobs:
           npm run --silent benchmark -- --apply-nextcloud-config "$PROJECT" --nextcloud-config "$NEXTCLOUD_CONFIG" --work "$RUNNER_TEMP/baseline-work" | tee "$RUNNER_TEMP/nextcloud-config.txt" \
             || { echo "::error::A Nextcloud setting could not be set"; cat "$RUNNER_TEMP/baseline-work/occ-nextcloud-config.log" || true; exit 1; }
           echo "NEXTCLOUD_CONFIG_SET=$(tail -1 "$RUNNER_TEMP/nextcloud-config.txt")" >> "$GITHUB_ENV"
+          # OpenRegister's documented lean entry, set up as the runner does for a component; the baseline's endpoints are no v2 objects path.
+          if [ "$LEAN_ENTRY" = "true" ]; then
+            npm run --silent benchmark -- --apply-lean-entry "$PROJECT" --work "$RUNNER_TEMP/baseline-work" > "$RUNNER_TEMP/lean-entry.out" \
+              || { echo "::error::The lean entry could not be set up"; cat "$RUNNER_TEMP/lean-entry.out" "$RUNNER_TEMP/baseline-work/lean-entry.log" || true; exit 1; }
+            cat "$RUNNER_TEMP/lean-entry.out"
+            # The last line is the lean entry as set up, in JSON; the lines before it are the runner's log.
+            tail -1 "$RUNNER_TEMP/lean-entry.out" > "$RUNNER_TEMP/lean-entry.json"
+          fi
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:list --enabled | head -60
       - name: Create an app password for the load
         # As the runner does for a Nextcloud app: one app password per run, so the load logs in with a token and not with the login password on every request. Secrets go through the environment, never on a command line.
@@ -403,6 +419,7 @@ jobs:
                   "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"], os.environ["NEXTCLOUD_PGBOUNCER_IMAGE"], os.environ["NEXTCLOUD_REDIS_IMAGE"]],
                   "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), {os.environ.get('LEVERS') or 'deployment levers not checked'}, OpenRegister enabled with occ, rate limiter off, Nextcloud config: {os.environ.get('NEXTCLOUD_CONFIG_SET') or 'not set'}",
                   "nextcloudConfig": os.environ.get("NEXTCLOUD_CONFIG_SET") or "default",
+                  "deploymentVariant": json.loads((tmp / "lean-entry.json").read_text()) if (tmp / "lean-entry.json").exists() else None,
                   "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
                   "appRefs": {"openregister": os.environ.get("OPENREGISTER_REF") or None},
                   "requestedRef": os.environ.get("REF") or None,
@@ -486,6 +503,7 @@ jobs:
         env:
           REFERENCE: ${{ inputs.reference }}
           NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
+          LEAN_ENTRY: ${{ inputs.lean-entry }}
         run: |
           day=$(date -u +%Y-%m-%d)
           out="data/benchmarks/$day-run-$GITHUB_RUN_ID"
@@ -538,9 +556,11 @@ jobs:
                   "earlier": None if verdict["measured"] else earlier_text(verdict.get("earlier")),
                   "refReason": (run or {}).get("refReason"),
                   "nextcloudConfig": (run or {}).get("nextcloudConfig") or [],
+                  "variant": ((run or {}).get("deploymentVariant") or {}).get("name"),
                   "p95": {key: round(o["p95Ms"]) for key, o in ops.items()},
                   "errorRate": {key: round(o["errorRate"], 3) for key, o in ops.items()},
-                  "performance": (after or {}).get("categoryRatings", {}).get("Performance") if run and not run.get("notMeasured") else None,
+                  # A run on another setup (the lean entry, a Nextcloud setting) is never rated: the ratings keep the default run.
+                  "performance": (after or {}).get("categoryRatings", {}).get("Performance") if run and not run.get("notMeasured") and not run.get("deploymentVariant") and not run.get("nextcloudConfig") else None,
                   "ratingBefore": (before or {}).get("rating"),
                   "ratingAfter": (after or {}).get("rating") if run else None,
                   "runner": runner and {k: runner.get(k) for k in ("label", "environment", "image", "imageVersion", "cpuModel", "cpus", "memoryMb")},
@@ -553,6 +573,8 @@ jobs:
                    f"Measuring jobs ran on {os.environ['MEASURE_RUNNER']}, required CPU {os.environ['EXPECTED_CPU_MODEL']}; the CPU each job got is in the tables.", "",
                    f"Nextcloud config: {os.environ.get('NEXTCLOUD_CONFIG') or 'default'}" + (" (not a default run: these results never count as one)" if os.environ.get('NEXTCLOUD_CONFIG') else ""), "",
                    "A component this run did not measure has no figures here; the result an earlier run left is named in the last column only.", ""]
+          if os.environ.get("LEAN_ENTRY") == "true":
+              lines += ["**Measured with the documented lean entry (not graded; official grade uses the default setup).** OpenRegister-based components and the baseline ran through OpenRegister's lean entry; the references ran as always.", ""]
           if baseline:
               lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
                         f"Setup: {baseline['deployment'].get('detail') or ', '.join(baseline['deployment'].get('images', []))}", "",
@@ -571,12 +593,14 @@ jobs:
               if r["requestedRef"] and r["requestedRef"] not in (r["ref"] or ""):
                   ref += f" (has no {r['requestedRef']})"
               rating = f"{r['ratingBefore']} -> {r['ratingAfter']}" if r["commit"] else f"{r['ratingBefore']} (unchanged)"
-              lines.append(f"| {r['url']} | {ref if r['commit'] else '-'} | {(r['commit'] or '-')[:12]} | {r['scenario']} | {p95} | {err} | {r['performance'] if r['commit'] else '-'} | {rating} | {cpu} | {r['notMeasured'] or ''} | {r['earlier'] or '-'} |")
-          lines += ["", "### What was measured and why", "", "| component | ref | why | Nextcloud config |", "|---|---|---|---|"]
+              scenario = f"{r['scenario']} (documented lean entry, not graded)" if r["variant"] else r["scenario"]
+              lines.append(f"| {r['url']} | {ref if r['commit'] else '-'} | {(r['commit'] or '-')[:12]} | {scenario} | {p95} | {err} | {r['performance'] if r['commit'] else '-'} | {rating} | {cpu} | {r['notMeasured'] or ''} | {r['earlier'] or '-'} |")
+          lines += ["", "### What was measured and why", "", "| component | ref | why | setup | Nextcloud config |", "|---|---|---|---|---|"]
           for r in rows:
               if r["commit"]:
                   config = ", ".join(f"{c['key']}={c['value']} (system)" if c["scope"] == "system" else f"{c['app']}:{c['key']}={c['value']} (app)" for c in r["nextcloudConfig"]) or "default"
-                  lines.append(f"| {r['url']} | {r['ref'] or 'scanned commit'} {r['commit'][:12]} | {r['refReason'] or '-'} | {config} |")
+                  setup = f"{r['variant']} (not graded; official grade uses the default setup)" if r["variant"] else "default"
+                  lines.append(f"| {r['url']} | {r['ref'] or 'scanned commit'} {r['commit'][:12]} | {r['refReason'] or '-'} | {setup} | {config} |")
           lines += ["", "### Login and sessions", "", "| component | login | PHP sessions in Redis before / after the load |", "|---|---|---|"]
           for r in rows:
               s = r["sessions"] or {}

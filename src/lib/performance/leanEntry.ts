@@ -1,0 +1,163 @@
+/**
+ * OpenRegister's documented lean entry (docs/Installation/lean-api-entry.md,
+ * ADR-015 in ConductionNL/openregister): an Apache rule that sends
+ * /apps/openregister/api/v2/objects/ to lean.php, the switches that turn it on,
+ * and the preflight conditions of the minimal boot. A run with it is a
+ * labelled second result beside the default; it is never graded.
+ */
+import type { NextcloudConfigEntry } from "./nextcloudConfig";
+import type { BenchmarkOperation } from "./types";
+
+export const LEAN_ENTRY_VARIANT = "documented lean entry";
+
+/** The label a summary shows for a run with the lean entry. */
+export const LEAN_ENTRY_LABEL = "with the documented lean entry (not graded; official grade uses the default setup)";
+
+/** The scenarios that call OpenRegister's objects API, the only ones the lean entry serves. */
+export const LEAN_ENTRY_SCENARIOS = ["openregister-objects", "openregister-app-objects"];
+
+/** The switches of the guide: reads, creates, and the minimal boot for reads. */
+export const LEAN_ENTRY_SWITCHES: NextcloudConfigEntry[] = [
+  { scope: "app", app: "openregister", key: "lean_api_enabled", value: "1" },
+  { scope: "app", app: "openregister", key: "lean_api_create", value: "1" },
+  { scope: "system", key: "openregister.lean_boot", value: "true", type: "boolean" },
+];
+
+const BEGIN = "# BEGIN Common Ground Checker benchmark: OpenRegister lean entry";
+const END = "# END Common Ground Checker benchmark: OpenRegister lean entry";
+
+/**
+ * The guide's Apache rule for an apps directory served at /<appsUrlDir>. The
+ * guide gives [QSA,L]; in the root .htaccess, [L] only ends the round, and the
+ * internal request for lean.php then meets Nextcloud's own front-controller
+ * rule in the same file, which sends it to index.php. [END] stops the rewriting
+ * there, which is what the guide's "before Nextcloud's own rewrite rules" means.
+ */
+export function leanRewriteRule(appsUrlDir: string): string[] {
+  return ["RewriteEngine On", `RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /${appsUrlDir}/openregister/lean.php [QSA,END]`];
+}
+
+/** The root .htaccess with the lean rule in front of everything else; applying it twice changes nothing. */
+export function withLeanRule(htaccess: string, appsUrlDir: string): string {
+  const start = htaccess.indexOf(BEGIN);
+  const stop = htaccess.indexOf(END);
+  const rest = start >= 0 && stop > start ? htaccess.slice(0, start) + htaccess.slice(stop + END.length).replace(/^\n/, "") : htaccess;
+  return [BEGIN, "<IfModule mod_rewrite.c>", ...leanRewriteRule(appsUrlDir).map((line) => `  ${line}`), "</IfModule>", END, rest].join("\n");
+}
+
+/** True when `occ config:system:get trusted_domains` lists the host literally. */
+export function trustedDomainListed(occOutput: string, host: string): boolean {
+  return occOutput.split("\n").some((line) => line.trim() === host);
+}
+
+/** The headers and body of a `curl -i` answer; a 100 Continue block before the real answer is skipped. */
+export function splitHttpResponse(text: string): { status: number; headers: Record<string, string>; body: string } {
+  let rest = text.replace(/\r\n/g, "\n");
+  for (;;) {
+    const end = rest.indexOf("\n\n");
+    const head = end >= 0 ? rest.slice(0, end) : rest;
+    const status = Number(/^HTTP\/[\d.]+\s+(\d{3})/.exec(head)?.[1] ?? 0);
+    const body = end >= 0 ? rest.slice(end + 2) : "";
+    if (status === 100 && end >= 0) {
+      rest = body;
+      continue;
+    }
+    const headers: Record<string, string> = {};
+    for (const line of head.split("\n").slice(1)) {
+      const colon = line.indexOf(":");
+      if (colon > 0) headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+    }
+    return { status, headers, body };
+  }
+}
+
+function shape(body: string): { keys: string[]; items: number | null } | null {
+  try {
+    const parsed = JSON.parse(body) as unknown;
+    if (Array.isArray(parsed)) return { keys: ["(array)"], items: parsed.length };
+    if (parsed && typeof parsed === "object") {
+      const record = parsed as Record<string, unknown>;
+      return { keys: Object.keys(record).sort(), items: Array.isArray(record.results) ? record.results.length : null };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Why the v2 answer differs from the v1 answer (status, top-level keys, number of results), or null when they match. */
+export function compareV1V2(v1: { status: number; body: string }, v2: { status: number; body: string }): string | null {
+  if (v1.status !== v2.status) return `status ${v2.status} on v2, ${v1.status} on v1`;
+  const a = shape(v1.body);
+  const b = shape(v2.body);
+  if (!a || !b) return a === b ? null : `body ${b ? "is" : "is not"} JSON on v2 and ${a ? "is" : "is not"} on v1`;
+  if (a.keys.join(",") !== b.keys.join(",")) return `top-level keys ${b.keys.join(", ")} on v2, ${a.keys.join(", ")} on v1`;
+  if (a.items !== b.items) return `${b.items ?? "no"} results on v2, ${a.items ?? "no"} on v1`;
+  return null;
+}
+
+/** Responses per operation by their X-OpenRegister-Entry header. */
+export type EntryCounts = Partial<Record<BenchmarkOperation, { leanMinimal: number; lean: number; none: number }>>;
+
+/** The k6 tag value of an X-OpenRegister-Entry header (lean-minimal, lean, none for absent or anything else). */
+export function entryTag(header: string | undefined | null): "lean-minimal" | "lean" | "none" {
+  const value = (header ?? "").trim().toLowerCase();
+  return value === "lean-minimal" || value === "lean" ? value : "none";
+}
+
+/** Below this share of lean answers the lean entry did not take effect, and the run is not measured. */
+export const LEAN_MIN_SHARE = 0.5;
+
+export interface LeanVerdict {
+  /** Share of answers with a lean header, 0 to 1; null without requests */
+  leanShare: number | null;
+  inEffect: boolean;
+  /** Operations that did not answer as the guide says: reads lean-minimal, creates lean */
+  deviations: string[];
+}
+
+/**
+ * Whether the lean entry took effect: at least LEAN_MIN_SHARE of all answers
+ * carry a lean header. Reads are expected lean-minimal and creates lean; any
+ * other mix is named, not failed.
+ */
+export function leanVerdict(counts: EntryCounts): LeanVerdict {
+  let lean = 0;
+  let total = 0;
+  const deviations: string[] = [];
+  for (const [operation, count] of Object.entries(counts)) {
+    if (!count) continue;
+    const all = count.leanMinimal + count.lean + count.none;
+    if (all === 0) continue;
+    lean += count.leanMinimal + count.lean;
+    total += all;
+    const expected = operation === "create" ? count.lean : count.leanMinimal;
+    if (expected < all) {
+      deviations.push(`${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean, ${count.none} without the header (expected ${operation === "create" ? "lean" : "lean-minimal"})`);
+    }
+  }
+  const leanShare = total > 0 ? Math.round((lean / total) * 1000) / 1000 : null;
+  return { leanShare, inEffect: leanShare !== null && leanShare >= LEAN_MIN_SHARE, deviations };
+}
+
+/** The entry counts in words, such as "list 600 lean-minimal / 0 lean / 0 none, create 600 / 0 / 0". */
+export function describeEntryCounts(counts: EntryCounts): string {
+  return Object.entries(counts)
+    .filter(([, count]) => count)
+    .map(([operation, count]) => `${operation} ${count!.leanMinimal} lean-minimal / ${count!.lean} lean / ${count!.none} none`)
+    .join(", ");
+}
+
+/** What a run with the lean entry records: the rule and switches exactly, the preflight and the proof. */
+export interface LeanEntryRecord {
+  name: typeof LEAN_ENTRY_VARIANT;
+  /** The Apache rule as put in the root .htaccess */
+  rule: string[];
+  switches: string[];
+  preflight: { leanPhp: boolean; trustedDomain: string; dataDirWritable: boolean | null; fullStackRequest: string };
+  /** v2 against v1 on one list request before the load: null when they match */
+  probe: { difference: string | null; v2Entry: string };
+  entryCounts: EntryCounts;
+  leanShare: number | null;
+  deviations: string[];
+}

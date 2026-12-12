@@ -14,6 +14,7 @@
  * The capacity figure is shown, not graded.
  */
 import { APDEX_T_MS } from "./matrix";
+import { describeSetup, isDefaultSetup } from "./setup";
 import type { BenchmarkOperation, BenchmarkRun, LevelStats } from "./types";
 
 export interface GradeSource {
@@ -139,7 +140,11 @@ export function gradeMarkdown(name: string, run: BenchmarkRun | null): string {
     .join(", ");
   const index = (result: ApdexResult | null) => (result ? `${result.index.toFixed(2)}${result.smallSample ? "*" : ""} ${result.rating}` : "-");
   const stress = grade.stressApdex.map((entry) => `${entry.vus}: ${index(entry.apdex)}`).join(", ");
-  return `| ${name} | ${grade.overall ?? "-"} | ${grade.responseTime ?? "-"} | ${operations || "-"} | ${grade.load ?? "-"} | ${index(grade.loadApdex)} | ${stress} |`;
+  // A run on another setup than the default (the lean entry, a Nextcloud setting) is never graded: its figures are what the grade would be.
+  const official = run ? isDefaultSetup(run) : true;
+  const cell = (value: number | null) => (value === null ? "-" : official ? String(value) : `would be: ${value}`);
+  const label = official ? name : `${name} (${describeSetup(run!)}, not graded)`;
+  return `| ${label} | ${cell(grade.overall)} | ${cell(grade.responseTime)} | ${operations || "-"} | ${cell(grade.load)} | ${index(grade.loadApdex)} | ${stress} |`;
 }
 
 /** The header of the grade table, and how to read it. */

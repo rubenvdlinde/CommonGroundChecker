@@ -4,7 +4,7 @@
  *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
  *       [--objects N] [--warmup S] [--duration S] [--vus 1,10,50,100] [--ref REF]
  *       [--project-prefix NAME] [--keep] [--no-rate] [--no-capacity] [--results DIR]
- *       [--nextcloud-config "system:<key>=<value>:<type> app:<appid>:<key>=<value> ..."]
+ *       [--nextcloud-config "system:<key>=<value>:<type> app:<appid>:<key>=<value> ..."] [--lean-entry]
  *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
  *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
  *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
@@ -14,6 +14,9 @@
  *   npm run benchmark -- --apply-nextcloud-config PROJECT --nextcloud-config "..." --work DIR
  *       sets the Nextcloud settings in that running Nextcloud with occ, for the workflow's baseline job;
  *       prints them in words, exit 2 when one fails
+ *   npm run benchmark -- --apply-lean-entry PROJECT --work DIR
+ *       puts OpenRegister's documented lean entry (Apache rule, switches, preflight) into that running
+ *       Nextcloud, for the workflow's baseline job; prints it in words, exit 2 when it cannot
  *   npm run benchmark -- --check-levers PROJECT --work DIR
  *       disables the apps the runner disables in that running Nextcloud and checks every deployment
  *       lever; prints the levers, exit 2 when one is not in effect
@@ -23,6 +26,13 @@
  * commit; a dependency app such as OpenRegister follows the ref when it has a
  * branch or tag of that name. A ref that no component and no dependency has
  * stops the run.
+ *
+ * With --lean-entry, an OpenRegister-based component is measured through
+ * OpenRegister's documented lean entry (docs/Installation/lean-api-entry.md):
+ * the Apache rule in the root .htaccess, the switches, the preflight
+ * conditions, and the load on the v2 objects path. The run records it as a
+ * deployment variant, which is never graded; it stops when most answers do not
+ * carry an X-OpenRegister-Entry header.
  *
  * For each repository: check out the scanned commit (from the data directory's
  * latest.json, else the default branch; main for a Conduction app that
@@ -84,7 +94,7 @@ import {
   type ComposeConfig,
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
-import { droppedIterations, parseK6Summary, parseMemoryMb, parsePhase } from "../../src/lib/performance/k6Summary";
+import { droppedIterations, parseEntryCounts, parseK6Summary, parseMemoryMb, parsePhase } from "../../src/lib/performance/k6Summary";
 import {
   APDEX_T_MS,
   CAPACITY_STEPS,
@@ -140,6 +150,19 @@ import {
 import { isCommitSha, pickRef, refCandidates } from "../../src/lib/performance/refs";
 import { FLEET_APPS_URL, chooseBenchmarkRef, parseFleetMainBranch } from "../../src/lib/performance/branchChoice";
 import { describeNextcloudConfig, occArgs, parseNextcloudConfig, type NextcloudConfigEntry } from "../../src/lib/performance/nextcloudConfig";
+import {
+  LEAN_ENTRY_SCENARIOS,
+  LEAN_ENTRY_SWITCHES,
+  LEAN_ENTRY_VARIANT,
+  compareV1V2,
+  describeEntryCounts,
+  leanRewriteRule,
+  leanVerdict,
+  splitHttpResponse,
+  trustedDomainListed,
+  withLeanRule,
+  type LeanEntryRecord,
+} from "../../src/lib/performance/leanEntry";
 import type { LatestFile } from "../../src/lib/staticSite/records";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -160,7 +183,7 @@ const NEXTCLOUD_ADMIN = { user: "admin", password: "admin" };
 const redactor = new Redactor().addEnvironment(process.env);
 
 export interface BenchmarkArgs {
-  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers" | "apply-nextcloud-config";
+  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers" | "apply-nextcloud-config" | "apply-lean-entry";
   /** The compose project of --baseline-compose and --check-levers */
   project: string | null;
   /** The OpenRegister checkout --baseline-compose mounts */
@@ -180,6 +203,8 @@ export interface BenchmarkArgs {
   capacity: boolean;
   /** Nextcloud settings to apply before the load; a Nextcloud app only */
   nextcloudConfig: NextcloudConfigEntry[];
+  /** Measure an OpenRegister-based component through OpenRegister's documented lean entry */
+  leanEntry: boolean;
 }
 
 export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
@@ -199,6 +224,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     rate: true,
     capacity: true,
     nextcloudConfig: [],
+    leanEntry: false,
   };
   const value = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -230,6 +256,10 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
       const raw = argv[i + 1] ?? "";
       i += 1;
       args.nextcloudConfig = parseNextcloudConfig(raw);
+    } else if (a === "--lean-entry") args.leanEntry = true;
+    else if (a === "--apply-lean-entry") {
+      args.mode = "apply-lean-entry";
+      args.project = value(i++, a);
     } else if (a === "--apply-nextcloud-config") {
       args.mode = "apply-nextcloud-config";
       args.project = value(i++, a);
@@ -470,6 +500,8 @@ interface Started {
   sessions?: () => Promise<number | null>;
   /** The server limits in effect (worker counts, memory_limit, pool sizes), in words */
   serverLimits?: () => Promise<string>;
+  /** The lean entry as set up, when the run measures it */
+  lean?: Omit<LeanEntryRecord, "probe" | "entryCounts" | "leanShare" | "deviations">;
   down: () => Promise<void>;
 }
 
@@ -586,6 +618,69 @@ async function applyNextcloudConfig(project: string, entries: NextcloudConfigEnt
   }
   await writeFile(path.join(workDir, "occ-nextcloud-config.log"), redactor.redact(output.join("\n")));
   if (entries.length > 0) log(`Nextcloud config: ${describeNextcloudConfig(entries)}`);
+}
+
+/** Where the runner mounts Nextcloud apps, as Nextcloud serves them: /custom_apps. */
+const APPS_URL_DIR = "custom_apps";
+
+/**
+ * Puts OpenRegister's documented lean entry into a running Nextcloud: the
+ * Apache rule in front of the root .htaccess (written by www-data through PHP,
+ * the content in the environment), the switches, and the preflight conditions
+ * of the minimal boot (lean.php present, the Host the load sends listed
+ * literally in trusted_domains, a writable data directory). Throws NotMeasured
+ * when one cannot be met.
+ */
+async function setupLeanEntry(project: string, workDir: string, host: string): Promise<NonNullable<Started["lean"]>> {
+  const container = `${project}-nextcloud`;
+  const output: string[] = [];
+  const leanPhp = await docker(["exec", container, "test", "-f", `/var/www/html/${APPS_URL_DIR}/openregister/lean.php`]);
+  output.push(`lean.php: exit ${leanPhp.code}`);
+  if (leanPhp.code !== 0) {
+    await writeFile(path.join(workDir, "lean-entry.log"), output.join("\n"));
+    throw new NotMeasured(`the lean entry cannot be set up: this OpenRegister commit has no lean.php (/var/www/html/${APPS_URL_DIR}/openregister/lean.php).`);
+  }
+  const current = await docker(["exec", container, "cat", "/var/www/html/.htaccess"], { timeoutMs: PROBE_TIMEOUT_MS });
+  const htaccess = withLeanRule(current.stdout, APPS_URL_DIR);
+  const written = await docker(
+    ["exec", "-e", "CGC_HTACCESS", "-u", "www-data", container, "php", "-r", 'exit(file_put_contents("/var/www/html/.htaccess", getenv("CGC_HTACCESS")) === false ? 1 : 0);'],
+    { timeoutMs: PROBE_TIMEOUT_MS, env: { CGC_HTACCESS: htaccess } }
+  );
+  output.push(`.htaccess: read exit ${current.code}, write exit ${written.code} ${written.stderr.trim()}`);
+  if (current.code !== 0 || written.code !== 0) {
+    await writeFile(path.join(workDir, "lean-entry.log"), output.join("\n"));
+    throw new NotMeasured("the lean entry cannot be set up: the root .htaccess could not be read or written.");
+  }
+  await applyNextcloudConfig(project, LEAN_ENTRY_SWITCHES, workDir);
+  const trusted = await occ(project, ["config:system:get", "trusted_domains"]);
+  let trustedDomain = `${host} listed`;
+  if (!trustedDomainListed(trusted.stdout, host)) {
+    const index = trusted.stdout.split("\n").filter((line) => line.trim()).length;
+    const added = await occ(project, ["config:system:set", "trusted_domains", String(index), `--value=${host}`]);
+    trustedDomain = `${host} added (exit ${added.code})`;
+  }
+  const dataDir = (await occ(project, ["config:system:get", "datadirectory"])).stdout.trim();
+  const writable = dataDir ? (await docker(["exec", "-u", "www-data", container, "test", "-w", dataDir])).code === 0 : null;
+  output.push(`trusted_domains: ${trusted.stdout.trim().replace(/\n/g, ", ")}; ${trustedDomain}`, `datadirectory ${dataDir || "unreadable"}: writable ${writable}`);
+  await writeFile(path.join(workDir, "lean-entry.log"), redactor.redact(output.join("\n")));
+  if (writable === false) throw new NotMeasured(`the lean entry cannot be set up: the data directory ${dataDir} is not writable for www-data.`);
+  log(`lean entry: rule in .htaccess, ${describeNextcloudConfig(LEAN_ENTRY_SWITCHES)}, ${trustedDomain}, data directory writable ${writable}`);
+  return {
+    name: LEAN_ENTRY_VARIANT,
+    rule: leanRewriteRule(APPS_URL_DIR),
+    switches: LEAN_ENTRY_SWITCHES.map((entry) => `occ ${occArgs(entry).join(" ")}`),
+    preflight: { leanPhp: true, trustedDomain, dataDirWritable: writable, fullStackRequest: "not yet" },
+  };
+}
+
+/** A GET with a bearer token from the environment, with the response headers (curl -i). */
+async function httpBearerHeaders(network: string, url: string, token: string): Promise<{ status: number; headers: Record<string, string>; body: string }> {
+  const out = await docker([
+    "run", "--rm", "--network", network, "-e", "CGC_BEARER", CURL_IMAGE, "-s", "-i", "-m", "30",
+    "--variable", "%CGC_BEARER", "--expand-header", "Authorization: Bearer {{CGC_BEARER}}",
+    "-H", "Accept: application/json", "-H", "Host: " + new URL(url).host, url,
+  ], { timeoutMs: PROBE_TIMEOUT_MS, env: { CGC_BEARER: token } });
+  return splitHttpResponse(out.stdout);
 }
 
 /** occ app:enable; on failure the whole output is kept in the work directory and the reason is the exception message. */
@@ -856,7 +951,8 @@ async function startNextcloudApp(
   project: string,
   choice: ScenarioChoice,
   dependencies: DependencyCheckout[],
-  nextcloudConfig: NextcloudConfigEntry[] = []
+  nextcloudConfig: NextcloudConfigEntry[] = [],
+  leanEntry = false
 ): Promise<Started> {
   await composerInstall(appId, dir, project, path.join(path.dirname(workDir), "composer-cache"));
   const composeFile = path.join(workDir, "nextcloud.compose.yml");
@@ -871,6 +967,7 @@ async function startNextcloudApp(
   let auth: ScenarioAuth | undefined;
   let setupAuth: ScenarioAuth | undefined;
   let authDescription: string | undefined;
+  let lean: Started["lean"];
   try {
     await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
@@ -880,6 +977,7 @@ async function startNextcloudApp(
     for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
     await enableApp(project, appId, workDir);
     await applyNextcloudConfig(project, nextcloudConfig, workDir);
+    if (leanEntry) lean = await setupLeanEntry(project, workDir, "nextcloud");
     const health = `http://nextcloud${choice.scenario.healthPath}`;
     await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
     await checkLevers(project, workDir);
@@ -892,10 +990,13 @@ async function startNextcloudApp(
         auth = consumer.auth;
         authDescription = describeNextcloudAuth(true, NEXTCLOUD_ADMIN.user);
       } else {
+        if (lean) throw new NotMeasured(`the lean entry serves consumer JWTs only, and the OpenRegister JWT consumer cannot be used: ${consumer.reason}`);
         log(`the OpenRegister JWT consumer cannot carry the load, falling back to the app password: ${consumer.reason}`);
         authDescription = describeNextcloudAuth(false, NEXTCLOUD_ADMIN.user, consumer.reason);
       }
     }
+    // The consumer's probe was a normal OpenRegister request after every app was enabled: it records the listener manifest.
+    if (lean) lean.preflight.fullStackRequest = "GET /index.php/apps/openregister/api/registers with the consumer JWT after the apps were enabled (the consumer probe)";
   } catch (error) {
     await down();
     throw error;
@@ -911,7 +1012,9 @@ async function startNextcloudApp(
         dependencies.length > 0
           ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
           : ""
-      }${nextcloudConfig.length > 0 ? `, Nextcloud config: ${describeNextcloudConfig(nextcloudConfig)}` : ""}`,
+      }${nextcloudConfig.length > 0 ? `, Nextcloud config: ${describeNextcloudConfig(nextcloudConfig)}` : ""}${
+        lean ? `, ${LEAN_ENTRY_VARIANT}: ${lean.rule.join(" / ")} in the root .htaccess; ${lean.switches.join("; ")}` : ""
+      }`,
       images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_PGBOUNCER_IMAGE, NEXTCLOUD_REDIS_IMAGE],
     },
     auth,
@@ -919,6 +1022,7 @@ async function startNextcloudApp(
     authDescription,
     sessions: () => sessionKeys(project),
     serverLimits: () => readServerLimits(project, workDir),
+    ...(lean ? { lean } : {}),
     down,
   };
 }
@@ -1240,6 +1344,7 @@ async function capacitySteps(url: string, started: Started, workDir: string, com
         PRE_VUS: String(vus.preAllocated),
         MAX_VUS: String(vus.max),
         CREATE_OFFSET: String((100 + index) * 1_000_000),
+        ...(started.lean ? { LEAN_ENTRY: "1" } : {}),
       },
       `rate${target}`
     );
@@ -1379,12 +1484,14 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   const nextcloudConfig = deployment.path === "nextcloud-app" ? args.nextcloudConfig : [];
   if (args.nextcloudConfig.length > 0 && nextcloudConfig.length === 0) log(`${url}: not a Nextcloud app; the Nextcloud config does not apply`);
   if (nextcloudConfig.length > 0) base.nextcloudConfig = nextcloudConfig;
+  const leanEntry = args.leanEntry && deployment.path === "nextcloud-app" && LEAN_ENTRY_SCENARIOS.includes(choice.scenario.id);
+  if (args.leanEntry && !leanEntry) log(`${url}: does not load OpenRegister's objects API; the lean entry does not apply`);
   log(`${url}: ${deployment.path}${dependencies.length > 0 ? ` needing ${dependencies.join(", ")}` : ""}, scenario ${choice.scenario.id} (${choice.reason})`);
 
   let started: Started;
   try {
     started = deployment.path === "nextcloud-app"
-      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project), nextcloudConfig)
+      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project), nextcloudConfig, leanEntry)
       : await startCompose(deployment.file, dir, workDir, project, choice, resolved.commit);
   } catch (error) {
     if (error instanceof NotMeasured) return notMeasured(error.message, { scenario });
@@ -1423,6 +1530,21 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     if (seeded.seedErrorRate !== null && seeded.seedErrorRate > 0.01) {
       throw new NotMeasured(`seeding failed: ${(seeded.seedErrorRate * 100).toFixed(1)}% of the create requests failed.`);
     }
+    let leanProbe: LeanEntryRecord["probe"] | null = null;
+    if (started.lean && login.type === "zgw-jwt" && seeded.setupData && typeof seeded.setupData === "object") {
+      const ctx = seeded.setupData as { register?: unknown; schema?: unknown };
+      const token = signHs256Jwt(login.clientId, login.secret, Math.floor(Date.now() / 1000));
+      const v1 = await httpBearerHeaders(started.network, `${started.baseUrl}/index.php/apps/openregister/api/objects/${String(ctx.register)}/${String(ctx.schema)}?_limit=5`, token);
+      const v2 = await httpBearerHeaders(started.network, `${started.baseUrl}/apps/openregister/api/v2/objects/${String(ctx.register)}/${String(ctx.schema)}?_limit=5`, token);
+      leanProbe = { difference: compareV1V2(v1, v2), v2Entry: v2.headers["x-openregister-entry"] ?? "none" };
+      log(`${url}: lean probe: v1 HTTP ${v1.status}, v2 HTTP ${v2.status} with X-OpenRegister-Entry ${leanProbe.v2Entry}; ${leanProbe.difference ?? "same status and body shape"}`);
+      if (leanProbe.difference) throw new NotMeasured(`the lean entry answers differently from v1: ${leanProbe.difference}.`);
+      if (leanProbe.v2Entry === "none") {
+        throw new NotMeasured(
+          `the lean entry did not take effect: the v2 probe answered without X-OpenRegister-Entry, so the request did not reach lean.php (the Apache rule) or lean.php fell back (a switch or a preflight condition); see lean-entry.log and occ-nextcloud-config.log.`
+        );
+      }
+    }
     await new Promise((resolve) => setTimeout(resolve, 10_000));
     const atRestMb = await memoryMb(started.project);
     const sessionsBefore = started.sessions ? await started.sessions() : null;
@@ -1438,6 +1560,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
         DURATION: String(args.load.durationSeconds),
         VUS: JSON.stringify(args.load.vus),
         APDEX_T_MS: String(APDEX_T_MS),
+        ...(started.lean ? { LEAN_ENTRY: "1" } : {}),
       },
       "load"
     );
@@ -1450,6 +1573,18 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       );
     }
     const measured = parseK6Summary(load.summary, args.load.vus, args.load.durationSeconds);
+    let deploymentVariant: LeanEntryRecord | null = null;
+    if (started.lean) {
+      const entryCounts = parseEntryCounts(load.summary);
+      const verdict = leanVerdict(entryCounts);
+      log(`${url}: X-OpenRegister-Entry per operation: ${describeEntryCounts(entryCounts) || "none counted"}${verdict.deviations.length > 0 ? `; ${verdict.deviations.join("; ")}` : ""}`);
+      if (!verdict.inEffect) {
+        throw new NotMeasured(
+          `the lean entry did not take effect: ${verdict.leanShare === null ? "no answer was counted" : `${Math.round(verdict.leanShare * 100)}% of the answers carried X-OpenRegister-Entry`} (${describeEntryCounts(entryCounts)}); the probe before the load answered ${leanProbe?.v2Entry ?? "nothing"}, so lean.php fell back under load (a switch or a preflight condition); see lean-entry.log.`
+        );
+      }
+      deploymentVariant = { ...started.lean, probe: leanProbe ?? { difference: null, v2Entry: "not probed" }, entryCounts, leanShare: verdict.leanShare, deviations: verdict.deviations };
+    }
     const failed = measured.operations.length > 0 ? overallErrorRate(measured.operations) : 0;
     if (choice.scenario.generic && genericReadFailed(failed)) {
       throw new NotMeasured(
@@ -1495,6 +1630,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       levels,
       capacity,
       runLimits,
+      ...(deploymentVariant ? { deploymentVariant } : {}),
     };
   } catch (error) {
     return notMeasured(error instanceof NotMeasured ? error.message : `the benchmark failed: ${(error as Error).message.slice(0, 400)}`, {
@@ -1552,6 +1688,18 @@ async function main(argv: string[]): Promise<number> {
       return NO_RUN;
     }
     process.stdout.write(`${describeNextcloudConfig(args.nextcloudConfig)}\n`);
+    return 0;
+  }
+  if (args.mode === "apply-lean-entry" && args.project) {
+    const work = path.resolve(args.work);
+    await mkdir(work, { recursive: true });
+    try {
+      const lean = await setupLeanEntry(args.project, work, "nextcloud");
+      process.stdout.write(`${JSON.stringify(lean)}\n`);
+    } catch (error) {
+      process.stderr.write(`benchmark: ${(error as Error).message}\n`);
+      return NO_RUN;
+    }
     return 0;
   }
   if (args.mode === "check-levers" && args.project) {

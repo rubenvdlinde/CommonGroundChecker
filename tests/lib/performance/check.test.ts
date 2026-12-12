@@ -125,6 +125,31 @@ describe("runs with Nextcloud settings", () => {
   });
 });
 
+describe("runs with the documented lean entry", () => {
+  const variant = {
+    name: "documented lean entry" as const,
+    rule: ["RewriteEngine On"],
+    switches: [],
+    preflight: { leanPhp: true, trustedDomain: "nextcloud listed", dataDirWritable: true, fullStackRequest: "x" },
+    probe: { difference: null, v2Entry: "lean-minimal" },
+    entryCounts: {},
+    leanShare: 1,
+    deviations: [],
+  };
+  const lean = run({ measuredAt: "2026-12-12T09:00:00.000Z", deploymentVariant: variant });
+  const plain = run({ measuredAt: "2026-12-11T09:00:00.000Z" });
+
+  it("never count as the current run, so the official grade and rating stay on the default setup", () => {
+    expect(currentRun({ schemaVersion: 1, runs: [lean, plain] })).toBe(plain);
+    expect(currentRun({ schemaVersion: 1, runs: [lean] })).toBeNull();
+    expect(checkPerformance({ schemaVersion: 1, runs: [lean] }, { commit: COMMIT, now: NOW }).status).toBe("info");
+  });
+
+  it("are kept beside the default run of the same commit", () => {
+    expect(addRun(addRun(null, plain), lean).runs).toEqual([lean, plain]);
+  });
+});
+
 describe("parsePerformanceFile", () => {
   it("reads a stored file", () => {
     const file = { schemaVersion: 1 as const, runs: [run()] };

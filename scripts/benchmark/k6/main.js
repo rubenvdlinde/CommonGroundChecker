@@ -91,6 +91,10 @@ function thresholdsFor(phases) {
     for (const zone of ["s", "t", "f"]) thresholds[`cgc_apdex{phase:${phase},zone:${zone}}`] = ["count>=0"];
     thresholds[`dropped_iterations{scenario:${phase}}`] = ["count>=0"];
   }
+  // Answers per operation by their X-OpenRegister-Entry header, over the whole run.
+  if (__ENV.LEAN_ENTRY === "1") {
+    for (const op of OPERATIONS) for (const entry of ["lean-minimal", "lean", "none"]) thresholds[`cgc_entry{op:${op},entry:${entry}}`] = ["count>=0"];
+  }
   return thresholds;
 }
 

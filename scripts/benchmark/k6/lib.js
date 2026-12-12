@@ -16,6 +16,22 @@ const failures = new Counter("cgc_failures");
 // Apdex zones per request: s (satisfied, at most T), t (tolerating, at most 4T), f (frustrated, slower or failed).
 const APDEX_T_MS = Number(__ENV.APDEX_T_MS || "200");
 const apdex = new Counter("cgc_apdex");
+// Answers by their X-OpenRegister-Entry header (lean-minimal, lean, none), the proof that OpenRegister's lean entry served them.
+const entries = new Counter("cgc_entry");
+
+/** True when the load calls OpenRegister's objects API through its documented lean entry (the v2 path). */
+export const LEAN_ENTRY = __ENV.LEAN_ENTRY === "1";
+
+function entryOf(response) {
+  const headers = response.headers || {};
+  for (const name of Object.keys(headers)) {
+    if (name.toLowerCase() === "x-openregister-entry") {
+      const value = String(headers[name]).trim().toLowerCase();
+      return value === "lean-minimal" || value === "lean" ? value : "none";
+    }
+  }
+  return "none";
+}
 
 let jwt = null;
 let jwtIssuedAt = 0;
@@ -64,6 +80,7 @@ export function call(method, path, body, op, extraHeaders) {
     tags: { op: op || "setup" },
     timeout: "30s",
   });
+  if (LEAN_ENTRY) entries.add(1, { op: op || "setup", entry: entryOf(response) });
   const failed = response.status >= 400 || response.status === 0;
   const ms = response.timings.duration;
   apdex.add(1, { op: op || "setup", zone: failed || ms > 4 * APDEX_T_MS ? "f" : ms > APDEX_T_MS ? "t" : "s" });
