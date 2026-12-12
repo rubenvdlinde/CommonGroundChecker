@@ -26,6 +26,10 @@ on:
 permissions:
   contents: read
 
+# One scan at a time: each run pushes the data branch and deploys GitHub Pages from it, and two overlapping
+# scans would race on that push and on the deployment. Only this workflow uses the group: the benchmark writes
+# another branch and no longer waits for it. A newer pending scan replaces an older pending one, which is
+# harmless here because the newer scan covers the same list.
 concurrency:
   group: static-site
   cancel-in-progress: false

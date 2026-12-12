@@ -19,7 +19,7 @@ export type ThisRunResult =
   | { measured: false; reason: string; earlier: EarlierResult | null };
 
 /**
- * The newest stored run when this workflow run measured it; otherwise why not
+ * The stored run this workflow run measured; otherwise why not
  * (the runner had another CPU, or the job failed or timed out) and the newest
  * earlier result, if any.
  */
@@ -29,8 +29,10 @@ export function thisRunResult(
   runner: { cpuModel?: string | null } | null,
   expectedCpuModel: string | null
 ): ThisRunResult {
+  // Any run of this workflow run counts, not only the newest: a parallel run may have stored a newer one beside it.
+  const ours = file?.runs.find((run) => run.runId === runId) ?? null;
+  if (ours) return { measured: true, run: ours };
   const newest = file?.runs[0] ?? null;
-  if (newest && newest.runId === runId) return { measured: true, run: newest };
   const cpu = runner?.cpuModel ?? null;
   const reason =
     expectedCpuModel && cpu && cpu !== expectedCpuModel

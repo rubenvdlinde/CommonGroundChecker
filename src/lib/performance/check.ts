@@ -120,3 +120,22 @@ export function addRun(file: PerformanceFile | null | undefined, run: BenchmarkR
   const runs = [run, ...others].sort((a, b) => b.measuredAt.localeCompare(a.measuredAt)).slice(0, keep);
   return { schemaVersion: 1, runs };
 }
+
+/**
+ * Two versions of one performance.json together, for runs that stored their
+ * results at the same time: every run of either, once (a run is the same run
+ * when its runId, commit and measuredAt match), newest first, at most `keep`.
+ * Unlike addRun nothing is replaced, so a default run and a lean run of the
+ * same commit stored by two parallel workflow runs both stay.
+ */
+export function mergePerformanceFiles(a: PerformanceFile | null | undefined, b: PerformanceFile | null | undefined, keep = 10): PerformanceFile {
+  const seen = new Set<string>();
+  const runs: BenchmarkRun[] = [];
+  for (const run of [...(a?.runs ?? []), ...(b?.runs ?? [])]) {
+    const key = `${run.runId ?? ""}|${run.commit}|${run.measuredAt}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    runs.push(run);
+  }
+  return { schemaVersion: 1, runs: runs.sort((x, y) => y.measuredAt.localeCompare(x.measuredAt)).slice(0, keep) };
+}

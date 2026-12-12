@@ -10,6 +10,11 @@ describe("thisRunResult", () => {
     expect(thisRunResult({ schemaVersion: 1, runs: [ours, older] }, "222", null, "Neoverse-N2")).toEqual({ measured: true, run: ours });
   });
 
+  it("finds this run's result also when a parallel run stored a newer one beside it", () => {
+    const newer = run({ runId: "333", measuredAt: "2026-12-13T00:00:00.000Z" });
+    expect(thisRunResult({ schemaVersion: 1, runs: [newer, ours, older] }, "222", null, "Neoverse-N2")).toEqual({ measured: true, run: ours });
+  });
+
   it("never passes an earlier run off as this run's, and says the CPU guard stopped the job", () => {
     const result = thisRunResult({ schemaVersion: 1, runs: [older] }, "222", { cpuModel: "Neoverse-V3" }, "Neoverse-N2");
     expect(result).toEqual({
