@@ -4,6 +4,7 @@
  */
 import { GRADE_NOTE, GRADE_TABLE_HEADER, gradeMarkdown } from "./grade";
 import { STABILITY_DROP, describeCapacity } from "./matrix";
+import { describeNextcloudConfig } from "./nextcloudConfig";
 import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type BenchmarkRun, type LevelStats, type OperationStats } from "./types";
 
 /** A reference run, with the repository it measured. */
@@ -182,7 +183,7 @@ function rate(value: number | null): string {
  * reference its p95, req/s and ratio. A reference that was not measured is
  * named with its reason under the table.
  */
-export function referenceMarkdown(componentUrl: string, component: BenchmarkRun | null, references: ReferenceRun[], vus: number[]): string {
+export function referenceMarkdown(componentUrl: string, component: BenchmarkRun | null, references: ReferenceRun[], vus: number[], componentNote: string | null = null): string {
   const lines = [`### ${shortName(componentUrl)} against the references on the same machine`, ""];
   const machines = [component, ...references.map((reference) => reference.run)]
     .map((entry) => entry?.machine?.cpuModel)
@@ -192,9 +193,12 @@ export function referenceMarkdown(componentUrl: string, component: BenchmarkRun 
     .filter((entry): entry is { url: string; run: BenchmarkRun } => entry.run !== null)
     .map((entry) => `${shortName(entry.url)} ${entry.run.ref ?? "scanned commit"} ${entry.run.commit.slice(0, 12)}`);
   if (measured.length > 0) lines.push(`Commits: ${measured.join(", ")}`, "");
-  if (!component || component.notMeasured) {
+  if (componentNote) lines.push(`The component was ${componentNote}.`, "");
+  else if (!component || component.notMeasured) {
     lines.push(`The component was not measured${component?.notMeasured ? `: ${component.notMeasured}` : ""}.`, "");
   }
+  const configured = [{ url: componentUrl, run: component }, ...references].filter((entry) => entry.run?.nextcloudConfig && entry.run.nextcloudConfig.length > 0);
+  for (const entry of configured) lines.push(`Nextcloud config of ${shortName(entry.url)}: ${describeNextcloudConfig(entry.run!.nextcloudConfig)}. Not a default run.`, "");
   const rows = compareWithReferences(component, references, vus);
   const names = references.map((reference) => shortName(reference.url));
   if (rows.length > 0) {

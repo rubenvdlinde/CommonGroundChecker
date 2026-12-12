@@ -165,3 +165,12 @@ describe("the load matrix in the summary", () => {
     expect(markdown).toContain("- a/b: not read");
   });
 });
+
+describe("a component another run measured", () => {
+  it("is named as not measured in this run, and a flagged run says so", () => {
+    const markdown = referenceMarkdown("https://github.com/a/b", null, [{ url: "https://github.com/c/d", run: run({ nextcloudConfig: [{ scope: "system", key: "x", value: "1", type: "integer" }] }) }], [1], "not measured in this run; last earlier result: run 111, 2026-12-12, main 2fa5dca7fd8c");
+    expect(markdown).toContain("The component was not measured in this run; last earlier result: run 111, 2026-12-12, main 2fa5dca7fd8c.");
+    expect(markdown).not.toContain("The component was not measured.");
+    expect(markdown).toContain("Nextcloud config of c/d: x=1 (system). Not a default run.");
+  });
+});

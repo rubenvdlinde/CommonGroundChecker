@@ -1,3 +1,5 @@
+import type { NextcloudConfigEntry } from "./nextcloudConfig";
+
 /** The operations a benchmark scenario measures. */
 export type BenchmarkOperation = "list" | "search" | "read" | "create";
 
@@ -162,6 +164,12 @@ export interface BenchmarkRun {
   ref: string | null;
   /** The ref the run was asked to measure (--ref), also when this repository does not have it */
   requestedRef?: string;
+  /** Why this ref was measured: requested, main for a main-branch app, the latest scan, or the default branch */
+  refReason?: string;
+  /** The workflow run (GITHUB_RUN_ID) that measured it; a summary shows a result only for its own run */
+  runId?: string;
+  /** Nextcloud settings applied before the load (a feature flag); absent or empty for a default run */
+  nextcloudConfig?: NextcloudConfigEntry[];
   commit: string;
   measuredAt: string;
   /** Set when the component could not be benchmarked; every figure below is then absent */

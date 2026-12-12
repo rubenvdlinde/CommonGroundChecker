@@ -76,3 +76,11 @@ describe("like for like", () => {
     expect(comparisonKey(run({ notMeasured: "no compose file" }))).toBeNull();
   });
 });
+
+describe("comparisonKey with Nextcloud settings", () => {
+  it("stays the same for a default run and differs for a run with a setting", () => {
+    const plain = comparisonKey(run())!;
+    expect(comparisonKey(run({ nextcloudConfig: [] }))).toBe(plain);
+    expect(comparisonKey(run({ nextcloudConfig: [{ scope: "system", key: "dbpersistent", value: "true", type: "boolean" }] }))).toBe(`${plain}|config:dbpersistent=true (system)`);
+  });
+});

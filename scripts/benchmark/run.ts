@@ -4,12 +4,16 @@
  *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
  *       [--objects N] [--warmup S] [--duration S] [--vus 1,10,50,100] [--ref REF]
  *       [--project-prefix NAME] [--keep] [--no-rate] [--no-capacity] [--results DIR]
+ *       [--nextcloud-config "system:<key>=<value>:<type> app:<appid>:<key>=<value> ..."]
  *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
  *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
  *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
  *   npm run benchmark -- --baseline-compose PROJECT --app-dir DIR --work DIR
  *       writes the runner's Nextcloud compose file for OpenRegister from DIR (and its opcache.ini) to
  *       DIR/<PROJECT>.compose.yml in --work and prints its path, for the workflow's baseline job
+ *   npm run benchmark -- --apply-nextcloud-config PROJECT --nextcloud-config "..." --work DIR
+ *       sets the Nextcloud settings in that running Nextcloud with occ, for the workflow's baseline job;
+ *       prints them in words, exit 2 when one fails
  *   npm run benchmark -- --check-levers PROJECT --work DIR
  *       disables the apps the runner disables in that running Nextcloud and checks every deployment
  *       lever; prints the levers, exit 2 when one is not in effect
@@ -21,7 +25,8 @@
  * stops the run.
  *
  * For each repository: check out the scanned commit (from the data directory's
- * latest.json, else the default branch), start it from its own deployment (a
+ * latest.json, else the default branch; main for a Conduction app that
+ * ConductionNL/.github fleet-apps.json lists as developing on main), start it from its own deployment (a
  * Nextcloud app in a pinned Nextcloud, after the Nextcloud apps it depends on
  * at the commit their own latest scan used, else the repository's compose
  * file, built at that commit), with the same CPU and memory limits for every
@@ -133,6 +138,8 @@ import {
   usesJwtConsumer,
 } from "../../src/lib/performance/consumer";
 import { isCommitSha, pickRef, refCandidates } from "../../src/lib/performance/refs";
+import { FLEET_APPS_URL, chooseBenchmarkRef, parseFleetMainBranch } from "../../src/lib/performance/branchChoice";
+import { describeNextcloudConfig, occArgs, parseNextcloudConfig, type NextcloudConfigEntry } from "../../src/lib/performance/nextcloudConfig";
 import type { LatestFile } from "../../src/lib/staticSite/records";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -153,7 +160,7 @@ const NEXTCLOUD_ADMIN = { user: "admin", password: "admin" };
 const redactor = new Redactor().addEnvironment(process.env);
 
 export interface BenchmarkArgs {
-  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers";
+  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers" | "apply-nextcloud-config";
   /** The compose project of --baseline-compose and --check-levers */
   project: string | null;
   /** The OpenRegister checkout --baseline-compose mounts */
@@ -171,6 +178,8 @@ export interface BenchmarkArgs {
   rate: boolean;
   /** Run the capacity steps after the levels */
   capacity: boolean;
+  /** Nextcloud settings to apply before the load; a Nextcloud app only */
+  nextcloudConfig: NextcloudConfigEntry[];
 }
 
 export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
@@ -189,6 +198,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     keep: false,
     rate: true,
     capacity: true,
+    nextcloudConfig: [],
   };
   const value = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -215,6 +225,15 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     else if (a === "--keep") args.keep = true;
     else if (a === "--no-rate") args.rate = false;
     else if (a === "--no-capacity") args.capacity = false;
+    else if (a === "--nextcloud-config") {
+      // An empty value (the workflow input left blank) means the defaults.
+      const raw = argv[i + 1] ?? "";
+      i += 1;
+      args.nextcloudConfig = parseNextcloudConfig(raw);
+    } else if (a === "--apply-nextcloud-config") {
+      args.mode = "apply-nextcloud-config";
+      args.project = value(i++, a);
+    }
     else if (a === "--list") args.mode = "list";
     else if (a === "--apply-only") args.mode = "apply";
     else if (a === "--plan") args.mode = "plan";
@@ -505,10 +524,7 @@ async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, proje
     const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repositoryPath(repoUrl)));
     const latest = parseJson(await readText(path.join(dataDir, "latest.json"))) as LatestFile | null;
     const requested = args.ref && !isCommitSha(args.ref) ? await resolveRef(repoUrl, args.ref) : null;
-    const pinned = requested
-      ?? (latest?.analysis.scannedCommit
-        ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
-        : await resolveHead(repoUrl));
+    const pinned = requested ?? (await pickCommit(repoUrl, null, latest));
     const dir = path.join(path.resolve(args.work), "dependencies", `${appId}-${pinned.commit.slice(0, 12)}`);
     const label = `dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}`;
     if (existsSync(path.join(dir, "vendor", "autoload.php")) || (existsSync(path.join(dir, "appinfo")) && !existsSync(path.join(dir, "composer.json")))) {
@@ -521,6 +537,55 @@ async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, proje
     out.push({ appId, dir, commit: pinned.commit, ref: pinned.ref });
   }
   return out;
+}
+
+let fleetMainBranch: Promise<Set<string> | null> | null = null;
+
+/** The apps ConductionNL/.github fleet-apps.json lists as developing on main, read once per process; null when unreadable. */
+function mainBranchApps(): Promise<Set<string> | null> {
+  fleetMainBranch ??= (async () => {
+    try {
+      const response = await fetch(FLEET_APPS_URL, { signal: AbortSignal.timeout(PROBE_TIMEOUT_MS) });
+      const parsed = response.ok ? parseFleetMainBranch(await response.json()) : null;
+      log(parsed ? `fleet-apps.json: main-branch apps ${[...parsed].join(", ")}` : `fleet-apps.json unreadable (HTTP ${response.status})`);
+      return parsed;
+    } catch (error) {
+      log(`fleet-apps.json unreadable: ${(error as Error).message}`);
+      return null;
+    }
+  })();
+  return fleetMainBranch;
+}
+
+/**
+ * The commit to measure and why: a requested --ref, main for a main-branch
+ * app, the commit of the latest scan, or the default branch's head.
+ */
+async function pickCommit(url: string, requestedRef: string | null, latest: LatestFile | null): Promise<{ ref: string | null; commit: string; reason: string; requested: boolean }> {
+  const scanned = latest?.analysis.scannedCommit ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit } : null;
+  const choice = chooseBenchmarkRef({ url, requestedRef, scanned, mainBranchApps: await mainBranchApps() });
+  if (choice.source === "requested" || choice.source === "fleet-main-branch") {
+    const found = await resolveRef(url, choice.ref);
+    if (found) return { ...found, reason: choice.reason, requested: choice.source === "requested" };
+    if (choice.source === "fleet-main-branch") log(`${url} has no branch main; falling back to its scan`);
+  }
+  if (scanned) return { ...scanned, reason: chooseBenchmarkRef({ url, requestedRef: null, scanned, mainBranchApps: new Set() }).reason, requested: false };
+  return { ...(await resolveHead(url)), reason: "the head of the default branch: no scan of it yet", requested: false };
+}
+
+/** Sets each Nextcloud setting with occ, one argument per part; throws with occ's reason when one fails. */
+async function applyNextcloudConfig(project: string, entries: NextcloudConfigEntry[], workDir: string): Promise<void> {
+  const output: string[] = [];
+  for (const entry of entries) {
+    const result = await occ(project, occArgs(entry));
+    output.push(`occ ${occArgs(entry).join(" ")}: exit ${result.code} ${result.stdout.trim()} ${result.stderr.trim()}`);
+    if (result.code !== 0) {
+      await writeFile(path.join(workDir, "occ-nextcloud-config.log"), redactor.redact(output.join("\n")));
+      throw new NotMeasured(`the Nextcloud setting ${describeNextcloudConfig([entry])} could not be set: ${redactor.redact(occFailureReason(`${result.stderr}\n${result.stdout}`))}`);
+    }
+  }
+  await writeFile(path.join(workDir, "occ-nextcloud-config.log"), redactor.redact(output.join("\n")));
+  if (entries.length > 0) log(`Nextcloud config: ${describeNextcloudConfig(entries)}`);
 }
 
 /** occ app:enable; on failure the whole output is kept in the work directory and the reason is the exception message. */
@@ -790,7 +855,8 @@ async function startNextcloudApp(
   workDir: string,
   project: string,
   choice: ScenarioChoice,
-  dependencies: DependencyCheckout[]
+  dependencies: DependencyCheckout[],
+  nextcloudConfig: NextcloudConfigEntry[] = []
 ): Promise<Started> {
   await composerInstall(appId, dir, project, path.join(path.dirname(workDir), "composer-cache"));
   const composeFile = path.join(workDir, "nextcloud.compose.yml");
@@ -813,6 +879,7 @@ async function startNextcloudApp(
     await disableApps(project, workDir);
     for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
     await enableApp(project, appId, workDir);
+    await applyNextcloudConfig(project, nextcloudConfig, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
     await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
     await checkLevers(project, workDir);
@@ -844,7 +911,7 @@ async function startNextcloudApp(
         dependencies.length > 0
           ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
           : ""
-      }`,
+      }${nextcloudConfig.length > 0 ? `, Nextcloud config: ${describeNextcloudConfig(nextcloudConfig)}` : ""}`,
       images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_PGBOUNCER_IMAGE, NEXTCLOUD_REDIS_IMAGE],
     },
     auth,
@@ -1273,12 +1340,9 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   const repoPath = repositoryPath(url);
   const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
   const latest = parseJson(await readText(path.join(dataDir, "latest.json"))) as LatestFile | null;
-  const requested = args.ref ? await resolveRef(url, args.ref) : null;
-  const resolved = requested
-    ?? (latest?.analysis.scannedCommit
-      ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
-      : await resolveHead(url));
-  if (args.ref && !requested) log(`${url} has no ref ${args.ref}; measuring ${resolved.ref ?? "the scanned commit"} ${resolved.commit.slice(0, 12)}`);
+  const resolved = await pickCommit(url, args.ref, latest);
+  if (args.ref && !resolved.requested) log(`${url} has no ref ${args.ref}; measuring ${resolved.ref ?? "the scanned commit"} ${resolved.commit.slice(0, 12)}`);
+  log(`${url}: measuring ${resolved.ref ?? "commit"} ${resolved.commit.slice(0, 12)}: ${resolved.reason}`);
   const slug = `${repoPath.owner}-${repoPath.repo}`.toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 40);
   const project = `${args.prefix}-${slug}`;
   const workDir = path.join(path.resolve(args.work), slug);
@@ -1290,6 +1354,8 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     repoUrl: url,
     ref: resolved.ref,
     ...(args.ref ? { requestedRef: args.ref } : {}),
+    refReason: resolved.reason,
+    ...(process.env.GITHUB_RUN_ID ? { runId: process.env.GITHUB_RUN_ID } : {}),
     commit: resolved.commit,
     measuredAt: new Date().toISOString(),
     notMeasured: null,
@@ -1310,12 +1376,15 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   const plan = await planFor(tree, (file) => readText(path.join(dir, file)));
   if (plan.notMeasured) return notMeasured(plan.notMeasured, plan.scenario ? { scenario: plan.scenario } : {});
   const { deployment, choice, auth, scenario, dependencies } = plan as Required<Plan>;
+  const nextcloudConfig = deployment.path === "nextcloud-app" ? args.nextcloudConfig : [];
+  if (args.nextcloudConfig.length > 0 && nextcloudConfig.length === 0) log(`${url}: not a Nextcloud app; the Nextcloud config does not apply`);
+  if (nextcloudConfig.length > 0) base.nextcloudConfig = nextcloudConfig;
   log(`${url}: ${deployment.path}${dependencies.length > 0 ? ` needing ${dependencies.join(", ")}` : ""}, scenario ${choice.scenario.id} (${choice.reason})`);
 
   let started: Started;
   try {
     started = deployment.path === "nextcloud-app"
-      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project))
+      ? await startNextcloudApp(deployment.appId, dir, workDir, project, choice, await checkoutDependencies(dependencies, args, project), nextcloudConfig)
       : await startCompose(deployment.file, dir, workDir, project, choice, resolved.commit);
   } catch (error) {
     if (error instanceof NotMeasured) return notMeasured(error.message, { scenario });
@@ -1471,6 +1540,18 @@ async function main(argv: string[]): Promise<number> {
     const composeFile = path.join(work, `${args.project}.compose.yml`);
     await writeFile(composeFile, nextcloudCompose("openregister", path.resolve(args.appDir), args.project, DEFAULT_LIMITS, undefined, [], opcacheFile));
     process.stdout.write(`${composeFile}\n`);
+    return 0;
+  }
+  if (args.mode === "apply-nextcloud-config" && args.project) {
+    const work = path.resolve(args.work);
+    await mkdir(work, { recursive: true });
+    try {
+      await applyNextcloudConfig(args.project, args.nextcloudConfig, work);
+    } catch (error) {
+      process.stderr.write(`benchmark: ${(error as Error).message}\n`);
+      return NO_RUN;
+    }
+    process.stdout.write(`${describeNextcloudConfig(args.nextcloudConfig)}\n`);
     return 0;
   }
   if (args.mode === "check-levers" && args.project) {
