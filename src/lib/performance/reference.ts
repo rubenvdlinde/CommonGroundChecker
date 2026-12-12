@@ -2,6 +2,7 @@
  * Same-machine comparison: a component and the reference components that ran
  * after it in the same job, on the same runner, under the same limits and load.
  */
+import { GRADE_NOTE, GRADE_TABLE_HEADER, gradeMarkdown } from "./grade";
 import { STABILITY_DROP, describeCapacity } from "./matrix";
 import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type BenchmarkRun, type LevelStats, type OperationStats } from "./types";
 
@@ -222,6 +223,18 @@ export function referenceMarkdown(componentUrl: string, component: BenchmarkRun 
   if (capacity.length > 0) {
     const bar = [component, ...references.map((reference) => reference.run)].find((entry) => entry?.capacity)?.capacity?.bar;
     lines.push("", "#### Capacity", "", `The highest stepped request rate with ${bar ?? "the bar met"}.`, "", ...capacity);
+  }
+  if ([component, ...references.map((reference) => reference.run)].some((entry) => entry?.levels)) {
+    lines.push(
+      "",
+      "#### Grade",
+      "",
+      ...GRADE_TABLE_HEADER,
+      gradeMarkdown(shortName(componentUrl), component),
+      ...references.map((reference) => gradeMarkdown(shortName(reference.url), reference.run)),
+      "",
+      GRADE_NOTE
+    );
   }
   const limits = limitsMarkdown(shortName(componentUrl), component, references);
   if (limits.length > 0) lines.push("", "#### Limits the runs ran into", "", ...limits);
