@@ -3,7 +3,7 @@
  * after it in the same job, on the same runner, under the same limits and load.
  */
 import { GRADE_NOTE, GRADE_TABLE_HEADER, apdex, gradeMarkdown } from "./grade";
-import { LEAN_ENTRY_LABEL, type LeanEntryRecord } from "./leanEntry";
+import { LEAN_ENTRY_LABEL, describeLeanOperation, describeReasons, type LeanEntryRecord } from "./leanEntry";
 import { describeSetup } from "./setup";
 import { STABILITY_DROP, describeCapacity } from "./matrix";
 import { describeNextcloudConfig } from "./nextcloudConfig";
@@ -175,12 +175,15 @@ export function leanEntryMarkdown(variant: LeanEntryRecord): string[] {
     `Rule in the root .htaccess: \`${variant.rule.join(" / ")}\`. Switches: ${variant.switches.map((entry) => `\`${entry}\``).join(", ")}.`,
     `Preflight: lean.php ${variant.preflight.leanPhp ? "present" : "missing"}, trusted domain ${variant.preflight.trustedDomain}, data directory writable ${variant.preflight.dataDirWritable}, full-stack request: ${variant.preflight.fullStackRequest}. Probe: v2 ${variant.probe.difference ? `differs from v1 (${variant.probe.difference})` : "answers as v1"}, X-OpenRegister-Entry ${variant.probe.v2Entry}.`,
     "",
-    "| operation | lean-minimal | lean | no header |",
-    "|---|---|---|---|",
+    "| operation | lean-minimal | lean | no header | why not lean-minimal (X-OpenRegister-Lean-Reason) |",
+    "|---|---|---|---|---|",
   ];
   for (const [operation, count] of Object.entries(variant.entryCounts)) {
-    if (count) lines.push(`| ${operation} | ${count.leanMinimal} | ${count.lean} | ${count.none} |`);
+    // A run from before the reason was counted has no reasons at all, which is not the same as no reason header.
+    const why = variant.reasons ? describeReasons(variant.reasons[operation as BenchmarkOperation]) : "not counted";
+    if (count) lines.push(`| ${operation} | ${count.leanMinimal} | ${count.lean} | ${count.none} | ${why} |`);
   }
+  lines.push("", ...Object.entries(variant.entryCounts).filter(([, count]) => count).map(([operation, count]) => `- ${describeLeanOperation(operation, count!, variant.reasons)}`));
   lines.push("", `Answers with a lean header: ${variant.leanShare === null ? "-" : `${Math.round(variant.leanShare * 1000) / 10}%`}${variant.deviations.length > 0 ? `; not as the guide says: ${variant.deviations.join("; ")}` : "; reads lean-minimal and creates lean, as the guide says"}.`, "");
   return lines;
 }

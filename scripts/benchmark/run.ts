@@ -98,7 +98,7 @@ import {
   type ComposeConfig,
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
-import { droppedIterations, parseEntryCounts, parseK6Summary, parseMemoryMb, parsePhase } from "../../src/lib/performance/k6Summary";
+import { droppedIterations, parseEntryCounts, parseK6Summary, parseMemoryMb, parsePhase, parseReasonSlotCounts } from "../../src/lib/performance/k6Summary";
 import {
   APDEX_T_MS,
   CAPACITY_STEPS,
@@ -161,7 +161,10 @@ import {
   compareV1V2,
   describeEntryCounts,
   leanRewriteRule,
+  describeLeanOperation,
   leanVerdict,
+  parseReasonLog,
+  reasonCounts,
   splitHttpResponse,
   trustedDomainListed,
   withLeanRule,
@@ -1317,6 +1320,8 @@ interface K6Result {
   cpu: CpuSample[];
   /** When the scenarios began (the end of setup), epoch ms; null when the log does not say */
   scenariosStartMs: number | null;
+  /** k6's own output, for the lines the script logs (such as the lean reason slots) */
+  log: string;
 }
 
 /** Samples the k6 container's CPU (docker stats) and the host's (/proc/stat) about once a second until stopped. */
@@ -1378,7 +1383,8 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
   // k6 can fail to run handleSummary on a loaded host; the summary export then still has the figures.
   const summary = (await readText(path.join(outDir, "summary.json"))) ?? (await readText(path.join(outDir, "export.json")));
   if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${redactor.redact(result.stderr).trim().slice(-600)}`);
-  return { summary: JSON.parse(summary), peakMb, cpu: cpuSamples, scenariosStartMs: scenariosStart(`${result.stdout}\n${result.stderr}`) };
+  const output = `${result.stdout}\n${result.stderr}`;
+  return { summary: JSON.parse(summary), peakMb, cpu: cpuSamples, scenariosStartMs: scenariosStart(output), log: output };
 }
 
 /**
@@ -1634,14 +1640,16 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     let deploymentVariant: LeanEntryRecord | null = null;
     if (started.lean) {
       const entryCounts = parseEntryCounts(load.summary);
-      const verdict = leanVerdict(entryCounts);
-      log(`${url}: X-OpenRegister-Entry per operation: ${describeEntryCounts(entryCounts) || "none counted"}${verdict.deviations.length > 0 ? `; ${verdict.deviations.join("; ")}` : ""}`);
+      const reasons = reasonCounts(parseReasonSlotCounts(load.summary), parseReasonLog(load.log));
+      const verdict = leanVerdict(entryCounts, reasons);
+      log(`${url}: X-OpenRegister-Entry per operation: ${Object.entries(entryCounts).map(([operation, count]) => describeLeanOperation(operation, count!, reasons)).join("; ") || "none counted"}`);
+      if (verdict.deviations.length > 0) log(`${url}: not as the guide says: ${verdict.deviations.join("; ")}`);
       if (!verdict.inEffect) {
         throw new NotMeasured(
           `the lean entry did not take effect: ${verdict.leanShare === null ? "no answer was counted" : `${Math.round(verdict.leanShare * 100)}% of the answers carried X-OpenRegister-Entry`} (${describeEntryCounts(entryCounts)}); the probe before the load answered ${leanProbe?.v2Entry ?? "nothing"}, so lean.php fell back under load (a switch or a preflight condition); see lean-entry.log.`
         );
       }
-      deploymentVariant = { ...started.lean, probe: leanProbe ?? { difference: null, v2Entry: "not probed" }, entryCounts, leanShare: verdict.leanShare, deviations: verdict.deviations };
+      deploymentVariant = { ...started.lean, probe: leanProbe ?? { difference: null, v2Entry: "not probed" }, entryCounts, reasons, leanShare: verdict.leanShare, deviations: verdict.deviations };
     }
     const failed = measured.operations.length > 0 ? overallErrorRate(measured.operations) : 0;
     if (choice.scenario.generic && genericReadFailed(failed)) {

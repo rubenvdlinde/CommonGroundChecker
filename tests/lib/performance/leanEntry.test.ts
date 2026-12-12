@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   LEAN_ENTRY_SWITCHES,
+  NO_REASON,
   compareV1V2,
+  describeLeanOperation,
+  describeReasons,
+  parseReasonLog,
+  reasonCounts,
   describeEntryCounts,
   entryTag,
   leanRewriteRule,
@@ -12,7 +17,7 @@ import {
 } from "@/lib/performance/leanEntry";
 import { occArgs } from "@/lib/performance/nextcloudConfig";
 import { describeSetup, isDefaultSetup } from "@/lib/performance/setup";
-import { parseEntryCounts } from "@/lib/performance/k6Summary";
+import { parseEntryCounts, parseReasonSlotCounts } from "@/lib/performance/k6Summary";
 import type { LeanEntryRecord } from "@/lib/performance/leanEntry";
 
 const NEXTCLOUD_HTACCESS = "<IfModule mod_rewrite.c>\n  RewriteRule . index.php [PT,E=PATH_INFO:$1]\n  RewriteBase /\n</IfModule>\n";
@@ -115,5 +120,70 @@ describe("the setup of a run", () => {
       "documented lean entry; dbpersistent=true (system)"
     );
     expect(describeSetup({})).toBe("default");
+  });
+});
+
+describe("the lean reason header", () => {
+  const b64 = (text: string) => Buffer.from(text).toString("base64url");
+  const log = [
+    `time="x" level=info msg="cgc-lean-reason 3 ${b64("config unreadable")}" source=console`,
+    `time="x" level=info msg="cgc-lean-reason 3 ${b64("config unreadable")}" source=console`,
+    `time="x" level=info msg="cgc-lean-reason 7 ${b64("manifest missing")}" source=console`,
+    `time="x" level=info msg="cgc-lean-reason 7 ${b64("host not trusted")}" source=console`,
+    `time="x" level=info msg="cgc-lean-reason 9 ${b64("x".repeat(120))}" source=console`,
+  ].join("\n");
+
+  it("maps each slot to the reasons the k6 log names, once each and at most 80 characters", () => {
+    const slots = parseReasonLog(log);
+    expect(slots.get("3")).toEqual(["config unreadable"]);
+    expect(slots.get("7")).toEqual(["manifest missing", "host not trusted"]);
+    expect(slots.get("9")?.[0]).toHaveLength(80);
+    expect(parseReasonLog("nothing")).toEqual(new Map());
+  });
+
+  it("reads the counts per operation and slot from the k6 summary", () => {
+    const summary = {
+      metrics: {
+        "cgc_lean_reason{op:read,slot:3}": { values: { count: 2845 } },
+        "cgc_lean_reason{op:read,slot:none}": { values: { count: 5 } },
+        "cgc_lean_reason{op:create,slot:7}": { values: { count: 0 } },
+      },
+    };
+    expect(parseReasonSlotCounts(summary)).toEqual({ read: { "3": 2845, none: 5 } });
+  });
+
+  it("keeps the five most frequent reasons per operation, names a shared slot, and sums the rest as other", () => {
+    const slots = parseReasonLog(log);
+    const counts = reasonCounts(
+      { read: { "3": 2845, none: 5 }, list: { "0": 1, "1": 2, "2": 3, "3": 4, "4": 5, "5": 6, "7": 7 } },
+      slots
+    );
+    expect(counts.read).toEqual([
+      { reason: "config unreadable", count: 2845 },
+      { reason: NO_REASON, count: 5 },
+    ]);
+    expect(counts.list).toEqual([
+      { reason: "manifest missing / host not trusted", count: 7 },
+      { reason: "reason in slot 5", count: 6 },
+      { reason: "reason in slot 4", count: 5 },
+      { reason: "config unreadable", count: 4 },
+      { reason: "reason in slot 2", count: 3 },
+      { reason: "other", count: 3 },
+    ]);
+    expect(reasonCounts({ create: { none: 600 } }, new Map()).create).toEqual([{ reason: "no reason header", count: 600 }]);
+  });
+
+  it("writes an operation's answers with their reasons, and no reason header when the header was absent", () => {
+    const reasons = { read: [{ reason: "config unreadable", count: 2845 }] };
+    expect(describeLeanOperation("read", { leanMinimal: 0, lean: 2845, none: 0 }, reasons)).toBe("read: 0 lean-minimal, 2845 lean (reason: config unreadable 2845)");
+    expect(describeLeanOperation("create", { leanMinimal: 0, lean: 600, none: 2 }, {})).toBe("create: 0 lean-minimal, 600 lean, 2 without the entry header (reason: no reason header)");
+    expect(describeLeanOperation("list", { leanMinimal: 600, lean: 0, none: 0 }, undefined)).toBe("list: 600 lean-minimal, 0 lean");
+    expect(describeReasons(undefined)).toBe("no reason header");
+  });
+
+  it("adds the reason to each deviation from the guide", () => {
+    const verdict = leanVerdict({ read: { leanMinimal: 0, lean: 2845, none: 0 } }, { read: [{ reason: "config unreadable", count: 2845 }] });
+    expect(verdict.deviations).toEqual(["read: 0 lean-minimal, 2845 lean, 0 without the header (expected lean-minimal; reason: config unreadable 2845)"]);
+    expect(leanVerdict({ read: { leanMinimal: 0, lean: 10, none: 0 } }, {}).deviations[0]).toContain("reason: no reason header");
   });
 });
