@@ -2,7 +2,7 @@
 // at each level of virtual users, MODE=rate runs the same mix at one fixed arrival rate (a capacity step).
 // Run by scripts/benchmark/run.ts inside the component's network; every figure comes from this script's summary.
 import exec from "k6/execution";
-import { OBJECTS } from "./lib.js";
+import { OBJECTS, REASON_SLOTS } from "./lib.js";
 import * as zgwZaken from "./scenarios/zgw-zaken.js";
 import * as klantinteracties from "./scenarios/klantinteracties-partijen.js";
 import * as openregister from "./scenarios/openregister-objects.js";
@@ -94,6 +94,10 @@ function thresholdsFor(phases) {
   // Answers per operation by their X-OpenRegister-Entry header, over the whole run.
   if (__ENV.LEAN_ENTRY === "1") {
     for (const op of OPERATIONS) for (const entry of ["lean-minimal", "lean", "none"]) thresholds[`cgc_entry{op:${op},entry:${entry}}`] = ["count>=0"];
+    for (const op of OPERATIONS) {
+      for (let slot = 0; slot < REASON_SLOTS; slot += 1) thresholds[`cgc_lean_reason{op:${op},slot:${slot}}`] = ["count>=0"];
+      thresholds[`cgc_lean_reason{op:${op},slot:none}`] = ["count>=0"];
+    }
   }
   return thresholds;
 }

@@ -22,15 +22,45 @@ const entries = new Counter("cgc_entry");
 /** True when the load calls OpenRegister's objects API through its documented lean entry (the v2 path). */
 export const LEAN_ENTRY = __ENV.LEAN_ENTRY === "1";
 
-function entryOf(response) {
+function headerOf(response, wanted) {
   const headers = response.headers || {};
   for (const name of Object.keys(headers)) {
-    if (name.toLowerCase() === "x-openregister-entry") {
-      const value = String(headers[name]).trim().toLowerCase();
-      return value === "lean-minimal" || value === "lean" ? value : "none";
-    }
+    if (name.toLowerCase() === wanted) return String(headers[name]);
   }
-  return "none";
+  return null;
+}
+
+function entryOf(response) {
+  const value = (headerOf(response, "x-openregister-entry") || "").trim().toLowerCase();
+  return value === "lean-minimal" || value === "lean" ? value : "none";
+}
+
+// Why a lean request fell back (X-OpenRegister-Lean-Reason). A summary holds only tag values declared up front, so each
+// reason is counted in one of REASON_SLOTS slots by a hash of its text, and the text of a slot is logged once per VU
+// (base64url, so the log's quoting cannot change it); the runner maps the slots back to their text.
+export const REASON_SLOTS = 16;
+const leanReasons = new Counter("cgc_lean_reason");
+const loggedReasons = {};
+
+function reasonSlot(text) {
+  let hash = 5381;
+  for (let i = 0; i < text.length; i += 1) hash = ((hash * 33) ^ text.charCodeAt(i)) >>> 0;
+  return String(hash % REASON_SLOTS);
+}
+
+function countLeanReason(response, op) {
+  const header = headerOf(response, "x-openregister-lean-reason");
+  if (header === null || header.trim() === "") {
+    leanReasons.add(1, { op, slot: "none" });
+    return;
+  }
+  const text = header.trim().slice(0, 80);
+  const slot = reasonSlot(text);
+  if (!loggedReasons[`${slot}|${text}`]) {
+    loggedReasons[`${slot}|${text}`] = true;
+    console.log(`cgc-lean-reason ${slot} ${encoding.b64encode(text, "rawurl")}`);
+  }
+  leanReasons.add(1, { op, slot });
 }
 
 let jwt = null;
@@ -80,7 +110,10 @@ export function call(method, path, body, op, extraHeaders) {
     tags: { op: op || "setup" },
     timeout: "30s",
   });
-  if (LEAN_ENTRY) entries.add(1, { op: op || "setup", entry: entryOf(response) });
+  if (LEAN_ENTRY) {
+    entries.add(1, { op: op || "setup", entry: entryOf(response) });
+    countLeanReason(response, op || "setup");
+  }
   const failed = response.status >= 400 || response.status === 0;
   const ms = response.timings.duration;
   apdex.add(1, { op: op || "setup", zone: failed || ms > 4 * APDEX_T_MS ? "f" : ms > APDEX_T_MS ? "t" : "s" });

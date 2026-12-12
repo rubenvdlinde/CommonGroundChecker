@@ -190,8 +190,12 @@ describe("the documented lean entry in the summary", () => {
   it("labels the run as not graded and shows the header counts", () => {
     const lines = leanEntryMarkdown(variant);
     expect(lines[0]).toBe("**Measured with the documented lean entry (not graded; official grade uses the default setup).**");
-    expect(lines).toContain("| list | 600 | 0 | 0 |");
-    expect(lines).toContain("| create | 0 | 600 | 0 |");
+    expect(lines).toContain("| list | 600 | 0 | 0 | not counted |");
+    expect(lines).toContain("| create | 0 | 600 | 0 | not counted |");
+    const withReasons = leanEntryMarkdown({ ...variant, reasons: { list: [{ reason: "no reason header", count: 600 }], create: [{ reason: "config unreadable", count: 600 }] } });
+    expect(withReasons).toContain("| create | 0 | 600 | 0 | config unreadable 600 |");
+    expect(withReasons).toContain("- create: 0 lean-minimal, 600 lean (reason: config unreadable 600)");
+    expect(withReasons).toContain("- list: 600 lean-minimal, 0 lean (reason: no reason header 600)");
     expect(lines.join("\n")).toContain("Answers with a lean header: 100%; reads lean-minimal and creates lean, as the guide says.");
     const markdown = referenceMarkdown("https://github.com/ConductionNL/openregister", run({ deploymentVariant: variant, levels: [level(10, 40)] }), [{ url: "https://github.com/c/d", run: run() }], [1]);
     expect(markdown).toContain("**Measured with the documented lean entry");

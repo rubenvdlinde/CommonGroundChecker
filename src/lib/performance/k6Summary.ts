@@ -1,4 +1,4 @@
-import type { EntryCounts } from "./leanEntry";
+import { LEAN_REASON_SLOTS, type EntryCounts } from "./leanEntry";
 import { stabilityOf } from "./matrix";
 import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type OperationStats, type PhaseStats } from "./types";
 
@@ -121,6 +121,21 @@ export function parseEntryCounts(raw: unknown): EntryCounts {
     if (found.leanMinimal + found.lean + found.none > 0) counts[operation] = found;
   }
   return counts;
+}
+
+/** Answers per operation and X-OpenRegister-Lean-Reason slot (0 to slots - 1, and none), from a run with the lean entry. */
+export function parseReasonSlotCounts(raw: unknown, slots = LEAN_REASON_SLOTS): Partial<Record<BenchmarkOperation, Record<string, number>>> {
+  const values = lookup(raw);
+  const out: Partial<Record<BenchmarkOperation, Record<string, number>>> = {};
+  for (const operation of BENCHMARK_OPERATIONS) {
+    const counts: Record<string, number> = {};
+    for (const slot of [...Array.from({ length: slots }, (_, index) => String(index)), "none"]) {
+      const count = values("cgc_lean_reason", { op: operation, slot })?.count ?? 0;
+      if (count > 0) counts[slot] = count;
+    }
+    if (Object.keys(counts).length > 0) out[operation] = counts;
+  }
+  return out;
 }
 
 /** Iterations k6 dropped in a scenario because every virtual user was busy. */

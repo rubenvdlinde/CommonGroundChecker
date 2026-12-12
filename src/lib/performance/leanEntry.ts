@@ -105,6 +105,61 @@ export function entryTag(header: string | undefined | null): "lean-minimal" | "l
   return value === "lean-minimal" || value === "lean" ? value : "none";
 }
 
+/** Slots the k6 script counts X-OpenRegister-Lean-Reason values in (REASON_SLOTS in scripts/benchmark/k6/lib.js). */
+export const LEAN_REASON_SLOTS = 16;
+/** Distinct reasons kept per operation; the rest are summed as "other". */
+export const TOP_REASONS = 5;
+/** What an answer without X-OpenRegister-Lean-Reason (an older OpenRegister, or nothing to report) is counted as. */
+export const NO_REASON = "no reason header";
+
+/** Reasons per operation with their counts, most frequent first. */
+export type ReasonCounts = Partial<Record<BenchmarkOperation, Array<{ reason: string; count: number }>>>;
+
+/** The reason text of each slot, from the `cgc-lean-reason <slot> <base64url>` lines the k6 script logs; a slot two reasons share lists both. */
+export function parseReasonLog(log: string): Map<string, string[]> {
+  const slots = new Map<string, string[]>();
+  for (const match of log.matchAll(/cgc-lean-reason (\d+) ([A-Za-z0-9_-]*)/g)) {
+    const text = Buffer.from(match[2], "base64url").toString("utf-8").slice(0, 80);
+    const texts = slots.get(match[1]) ?? [];
+    if (!texts.includes(text)) texts.push(text);
+    slots.set(match[1], texts);
+  }
+  return slots;
+}
+
+/**
+ * Reasons per operation from the counts per slot: each slot named by its text
+ * ("a / b" when two reasons share it, "reason in slot N" when no text was
+ * logged), "none" as NO_REASON; the TOP_REASONS most frequent, the rest as
+ * "other".
+ */
+export function reasonCounts(slotCounts: Partial<Record<BenchmarkOperation, Record<string, number>>>, slotTexts: Map<string, string[]>): ReasonCounts {
+  const out: ReasonCounts = {};
+  for (const [operation, slots] of Object.entries(slotCounts) as Array<[BenchmarkOperation, Record<string, number>]>) {
+    const list = Object.entries(slots)
+      .filter(([, count]) => count > 0)
+      .map(([slot, count]) => ({ reason: slot === "none" ? NO_REASON : (slotTexts.get(slot) ?? [`reason in slot ${slot}`]).join(" / "), count }))
+      .sort((a, b) => b.count - a.count || a.reason.localeCompare(b.reason));
+    if (list.length === 0) continue;
+    const top = list.slice(0, TOP_REASONS);
+    const other = list.slice(TOP_REASONS).reduce((sum, entry) => sum + entry.count, 0);
+    out[operation] = other > 0 ? [...top, { reason: "other", count: other }] : top;
+  }
+  return out;
+}
+
+/** Reasons in words, such as "config unreadable 2845, no reason header 3". */
+export function describeReasons(list: Array<{ reason: string; count: number }> | undefined): string {
+  return list && list.length > 0 ? list.map((entry) => `${entry.reason} ${entry.count}`).join(", ") : NO_REASON;
+}
+
+/** One operation's answers in words, such as "read: 0 lean-minimal, 2845 lean (reason: config unreadable 2845)". */
+export function describeLeanOperation(operation: string, count: { leanMinimal: number; lean: number; none: number }, reasons: ReasonCounts | undefined): string {
+  const none = count.none > 0 ? `, ${count.none} without the entry header` : "";
+  const why = reasons ? ` (reason: ${describeReasons(reasons[operation as BenchmarkOperation])})` : "";
+  return `${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean${none}${why}`;
+}
+
 /** Below this share of lean answers the lean entry did not take effect, and the run is not measured. */
 export const LEAN_MIN_SHARE = 0.5;
 
@@ -121,7 +176,7 @@ export interface LeanVerdict {
  * carry a lean header. Reads are expected lean-minimal and creates lean; any
  * other mix is named, not failed.
  */
-export function leanVerdict(counts: EntryCounts): LeanVerdict {
+export function leanVerdict(counts: EntryCounts, reasons?: ReasonCounts): LeanVerdict {
   let lean = 0;
   let total = 0;
   const deviations: string[] = [];
@@ -133,7 +188,8 @@ export function leanVerdict(counts: EntryCounts): LeanVerdict {
     total += all;
     const expected = operation === "create" ? count.lean : count.leanMinimal;
     if (expected < all) {
-      deviations.push(`${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean, ${count.none} without the header (expected ${operation === "create" ? "lean" : "lean-minimal"})`);
+      const why = reasons ? `; reason: ${describeReasons(reasons[operation as BenchmarkOperation])}` : "";
+      deviations.push(`${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean, ${count.none} without the header (expected ${operation === "create" ? "lean" : "lean-minimal"}${why})`);
     }
   }
   const leanShare = total > 0 ? Math.round((lean / total) * 1000) / 1000 : null;
@@ -158,6 +214,8 @@ export interface LeanEntryRecord {
   /** v2 against v1 on one list request before the load: null when they match */
   probe: { difference: string | null; v2Entry: string };
   entryCounts: EntryCounts;
+  /** Answers per operation by X-OpenRegister-Lean-Reason, top TOP_REASONS plus "other"; absent for runs before it was counted */
+  reasons?: ReasonCounts;
   leanShare: number | null;
   deviations: string[];
 }
