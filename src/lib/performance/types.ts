@@ -56,7 +56,10 @@ export interface BenchmarkRun {
   /** Version of scripts/benchmark; only runs with the same runner version compare */
   runnerVersion: string;
   repoUrl: string;
+  /** The ref measured: the requested one when the repository has it, else the scanned ref (null for a default branch head) */
   ref: string | null;
+  /** The ref the run was asked to measure (--ref), also when this repository does not have it */
+  requestedRef?: string;
   commit: string;
   measuredAt: string;
   /** Set when the component could not be benchmarked; every figure below is then absent */
@@ -99,6 +102,8 @@ export interface BenchmarkRun {
   startupSeconds: number | null;
   /** Memory of every container together, in MB */
   memory: { atRestMb: number; underLoadMb: number } | null;
+  /** For a Nextcloud app: the PHP sessions in Redis right before and right after the load; a token login creates none */
+  sessions?: { beforeLoad: number | null; afterLoad: number | null };
   operations: OperationStats[];
 }
 

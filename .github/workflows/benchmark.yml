@@ -28,6 +28,10 @@ on:
         description: "Reference components benchmarked after each component in the same job, on the same machine, separated by spaces (empty: none)"
         required: false
         default: "https://github.com/maykinmedia/open-klant https://github.com/open-zaak/open-zaak"
+      ref:
+        description: "Measure this git ref of the components instead of their scanned commit: a branch or tag name matched exactly (refs/heads/<name>, then refs/tags/<name>), a full refs/... name, or a commit SHA (with one component in only). OpenRegister follows it as a dependency and in the baseline when it has that branch or tag. Empty: the scanned commit. The references never follow it."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -127,10 +131,12 @@ jobs:
       - name: Benchmark
         env:
           REPOSITORY: ${{ matrix.repository }}
+          REF: ${{ inputs.ref }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
-          npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" | tee "$RUNNER_TEMP/benchmark.log"
+          if [ -n "$REF" ]; then set -- --ref "$REF"; else set --; fi
+          npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" "$@" | tee "$RUNNER_TEMP/benchmark.log"
       - name: Benchmark the references on the same machine
         # After the component and one at a time, so the reference and the component never share the machine.
         # Their results go into the artifact under reference/<component>, never into the reference's own performance.json.
@@ -195,10 +201,13 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 60
     env:
-      # The same images, limits, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
+      # The same images, limits, deployment levers, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
+      # The compose file and the lever check come from the runner itself (--baseline-compose, --check-levers); these names are for the result.
       NEXTCLOUD_IMAGE: nextcloud:34.0.6-apache
       NEXTCLOUD_DB_IMAGE: postgres:16.16-alpine
+      NEXTCLOUD_PGBOUNCER_IMAGE: edoburu/pgbouncer:v1.26.1-p0
       NEXTCLOUD_REDIS_IMAGE: redis:7.4.9-alpine
+      REF: ${{ inputs.ref }}
       COMPOSER_IMAGE: composer:2.8.12
       CURL_IMAGE: curlimages/curl:8.11.1
       K6_IMAGE: grafana/k6:1.4.2
@@ -232,12 +241,39 @@ jobs:
             echo "::error::This runner has CPU $model, not $EXPECTED_CPU_MODEL; its figures would not compare, so the job stops."
             exit 1
           fi
-      - name: Check out OpenRegister at the commit of its latest scan
+      - uses: actions/setup-node@v6.0.0
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - name: Check out OpenRegister at the requested ref, else the commit of its latest scan
         run: |
-          git fetch --depth 1 origin "$RESULTS_BRANCH"
-          commit=$(git show FETCH_HEAD:repositories/github.com/ConductionNL/openregister/latest.json | jq -r '.analysis.scannedCommit // empty')
-          [ -n "$commit" ] || commit=$(git ls-remote https://github.com/ConductionNL/openregister refs/heads/main | cut -f1)
+          url=https://github.com/ConductionNL/openregister
+          commit=
+          ref=
+          if [ -n "$REF" ]; then
+            if printf '%s' "$REF" | grep -Eq '^[0-9a-f]{40}$'; then
+              commit=$REF ref=$REF
+            else
+              # Exact names only: ls-remote matches a bare name against the tail of every ref (archive/.../main).
+              case "$REF" in refs/*) candidates=$REF ;; *) candidates="refs/heads/$REF refs/tags/$REF" ;; esac
+              listed=$(git ls-remote "$url")
+              for candidate in $candidates; do
+                found=$(printf '%s\n' "$listed" | awk -v want="$candidate^{}" '$2 == want {print $1}')
+                [ -n "$found" ] || found=$(printf '%s\n' "$listed" | awk -v want="$candidate" '$2 == want {print $1}')
+                if [ -n "$found" ]; then commit=$found ref=$candidate; break; fi
+              done
+              [ -n "$commit" ] || echo "OpenRegister has no branch or tag named exactly $REF; the baseline uses the scanned commit."
+            fi
+          fi
+          if [ -z "$commit" ]; then
+            git fetch --depth 1 origin "$RESULTS_BRANCH"
+            commit=$(git show FETCH_HEAD:repositories/github.com/ConductionNL/openregister/latest.json | jq -r '.analysis.scannedCommit // empty')
+            ref=$(git show FETCH_HEAD:repositories/github.com/ConductionNL/openregister/latest.json | jq -r '.analysis.scannedRef // empty')
+          fi
+          [ -n "$commit" ] || { commit=$(git ls-remote "$url" refs/heads/main | cut -f1); ref=refs/heads/main; }
+          echo "OpenRegister at ${ref:-the scanned commit} $commit"
           echo "OPENREGISTER_COMMIT=$commit" >> "$GITHUB_ENV"
+          echo "OPENREGISTER_REF=$ref" >> "$GITHUB_ENV"
           mkdir -p "$RUNNER_TEMP/openregister"
           cd "$RUNNER_TEMP/openregister"
           git init -q && git remote add origin https://github.com/ConductionNL/openregister
@@ -246,45 +282,12 @@ jobs:
             install --no-dev --no-interaction --no-progress --prefer-dist --ignore-platform-reqs
       - name: Start Nextcloud with OpenRegister
         run: |
-          cat > "$RUNNER_TEMP/baseline.compose.yml" <<EOF
-          services:
-            db:
-              image: $NEXTCLOUD_DB_IMAGE
-              container_name: $PROJECT-db
-              cpus: 2
-              mem_limit: 2048m
-              environment:
-                POSTGRES_DB: nextcloud
-                POSTGRES_USER: nextcloud
-                POSTGRES_PASSWORD: nextcloud
-            redis:
-              image: $NEXTCLOUD_REDIS_IMAGE
-              container_name: $PROJECT-redis
-              cpus: 2
-              mem_limit: 2048m
-            nextcloud:
-              image: $NEXTCLOUD_IMAGE
-              container_name: $PROJECT-nextcloud
-              cpus: 2
-              mem_limit: 2048m
-              depends_on: [db, redis]
-              environment:
-                REDIS_HOST: redis
-                POSTGRES_HOST: db
-                POSTGRES_DB: nextcloud
-                POSTGRES_USER: nextcloud
-                POSTGRES_PASSWORD: nextcloud
-                NEXTCLOUD_ADMIN_USER: admin
-                NEXTCLOUD_ADMIN_PASSWORD: admin
-                NEXTCLOUD_TRUSTED_DOMAINS: nextcloud
-              volumes:
-                - $RUNNER_TEMP/openregister:/var/www/html/custom_apps/openregister
-          networks:
-            default:
-              name: $PROJECT-default
-          EOF
+          # The runner's own compose file: PgBouncer in front of Postgres, Redis, the OPcache sizes, the same limits per service.
+          compose=$(npm run --silent benchmark -- --baseline-compose "$PROJECT" --app-dir "$RUNNER_TEMP/openregister" --work "$RUNNER_TEMP/baseline-work")
+          echo "COMPOSE_FILE=$compose" >> "$GITHUB_ENV"
+          cat "$compose"
           started=$(date +%s)
-          docker compose -p "$PROJECT" -f "$RUNNER_TEMP/baseline.compose.yml" up -d
+          docker compose -p "$PROJECT" -f "$compose" up -d
           curl_in() { docker run --rm --network "$PROJECT-default" "$CURL_IMAGE" -s -m 10 "$@"; }
           for i in $(seq 1 90); do
             curl_in http://nextcloud/status.php | grep -q '"installed":true' && break
@@ -308,6 +311,11 @@ jobs:
           echo "OpenRegister answered $status"
           [ "$status" = 200 ]
           echo "STARTUP_SECONDS=$(( $(date +%s) - started ))" >> "$GITHUB_ENV"
+          # Disables firstrunwizard and checks every lever as the runner does; stops the job when one is not in effect.
+          set -o pipefail
+          npm run --silent benchmark -- --check-levers "$PROJECT" --work "$RUNNER_TEMP/baseline-work" | tee "$RUNNER_TEMP/levers.txt" \
+            || { echo "::error::The baseline did not start as intended"; cat "$RUNNER_TEMP/baseline-work/levers.log" || true; exit 1; }
+          echo "LEVERS=$(tail -1 "$RUNNER_TEMP/levers.txt")" >> "$GITHUB_ENV"
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:list --enabled | head -60
       - name: Create an app password for the load
         # As the runner does for a Nextcloud app: one app password per run, so the load logs in with a token and not with the login password on every request. Secrets go through the environment, never on a command line.
@@ -370,9 +378,11 @@ jobs:
               "kind": "nextcloud-baseline",
               "measuredAt": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
               "deployment": {
-                  "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"], os.environ["NEXTCLOUD_REDIS_IMAGE"]],
-                  "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), OpenRegister enabled with occ, rate limiter off",
+                  "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"], os.environ["NEXTCLOUD_PGBOUNCER_IMAGE"], os.environ["NEXTCLOUD_REDIS_IMAGE"]],
+                  "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), {os.environ.get('LEVERS') or 'deployment levers not checked'}, OpenRegister enabled with occ, rate limiter off",
                   "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
+                  "appRefs": {"openregister": os.environ.get("OPENREGISTER_REF") or None},
+                  "requestedRef": os.environ.get("REF") or None,
                   "startupSeconds": int(os.environ.get("STARTUP_SECONDS") or 0) or None,
               },
               "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
@@ -384,10 +394,11 @@ jobs:
           pathlib.Path("baseline-result/performance.json").write_text(json.dumps(result, indent=1) + "\n")
           print(json.dumps(rows, indent=1))
           PY
-          cp -r "$RUNNER_TEMP/baseline" baseline-result/logs
+          cp -r "$RUNNER_TEMP/baseline" baseline-result/logs || mkdir -p baseline-result/logs
+          cp "$RUNNER_TEMP"/baseline-work/*.log baseline-result/logs/ 2>/dev/null || true
       - name: Stop Nextcloud
         if: always()
-        run: docker compose -p "$PROJECT" -f "$RUNNER_TEMP/baseline.compose.yml" down -v --remove-orphans || true
+        run: '[ -n "$COMPOSE_FILE" ] && docker compose -p "$PROJECT" -f "$COMPOSE_FILE" down -v --remove-orphans || true'
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
@@ -475,6 +486,11 @@ jobs:
                   "url": entry["url"],
                   "deployment": entry["deployment"],
                   "scenario": entry.get("scenario"),
+                  "ref": (run or {}).get("ref"),
+                  "requestedRef": (run or {}).get("requestedRef"),
+                  "commit": (run or {}).get("commit"),
+                  "auth": (run or {}).get("auth"),
+                  "sessions": (run or {}).get("sessions"),
                   "notMeasured": (run or {}).get("notMeasured") if run else "no result (job failed or timed out)",
                   "p95": {key: round(o["p95Ms"]) for key, o in ops.items()},
                   "errorRate": {key: round(o["errorRate"], 3) for key, o in ops.items()},
@@ -492,17 +508,26 @@ jobs:
           if baseline:
               lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
                         f"Setup: {baseline['deployment'].get('detail') or ', '.join(baseline['deployment'].get('images', []))}", "",
+                        f"OpenRegister: {(baseline['deployment'].get('appRefs') or {}).get('openregister') or 'scanned commit'} {(baseline['deployment'].get('apps') or {}).get('openregister') or '-'}", "",
                         "| endpoint | VUs | p95 ms | error rate | req/s | probe |", "|---|---|---|---|---|---|"]
               for r in baseline["endpoints"]:
                   p95 = "-" if r["p95Ms"] is None else round(r["p95Ms"])
                   lines.append(f"| {r['endpoint']} | {r['vus']} | {p95} | {r['errorRate']} | {r['throughput'] and round(r['throughput'], 1)} | {r['probe']} |")
               lines.append("")
-          lines += ["## Components", "", "| component | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |", "|---|---|---|---|---|---|---|---|"]
+          lines += ["## Components", "", "| component | ref | commit | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |", "|---|---|---|---|---|---|---|---|---|---|"]
           for r in rows:
               p95 = ", ".join(f"{k} {v}" for k, v in r["p95"].items()) or "-"
               err = ", ".join(f"{k} {v}" for k, v in r["errorRate"].items()) or "-"
               cpu = (r["runner"] or {}).get("cpuModel") or r["machineCpu"] or "-"
-              lines.append(f"| {r['url']} | {r['scenario']} | {p95} | {err} | {r['performance']} | {r['ratingBefore']} -> {r['ratingAfter']} | {cpu} | {r['notMeasured'] or ''} |")
+              ref = r["ref"] or "scanned commit"
+              if r["requestedRef"] and r["requestedRef"] not in (r["ref"] or ""):
+                  ref += f" (has no {r['requestedRef']})"
+              lines.append(f"| {r['url']} | {ref} | {(r['commit'] or '-')[:12]} | {r['scenario']} | {p95} | {err} | {r['performance']} | {r['ratingBefore']} -> {r['ratingAfter']} | {cpu} | {r['notMeasured'] or ''} |")
+          lines += ["", "### Login and sessions", "", "| component | login | PHP sessions in Redis before / after the load |", "|---|---|---|"]
+          for r in rows:
+              s = r["sessions"] or {}
+              sessions = f"{s.get('beforeLoad')} / {s.get('afterLoad')}" if s else "-"
+              lines.append(f"| {r['url']} | {r['auth'] or '-'} | {sessions} |")
           (out / "summary.md").write_text("\n".join(lines) + "\n")
           print("\n".join(lines))
           PY

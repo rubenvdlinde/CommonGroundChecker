@@ -14,6 +14,112 @@ export const NEXTCLOUD_REDIS_IMAGE = "redis:7.4.9-alpine";
  */
 export const NEXTCLOUD_CACHING = { "memcache.local": "\\OC\\Memcache\\APCu", "memcache.distributed": "\\OC\\Memcache\\Redis", "memcache.locking": "\\OC\\Memcache\\Redis" };
 
+/**
+ * PgBouncer in front of Postgres, an exact tag published for linux/amd64 and
+ * linux/arm64 (Docker Hub, checked 12 December 2026).
+ */
+export const NEXTCLOUD_PGBOUNCER_IMAGE = "edoburu/pgbouncer:v1.26.1-p0";
+/**
+ * Transaction pooling: a server connection is held for one transaction only.
+ * Nextcloud's pdo_pgsql prepares statements on the server under names of its
+ * own; PgBouncer (1.21 and later) tracks those per client when
+ * max_prepared_statements is above 0, and PHP 8.5 in the Nextcloud 34 image,
+ * built against libpq 17, closes them with the protocol's Close message,
+ * which PgBouncer also tracks, instead of a DEALLOCATE statement it would not.
+ */
+export const NEXTCLOUD_PGBOUNCER = { poolMode: "transaction", maxPreparedStatements: 200, defaultPoolSize: 20, maxClientConn: 500 };
+/** OPcache sizes the runner's Nextcloud runs with, above the image's defaults (128 MB, 10000 files, 32 MB). */
+export const NEXTCLOUD_OPCACHE = { memoryConsumption: 256, maxAcceleratedFiles: 50000, internedStringsBuffer: 64 };
+/** Where the runner's OPcache settings are mounted: after the image's opcache-recommended.ini, so they win. */
+export const NEXTCLOUD_OPCACHE_INI_PATH = "/usr/local/etc/php/conf.d/zz-cgc-opcache.ini";
+/** Shipped apps the runner disables, so no request runs their hooks. */
+export const NEXTCLOUD_DISABLED_APPS = ["firstrunwizard"];
+
+/** The ini file with the OPcache settings the image has no environment variable for. */
+export function opcacheIni(): string {
+  return [
+    `opcache.max_accelerated_files=${NEXTCLOUD_OPCACHE.maxAcceleratedFiles}`,
+    `opcache.interned_strings_buffer=${NEXTCLOUD_OPCACHE.internedStringsBuffer}`,
+    "",
+  ].join("\n");
+}
+
+/** The deployment levers in words, for deployment.detail. */
+export function nextcloudLeversDetail(): string {
+  return [
+    `${NEXTCLOUD_DISABLED_APPS.join(", ")} disabled`,
+    `PgBouncer (${NEXTCLOUD_PGBOUNCER_IMAGE}) in front of Postgres, ${NEXTCLOUD_PGBOUNCER.poolMode} pooling, max_prepared_statements ${NEXTCLOUD_PGBOUNCER.maxPreparedStatements}, default_pool_size ${NEXTCLOUD_PGBOUNCER.defaultPoolSize}`,
+    `OPcache ${NEXTCLOUD_OPCACHE.memoryConsumption} MB, max_accelerated_files ${NEXTCLOUD_OPCACHE.maxAcceleratedFiles}, interned strings ${NEXTCLOUD_OPCACHE.internedStringsBuffer} MB`,
+  ].join(", ");
+}
+
+/** A psql table printed with -A -F '|' and a header line, as records; the footer and empty lines are skipped. */
+export function parsePsqlTable(output: string): Array<Record<string, string>> {
+  const lines = output.split("\n").map((line) => line.trimEnd()).filter((line) => line && !/^\(\d+ rows?\)$/.test(line));
+  if (lines.length === 0) return [];
+  const header = lines[0].split("|");
+  return lines.slice(1).map((line) => {
+    const cells = line.split("|");
+    return Object.fromEntries(header.map((name, index) => [name, cells[index] ?? ""]));
+  });
+}
+
+/** What the running instance found for each lever, as the runner reads it after start. */
+export interface LeverReadings {
+  /** occ app:list --output=json */
+  appList: string;
+  /** occ config:system:get dbhost */
+  dbhost: string;
+  /** SHOW CONFIG on PgBouncer's admin console */
+  pgbouncerConfig: string;
+  /** SHOW POOLS on PgBouncer's admin console */
+  pgbouncerPools: string;
+  /** JSON of ini_get for the OPcache settings, as PHP in the Nextcloud container loads them */
+  opcache: string;
+}
+
+/** The levers that are not in effect, as "what: found (expected)"; empty when the instance runs as intended. */
+export function leverMismatches(found: LeverReadings): string[] {
+  const wrong: string[] = [];
+  let enabled: Record<string, unknown> | null = null;
+  try {
+    enabled = (JSON.parse(found.appList) as { enabled?: Record<string, unknown> }).enabled ?? null;
+  } catch {
+    enabled = null;
+  }
+  if (!enabled) wrong.push(`app list: unreadable (${found.appList.trim().slice(0, 80) || "no output"})`);
+  else for (const app of NEXTCLOUD_DISABLED_APPS) if (app in enabled) wrong.push(`${app}: enabled (expected disabled)`);
+
+  if (!/^pgbouncer(:\d+)?$/.test(found.dbhost.trim())) wrong.push(`dbhost: ${found.dbhost.trim() || "not set"} (expected pgbouncer)`);
+  const config = Object.fromEntries(parsePsqlTable(found.pgbouncerConfig).map((row) => [row.key, row.value]));
+  if (config.pool_mode !== NEXTCLOUD_PGBOUNCER.poolMode) wrong.push(`PgBouncer pool_mode: ${config.pool_mode ?? "unreadable"} (expected ${NEXTCLOUD_PGBOUNCER.poolMode})`);
+  if (config.max_prepared_statements !== String(NEXTCLOUD_PGBOUNCER.maxPreparedStatements)) {
+    wrong.push(`PgBouncer max_prepared_statements: ${config.max_prepared_statements ?? "unreadable"} (expected ${NEXTCLOUD_PGBOUNCER.maxPreparedStatements})`);
+  }
+  // Server connections stay pooled for server_idle_timeout (10 minutes) after use, so right after start they show Nextcloud's traffic.
+  const servers = parsePsqlTable(found.pgbouncerPools)
+    .filter((row) => row.database === "nextcloud")
+    .reduce((sum, row) => sum + ["sv_active", "sv_idle", "sv_used", "sv_tested", "sv_login"].reduce((n, key) => n + (Number(row[key]) || 0), 0), 0);
+  if (servers === 0) wrong.push("PgBouncer: no server connection to the nextcloud database, so Nextcloud does not go through it");
+
+  let opcache: Record<string, unknown> = {};
+  try {
+    opcache = JSON.parse(found.opcache) as Record<string, unknown>;
+  } catch {
+    opcache = {};
+  }
+  const expected: Record<string, number> = {
+    "opcache.memory_consumption": NEXTCLOUD_OPCACHE.memoryConsumption,
+    "opcache.max_accelerated_files": NEXTCLOUD_OPCACHE.maxAcceleratedFiles,
+    "opcache.interned_strings_buffer": NEXTCLOUD_OPCACHE.internedStringsBuffer,
+  };
+  if (opcache["opcache.enable"] !== "1") wrong.push(`opcache.enable: ${String(opcache["opcache.enable"] ?? "unreadable")} (expected 1)`);
+  for (const [key, value] of Object.entries(expected)) {
+    if (opcache[key] !== String(value)) wrong.push(`${key}: ${String(opcache[key] ?? "unreadable")} (expected ${value})`);
+  }
+  return wrong;
+}
+
 /** Every service runs under these limits, so runs of different components compare. */
 export const DEFAULT_LIMITS: BenchmarkLimits = { cpus: 2, memoryMb: 2048 };
 
@@ -190,14 +296,20 @@ export function composeOverride(
   return `${lines.join("\n")}\n`;
 }
 
-/** The compose file for a Nextcloud app: the pinned Nextcloud, database and Redis, the app and its dependency apps mounted from their checkouts. */
+/**
+ * The compose file for a Nextcloud app: the pinned Nextcloud, database behind
+ * PgBouncer and Redis, the app and its dependency apps mounted from their
+ * checkouts, and the OPcache settings (environment and opcacheIniFile, the
+ * file opcacheIni() writes).
+ */
 export function nextcloudCompose(
   appId: string,
   appDir: string,
   project: string,
   limits: BenchmarkLimits,
   subnet?: string,
-  dependencies: Array<{ appId: string; dir: string }> = []
+  dependencies: Array<{ appId: string; dir: string }> = [],
+  opcacheIniFile?: string
 ): string {
   const limit = [`    cpus: ${limits.cpus}`, `    mem_limit: ${limits.memoryMb}m`];
   return [
@@ -210,6 +322,23 @@ export function nextcloudCompose(
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
     "      POSTGRES_PASSWORD: nextcloud",
+    // Nextcloud's installer creates a database role of its own; PgBouncer looks its password up through auth_query as nextcloud.
+    "  pgbouncer:",
+    `    image: ${NEXTCLOUD_PGBOUNCER_IMAGE}`,
+    `    container_name: ${quote(`${project}-pgbouncer`)}`,
+    ...limit,
+    "    depends_on: [db]",
+    "    environment:",
+    "      DB_HOST: db",
+    "      DB_USER: nextcloud",
+    "      DB_PASSWORD: nextcloud",
+    "      AUTH_TYPE: scram-sha-256",
+    "      AUTH_USER: nextcloud",
+    "      ADMIN_USERS: nextcloud",
+    `      POOL_MODE: ${NEXTCLOUD_PGBOUNCER.poolMode}`,
+    `      MAX_PREPARED_STATEMENTS: "${NEXTCLOUD_PGBOUNCER.maxPreparedStatements}"`,
+    `      DEFAULT_POOL_SIZE: "${NEXTCLOUD_PGBOUNCER.defaultPoolSize}"`,
+    `      MAX_CLIENT_CONN: "${NEXTCLOUD_PGBOUNCER.maxClientConn}"`,
     "  redis:",
     `    image: ${NEXTCLOUD_REDIS_IMAGE}`,
     `    container_name: ${quote(`${project}-redis`)}`,
@@ -218,10 +347,11 @@ export function nextcloudCompose(
     `    image: ${NEXTCLOUD_IMAGE}`,
     `    container_name: ${quote(`${project}-nextcloud`)}`,
     ...limit,
-    "    depends_on: [db, redis]",
+    "    depends_on: [pgbouncer, redis]",
     "    environment:",
     "      REDIS_HOST: redis",
-    "      POSTGRES_HOST: db",
+    "      POSTGRES_HOST: pgbouncer",
+    `      PHP_OPCACHE_MEMORY_CONSUMPTION: "${NEXTCLOUD_OPCACHE.memoryConsumption}"`,
     "      POSTGRES_DB: nextcloud",
     "      POSTGRES_USER: nextcloud",
     "      POSTGRES_PASSWORD: nextcloud",
@@ -231,6 +361,7 @@ export function nextcloudCompose(
     "    volumes:",
     `      - ${quote(`${appDir}:/var/www/html/custom_apps/${appId}`)}`,
     ...dependencies.map((dep) => `      - ${quote(`${dep.dir}:/var/www/html/custom_apps/${dep.appId}`)}`),
+    ...(opcacheIniFile ? [`      - ${quote(`${opcacheIniFile}:${NEXTCLOUD_OPCACHE_INI_PATH}:ro`)}`] : []),
     "networks:",
     "  default:",
     `    name: ${quote(`${project}-default`)}`,

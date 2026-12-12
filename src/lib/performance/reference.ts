@@ -94,6 +94,10 @@ export function referenceMarkdown(componentUrl: string, component: BenchmarkRun 
     .map((entry) => entry?.machine?.cpuModel)
     .filter((model): model is string => typeof model === "string" && model !== "");
   if (machines.length > 0) lines.push(`CPU: ${[...new Set(machines)].join(", ")}`, "");
+  const measured = [{ url: componentUrl, run: component }, ...references]
+    .filter((entry): entry is { url: string; run: BenchmarkRun } => entry.run !== null)
+    .map((entry) => `${shortName(entry.url)} ${entry.run.ref ?? "scanned commit"} ${entry.run.commit.slice(0, 12)}`);
+  if (measured.length > 0) lines.push(`Commits: ${measured.join(", ")}`, "");
   if (!component || component.notMeasured) {
     lines.push(`The component was not measured${component?.notMeasured ? `: ${component.notMeasured}` : ""}.`, "");
   }

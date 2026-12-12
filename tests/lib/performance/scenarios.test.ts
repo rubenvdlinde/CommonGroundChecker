@@ -157,7 +157,7 @@ describe("compose", () => {
     expect(redis).toContain('container_name: "bench-or-redis"');
     expect(redis).toContain("cpus: 2");
     expect(redis).toContain("mem_limit: 2048m");
-    expect(yaml).toContain("depends_on: [db, redis]");
+    expect(yaml).toContain("depends_on: [pgbouncer, redis]");
     expect(yaml).toContain("REDIS_HOST: redis");
   });
 

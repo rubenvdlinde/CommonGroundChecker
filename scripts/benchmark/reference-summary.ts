@@ -11,13 +11,14 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { referenceMarkdown, type ReferenceRun } from "../../src/lib/performance/reference";
-import type { BenchmarkRun, PerformanceFile } from "../../src/lib/performance/types";
+import { parsePerformanceFile } from "../../src/lib/performance/check";
+import type { BenchmarkRun } from "../../src/lib/performance/types";
 import { DEFAULT_LOAD } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl } from "../../src/lib/staticSite/config";
 
 async function latestRun(file: string): Promise<BenchmarkRun | null> {
   try {
-    return (JSON.parse(await readFile(file, "utf-8")) as PerformanceFile).runs[0] ?? null;
+    return parsePerformanceFile(await readFile(file, "utf-8"))?.runs[0] ?? null;
   } catch {
     return null;
   }
