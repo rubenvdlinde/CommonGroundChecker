@@ -33,8 +33,8 @@ export default function AboutPerformance() {
           </li>
           <li>
             The load logs in as an API client. On OpenRegister&apos;s objects API that is a JWT consumer the runner creates once
-            per run, as Open Zaak and Open Klant are measured with their tokens; such a request skips Nextcloud&apos;s login,
-            filesystem setup and session. When the consumer cannot be used, the app password is the fallback, and the result
+            per run, as Open Zaak and Open Klant are measured with their tokens; such a request skips Nextcloud&apos;s login
+            and filesystem setup. When the consumer cannot be used, the app password is the fallback, and the result
             says so.
           </li>
           <li>

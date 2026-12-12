@@ -4,8 +4,8 @@
  * that carries `Authorization: Bearer <JWT>` and no Nextcloud user as the
  * consumer named by the token's `iss`, verified with the algorithm and key
  * pinned in the consumer's authorizationConfiguration, and acting as its
- * userId. Such a request skips Nextcloud's own login, filesystem setup and
- * session, as an API client of Open Zaak or Open Klant does with its token.
+ * userId. Such a request skips Nextcloud's own login and filesystem setup,
+ * as an API client of Open Zaak or Open Klant does with its token.
  */
 import { createHmac } from "node:crypto";
 import type { ScenarioAuth } from "./scenarios";
