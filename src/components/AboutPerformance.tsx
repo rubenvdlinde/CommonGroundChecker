@@ -4,7 +4,15 @@ import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE, NEXTCLOUD_REDIS_IM
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
 import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
-import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "@/lib/performance/version";
+import {
+  CAPACITY_BAR,
+  CAPACITY_STEPS,
+  CAPACITY_STEP_SECONDS,
+  K6_CPUS,
+  K6_SUSPECT,
+  STABILITY_DROP,
+} from "@/lib/performance/matrix";
+import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION, RATED_VUS } from "@/lib/performance/version";
 
 const LINK = "text-cg-lightblue underline hover:text-cg-blue";
 const H3 = "text-lg font-semibold text-gray-800";
@@ -12,7 +20,7 @@ const TEXT = "text-gray-700";
 
 /** The About section on performance: why, how, what counts, the limits of the method and how to run it yourself. */
 export default function AboutPerformance() {
-  const peak = Math.max(...DEFAULT_LOAD.vus);
+  const peak = RATED_VUS;
   return (
     <div className="space-y-4">
       <p className={TEXT}>
@@ -47,7 +55,30 @@ export default function AboutPerformance() {
           </li>
           <li>
             k6 {K6_VERSION} then lists, searches, reads and creates. A {DEFAULT_LOAD.warmupSeconds} s warm-up does not count.
-            Then {DEFAULT_LOAD.durationSeconds} s at {DEFAULT_LOAD.vus.join(" and at ")} virtual users.
+            Then {DEFAULT_LOAD.durationSeconds} s at each of {DEFAULT_LOAD.vus.join(", ")} virtual users, the same levels for
+            every component and for the reference components Open Klant and Open Zaak, on the same machine.
+          </li>
+          <li>
+            At 50 and 100 users most of the response time is waiting in a queue. So per level the result also shows the
+            requests per second, the share of failed requests, the 5xx answers, and the requests per second in the first and
+            the second half of the level. A level whose second half drops {STABILITY_DROP * 100}% or more is marked as not
+            stable.
+          </li>
+          <li>
+            Then the capacity: the same mix at a fixed request rate, in steps of {CAPACITY_STEP_SECONDS} s from{" "}
+            {CAPACITY_STEPS[0]} up to at most {CAPACITY_STEPS[CAPACITY_STEPS.length - 1]} requests per second, until a step
+            misses the bar: {CAPACITY_BAR}. The capacity is the highest step that passed. The result names the step that
+            broke it and why.
+          </li>
+          <li>
+            After the load the runner checks every container for OOM kills and restarts, and reads the logs for limits such
+            as a full connection pool or Apache running out of workers. It records the Apache, PHP, PgBouncer and Postgres
+            limits a Nextcloud app ran with, untuned, so a result shows where the ceiling is.
+          </li>
+          <li>
+            k6 runs on the same machine with {K6_CPUS} CPUs. When it uses {K6_SUSPECT.quotaShare * 100}% of them, or the
+            machine is {K6_SUSPECT.hostBusy * 100}% busy while k6 uses a whole core, the level is marked: k6 may have limited
+            the load itself.
           </li>
           <li>
             The scenario follows the standard API the component implements:{" "}
@@ -66,7 +97,8 @@ export default function AboutPerformance() {
         <p className={TEXT}>
           The p95 latency of each operation at {peak} virtual users: {LATENCY_ANCHORS.map(([ms, rating]) => `${ms} ms is ${rating}`).join(", ")}.
           The share of failed requests: {ERROR_RATE_ANCHORS.map(([rate, rating]) => `${Math.round(rate * 1000) / 10}% is ${rating}`).join(", ")}.
-          Response time weighs three times the error rate. Startup time and memory are shown, not rated.
+          Response time weighs three times the error rate. The levels of 50 and 100 users, the capacity, startup time and
+          memory are shown, not rated.
         </p>
         <p className={TEXT}>
           A component the runner cannot start, or that has no OpenAPI file, is not measured. The page says why, and the

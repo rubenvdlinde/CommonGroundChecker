@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseK6Summary, parseMemoryMb } from "@/lib/performance/k6Summary";
+import { droppedIterations, parseK6Summary, parseMemoryMb, parsePhase, parseStepOperations } from "@/lib/performance/k6Summary";
 
 describe("parseK6Summary", () => {
   const summary = {
@@ -38,6 +38,59 @@ describe("parseK6Summary", () => {
 
   it("returns nothing for an empty summary", () => {
     expect(parseK6Summary(null, [10])).toEqual({ operations: [], setupData: null, seedErrorRate: null });
+  });
+});
+
+describe("parsePhase", () => {
+  const summary = {
+    metrics: {
+      "http_req_duration{phase:vus50}": { values: { "p(50)": 300, "p(95)": 900.04, "p(99)": 1500 } },
+      "http_reqs{phase:vus50}": { values: { count: 1200, rate: 3 } },
+      "http_req_failed{phase:vus50}": { values: { rate: 0.025 } },
+      "http_reqs{phase:vus50,half:1}": { values: { count: 700 } },
+      "http_reqs{half:2,phase:vus50}": { values: { count: 500 } },
+      "cgc_failures{phase:vus50,class:5xx}": { values: { count: 25 } },
+      "cgc_failures{phase:vus50,class:none}": { values: { count: 5 } },
+      "cgc_apdex{phase:vus50,zone:s}": { values: { count: 600 } },
+      "cgc_apdex{phase:vus50,zone:t}": { values: { count: 400 } },
+      "cgc_apdex{phase:vus50,zone:f}": { values: { count: 200 } },
+      "http_req_duration{phase:vus50,op:list}": { values: { "p(50)": 300, "p(95)": 800, "p(99)": 900 } },
+      "http_reqs{phase:vus50,op:list}": { values: { count: 600 } },
+      "http_req_duration{phase:vus50,op:create}": { values: { "p(50)": 400, "p(95)": 1300, "p(99)": 1600 } },
+      "http_reqs{phase:vus50,op:create}": { values: { count: 600 } },
+      "dropped_iterations{scenario:rate40}": { values: { count: 7 } },
+    },
+  };
+
+  it("reads every request of a phase together: errors per class, halves, Apdex zones and the worst operation", () => {
+    expect(parsePhase(summary, "vus50", 60)).toEqual({
+      phase: "vus50",
+      requests: 1200,
+      throughput: 20,
+      errorRate: 0.025,
+      p50Ms: 300,
+      p95Ms: 900,
+      p99Ms: 1500,
+      worstOperationP95Ms: 1300,
+      serverErrors: 25,
+      clientErrors: 0,
+      noResponse: 5,
+      apdexCounts: { satisfied: 600, tolerating: 400, frustrated: 200 },
+      stability: { firstHalf: 23.33, secondHalf: 16.67, change: -0.286, unstable: true },
+    });
+  });
+
+  it("returns null for a phase without requests", () => {
+    expect(parsePhase(summary, "vus100", 60)).toBeNull();
+  });
+
+  it("reads the operations of a step and the iterations k6 dropped", () => {
+    expect(parseStepOperations(summary, "vus50", 60).map((op) => [op.operation, op.throughput])).toEqual([
+      ["list", 10],
+      ["create", 10],
+    ]);
+    expect(droppedIterations(summary, "rate40")).toBe(7);
+    expect(droppedIterations(summary, "rate50")).toBe(0);
   });
 });
 

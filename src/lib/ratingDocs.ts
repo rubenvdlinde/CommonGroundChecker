@@ -5,7 +5,7 @@ import { SFPC_DOC_SLUG } from "./sfpc/docs";
 import { categoryWeightText } from "./criteria";
 import { DEFAULT_LIMITS } from "./performance/deployment";
 import { ERROR_RATE_ANCHORS, ERROR_RATE_WEIGHT, LATENCY_ANCHORS, RESPONSE_TIME_WEIGHT } from "./performance/rating";
-import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
+import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION, RATED_VUS } from "./performance/version";
 import {
   DEVELOPER_OVERHEID_CATEGORY,
   DEVELOPER_OVERHEID_DOC_SLUG,
@@ -686,7 +686,7 @@ const PERFORMANCE_SOURCES: DocSource[] = [
 
 const PERFORMANCE_COMMON = [
   `The component runs from its own deployment with ${DEFAULT_LIMITS.cpus} CPUs and ${DEFAULT_LIMITS.memoryMb} MB per service. ${DEFAULT_OBJECTS.toLocaleString("en-GB")} objects are created through its API first.`,
-  `k6 runs a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count, then ${DEFAULT_LOAD.durationSeconds} s at each of ${DEFAULT_LOAD.vus.join(" and ")} virtual users.`,
+  `k6 runs a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count, then ${DEFAULT_LOAD.durationSeconds} s at each of ${DEFAULT_LOAD.vus.join(", ")} virtual users. The levels above ${RATED_VUS} users and the capacity figure are shown, not rated.`,
   "Only runs with the same scenario version, dataset, limits, load and runner version compare. A run of an earlier commit counts for 8 days, so a weekly run covers the nightly scans.",
 ];
 
@@ -698,7 +698,7 @@ export const PERFORMANCE_DOC: RatingCategoryDoc = {
     {
       id: "response-time",
       title: "Response time",
-      meaning: `The p95 latency of list (paged), search, read one and create, at ${Math.max(...DEFAULT_LOAD.vus)} virtual users. The p95 is the time 95% of the requests stay under. Weight ${RESPONSE_TIME_WEIGHT} in the category.`,
+      meaning: `The p95 latency of list (paged), search, read one and create, at ${RATED_VUS} virtual users. The p95 is the time 95% of the requests stay under. Weight ${RESPONSE_TIME_WEIGHT} in the category.`,
       criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}, scenario per standard API` }],
       rating: [
         ...PERFORMANCE_COMMON,
@@ -712,7 +712,7 @@ export const PERFORMANCE_DOC: RatingCategoryDoc = {
     {
       id: "error-rate",
       title: "Error rate",
-      meaning: `The share of requests that failed, over every measured period: a status of 400 or more, or no answer within 30 s. Weight ${ERROR_RATE_WEIGHT} in the category.`,
+      meaning: `The share of requests that failed, over the measured periods up to ${RATED_VUS} virtual users: a status of 400 or more, or no answer within 30 s. Weight ${ERROR_RATE_WEIGHT} in the category.`,
       criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}` }],
       rating: [
         `${ERROR_RATE_ANCHORS.map(([rate, rating]) => `${Math.round(rate * 1000) / 10}% gives ${rating}`).join(", ")}, linear in between.`,

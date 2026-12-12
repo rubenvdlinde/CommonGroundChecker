@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { compareWithReferences, p95Ratio, referenceMarkdown } from "@/lib/performance/reference";
+import { capacityFrom, judgeStep } from "@/lib/performance/matrix";
+import { compareWithReferences, levelMarkdown, p95Ratio, referenceMarkdown, stabilityCell, throughputRatio } from "@/lib/performance/reference";
+import type { LevelStats } from "@/lib/performance/types";
 import { run, stats } from "./fixtures";
 
 const component = run({
@@ -91,5 +93,75 @@ describe("referenceMarkdown", () => {
     const markdown = referenceMarkdown("https://github.com/a/b", run({ notMeasured: "no scenario", operations: [] }), [{ url: "https://github.com/c/d", run: null }], [1]);
     expect(markdown).toContain("The component was not measured: no scenario.");
     expect(markdown).not.toContain("| operation |");
+  });
+});
+
+function level(vus: number, throughput: number, overrides: Partial<LevelStats> = {}): LevelStats {
+  return {
+    phase: `vus${vus}`,
+    vus,
+    requests: throughput * 60,
+    throughput,
+    errorRate: 0,
+    p50Ms: 100,
+    p95Ms: 400,
+    p99Ms: 800,
+    worstOperationP95Ms: 500,
+    serverErrors: 0,
+    clientErrors: 0,
+    noResponse: 0,
+    apdexCounts: { satisfied: 0, tolerating: 0, frustrated: 0 },
+    stability: { firstHalf: throughput, secondHalf: throughput, change: 0, unstable: false },
+    ...overrides,
+  };
+}
+
+describe("the load matrix in the summary", () => {
+  const step = (target: number, throughput: number, p95 = 300) => judgeStep(target, { ...level(0, throughput), phase: `rate${target}`, worstOperationP95Ms: p95 }, 0);
+  const own = run({
+    levels: [level(10, 40), level(100, 30, { errorRate: 0.02, serverErrors: 12, stability: { firstHalf: 36, secondHalf: 24, change: -0.333, unstable: true }, k6Cpu: { meanCores: 1.7, peakCores: 1.9, hostBusy: 0.9, suspect: true } })],
+    capacity: capacityFrom([step(40, 40), step(50, 49), step(60, 52, 1400)]),
+    runLimits: { containers: [], logEvents: [], causes: ["12 5xx response(s) at 100 VUs"] },
+  });
+  const klant = run({
+    levels: [level(10, 60), level(100, 60)],
+    capacity: capacityFrom([step(40, 40), step(50, 50), step(60, 60), step(80, 80), step(100, 70, 2000)]),
+    runLimits: { containers: [], logEvents: [], causes: [] },
+  });
+
+  it("divides the component's req/s by the reference's and writes the halves", () => {
+    expect(throughputRatio(30, 60)).toBe(0.5);
+    expect(throughputRatio(30, 0)).toBeNull();
+    expect(stabilityCell(level(10, 40))).toBe("40 / 40");
+    expect(stabilityCell(own.levels![1])).toBe("36 / 24 drops 33%");
+    expect(stabilityCell(level(1, 1, { stability: { firstHalf: 0.3, secondHalf: 0.3, change: null, unstable: null } }))).toBe("0.3 / 0.3 (too few requests)");
+    expect(stabilityCell(null)).toBe("-");
+  });
+
+  it("writes a row per level with the ratio, errors, 5xx and k6 suspect levels", () => {
+    const lines = levelMarkdown("a/b", own, [{ url: "https://github.com/maykinmedia/open-klant", run: klant }], [1, 10, 100]);
+    expect(lines[0]).toBe("| VUs | a/b req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | maykinmedia/open-klant req/s | ratio | p95 ms | errors | req/s 1st / 2nd half |");
+    expect(lines).toContain("| 10 | 40 | 100 / 400 / 800 | 0% | 0 | 40 / 40 | 60 | 0.67 | 400 | 0% | 60 / 60 |");
+    expect(lines).toContain("| 100 | 30 (k6 suspect) | 100 / 400 / 800 | 2% | 12 | 36 / 24 drops 33% | 60 | 0.5 | 400 | 0% | 60 / 60 |");
+    expect(lines.some((line) => line.startsWith("| 1 |"))).toBe(false);
+  });
+
+  it("adds the capacity with ratios and the limits each run ran into", () => {
+    const markdown = referenceMarkdown("https://github.com/a/b", own, [{ url: "https://github.com/maykinmedia/open-klant", run: klant }, { url: "https://github.com/c/d", run: null }], [10, 100]);
+    expect(markdown).toContain("#### Per level, every operation together");
+    expect(markdown).toContain("#### Capacity");
+    expect(markdown).toContain("| a/b | 50 | - | 50 req/s; broke at 60 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 52 req/s, worst p95 1400 ms, 0% errors) |");
+    expect(markdown).toContain("| maykinmedia/open-klant | 80 | 0.63 | 80 req/s; broke at 100 req/s:");
+    expect(markdown).toContain("| c/d | - | - | not measured |");
+    expect(markdown).toContain("- a/b: 12 5xx response(s) at 100 VUs");
+    expect(markdown).toContain("  - k6 may have limited the load at 100 VUs (k6 1.7 cores)");
+    expect(markdown).toContain("- maykinmedia/open-klant: no OOM kill, restart, logged limit, 5xx or lost request");
+  });
+
+  it("leaves the matrix sections out for runs without them", () => {
+    const markdown = referenceMarkdown("https://github.com/a/b", run(), [{ url: "https://github.com/c/d", run: run() }], [1, 10]);
+    expect(markdown).not.toContain("#### Per level");
+    expect(markdown).not.toContain("#### Capacity");
+    expect(markdown).toContain("- a/b: not read");
   });
 });

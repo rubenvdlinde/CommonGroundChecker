@@ -85,9 +85,10 @@ jobs:
     needs: plan
     if: needs.plan.outputs.repositories != '[]'
     runs-on: ubuntu-24.04-arm
-    # Building an image, seeding and three load periods take 10 to 30 minutes per component; a Nextcloud app with OpenRegister can take longer.
-    # The reference components run after the component in the same job, one after the other.
-    timeout-minutes: 180
+    # Per run: building or starting, seeding, a warm-up, four levels of 60 s (1, 10, 50 and 100 virtual users) and the
+    # capacity steps of 30 s until one misses the bar. The reference components run after the component in the same job,
+    # one after the other, so the comparison stays on one machine; the job limit of the runner is 6 hours.
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -199,7 +200,7 @@ jobs:
   baseline:
     if: inputs.baseline
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       # The same images, limits, deployment levers, login (an app password) and load as a Nextcloud app in scripts/benchmark (src/lib/performance).
       # The compose file and the lever check come from the runner itself (--baseline-compose, --check-levers); these names are for the result.
@@ -212,6 +213,8 @@ jobs:
       CURL_IMAGE: curlimages/curl:8.11.1
       K6_IMAGE: grafana/k6:1.4.2
       PROJECT: benchmark-baseline
+      # The same levels of virtual users as the runner's DEFAULT_LOAD.
+      VUS: "[1,10,50,100]"
       # Generic Nextcloud endpoints: the PHP entry point without the app framework, an OCS call through the full login, the logged-in user, and an OpenRegister list route through the app framework.
       ENDPOINTS: >-
         ["/status.php",
@@ -338,10 +341,10 @@ jobs:
               --variable %CGC_LOGIN --expand-user '{{CGC_LOGIN}}' -H 'OCS-APIRequest: true' -H 'Accept: application/json' \
               -o /dev/null -w "probe $endpoint: %{http_code}, %{size_download} bytes\n" "http://nextcloud$endpoint" < /dev/null | tee "$out/probe.txt"
             AUTH=$(jq -cn --arg password "$APP_PASSWORD" '{type: "basic", user: "admin", password: $password}') \
-            docker run --rm --name "$PROJECT-k6-$index" --network "$PROJECT-default" --cpus 2 --memory 1g -u "$(id -u)" \
+            docker run --rm --name "$PROJECT-k6-$index" --network "$PROJECT-default" --cpus 2 --memory 2g -u "$(id -u)" \
               -v "$PWD/scripts/benchmark/k6:/scripts:ro" -v "$out:/out" \
               -e MODE=load -e SCENARIO=generic-openapi-get -e OBJECTS=0 -e OPERATIONS='["list"]' \
-              -e WARMUP=30 -e DURATION=60 -e VUS='[1,10]' \
+              -e WARMUP=30 -e DURATION=60 -e VUS="$VUS" \
               -e AUTH \
               -e PATHS="$(jq -cn --arg p "$endpoint" '[$p]')" \
               -e BASE_URL=http://nextcloud -e SEED=cgc-benchmark-1 \
@@ -362,14 +365,15 @@ jobs:
               probe = (out / "probe.txt").read_text().strip() if (out / "probe.txt").exists() else None
               summary = out / "summary.json"
               metrics = json.loads(summary.read_text())["metrics"] if summary.exists() else {}
-              for vus in (1, 10):
+              for vus in json.loads(os.environ["VUS"]):
                   tag = f"{{phase:vus{vus},op:list}}"
                   duration = metrics.get(f"http_req_duration{tag}", {}).get("values", {})
                   reqs = metrics.get(f"http_reqs{tag}", {}).get("values", {})
                   failed = metrics.get(f"http_req_failed{tag}", {}).get("values", {})
                   rows.append({
                       "endpoint": endpoint, "probe": probe, "vus": vus,
-                      "requests": reqs.get("count"), "throughput": reqs.get("rate"),
+                      # k6's rate divides by the whole test; the level ran 60 s.
+                      "requests": reqs.get("count"), "throughput": (reqs.get("count") or 0) / 60 if reqs.get("count") is not None else None,
                       "errorRate": failed.get("rate"),
                       "p50Ms": duration.get("p(50)"), "p95Ms": duration.get("p(95)"), "p99Ms": duration.get("p(99)"),
                   })
@@ -387,7 +391,7 @@ jobs:
               },
               "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
               "limits": {"cpus": 2, "memoryMb": 2048},
-              "load": {"warmupSeconds": 30, "durationSeconds": 60, "vus": [1, 10], "k6": os.environ["K6_IMAGE"].split(":")[1]},
+              "load": {"warmupSeconds": 30, "durationSeconds": 60, "vus": json.loads(os.environ["VUS"]), "k6": os.environ["K6_IMAGE"].split(":")[1]},
               "runner": json.loads((tmp / "runner.json").read_text()),
               "endpoints": rows,
           }

@@ -2,8 +2,8 @@
  * Benchmarks components and writes performance.json next to their scan data.
  *
  *   npm run benchmark -- --only URL [--only URL]... [--data DIR] [--work DIR]
- *       [--objects N] [--warmup S] [--duration S] [--vus 1,10] [--ref REF]
- *       [--project-prefix NAME] [--keep] [--no-rate] [--results DIR]
+ *       [--objects N] [--warmup S] [--duration S] [--vus 1,10,50,100] [--ref REF]
+ *       [--project-prefix NAME] [--keep] [--no-rate] [--no-capacity] [--results DIR]
  *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
  *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
  *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
@@ -27,7 +27,10 @@
  * file, built at that commit), with the same CPU and memory limits for every
  * service, wait until the API answers, seed --objects objects through the
  * API, and run k6 inside the component's network: a warm-up that is left out,
- * then --duration seconds per number of virtual users. The run is stored in
+ * then --duration seconds per number of virtual users, then the capacity
+ * steps (the same operation mix at a fixed arrival rate per step, until a step
+ * misses the bar; --no-capacity skips them). After the load the runner reads
+ * every container's OOM kills, restarts and logged limits. The run is stored in
  * <data>/repositories/<host>/<owner>/<repo>/performance.json and, unless
  * --no-rate, the performance criterion and the ratings in latest.json are
  * updated. With --results DIR the run goes to DIR/repositories/... instead and
@@ -76,7 +79,29 @@ import {
   type ComposeConfig,
   type DeploymentChoice,
 } from "../../src/lib/performance/deployment";
-import { parseK6Summary, parseMemoryMb } from "../../src/lib/performance/k6Summary";
+import { droppedIterations, parseK6Summary, parseMemoryMb, parsePhase } from "../../src/lib/performance/k6Summary";
+import {
+  APDEX_T_MS,
+  CAPACITY_STEPS,
+  CAPACITY_STEP_SECONDS,
+  PHASE_PAUSE_SECONDS,
+  capacityFrom,
+  capacityVus,
+  cpuInWindow,
+  describeCapacity,
+  hostBusyBetween,
+  judgeStep,
+  namedCauses,
+  parseContainerStates,
+  parseCpuPercent,
+  parseOomKills,
+  parseProcStat,
+  phaseWindows,
+  scanLogForLimits,
+  scenariosStart,
+  type CpuSample,
+} from "../../src/lib/performance/matrix";
+import { describeServerLimits, parseApacheMpm, parsePgbouncerLimits } from "../../src/lib/performance/serverLimits";
 import {
   appObjectTarget,
   findAppRegisterConfigs,
@@ -90,7 +115,7 @@ import {
   type RejectedSchema,
 } from "../../src/lib/performance/appObjects";
 import { chooseScenario, genericReadFailed, splitProbedEndpoints, type ScenarioAuth, type ScenarioChoice, type SkippedEndpoint } from "../../src/lib/performance/scenarios";
-import type { BenchmarkLoad, BenchmarkRun, MachineInfo } from "../../src/lib/performance/types";
+import type { BenchmarkLoad, BenchmarkRun, CapacityResult, CapacityStep, LevelStats, LogLimitEvent, MachineInfo, RunLimits } from "../../src/lib/performance/types";
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
 import { withPerformanceResult } from "../../src/lib/performance/apply";
@@ -144,6 +169,8 @@ export interface BenchmarkArgs {
   prefix: string;
   keep: boolean;
   rate: boolean;
+  /** Run the capacity steps after the levels */
+  capacity: boolean;
 }
 
 export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
@@ -161,6 +188,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     prefix: "benchmark",
     keep: false,
     rate: true,
+    capacity: true,
   };
   const value = (i: number, flag: string): string => {
     const v = argv[i + 1];
@@ -186,6 +214,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     else if (a === "--project-prefix") args.prefix = value(i++, a).replace(/[^a-z0-9-]/g, "");
     else if (a === "--keep") args.keep = true;
     else if (a === "--no-rate") args.rate = false;
+    else if (a === "--no-capacity") args.capacity = false;
     else if (a === "--list") args.mode = "list";
     else if (a === "--apply-only") args.mode = "apply";
     else if (a === "--plan") args.mode = "plan";
@@ -200,6 +229,7 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
   }
   if (args.mode === "run" && args.only.length === 0) throw new Error("give at least one --only URL");
   if (args.mode === "baseline-compose" && !args.appDir) throw new Error("--baseline-compose needs --app-dir");
+  if (args.capacity) args.load.capacity = { steps: [...CAPACITY_STEPS], stepSeconds: CAPACITY_STEP_SECONDS };
   return args;
 }
 
@@ -419,6 +449,8 @@ interface Started {
   authDescription?: string;
   /** Counts the PHP sessions the deployment holds, where it keeps them in Redis */
   sessions?: () => Promise<number | null>;
+  /** The server limits in effect (worker counts, memory_limit, pool sizes), in words */
+  serverLimits?: () => Promise<string>;
   down: () => Promise<void>;
 }
 
@@ -686,6 +718,72 @@ async function sessionKeys(project: string): Promise<number | null> {
   return result.code === 0 ? countSessionKeys(result.stdout) : null;
 }
 
+/**
+ * The limits the Nextcloud deployment runs with, read from the running
+ * containers: Apache's MPM settings as the image ships them, PHP's
+ * memory_limit, PgBouncer's pool sizes and Postgres' max_connections.
+ */
+async function readServerLimits(project: string, workDir: string): Promise<string> {
+  const env = { PGPASSWORD: "nextcloud" };
+  const [apacheV, mpmConf, memory, pgbouncer, maxConnections] = await Promise.all([
+    docker(["exec", `${project}-nextcloud`, "apache2ctl", "-V"], { timeoutMs: PROBE_TIMEOUT_MS }),
+    docker(["exec", `${project}-nextcloud`, "sh", "-c", "cat /etc/apache2/mods-enabled/mpm_*.conf"], { timeoutMs: PROBE_TIMEOUT_MS }),
+    docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "-r", 'echo ini_get("memory_limit");'], { timeoutMs: PROBE_TIMEOUT_MS }),
+    docker(["exec", "-e", "PGPASSWORD", `${project}-db`, "psql", "-h", "pgbouncer", "-U", "nextcloud", "-d", "pgbouncer", "-A", "-F", "|", "-P", "footer=off", "-c", "SHOW CONFIG"], { timeoutMs: PROBE_TIMEOUT_MS, env }),
+    docker(["exec", "-e", "PGPASSWORD", `${project}-db`, "psql", "-U", "nextcloud", "-d", "nextcloud", "-At", "-c", "SHOW max_connections"], { timeoutMs: PROBE_TIMEOUT_MS, env }),
+  ]);
+  await writeFile(
+    path.join(workDir, "server-limits.log"),
+    redactor.redact(
+      [
+        `apache2ctl -V: exit ${apacheV.code}\n${apacheV.stdout}${apacheV.stderr}`,
+        `mpm_*.conf: exit ${mpmConf.code}\n${mpmConf.stdout}${mpmConf.stderr}`,
+        `memory_limit: exit ${memory.code} ${memory.stdout} ${memory.stderr}`,
+        `SHOW CONFIG: exit ${pgbouncer.code}\n${pgbouncer.stdout}${pgbouncer.stderr}`,
+        `max_connections: exit ${maxConnections.code} ${maxConnections.stdout} ${maxConnections.stderr}`,
+      ].join("\n")
+    )
+  );
+  const mpm = parseApacheMpm(apacheV.stdout, mpmConf.stdout);
+  return describeServerLimits({
+    mpm: mpm.mpm,
+    mpmDirectives: mpm.directives,
+    phpMemoryLimit: memory.code === 0 ? memory.stdout.trim() : null,
+    pgbouncer: parsePgbouncerLimits(pgbouncer.stdout),
+    postgresMaxConnections: maxConnections.code === 0 ? maxConnections.stdout.trim() : null,
+  });
+}
+
+/**
+ * The limits the run ran into: per container of the project (also stopped
+ * ones) whether it was OOM-killed, how many processes its cgroup killed for
+ * memory, its restarts, whether it stopped during the load, and the limits its
+ * log names from the start of the load on.
+ */
+async function readRunLimits(project: string, loadStartMs: number, levels: LevelStats[], workDir: string): Promise<RunLimits> {
+  const ids = (await docker(["ps", "-aq", "--no-trunc", "--filter", `label=com.docker.compose.project=${project}`])).stdout.split("\n").filter(Boolean);
+  if (ids.length === 0) return { containers: [], logEvents: [], causes: namedCauses([], [], levels) };
+  const oomKillEvents: Record<string, number | null> = {};
+  for (const id of ids) {
+    // cgroup v2 with the systemd driver (GitHub's runners), else the cgroupfs layout.
+    const events = (await readText(`/sys/fs/cgroup/system.slice/docker-${id}.scope/memory.events`)) ?? (await readText(`/sys/fs/cgroup/docker/${id}/memory.events`));
+    oomKillEvents[id] = events === null ? null : parseOomKills(events);
+  }
+  const inspected = await docker(["inspect", ...ids]);
+  const containers = parseContainerStates(inspected.stdout, loadStartMs, oomKillEvents);
+  const logEvents: LogLimitEvent[] = [];
+  const since = new Date(loadStartMs).toISOString();
+  const logLines: string[] = [];
+  for (const container of containers) {
+    const logs = await docker(["logs", "--since", since, container.name], { timeoutMs: PROBE_TIMEOUT_MS });
+    const found = scanLogForLimits(container.name, redactor.redact(`${logs.stdout}\n${logs.stderr}`));
+    logEvents.push(...found);
+    logLines.push(`${container.name}: ${JSON.stringify(container)} ${found.map((event) => `${event.limit} x${event.count}`).join(", ")}`);
+  }
+  await writeFile(path.join(workDir, "run-limits.log"), logLines.join("\n"));
+  return { containers, logEvents, causes: namedCauses(containers, logEvents, levels) };
+}
+
 async function startNextcloudApp(
   appId: string,
   dir: string,
@@ -753,6 +851,7 @@ async function startNextcloudApp(
     setupAuth,
     authDescription,
     sessions: () => sessionKeys(project),
+    serverLimits: () => readServerLimits(project, workDir),
     down,
   };
 }
@@ -982,7 +1081,43 @@ async function appObjectCandidates(
   return found;
 }
 
-async function k6(started: Started, workDir: string, env: Record<string, string>, label: string): Promise<{ summary: unknown; peakMb: number | null }> {
+interface K6Result {
+  summary: unknown;
+  peakMb: number | null;
+  /** k6's CPU and the host's while it ran */
+  cpu: CpuSample[];
+  /** When the scenarios began (the end of setup), epoch ms; null when the log does not say */
+  scenariosStartMs: number | null;
+}
+
+/** Samples the k6 container's CPU (docker stats) and the host's (/proc/stat) about once a second until stopped. */
+function sampleCpu(container: string): { stop: () => Promise<CpuSample[]> } {
+  const samples: CpuSample[] = [];
+  let sampling = true;
+  const loop = (async () => {
+    let previous = parseProcStat((await readText("/proc/stat")) ?? "");
+    while (sampling) {
+      const stats = await docker(["stats", "--no-stream", "--format", "{{.CPUPerc}}", container], { timeoutMs: 15_000 });
+      const now = parseProcStat((await readText("/proc/stat")) ?? "");
+      samples.push({
+        at: Date.now(),
+        k6Cores: stats.code === 0 ? parseCpuPercent(stats.stdout) : null,
+        hostBusy: previous && now ? hostBusyBetween(previous, now) : null,
+      });
+      previous = now;
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  })();
+  return {
+    stop: async () => {
+      sampling = false;
+      await loop;
+      return samples;
+    },
+  };
+}
+
+async function k6(started: Started, workDir: string, env: Record<string, string>, label: string): Promise<K6Result> {
   const outDir = path.join(workDir, `k6-${label}`);
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
@@ -997,8 +1132,10 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
       await new Promise((resolve) => setTimeout(resolve, 5000));
     }
   })();
+  const cpu = sampleCpu(name);
+  // 2 GB: up to 400 virtual users in a capacity step.
   const result = await docker([
-    "run", "--rm", "--name", name, "--network", started.network, "--cpus", "2", "--memory", "1g",
+    "run", "--rm", "--name", name, "--network", started.network, "--cpus", "2", "--memory", "2g",
     "-u", `${process.getuid?.() ?? 0}`,
     "-v", `${path.join(HERE, "k6")}:/scripts:ro`, "-v", `${outDir}:/out`,
     // Values go through the environment, so a login never appears on the command line.
@@ -1007,11 +1144,55 @@ async function k6(started: Started, workDir: string, env: Record<string, string>
   ], { env: variables });
   sampling = false;
   await sampler;
+  const cpuSamples = await cpu.stop();
   await writeFile(path.join(workDir, `k6-${label}.log`), redactor.redact(`${result.stdout}\n${result.stderr}`));
   // k6 can fail to run handleSummary on a loaded host; the summary export then still has the figures.
   const summary = (await readText(path.join(outDir, "summary.json"))) ?? (await readText(path.join(outDir, "export.json")));
   if (!summary) throw new Error(`k6 ${label} wrote no summary (exit ${result.code}): ${redactor.redact(result.stderr).trim().slice(-600)}`);
-  return { summary: JSON.parse(summary), peakMb };
+  return { summary: JSON.parse(summary), peakMb, cpu: cpuSamples, scenariosStartMs: scenariosStart(`${result.stdout}\n${result.stderr}`) };
+}
+
+/**
+ * The capacity steps: the operation mix at a fixed arrival rate per step,
+ * CAPACITY_STEPS from low to high, each its own k6 run, until a step misses
+ * the bar. Each step creates objects with numbers of its own.
+ */
+async function capacitySteps(url: string, started: Started, workDir: string, common: Record<string, string>, ctx: string, operations: number): Promise<CapacityResult> {
+  const steps: CapacityStep[] = [];
+  for (const [index, target] of CAPACITY_STEPS.entries()) {
+    const vus = capacityVus(target, operations);
+    const result = await k6(
+      started,
+      workDir,
+      {
+        ...common,
+        MODE: "rate",
+        CTX: ctx,
+        RATE: String(target),
+        DURATION: String(CAPACITY_STEP_SECONDS),
+        PRE_VUS: String(vus.preAllocated),
+        MAX_VUS: String(vus.max),
+        CREATE_OFFSET: String((100 + index) * 1_000_000),
+      },
+      `rate${target}`
+    );
+    const phase = `rate${target}`;
+    const stats = parsePhase(result.summary, phase, CAPACITY_STEP_SECONDS);
+    if (!stats) {
+      log(`${url}: capacity step ${target} req/s measured no request; stopping the steps`);
+      break;
+    }
+    const start = result.scenariosStartMs;
+    const k6Cpu = start !== null ? cpuInWindow(result.cpu, start, start + CAPACITY_STEP_SECONDS * 1000) : undefined;
+    const step = judgeStep(target, { ...stats, ...(k6Cpu ? { k6Cpu } : {}) }, droppedIterations(result.summary, phase));
+    steps.push(step);
+    log(
+      `${url}: capacity step ${target} req/s: reached ${step.throughput} req/s, worst p95 ${Math.round(step.worstOperationP95Ms)} ms, ${(step.errorRate * 100).toFixed(2)}% errors, ${step.droppedIterations} dropped, k6 ${k6Cpu?.meanCores ?? "?"} cores: ${step.passed ? "passed" : `broke on ${step.broke.join(", ")}`}`
+    );
+    if (!step.passed) break;
+    await new Promise((resolve) => setTimeout(resolve, PHASE_PAUSE_SECONDS * 1000));
+  }
+  return capacityFrom(steps);
 }
 
 interface Plan {
@@ -1187,6 +1368,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
         WARMUP: String(args.load.warmupSeconds),
         DURATION: String(args.load.durationSeconds),
         VUS: JSON.stringify(args.load.vus),
+        APDEX_T_MS: String(APDEX_T_MS),
       },
       "load"
     );
@@ -1205,10 +1387,34 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
         `${Math.round(failed * 100)}% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.`
       );
     }
+    const loadStartMs = load.scenariosStartMs ?? Date.now();
+    const windows = phaseWindows(loadStartMs, args.load.warmupSeconds, args.load.durationSeconds, args.load.vus);
+    const levels: LevelStats[] = [];
+    for (const count of args.load.vus) {
+      const stats = parsePhase(load.summary, `vus${count}`, args.load.durationSeconds);
+      const window = windows.find((entry) => entry.phase === `vus${count}`);
+      if (!stats) continue;
+      const k6Cpu = load.scenariosStartMs !== null && window ? cpuInWindow(load.cpu, window.start, window.end) : undefined;
+      levels.push({ ...stats, vus: count, ...(k6Cpu ? { k6Cpu } : {}) });
+      log(
+        `${url}: ${count} VUs: ${stats.throughput} req/s, p95 ${Math.round(stats.p95Ms)} ms, ${(stats.errorRate * 100).toFixed(2)}% errors, ${stats.serverErrors} 5xx, halves ${stats.stability.firstHalf}/${stats.stability.secondHalf} req/s, k6 ${k6Cpu?.meanCores ?? "?"} cores${k6Cpu?.suspect ? " (suspect)" : ""}`
+      );
+    }
+    let capacity: CapacityResult | null = null;
+    if (args.capacity) {
+      await new Promise((resolve) => setTimeout(resolve, PHASE_PAUSE_SECONDS * 1000));
+      log(`${url}: capacity steps of ${CAPACITY_STEP_SECONDS} s from ${CAPACITY_STEPS[0]} req/s`);
+      capacity = await capacitySteps(url, started, workDir, common, JSON.stringify(seeded.setupData), choice.scenario.operations.length);
+      log(`${url}: capacity ${describeCapacity(capacity)}`);
+    }
+    const runLimits = await readRunLimits(started.project, loadStartMs, levels, workDir);
+    for (const cause of runLimits.causes) log(`${url}: limit: ${cause}`);
+    const serverLimits = started.serverLimits ? await started.serverLimits() : null;
+    if (serverLimits) log(`${url}: server limits ${serverLimits}`);
     return {
       ...base,
       scenario,
-      deployment: started.deployment,
+      deployment: serverLimits ? { ...started.deployment, detail: `${started.deployment.detail}; ${serverLimits}` } : started.deployment,
       auth: authUsed,
       ...(probed && probed.skipped.length > 0 ? { skippedEndpoints: probed.skipped } : {}),
       dataset: { objects: Number(common.OBJECTS), seed: DATASET_SEED },
@@ -1217,6 +1423,9 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       memory: atRestMb !== null && load.peakMb !== null ? { atRestMb, underLoadMb: load.peakMb } : null,
       ...(started.sessions ? { sessions: { beforeLoad: sessionsBefore, afterLoad: sessionsAfter } } : {}),
       operations: measured.operations,
+      levels,
+      capacity,
+      runLimits,
     };
   } catch (error) {
     return notMeasured(error instanceof NotMeasured ? error.message : `the benchmark failed: ${(error as Error).message.slice(0, 400)}`, {

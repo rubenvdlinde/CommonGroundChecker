@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { addRun, checkPerformance, currentRun, parsePerformanceFile } from "@/lib/performance/check";
 import { computeRatings, criterionRating } from "@/lib/ratings";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "@/lib/checkers/config";
-import { run } from "./fixtures";
+import { run, stats } from "./fixtures";
 
 const NOW = new Date("2026-12-10T00:00:00Z");
 const COMMIT = "a".repeat(40);
@@ -23,6 +23,15 @@ describe("checkPerformance", () => {
     expect(result.aspectRatings).toEqual({ "response-time": 3.6, "error-rate": 5.5 });
     expect(result.message).toContain("list p95 100 ms");
     expect(result.performance?.commit).toBe(COMMIT);
+  });
+
+  it("rates the level of 10 virtual users, also when heavier levels were measured", () => {
+    const heavy = run();
+    heavy.operations.push(stats("list", 50, 5000, 0.5), stats("list", 100, 9000, 0.9));
+    const result = checkPerformance({ schemaVersion: 1, runs: [heavy] }, { commit: COMMIT, now: NOW });
+    expect(result.rating).toBe(4.1);
+    expect(result.aspectRatings).toEqual({ "response-time": 3.6, "error-rate": 5.5 });
+    expect(result.message).toContain("10 virtual users");
   });
 
   it("keeps a run of another commit for eight days, and says so", () => {
