@@ -1,5 +1,5 @@
 // OpenRegister objects API: a register and schema created through the API, objects created in them.
-import { call, expectStatus, json, collectIds, OBJECTS, SEED } from "../lib.js";
+import { call, expectStatus, json, collectIds, OBJECTS, SEED, LEAN_ENTRY } from "../lib.js";
 
 const API = "/index.php/apps/openregister/api";
 const HEADERS = { "OCS-APIRequest": "true" };
@@ -42,8 +42,11 @@ export function setup() {
   return { register: register.id, schema: schema.id };
 }
 
+// With the lean entry the load calls the v2 path, which the web-server rule sends to OpenRegister's lean.php.
+const LEAN_OBJECTS = "/apps/openregister/api/v2/objects";
+
 function base(ctx) {
-  return `${API}/objects/${ctx.register}/${ctx.schema}`;
+  return `${LEAN_ENTRY ? LEAN_OBJECTS : `${API}/objects`}/${ctx.register}/${ctx.schema}`;
 }
 
 export function create(i, ctx) {

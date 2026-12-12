@@ -1,3 +1,4 @@
+import type { LeanEntryRecord } from "./leanEntry";
 import type { NextcloudConfigEntry } from "./nextcloudConfig";
 
 /** The operations a benchmark scenario measures. */
@@ -170,6 +171,8 @@ export interface BenchmarkRun {
   runId?: string;
   /** Nextcloud settings applied before the load (a feature flag); absent or empty for a default run */
   nextcloudConfig?: NextcloudConfigEntry[];
+  /** A deployment variant beside the default, such as OpenRegister's documented lean entry; never graded */
+  deploymentVariant?: LeanEntryRecord;
   commit: string;
   measuredAt: string;
   /** Set when the component could not be benchmarked; every figure below is then absent */

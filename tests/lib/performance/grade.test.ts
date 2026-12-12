@@ -127,3 +127,12 @@ describe("gradePerformance", () => {
     expect(gradeMarkdown("c/d", null)).toBe("| c/d | - | - | - | - | - | - |");
   });
 });
+
+describe("the grade of a run on another setup", () => {
+  it("is shown as what it would be, never as the official grade", () => {
+    const variant = { name: "documented lean entry" as const, rule: [], switches: [], preflight: { leanPhp: true, trustedDomain: "", dataDirWritable: true, fullStackRequest: "" }, probe: { difference: null, v2Entry: "lean" }, entryCounts: {}, leanShare: 1, deviations: [] };
+    const lean = run({ operations: [stats("list", 1, 40)], levels: [level(10, 1000, 0, 0)], deploymentVariant: variant });
+    expect(gradeMarkdown("a/b", lean)).toBe("| a/b (documented lean entry, not graded) | would be: 5 | would be: 5 | list 40 ms 5 | would be: 5 | 1.00 Excellent | 50: -, 100: - |");
+    expect(gradeMarkdown("a/b", run({ operations: [stats("list", 1, 40)], levels: [level(10, 1000, 0, 0)] }))).toBe("| a/b | 5 | 5 | list 40 ms 5 | 5 | 1.00 Excellent | 50: -, 100: - |");
+  });
+});

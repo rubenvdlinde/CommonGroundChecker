@@ -1,15 +1,18 @@
 // OpenRegister objects API on the register a Nextcloud app ships: objects generated from one of its schemas.
 // The runner picks the candidate schemas (src/lib/performance/appObjects.ts) and passes them in CANDIDATES;
 // the seed uses the first one that accepts a generated object.
-import { call, json, collectIds, OBJECTS, SEED } from "../lib.js";
+import { call, json, collectIds, OBJECTS, SEED, LEAN_ENTRY } from "../lib.js";
 
 const API = "/index.php/apps/openregister/api";
 const HEADERS = { "OCS-APIRequest": "true" };
 const PAGE = 20;
 const CANDIDATES = JSON.parse(__ENV.CANDIDATES || "[]");
 
+// With the lean entry the load calls the v2 path, which the web-server rule sends to OpenRegister's lean.php.
+const LEAN_OBJECTS = "/apps/openregister/api/v2/objects";
+
 function base(ctx) {
-  return `${API}/objects/${ctx.register}/${ctx.schema}`;
+  return `${LEAN_ENTRY ? LEAN_OBJECTS : `${API}/objects`}/${ctx.register}/${ctx.schema}`;
 }
 
 function unique(i) {

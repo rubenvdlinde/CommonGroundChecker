@@ -1,3 +1,4 @@
+import type { EntryCounts } from "./leanEntry";
 import { stabilityOf } from "./matrix";
 import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type OperationStats, type PhaseStats } from "./types";
 
@@ -108,6 +109,18 @@ export function parsePhase(raw: unknown, phase: string, durationSeconds: number)
     },
     stability: stabilityOf(count({ half: "1" }, "http_reqs"), count({ half: "2" }, "http_reqs"), durationSeconds),
   };
+}
+
+/** Answers per operation by their X-OpenRegister-Entry header, from a run with the lean entry. */
+export function parseEntryCounts(raw: unknown): EntryCounts {
+  const values = lookup(raw);
+  const counts: EntryCounts = {};
+  for (const operation of BENCHMARK_OPERATIONS) {
+    const count = (entry: string) => values("cgc_entry", { op: operation, entry })?.count ?? 0;
+    const found = { leanMinimal: count("lean-minimal"), lean: count("lean"), none: count("none") };
+    if (found.leanMinimal + found.lean + found.none > 0) counts[operation] = found;
+  }
+  return counts;
 }
 
 /** Iterations k6 dropped in a scenario because every virtual user was busy. */

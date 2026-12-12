@@ -2,7 +2,9 @@
  * Same-machine comparison: a component and the reference components that ran
  * after it in the same job, on the same runner, under the same limits and load.
  */
-import { GRADE_NOTE, GRADE_TABLE_HEADER, gradeMarkdown } from "./grade";
+import { GRADE_NOTE, GRADE_TABLE_HEADER, apdex, gradeMarkdown } from "./grade";
+import { LEAN_ENTRY_LABEL, type LeanEntryRecord } from "./leanEntry";
+import { describeSetup } from "./setup";
 import { STABILITY_DROP, describeCapacity } from "./matrix";
 import { describeNextcloudConfig } from "./nextcloudConfig";
 import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type BenchmarkRun, type LevelStats, type OperationStats } from "./types";
@@ -165,6 +167,62 @@ export function limitsMarkdown(componentName: string, component: BenchmarkRun | 
   return lines;
 }
 
+/** The label, the rule, the switches and the proof of a run with the documented lean entry. */
+export function leanEntryMarkdown(variant: LeanEntryRecord): string[] {
+  const lines = [
+    `**Measured ${LEAN_ENTRY_LABEL}.**`,
+    "",
+    `Rule in the root .htaccess: \`${variant.rule.join(" / ")}\`. Switches: ${variant.switches.map((entry) => `\`${entry}\``).join(", ")}.`,
+    `Preflight: lean.php ${variant.preflight.leanPhp ? "present" : "missing"}, trusted domain ${variant.preflight.trustedDomain}, data directory writable ${variant.preflight.dataDirWritable}, full-stack request: ${variant.preflight.fullStackRequest}. Probe: v2 ${variant.probe.difference ? `differs from v1 (${variant.probe.difference})` : "answers as v1"}, X-OpenRegister-Entry ${variant.probe.v2Entry}.`,
+    "",
+    "| operation | lean-minimal | lean | no header |",
+    "|---|---|---|---|",
+  ];
+  for (const [operation, count] of Object.entries(variant.entryCounts)) {
+    if (count) lines.push(`| ${operation} | ${count.leanMinimal} | ${count.lean} | ${count.none} |`);
+  }
+  lines.push("", `Answers with a lean header: ${variant.leanShare === null ? "-" : `${Math.round(variant.leanShare * 1000) / 10}%`}${variant.deviations.length > 0 ? `; not as the guide says: ${variant.deviations.join("; ")}` : "; reads lean-minimal and creates lean, as the guide says"}.`, "");
+  return lines;
+}
+
+/**
+ * The default run and a run on another setup (the lean entry, a Nextcloud
+ * setting) of one component side by side: per level req/s, p95 and Apdex, the
+ * p95 per operation at 1 user, and the official grade against what the other
+ * setup's grade would be.
+ */
+export function setupComparisonMarkdown(componentName: string, defaultRun: BenchmarkRun | null, otherRun: BenchmarkRun | null, vus: number[]): string[] {
+  if (!defaultRun || !otherRun || defaultRun.notMeasured || otherRun.notMeasured) return [];
+  const other = describeSetup(otherRun);
+  const lines = [
+    `#### ${componentName}: default setup against ${other}`,
+    "",
+    `Default: run ${defaultRun.runId ?? "unknown"}, ${defaultRun.ref ?? "scanned commit"} ${defaultRun.commit.slice(0, 12)}. ${other}: run ${otherRun.runId ?? "unknown"}, ${otherRun.ref ?? "scanned commit"} ${otherRun.commit.slice(0, 12)}${defaultRun.commit === otherRun.commit ? " (the same commit)" : " (another commit)"}.`,
+    "",
+    `| VUs | default req/s | ${other} req/s | ratio | default p95 ms | ${other} p95 ms | default Apdex | ${other} Apdex |`,
+    "|---|---|---|---|---|---|---|---|",
+  ];
+  const apdexOf = (level: LevelStats | null) => {
+    const result = level?.apdexCounts ? apdex(level.apdexCounts) : null;
+    return result ? result.index.toFixed(2) : "-";
+  };
+  for (const count of vus) {
+    const a = levelOf(defaultRun, count);
+    const b = levelOf(otherRun, count);
+    if (!a && !b) continue;
+    lines.push(`| ${count} | ${rate(a?.throughput ?? null)} | ${rate(b?.throughput ?? null)} | ${throughputRatio(b?.throughput ?? null, a?.throughput ?? null) ?? "-"} | ${ms(a?.p95Ms ?? null)} | ${ms(b?.p95Ms ?? null)} | ${apdexOf(a)} | ${apdexOf(b)} |`);
+  }
+  lines.push("", `Ratio: ${other} req/s over the default's; above 1 it serves more.`, "", "| operation | default p95 at 1 user, ms | " + other + " p95 at 1 user, ms |", "|---|---|---|");
+  for (const operation of BENCHMARK_OPERATIONS) {
+    const a = find(defaultRun, operation, 1);
+    const b = find(otherRun, operation, 1);
+    if (a || b) lines.push(`| ${operation} | ${ms(a?.p95Ms ?? null)} | ${ms(b?.p95Ms ?? null)} |`);
+  }
+  lines.push("", ...GRADE_TABLE_HEADER, gradeMarkdown(`${componentName} (default, official)`, defaultRun), gradeMarkdown(componentName, otherRun), "");
+  if (otherRun.deploymentVariant) lines.push(...leanEntryMarkdown(otherRun.deploymentVariant));
+  return lines;
+}
+
 function shortName(url: string): string {
   return url.replace(/^https?:\/\/[^/]+\//, "");
 }
@@ -193,6 +251,7 @@ export function referenceMarkdown(componentUrl: string, component: BenchmarkRun 
     .filter((entry): entry is { url: string; run: BenchmarkRun } => entry.run !== null)
     .map((entry) => `${shortName(entry.url)} ${entry.run.ref ?? "scanned commit"} ${entry.run.commit.slice(0, 12)}`);
   if (measured.length > 0) lines.push(`Commits: ${measured.join(", ")}`, "");
+  if (component?.deploymentVariant) lines.push(...leanEntryMarkdown(component.deploymentVariant));
   if (componentNote) lines.push(`The component was ${componentNote}.`, "");
   else if (!component || component.notMeasured) {
     lines.push(`The component was not measured${component?.notMeasured ? `: ${component.notMeasured}` : ""}.`, "");

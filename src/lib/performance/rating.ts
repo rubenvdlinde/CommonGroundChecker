@@ -113,6 +113,8 @@ export function comparisonKey(run: BenchmarkRun): string | null {
     `${run.load.warmupSeconds}+${run.load.durationSeconds}s@${run.load.vus.join(",")}`,
     // A run with Nextcloud settings (a feature flag) compares only with runs of the same settings.
     ...(run.nextcloudConfig && run.nextcloudConfig.length > 0 ? [`config:${describeNextcloudConfig(run.nextcloudConfig)}`] : []),
+    // A run with a deployment variant (the lean entry) compares only with runs of the same variant.
+    ...(run.deploymentVariant ? [`variant:${run.deploymentVariant.name}`] : []),
   ].join("|");
 }
 

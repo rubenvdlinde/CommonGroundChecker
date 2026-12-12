@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { capacityFrom, judgeStep } from "@/lib/performance/matrix";
-import { compareWithReferences, levelMarkdown, p95Ratio, referenceMarkdown, stabilityCell, throughputRatio } from "@/lib/performance/reference";
+import { compareWithReferences, leanEntryMarkdown, levelMarkdown, p95Ratio, referenceMarkdown, setupComparisonMarkdown, stabilityCell, throughputRatio } from "@/lib/performance/reference";
 import type { LevelStats } from "@/lib/performance/types";
 import { run, stats } from "./fixtures";
 
@@ -172,5 +172,41 @@ describe("a component another run measured", () => {
     expect(markdown).toContain("The component was not measured in this run; last earlier result: run 111, 2026-12-12, main 2fa5dca7fd8c.");
     expect(markdown).not.toContain("The component was not measured.");
     expect(markdown).toContain("Nextcloud config of c/d: x=1 (system). Not a default run.");
+  });
+});
+
+describe("the documented lean entry in the summary", () => {
+  const variant = {
+    name: "documented lean entry" as const,
+    rule: ["RewriteEngine On", "RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /custom_apps/openregister/lean.php [QSA,END]"],
+    switches: ["occ config:app:set openregister lean_api_enabled --value=1"],
+    preflight: { leanPhp: true, trustedDomain: "nextcloud listed", dataDirWritable: true, fullStackRequest: "the consumer probe" },
+    probe: { difference: null, v2Entry: "lean-minimal" },
+    entryCounts: { list: { leanMinimal: 600, lean: 0, none: 0 }, create: { leanMinimal: 0, lean: 600, none: 0 } },
+    leanShare: 1,
+    deviations: [],
+  };
+
+  it("labels the run as not graded and shows the header counts", () => {
+    const lines = leanEntryMarkdown(variant);
+    expect(lines[0]).toBe("**Measured with the documented lean entry (not graded; official grade uses the default setup).**");
+    expect(lines).toContain("| list | 600 | 0 | 0 |");
+    expect(lines).toContain("| create | 0 | 600 | 0 |");
+    expect(lines.join("\n")).toContain("Answers with a lean header: 100%; reads lean-minimal and creates lean, as the guide says.");
+    const markdown = referenceMarkdown("https://github.com/ConductionNL/openregister", run({ deploymentVariant: variant, levels: [level(10, 40)] }), [{ url: "https://github.com/c/d", run: run() }], [1]);
+    expect(markdown).toContain("**Measured with the documented lean entry");
+    expect(markdown).toContain("| ConductionNL/openregister (documented lean entry, not graded) |");
+  });
+
+  it("sets the default run and the lean run of one commit side by side", () => {
+    const plain = run({ runId: "1", levels: [level(10, 40)] });
+    const lean = run({ runId: "2", levels: [level(10, 80)], deploymentVariant: variant });
+    const lines = setupComparisonMarkdown("openregister", plain, lean, [10]);
+    expect(lines[0]).toBe("#### openregister: default setup against documented lean entry");
+    expect(lines[2]).toContain("(the same commit)");
+    expect(lines).toContain("| 10 | 40 | 80 | 2 | 400 | 400 | - | - |");
+    expect(lines.some((line) => line.startsWith("| openregister (default, official) |"))).toBe(true);
+    expect(lines.some((line) => line.startsWith("| openregister (documented lean entry, not graded) | would be:"))).toBe(false);
+    expect(setupComparisonMarkdown("x", plain, null, [10])).toEqual([]);
   });
 });
