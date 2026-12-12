@@ -29,7 +29,7 @@ on:
         required: false
         default: "https://github.com/maykinmedia/open-klant https://github.com/open-zaak/open-zaak"
       ref:
-        description: "Measure this git ref of the components instead of their scanned commit: a branch or tag name matched exactly (refs/heads/<name>, then refs/tags/<name>), a full refs/... name, or a commit SHA (with one component in only). OpenRegister follows it as a dependency and in the baseline when it has that branch or tag. Empty: the scanned commit. The references never follow it."
+        description: "Measure this git ref of the components instead of their usual commit: a branch or tag name matched exactly (refs/heads/<name>, then refs/tags/<name>), a full refs/... name, or a commit SHA of 7 to 40 hex characters (an exact branch or tag name wins). A component without it is measured at its usual commit and says why; OpenRegister follows it as a dependency and in the baseline when it has it. The run stops only when no component or dependency has it. Empty: the usual commit. The references never follow it."
         required: false
         default: ""
       lean-entry:
@@ -284,18 +284,12 @@ jobs:
           commit=
           ref=
           if [ -n "$REF" ]; then
-            if printf '%s' "$REF" | grep -Eq '^[0-9a-f]{40}$'; then
-              commit=$REF ref=$REF
+            # The runner resolves the ref as it does for a component: an exact branch or tag first, then a commit SHA of 7 to 40 hex characters that OpenRegister holds.
+            found=$(npm run --silent benchmark -- --resolve-ref "$url" --ref "$REF" | tail -1)
+            if [ -n "$found" ]; then
+              commit=$(printf '%s' "$found" | jq -r .commit) ref=$(printf '%s' "$found" | jq -r .ref)
             else
-              # Exact names only: ls-remote matches a bare name against the tail of every ref (archive/.../main).
-              case "$REF" in refs/*) candidates=$REF ;; *) candidates="refs/heads/$REF refs/tags/$REF" ;; esac
-              listed=$(git ls-remote "$url")
-              for candidate in $candidates; do
-                found=$(printf '%s\n' "$listed" | awk -v want="$candidate^{}" '$2 == want {print $1}')
-                [ -n "$found" ] || found=$(printf '%s\n' "$listed" | awk -v want="$candidate" '$2 == want {print $1}')
-                if [ -n "$found" ]; then commit=$found ref=$candidate; break; fi
-              done
-              [ -n "$commit" ] || echo "OpenRegister has no branch or tag named exactly $REF; the baseline uses the scanned commit."
+              echo "OpenRegister has no branch, tag or commit named $REF; the baseline uses the scanned commit."
             fi
           fi
           if [ -z "$commit" ]; then

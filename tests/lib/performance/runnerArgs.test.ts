@@ -30,3 +30,13 @@ describe("parseBenchmarkArgs --lean-entry", () => {
     expect(parseBenchmarkArgs(["--apply-lean-entry", "benchmark-baseline", "--work", "/tmp/x"])).toMatchObject({ mode: "apply-lean-entry", project: "benchmark-baseline" });
   });
 });
+
+describe("parseBenchmarkArgs --resolve-ref", () => {
+  it("resolves one repository's ref for the baseline", () => {
+    expect(parseBenchmarkArgs(["--resolve-ref", "https://github.com/ConductionNL/openregister", "--ref", "4aefee35"])).toMatchObject({
+      mode: "resolve-ref",
+      only: ["https://github.com/ConductionNL/openregister"],
+      ref: "4aefee35",
+    });
+  });
+});

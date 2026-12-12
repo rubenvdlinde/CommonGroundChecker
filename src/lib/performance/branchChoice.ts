@@ -67,3 +67,8 @@ export function chooseBenchmarkRef(input: {
   }
   return { source: "default-branch", reason: "the head of the default branch: no scan of it yet" };
 }
+
+/** Why a requested ref was not measured in a repository, and what was measured instead. */
+export function requestedRefNotUsed(requestedRef: string, fallbackReason: string): string {
+  return `requested ${requestedRef}, which this repository does not have (no branch, tag or commit of that name); measured instead ${fallbackReason}`;
+}
