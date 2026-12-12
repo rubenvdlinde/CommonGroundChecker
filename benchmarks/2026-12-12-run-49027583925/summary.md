@@ -40,20 +40,21 @@ OpenRegister: df18724638c891f01f5d8dc958e1689474871a07 df18724638c891f01f5d8dc95
 | component | ref | commit | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured | last earlier result (not this run) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | https://github.com/ConductionNL/openregister | df18724638c891f01f5d8dc958e1689474871a07 | df18724638c8 | openregister-objects | list@1 43, search@1 38, read@1 39, create@1 56, list@10 216, search@10 201, read@10 204, create@10 297, list@50 1747, search@50 1384, read@50 1412, create@50 1920, list@100 3878, search@100 2788, read@100 2806, create@100 3958 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4.6 | 4.7 -> 4.5 | Neoverse-N2 |  | - |
-| https://github.com/ConductionNL/dossiq | - | - | openregister-app-objects | - | - | - | 4.6 (unchanged) | Neoverse-V3 | not measured in this run (CPU guard: the job got a Neoverse-V3 runner, not Neoverse-N2) | run 49018381330, 2026-12-12, refs/heads/main fc2ee478eabb |
+| https://github.com/ConductionNL/dossiq | refs/heads/main (has no df18724638c891f01f5d8dc958e1689474871a07) | 550f202ff203 | openregister-app-objects | list@1 52, search@1 43, read@1 46, create@1 94, list@10 277, search@10 242, read@10 264, create@10 495, list@50 3689, search@50 1513, read@50 1622, create@50 3100, list@100 7178, search@100 3135, read@100 3530, create@100 6287 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4.2 | 4.6 -> 4.5 | Neoverse-N2 |  | - |
 
 ### What was measured and why
 
 | component | ref | why | setup | Nextcloud config |
 |---|---|---|---|---|
 | https://github.com/ConductionNL/openregister | df18724638c891f01f5d8dc958e1689474871a07 df18724638c8 | requested with --ref df18724638c891f01f5d8dc958e1689474871a07 | default | default |
+| https://github.com/ConductionNL/dossiq | refs/heads/main 550f202ff203 | requested df18724638c891f01f5d8dc958e1689474871a07, which this repository does not have (no branch, tag or commit of that name); measured instead main: ConductionNL/dossiq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development | default | default |
 
 ### Login and sessions
 
 | component | login | PHP sessions in Redis before / after the load |
 |---|---|---|
 | https://github.com/ConductionNL/openregister | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1005 / 3990 |
-| https://github.com/ConductionNL/dossiq | - | - |
+| https://github.com/ConductionNL/dossiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3214 |
 
 ## Same machine: components against the references
 
@@ -123,7 +124,64 @@ Not published. Response time: stars per operation from its p95 at 1 user (5 at 5
 
 ### ConductionNL/dossiq against the references on the same machine
 
-The component was not measured in this run; last earlier result: run 49018381330, 2026-12-12, refs/heads/main fc2ee478eabb.
+CPU: Neoverse-N2
 
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).
+Commits: ConductionNL/dossiq refs/heads/main 550f202ff203, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
+
+| operation | VUs | ConductionNL/dossiq p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
+|---|---|---|---|---|---|---|---|---|---|
+| list | 1 | 52 | 4.4 | 167 | 7.4 | 3.22 | 237 | 4.5 | 4.59 |
+| list | 10 | 277 | 9.8 | 484 | 16.8 | 1.75 | 809 | 9.4 | 2.93 |
+| list | 50 | 3689 | 9.2 | 1498 | 17.1 | 0.41 | 2639 | 9.5 | 0.72 |
+| list | 100 | 7178 | 9.2 | 3550 | 17.9 | 0.49 | 5788 | 10 | 0.81 |
+| search | 1 | 43 | 4.4 | 9 | 7.4 | 0.21 | 31 | 4.5 | 0.72 |
+| search | 10 | 242 | 9.8 | 164 | 16.8 | 0.68 | 446 | 9.4 | 1.84 |
+| search | 50 | 1513 | 9.2 | 967 | 17.1 | 0.64 | 2088 | 9.5 | 1.38 |
+| search | 100 | 3135 | 9.2 | 2986 | 17.9 | 0.95 | 5353 | 10 | 1.71 |
+| read | 1 | 46 | 4.4 | 15 | 7.4 | 0.32 | 44 | 4.5 | 0.96 |
+| read | 10 | 264 | 9.8 | 237 | 16.8 | 0.9 | 606 | 9.4 | 2.29 |
+| read | 50 | 1623 | 9.2 | 877 | 17.1 | 0.54 | 1593 | 9.5 | 0.98 |
+| read | 100 | 3530 | 9.2 | 1384 | 17.9 | 0.39 | 2081 | 10 | 0.59 |
+| create | 1 | 94 | 4.4 | 20 | 7.4 | 0.21 | 51 | 4.5 | 0.53 |
+| create | 10 | 495 | 9.8 | 378 | 16.8 | 0.76 | 672 | 9.4 | 1.36 |
+| create | 50 | 3100 | 9.2 | 1101 | 17.1 | 0.36 | 1940 | 9.5 | 0.63 |
+| create | 100 | 6287 | 9.2 | 2518 | 17.9 | 0.4 | 2485 | 10 | 0.4 |
+
+Ratio: the reference's p95 over the component's; above 1 the component is faster.
+
+#### Per level, every operation together
+
+| VUs | ConductionNL/dossiq req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | maykinmedia/open-klant req/s | ratio | p95 ms | errors | req/s 1st / 2nd half | open-zaak/open-zaak req/s | ratio | p95 ms | errors | req/s 1st / 2nd half |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 17.5 | 48 / 93 / 95 | 0% | 0 | 17.53 / 17.53 | 29.6 | 0.59 | 109 | 0% | 29.87 / 29.33 | 17.9 | 0.98 | 96 | 0% | 17.77 / 18.1 |
+| 10 | 39 | 212 / 468 / 497 | 0% | 0 | 38.9 / 39.1 | 67.3 | 0.58 | 403 | 0% | 67.6 / 67.07 | 37.5 | 1.04 | 668 | 0% | 37.23 / 37.83 |
+| 50 | 36.9 | 1200 / 2816 / 4975 | 0% | 0 | 36.47 / 37.4 | 68.5 | 0.54 | 1223 | 0% | 68.53 / 68.53 | 37.9 | 0.97 | 2268 | 0% | 35.6 / 40.27 |
+| 100 | 36.8 | 2506 / 5726 / 7958 | 0% | 0 | 35.47 / 38.13 | 71.4 | 0.52 | 3104 | 0% | 70.2 / 72.6 | 39.9 | 0.92 | 5223 | 0% | 35.87 / 44 |
+
+Ratio: the component's req/s over the reference's; above 1 the component serves more. A level drops when its second half has 15% or fewer req/s than its first. "k6 suspect": k6 itself may have limited the load.
+
+#### Capacity
+
+The highest stepped request rate with p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached.
+
+| run | capacity req/s | component over this | how it ended |
+|---|---|---|---|
+| ConductionNL/dossiq | 32 | - | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more (reached 38 req/s, worst p95 1827 ms, 0% errors, 16 iterations dropped) |
+| maykinmedia/open-klant | 60 | 0.53 | 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 72.1 req/s, worst p95 1653 ms, 0% errors, 60 iterations dropped) |
+| open-zaak/open-zaak | 32 | 1 | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 37.2 req/s, worst p95 1553 ms, 0% errors, 22 iterations dropped) |
+
+#### Grade
+
+| run | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users (T 200 ms) | stress, not graded: Apdex at 50 and 100 users |
+|---|---|---|---|---|---|---|
+| ConductionNL/dossiq | 3 | 4.5 | list 52 ms 4, search 43 ms 5, read 46 ms 5, create 94 ms 4 | 2 | 0.67 Poor | 50: 0.10 Unacceptable, 100: 0.02 Unacceptable |
+| maykinmedia/open-klant | 4 | 4 | list 167 ms 3, search 9 ms 5, read 15 ms 5, create 20 ms 5 | 4 | 0.86 Good | 50: 0.32 Unacceptable, 100: 0.13 Unacceptable |
+| open-zaak/open-zaak | 3 | 3 | list 237 ms 2, search 31 ms 5, read 44 ms 5, create 51 ms 4 | 3 | 0.72 Fair | 50: 0.03 Unacceptable, 100: 0.00 Unacceptable |
+
+Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the stars of the Apdex of every request at 10 users with T = 200 ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than 100 requests. The virtual users send requests back to back, so 50 and 100 users measure saturation; their Apdex is shown, not graded. Operations, and response time with load, are combined by the mean, capped at the weakest part + 1.
+
+#### Limits the runs ran into
+
+- ConductionNL/dossiq: no OOM kill, restart, logged limit, 5xx or lost request
+- maykinmedia/open-klant: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled); benchmark-maykinmedia-open-klant-celery stopped during the load (exited, exit 137)
+- open-zaak/open-zaak: no OOM kill, restart, logged limit, 5xx or lost request
