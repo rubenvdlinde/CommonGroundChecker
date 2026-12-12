@@ -1,11 +1,12 @@
-10:45:56 https://github.com/maykinmedia/open-vtb at 83972bfe288e: checking out
-10:45:56 https://github.com/maykinmedia/open-vtb: repository-compose, scenario generic-openapi-get (GET list endpoints in src/openvtb/components/berichten/openapi.yaml)
-10:45:56 building 1 image(s) at 83972bfe288e
-10:47:17 https://github.com/maykinmedia/open-vtb: up in 30 s
-10:47:18 https://github.com/maykinmedia/open-vtb: probe /berichten/api/v1/berichten: HTTP 401, 261 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authenticatiegegevens zijn ni
-10:47:18 https://github.com/maykinmedia/open-vtb: probe /berichten/api/v1/berichttypen: HTTP 401, 261 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authenticatiegegevens zijn ni
-10:47:18 https://github.com/maykinmedia/open-vtb: seeding 0 objects
-10:47:38 https://github.com/maykinmedia/open-vtb: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-10:50:24 https://github.com/maykinmedia/open-vtb: removing the containers
-10:50:26 https://github.com/maykinmedia/open-vtb: not measured: 100% of the requests of the generic read failed, so the runner cannot tell speed from a missing login or a wrong path; see the k6 log.
-10:50:26 https://github.com/maykinmedia/open-vtb: latest.json rated 3.2 -> 3.2 (Performance not measured)
+13:31:30 https://github.com/maykinmedia/open-vtb at 83972bfe288e: checking out
+13:31:30 https://github.com/maykinmedia/open-vtb: repository-compose, scenario generic-openapi-get (GET list endpoints in src/openvtb/components/berichten/openapi.yaml)
+13:31:32 postgis/postgis:17-3.5 has no arm64 image; building it from https://github.com/postgis/docker-postgis 17-3.7 (PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds)
+13:31:38 building postgis/postgis:17-3.5 for arm64 from https://github.com/postgis/docker-postgis 17-3.7
+13:32:06 building 1 image(s) at 83972bfe288e
+13:33:38 https://github.com/maykinmedia/open-vtb: up in 31 s
+13:33:38 https://github.com/maykinmedia/open-vtb: logging in with none
+13:33:39 https://github.com/maykinmedia/open-vtb: probe /berichten/api/v1/berichten: HTTP 401, 261 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authenticatiegegevens zijn ni
+13:33:39 https://github.com/maykinmedia/open-vtb: probe /berichten/api/v1/berichttypen: HTTP 401, 261 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authenticatiegegevens zijn ni
+13:33:39 https://github.com/maykinmedia/open-vtb: removing the containers
+13:33:52 https://github.com/maykinmedia/open-vtb: not measured: every endpoint of the generic read answered 401 and the repository's development configuration (setup_configuration) has no API credential (a token or a ZGW client) to log in with.
+13:33:52 https://github.com/maykinmedia/open-vtb: latest.json rated 3.2 -> 3.2 (Performance not measured)

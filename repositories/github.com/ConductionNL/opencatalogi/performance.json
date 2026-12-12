@@ -3,6 +3,716 @@
  "runs": [
   {
    "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/opencatalogi",
+   "ref": "development",
+   "commit": "20bd0f8b2a8bb3f8604099c24504fb6c0a827813",
+   "measuredAt": "2026-12-12T13:29:24.849Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app opencatalogi from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1
+   },
+   "startupSeconds": 90,
+   "memory": {
+    "atRestMb": 579,
+    "underLoadMb": 2312
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 183,
+     "throughput": 3.05,
+     "errorRate": 0,
+     "p50Ms": 65.9,
+     "p95Ms": 70.1,
+     "p99Ms": 72.9
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 183,
+     "throughput": 3.05,
+     "errorRate": 0,
+     "p50Ms": 54,
+     "p95Ms": 57.9,
+     "p99Ms": 59.7
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 183,
+     "throughput": 3.05,
+     "errorRate": 0,
+     "p50Ms": 68.4,
+     "p95Ms": 73,
+     "p99Ms": 76.5
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 183,
+     "throughput": 3.05,
+     "errorRate": 0,
+     "p50Ms": 138.3,
+     "p95Ms": 148.2,
+     "p99Ms": 152.1
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 482,
+     "throughput": 8.03,
+     "errorRate": 0,
+     "p50Ms": 247.2,
+     "p95Ms": 302.7,
+     "p99Ms": 323.1
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 482,
+     "throughput": 8.03,
+     "errorRate": 0,
+     "p50Ms": 204.7,
+     "p95Ms": 265.4,
+     "p99Ms": 283.7
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 482,
+     "throughput": 8.03,
+     "errorRate": 0.008298755186721992,
+     "p50Ms": 287,
+     "p95Ms": 348.5,
+     "p99Ms": 380.8
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 482,
+     "throughput": 8.03,
+     "errorRate": 0,
+     "p50Ms": 515,
+     "p95Ms": 597.8,
+     "p99Ms": 633.6
+    },
+    {
+     "operation": "list",
+     "vus": 50,
+     "requests": 470,
+     "throughput": 7.83,
+     "errorRate": 0,
+     "p50Ms": 1454.7,
+     "p95Ms": 4643.8,
+     "p99Ms": 7102.1
+    },
+    {
+     "operation": "search",
+     "vus": 50,
+     "requests": 470,
+     "throughput": 7.83,
+     "errorRate": 0,
+     "p50Ms": 1194.2,
+     "p95Ms": 1744.5,
+     "p99Ms": 1886.1
+    },
+    {
+     "operation": "read",
+     "vus": 50,
+     "requests": 470,
+     "throughput": 7.83,
+     "errorRate": 0.00851063829787234,
+     "p50Ms": 1436,
+     "p95Ms": 2083.8,
+     "p99Ms": 2303.6
+    },
+    {
+     "operation": "create",
+     "vus": 50,
+     "requests": 470,
+     "throughput": 7.83,
+     "errorRate": 0,
+     "p50Ms": 2438,
+     "p95Ms": 3439.9,
+     "p99Ms": 3728.4
+    },
+    {
+     "operation": "list",
+     "vus": 100,
+     "requests": 463,
+     "throughput": 7.72,
+     "errorRate": 0,
+     "p50Ms": 2994.2,
+     "p95Ms": 8599.3,
+     "p99Ms": 11372.2
+    },
+    {
+     "operation": "search",
+     "vus": 100,
+     "requests": 463,
+     "throughput": 7.72,
+     "errorRate": 0,
+     "p50Ms": 2356.4,
+     "p95Ms": 3769.4,
+     "p99Ms": 4207.5
+    },
+    {
+     "operation": "read",
+     "vus": 100,
+     "requests": 463,
+     "throughput": 7.72,
+     "errorRate": 0,
+     "p50Ms": 2984.8,
+     "p95Ms": 4867.8,
+     "p99Ms": 5915.7
+    },
+    {
+     "operation": "create",
+     "vus": 100,
+     "requests": 463,
+     "throughput": 7.72,
+     "errorRate": 0,
+     "p50Ms": 4911.6,
+     "p95Ms": 7970.1,
+     "p99Ms": 9355.1
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "publication",
+    "schema": "publication",
+    "searchField": "title",
+    "config": "lib/Settings/publication_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "listing",
+      "reason": "required property catalogusId is a reference to another object"
+     },
+     {
+      "schema": "usageCounter",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "attachmentReading",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "tableView",
+      "reason": "required property table is a reference to another object"
+     },
+     {
+      "schema": "feedConsumer",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "course",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "program",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "offering",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "publishedTable",
+      "reason": "required property publication is a reference to another object"
+     },
+     {
+      "schema": "documentReference",
+      "reason": "required property format is a pattern"
+     },
+     {
+      "schema": "publicationVersion",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "serviceCatalogueEntry",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "noticeBoard",
+      "reason": "required property catalog is a reference to another object"
+     },
+     {
+      "schema": "wooCategoryMapping",
+      "reason": "required property informatiecategorie is a pattern"
+     },
+     {
+      "schema": "withheldDocument",
+      "reason": "required property grounds is array items: an object with required properties"
+     },
+     {
+      "schema": "informationCategory",
+      "reason": "required property code is a pattern"
+     },
+     {
+      "schema": "metadataSuggestion",
+      "reason": "required property publication is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2778
+   },
+   "levels": [
+    {
+     "phase": "vus1",
+     "requests": 732,
+     "throughput": 12.2,
+     "errorRate": 0,
+     "p50Ms": 67,
+     "p95Ms": 143.6,
+     "p99Ms": 148.5,
+     "worstOperationP95Ms": 148.2,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 732,
+      "tolerating": 0,
+      "frustrated": 0
+     },
+     "stability": {
+      "firstHalf": 12.43,
+      "secondHalf": 11.97,
+      "change": -0.038,
+      "unstable": false
+     },
+     "vus": 1,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.05,
+      "hostBusy": 0.261,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus10",
+     "requests": 1928,
+     "throughput": 32.13,
+     "errorRate": 0.002074688796680498,
+     "p50Ms": 268.3,
+     "p95Ms": 564.5,
+     "p99Ms": 599.9,
+     "worstOperationP95Ms": 597.8,
+     "serverErrors": 4,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 241,
+      "tolerating": 1683,
+      "frustrated": 4
+     },
+     "stability": {
+      "firstHalf": 32,
+      "secondHalf": 32.27,
+      "change": 0.008,
+      "unstable": false
+     },
+     "vus": 10,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.08,
+      "hostBusy": 0.72,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus50",
+     "requests": 1880,
+     "throughput": 31.33,
+     "errorRate": 0.002127659574468085,
+     "p50Ms": 1495.7,
+     "p95Ms": 3130.4,
+     "p99Ms": 5190.6,
+     "worstOperationP95Ms": 4643.8,
+     "serverErrors": 4,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 12,
+      "tolerating": 177,
+      "frustrated": 1691
+     },
+     "stability": {
+      "firstHalf": 30.47,
+      "secondHalf": 32.2,
+      "change": 0.057,
+      "unstable": false
+     },
+     "vus": 50,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.1,
+      "hostBusy": 0.713,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus100",
+     "requests": 1852,
+     "throughput": 30.87,
+     "errorRate": 0,
+     "p50Ms": 3050.4,
+     "p95Ms": 6741.1,
+     "p99Ms": 9728.6,
+     "worstOperationP95Ms": 8599.3,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 0,
+      "tolerating": 53,
+      "frustrated": 1799
+     },
+     "stability": {
+      "firstHalf": 29.7,
+      "secondHalf": 32.03,
+      "change": 0.079,
+      "unstable": false
+     },
+     "vus": 100,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.13,
+      "hostBusy": 0.699,
+      "suspect": false
+     }
+    }
+   ],
+   "capacity": {
+    "reqPerSecond": 24,
+    "brokeAt": 32,
+    "broke": [
+     "p95"
+    ],
+    "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+    "steps": [
+     {
+      "phase": "rate4",
+      "requests": 124,
+      "throughput": 4.13,
+      "errorRate": 0,
+      "p50Ms": 66.9,
+      "p95Ms": 140.5,
+      "p99Ms": 154.1,
+      "worstOperationP95Ms": 153.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 124,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 4,
+       "secondHalf": 4.27,
+       "change": 0.067,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.107,
+       "suspect": false
+      },
+      "targetRate": 4,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate8",
+      "requests": 244,
+      "throughput": 8.13,
+      "errorRate": 0,
+      "p50Ms": 65.9,
+      "p95Ms": 137.5,
+      "p99Ms": 139.9,
+      "worstOperationP95Ms": 139.5,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 244,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 8,
+       "secondHalf": 8.27,
+       "change": 0.033,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.183,
+       "suspect": false
+      },
+      "targetRate": 8,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate12",
+      "requests": 360,
+      "throughput": 12,
+      "errorRate": 0,
+      "p50Ms": 67.8,
+      "p95Ms": 143.7,
+      "p99Ms": 148.8,
+      "worstOperationP95Ms": 148,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 360,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 12,
+       "secondHalf": 12,
+       "change": 0,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.269,
+       "suspect": false
+      },
+      "targetRate": 12,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate16",
+      "requests": 484,
+      "throughput": 16.13,
+      "errorRate": 0,
+      "p50Ms": 66,
+      "p95Ms": 144,
+      "p99Ms": 148,
+      "worstOperationP95Ms": 147.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 484,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 16,
+       "secondHalf": 16.27,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.02,
+       "hostBusy": 0.349,
+       "suspect": false
+      },
+      "targetRate": 16,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate24",
+      "requests": 724,
+      "throughput": 24.13,
+      "errorRate": 0,
+      "p50Ms": 69,
+      "p95Ms": 149.8,
+      "p99Ms": 196.6,
+      "worstOperationP95Ms": 157.4,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 716,
+       "tolerating": 6,
+       "frustrated": 2
+      },
+      "stability": {
+       "firstHalf": 23.93,
+       "secondHalf": 24.33,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.03,
+       "hostBusy": 0.532,
+       "suspect": false
+      },
+      "targetRate": 24,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate32",
+      "requests": 924,
+      "throughput": 30.8,
+      "errorRate": 0,
+      "p50Ms": 502.2,
+      "p95Ms": 1116.9,
+      "p99Ms": 1369.2,
+      "worstOperationP95Ms": 1308.1,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 71,
+       "tolerating": 686,
+       "frustrated": 167
+      },
+      "stability": {
+       "firstHalf": 30.07,
+       "secondHalf": 31.53,
+       "change": 0.049,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.03,
+       "hostBusy": 0.722,
+       "suspect": false
+      },
+      "targetRate": 32,
+      "droppedIterations": 10,
+      "passed": false,
+      "broke": [
+       "p95"
+      ]
+     }
+    ]
+   },
+   "runLimits": {
+    "containers": [
+     {
+      "name": "benchmark-conductionnl-opencatalogi-nextcloud",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-opencatalogi-pgbouncer",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-opencatalogi-db",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-opencatalogi-redis",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     }
+    ],
+    "logEvents": [],
+    "causes": [
+     "4 5xx response(s) at 10 VUs",
+     "4 5xx response(s) at 50 VUs"
+    ]
+   }
+  },
+  {
+   "schemaVersion": 1,
    "runnerVersion": "1.2.0",
    "repoUrl": "https://github.com/ConductionNL/opencatalogi",
    "ref": "development",

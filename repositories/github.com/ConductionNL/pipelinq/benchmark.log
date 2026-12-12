@@ -1,58 +1,74 @@
-10:11:49 https://github.com/ConductionNL/pipelinq at 6ad018249921: checking out
-10:11:53 https://github.com/ConductionNL/pipelinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register pipelinq in lib/Settings/pipelinq_register.json)
-10:11:53 dependency openregister at 2fa5dca7fd8c (main): checking out
-10:12:07 composer install --no-dev for openregister
-10:12:23 composer install --no-dev for pipelinq
-10:13:09 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-10:13:37 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-10:13:40 https://github.com/ConductionNL/pipelinq: up in 76 s
-10:13:40 https://github.com/ConductionNL/pipelinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-10:13:40 https://github.com/ConductionNL/pipelinq: register pipelinq (id 28) has 145 schemas; candidates ticket (78 properties, search on title), client (65 properties, search on name), product (43 properties, search on name), contact (34 properties, search on name), crmPortalAccount (27 properties, search on tenantId), appointmentBooking (25 properties, search on customerId), crmTask (24 properties, search on subject), blast (23 properties, search on name)
-10:13:40 https://github.com/ConductionNL/pipelinq: schema lead left out: required property pipeline is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema leadProduct left out: required property lead is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema relationship left out: required property fromContact is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema agentProfile left out: no plain string property to search on
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posTransaction left out: required property cashier is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posTransactionLine left out: required property transaction is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema receiptPrintLog left out: required property transaction is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posRefund left out: required property cashier is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posRefundLine left out: required property originalLine is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema bsnValidatie left out: no plain string property to search on
-10:13:40 https://github.com/ConductionNL/pipelinq: schema brpLookupVerzoek left out: required property requestedBy is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema bsnAuditRecord left out: required property actor is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema webForm left out: required property key is a pattern
-10:13:40 https://github.com/ConductionNL/pipelinq: schema exportJob left out: required property createdBy is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema cashShift left out: required property operator is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema cashDrop left out: required property droppedBy is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posCashCount left out: required property countedBy is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema cashDiff left out: required property count is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema forecastOverride left out: required property created_by is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema salesQuota left out: required property set_by is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema posTender left out: required property tenderType is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema programmeTask left out: required property programme is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema programmeTeamMember left out: required property programme is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema programmeWorkItem left out: required property domainObjectRef is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema programmeEstimate left out: required property workItem is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema programmeCycle left out: required property programme is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema ctiAgentPresence left out: required property user_id is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema vngActor left out: required property nextcloudUserId is format user
-10:13:40 https://github.com/ConductionNL/pipelinq: schema commercial-template left out: required property slug is a pattern
-10:13:40 https://github.com/ConductionNL/pipelinq: schema salesQuote left out: required property lead is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema salesQuoteLine left out: required property quote is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema eventRegistration left out: required property event is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema campaign left out: required property utmCampaign is a pattern
-10:13:40 https://github.com/ConductionNL/pipelinq: schema webChatChannel left out: required property channelToken is a pattern
-10:13:40 https://github.com/ConductionNL/pipelinq: schema callReview left out: required property contactMoment is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema partyLink left out: required property party is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema partyIndicatorValue left out: required property party is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema slaPolicy left out: required property targets is array items: an object with required properties
-10:13:40 https://github.com/ConductionNL/pipelinq: schema satisfactionSurveyInvitation left out: required property surveyRef is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema surveyResponse left out: required property surveyRef is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: schema salesContract left out: required property clientRef is a reference to another object
-10:13:40 https://github.com/ConductionNL/pipelinq: seeding 1000 objects
-10:14:25 https://github.com/ConductionNL/pipelinq: objects go into pipelinq/ticket, search on title
-10:14:38 https://github.com/ConductionNL/pipelinq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-10:17:24 https://github.com/ConductionNL/pipelinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2084 after it; the load created 1077
-10:17:24 https://github.com/ConductionNL/pipelinq: removing the containers
-10:17:33 https://github.com/ConductionNL/pipelinq: list@1 p95 59 ms, search@1 p95 49 ms, read@1 p95 59 ms, create@1 p95 91 ms, list@10 p95 241 ms, search@10 p95 198 ms, read@10 p95 263 ms, create@10 p95 548 ms
-10:17:33 https://github.com/ConductionNL/pipelinq: latest.json rated 4.5 -> 4.4 (Performance 4.3)
+13:29:47 https://github.com/ConductionNL/pipelinq at 6ad018249921: checking out
+13:29:51 https://github.com/ConductionNL/pipelinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register pipelinq in lib/Settings/pipelinq_register.json)
+13:29:51 dependency openregister at 2fa5dca7fd8c (main): checking out
+13:30:05 composer install --no-dev for openregister
+13:30:21 composer install --no-dev for pipelinq
+13:31:09 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:31:36 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:31:39 https://github.com/ConductionNL/pipelinq: up in 77 s
+13:31:39 https://github.com/ConductionNL/pipelinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+13:31:39 https://github.com/ConductionNL/pipelinq: register pipelinq (id 28) has 145 schemas; candidates ticket (78 properties, search on title), client (65 properties, search on name), product (43 properties, search on name), contact (34 properties, search on name), crmPortalAccount (27 properties, search on tenantId), appointmentBooking (25 properties, search on customerId), crmTask (24 properties, search on subject), blast (23 properties, search on name)
+13:31:39 https://github.com/ConductionNL/pipelinq: schema lead left out: required property pipeline is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema leadProduct left out: required property lead is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema relationship left out: required property fromContact is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema agentProfile left out: no plain string property to search on
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posTransaction left out: required property cashier is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posTransactionLine left out: required property transaction is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema receiptPrintLog left out: required property transaction is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posRefund left out: required property cashier is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posRefundLine left out: required property originalLine is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema bsnValidatie left out: no plain string property to search on
+13:31:39 https://github.com/ConductionNL/pipelinq: schema brpLookupVerzoek left out: required property requestedBy is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema bsnAuditRecord left out: required property actor is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema webForm left out: required property key is a pattern
+13:31:39 https://github.com/ConductionNL/pipelinq: schema exportJob left out: required property createdBy is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema cashShift left out: required property operator is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema cashDrop left out: required property droppedBy is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posCashCount left out: required property countedBy is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema cashDiff left out: required property count is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema forecastOverride left out: required property created_by is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema salesQuota left out: required property set_by is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema posTender left out: required property tenderType is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema programmeTask left out: required property programme is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema programmeTeamMember left out: required property programme is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema programmeWorkItem left out: required property domainObjectRef is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema programmeEstimate left out: required property workItem is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema programmeCycle left out: required property programme is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema ctiAgentPresence left out: required property user_id is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema vngActor left out: required property nextcloudUserId is format user
+13:31:39 https://github.com/ConductionNL/pipelinq: schema commercial-template left out: required property slug is a pattern
+13:31:39 https://github.com/ConductionNL/pipelinq: schema salesQuote left out: required property lead is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema salesQuoteLine left out: required property quote is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema eventRegistration left out: required property event is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema campaign left out: required property utmCampaign is a pattern
+13:31:39 https://github.com/ConductionNL/pipelinq: schema webChatChannel left out: required property channelToken is a pattern
+13:31:39 https://github.com/ConductionNL/pipelinq: schema callReview left out: required property contactMoment is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema partyLink left out: required property party is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema partyIndicatorValue left out: required property party is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema slaPolicy left out: required property targets is array items: an object with required properties
+13:31:39 https://github.com/ConductionNL/pipelinq: schema satisfactionSurveyInvitation left out: required property surveyRef is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema surveyResponse left out: required property surveyRef is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: schema salesContract left out: required property clientRef is a reference to another object
+13:31:39 https://github.com/ConductionNL/pipelinq: seeding 1000 objects
+13:32:22 https://github.com/ConductionNL/pipelinq: objects go into pipelinq/ticket, search on title
+13:32:35 https://github.com/ConductionNL/pipelinq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:37:38 https://github.com/ConductionNL/pipelinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3112 after it; the load created 2105
+13:37:38 https://github.com/ConductionNL/pipelinq: 1 VUs: 15.4 req/s, p95 92 ms, 0.00% errors, 0 5xx, halves 15.43/15.37 req/s, k6 0.02 cores
+13:37:38 https://github.com/ConductionNL/pipelinq: 10 VUs: 38.47 req/s, p95 493 ms, 0.09% errors, 2 5xx, halves 38.3/38.63 req/s, k6 0.03 cores
+13:37:38 https://github.com/ConductionNL/pipelinq: 50 VUs: 37.27 req/s, p95 4450 ms, 0.13% errors, 3 5xx, halves 36.53/38 req/s, k6 0.03 cores
+13:37:38 https://github.com/ConductionNL/pipelinq: 100 VUs: 34.07 req/s, p95 7944 ms, 0.00% errors, 0 5xx, halves 28.93/39.2 req/s, k6 0.02 cores
+13:37:43 https://github.com/ConductionNL/pipelinq: capacity steps of 30 s from 4 req/s
+13:38:19 https://github.com/ConductionNL/pipelinq: capacity step 4 req/s: reached 4.13 req/s, worst p95 94 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:39:00 https://github.com/ConductionNL/pipelinq: capacity step 8 req/s: reached 8 req/s, worst p95 93 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:39:42 https://github.com/ConductionNL/pipelinq: capacity step 12 req/s: reached 12 req/s, worst p95 94 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:40:24 https://github.com/ConductionNL/pipelinq: capacity step 16 req/s: reached 16.13 req/s, worst p95 96 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:41:05 https://github.com/ConductionNL/pipelinq: capacity step 24 req/s: reached 24.13 req/s, worst p95 99 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:41:47 https://github.com/ConductionNL/pipelinq: capacity step 32 req/s: reached 32.13 req/s, worst p95 174 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:42:29 https://github.com/ConductionNL/pipelinq: capacity step 40 req/s: reached 38.27 req/s, worst p95 4019 ms, 0.00% errors, 14 dropped, k6 0.03 cores: broke on p95
+13:42:29 https://github.com/ConductionNL/pipelinq: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more (reached 38.3 req/s, worst p95 4019 ms, 0% errors, 14 iterations dropped)
+13:42:29 https://github.com/ConductionNL/pipelinq: limit: 2 5xx response(s) at 10 VUs
+13:42:29 https://github.com/ConductionNL/pipelinq: limit: 3 5xx response(s) at 50 VUs
+13:42:29 https://github.com/ConductionNL/pipelinq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:42:29 https://github.com/ConductionNL/pipelinq: removing the containers
+13:42:33 https://github.com/ConductionNL/pipelinq: list@1 p95 62 ms, search@1 p95 51 ms, read@1 p95 62 ms, create@1 p95 93 ms, list@10 p95 262 ms, search@10 p95 210 ms, read@10 p95 275 ms, create@10 p95 561 ms, list@50 p95 2903 ms, search@50 p95 1089 ms, read@50 p95 1454 ms, create@50 p95 6427 ms, list@100 p95 8762 ms, search@100 p95 3188 ms, read@100 p95 5295 ms, create@100 p95 10329 ms
+13:42:33 https://github.com/ConductionNL/pipelinq: latest.json rated 4.5 -> 4.3 (Performance 4.1)

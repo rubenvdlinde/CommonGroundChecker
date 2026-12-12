@@ -1,10 +1,13 @@
-10:45:31 https://github.com/maykinmedia/open-object at 57c89ac26584: checking out
-10:45:32 https://github.com/maykinmedia/open-object: repository-compose, scenario generic-openapi-get (GET list endpoints in src/objects/api/v2/openapi.yaml)
-10:45:32 building 1 image(s) at 57c89ac26584
-10:46:50 https://github.com/maykinmedia/open-object: up in 19 s
-10:46:50 https://github.com/maykinmedia/open-object: probe /api/v2/objects: HTTP 401, 267 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authentication credentials we
-10:46:50 https://github.com/maykinmedia/open-object: probe /api/v2/objecttypes: HTTP 401, 267 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authentication credentials we
-10:46:50 https://github.com/maykinmedia/open-object: probe /api/v2/permissions: HTTP 200, 52 bytes: {"count":0,"next":null,"previous":null,"results":[]}
-10:46:50 https://github.com/maykinmedia/open-object: removing the containers
-10:47:11 https://github.com/maykinmedia/open-object: not measured: the endpoints of the generic read (/api/v2/permissions) answered without data; nothing is seeded for a generic read, so the run would time empty answers.
-10:47:11 https://github.com/maykinmedia/open-object: latest.json rated 3.4 -> 3.4 (Performance not measured)
+13:30:48 https://github.com/maykinmedia/open-object at 57c89ac26584: checking out
+13:30:49 https://github.com/maykinmedia/open-object: repository-compose, scenario generic-openapi-get (GET list endpoints in src/objects/api/v2/openapi.yaml)
+13:30:50 postgis/postgis:17-3.5 has no arm64 image; building it from https://github.com/postgis/docker-postgis 17-3.7 (PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds)
+13:30:52 building postgis/postgis:17-3.5 for arm64 from https://github.com/postgis/docker-postgis 17-3.7
+13:31:14 building 1 image(s) at 57c89ac26584
+13:32:44 https://github.com/maykinmedia/open-object: up in 18 s
+13:32:44 https://github.com/maykinmedia/open-object: logging in with API token from the repository's development configuration (Authorization: Token)
+13:32:44 https://github.com/maykinmedia/open-object: probe /api/v2/objects: HTTP 401, 267 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authentication credentials we
+13:32:44 https://github.com/maykinmedia/open-object: probe /api/v2/objecttypes: HTTP 401, 267 bytes: {"type":"http://web:8000/ref/fouten/NotAuthenticated/","code":"not_authenticated","title":"Authentication credentials we
+13:32:44 https://github.com/maykinmedia/open-object: probe /api/v2/permissions: HTTP 200, 52 bytes: {"count":0,"next":null,"previous":null,"results":[]}
+13:32:44 https://github.com/maykinmedia/open-object: removing the containers
+13:33:05 https://github.com/maykinmedia/open-object: not measured: no endpoint of the generic read answered 2xx with JSON holding data (/api/v2/objects: HTTP 401, /api/v2/objecttypes: HTTP 401, /api/v2/permissions: no data); nothing is seeded for a generic read, so the run would time errors or empty answers.
+13:33:05 https://github.com/maykinmedia/open-object: latest.json rated 3.4 -> 3.4 (Performance not measured)

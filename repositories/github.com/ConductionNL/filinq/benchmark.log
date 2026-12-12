@@ -1,28 +1,45 @@
-09:31:54 https://github.com/ConductionNL/filinq at 0db22da4585e: checking out
-09:31:58 https://github.com/ConductionNL/filinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register filinq in lib/Settings/filinq_register.json)
-09:31:58 dependency openregister at 2fa5dca7fd8c (main): checking out
-09:32:13 composer install --no-dev for openregister
-09:32:30 composer install --no-dev for filinq
-09:33:22 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:33:40 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-09:33:43 https://github.com/ConductionNL/filinq: up in 69 s
-09:33:43 https://github.com/ConductionNL/filinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-09:33:43 https://github.com/ConductionNL/filinq: register filinq (id 28) has 82 schemas; candidates intakeDocument (41 properties, search on subject), generatedDocument (40 properties, search on generatedBy), publicationConsent (29 properties, search on entityText), signingRequest (29 properties, search on documentFileId), signerRecord (26 properties, search on displayName), template (26 properties, search on name), publicationRecord (26 properties, search on documentFileRef), anonymizationLink (25 properties, search on anonymizedBy)
-09:33:43 https://github.com/ConductionNL/filinq: schema documentRegistration left out: required property document is a reference to another object
-09:33:43 https://github.com/ConductionNL/filinq: schema conformanceReport left out: required property checksumSha256 is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema documentType left out: required property identifier is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema caseSystemDestination left out: required property bronorganisatie is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema caseSystemDelivery left out: required property destinationId is a reference to another object
-09:33:43 https://github.com/ConductionNL/filinq: schema waarmerk left out: required property documentHash is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema externalDocument left out: required property sourceId is a reference to another object
-09:33:43 https://github.com/ConductionNL/filinq: schema signatureVerification left out: required property contentHash is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema textFragment left out: required property slug is a pattern
-09:33:43 https://github.com/ConductionNL/filinq: schema mdtoSupplement left out: required property objectRef is a reference to another object
-09:33:43 https://github.com/ConductionNL/filinq: schema integrityScan left out: no plain string property to search on
-09:33:43 https://github.com/ConductionNL/filinq: seeding 1000 objects
-09:34:21 https://github.com/ConductionNL/filinq: objects go into filinq/intakeDocument, search on subject
-09:34:34 https://github.com/ConductionNL/filinq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:37:19 https://github.com/ConductionNL/filinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2043 after it; the load created 1036
-09:37:19 https://github.com/ConductionNL/filinq: removing the containers
-09:37:23 https://github.com/ConductionNL/filinq: list@1 p95 62 ms, search@1 p95 53 ms, read@1 p95 66 ms, create@1 p95 89 ms, list@10 p95 284 ms, search@10 p95 249 ms, read@10 p95 298 ms, create@10 p95 397 ms
-09:37:23 https://github.com/ConductionNL/filinq: latest.json rated 4.6 -> 4.4 (Performance 4.2)
+12:48:16 https://github.com/ConductionNL/filinq at 0db22da4585e: checking out
+12:48:19 https://github.com/ConductionNL/filinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register filinq in lib/Settings/filinq_register.json)
+12:48:19 dependency openregister at 2fa5dca7fd8c (main): checking out
+12:48:32 composer install --no-dev for openregister
+12:48:49 composer install --no-dev for filinq
+12:49:37 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+12:49:55 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+12:49:57 https://github.com/ConductionNL/filinq: up in 65 s
+12:49:57 https://github.com/ConductionNL/filinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+12:49:58 https://github.com/ConductionNL/filinq: register filinq (id 28) has 82 schemas; candidates intakeDocument (41 properties, search on subject), generatedDocument (40 properties, search on generatedBy), publicationConsent (29 properties, search on entityText), signingRequest (29 properties, search on documentFileId), signerRecord (26 properties, search on displayName), template (26 properties, search on name), publicationRecord (26 properties, search on documentFileRef), anonymizationLink (25 properties, search on anonymizedBy)
+12:49:58 https://github.com/ConductionNL/filinq: schema documentRegistration left out: required property document is a reference to another object
+12:49:58 https://github.com/ConductionNL/filinq: schema conformanceReport left out: required property checksumSha256 is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema documentType left out: required property identifier is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema caseSystemDestination left out: required property bronorganisatie is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema caseSystemDelivery left out: required property destinationId is a reference to another object
+12:49:58 https://github.com/ConductionNL/filinq: schema waarmerk left out: required property documentHash is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema externalDocument left out: required property sourceId is a reference to another object
+12:49:58 https://github.com/ConductionNL/filinq: schema signatureVerification left out: required property contentHash is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema textFragment left out: required property slug is a pattern
+12:49:58 https://github.com/ConductionNL/filinq: schema mdtoSupplement left out: required property objectRef is a reference to another object
+12:49:58 https://github.com/ConductionNL/filinq: schema integrityScan left out: no plain string property to search on
+12:49:58 https://github.com/ConductionNL/filinq: seeding 1000 objects
+12:50:35 https://github.com/ConductionNL/filinq: objects go into filinq/intakeDocument, search on subject
+12:50:47 https://github.com/ConductionNL/filinq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+12:55:51 https://github.com/ConductionNL/filinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3212 after it; the load created 2205
+12:55:51 https://github.com/ConductionNL/filinq: 1 VUs: 15.87 req/s, p95 85 ms, 0.00% errors, 0 5xx, halves 15.87/15.87 req/s, k6 0.02 cores
+12:55:51 https://github.com/ConductionNL/filinq: 10 VUs: 39.73 req/s, p95 371 ms, 0.00% errors, 0 5xx, halves 39.43/40.03 req/s, k6 0.03 cores
+12:55:51 https://github.com/ConductionNL/filinq: 50 VUs: 38.2 req/s, p95 2322 ms, 0.04% errors, 1 5xx, halves 37.2/39.2 req/s, k6 0.02 cores
+12:55:51 https://github.com/ConductionNL/filinq: 100 VUs: 38.2 req/s, p95 4966 ms, 0.04% errors, 1 5xx, halves 35.87/40.53 req/s, k6 0.02 cores
+12:55:56 https://github.com/ConductionNL/filinq: capacity steps of 30 s from 4 req/s
+12:56:32 https://github.com/ConductionNL/filinq: capacity step 4 req/s: reached 4.13 req/s, worst p95 90 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:57:13 https://github.com/ConductionNL/filinq: capacity step 8 req/s: reached 8.13 req/s, worst p95 91 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:57:55 https://github.com/ConductionNL/filinq: capacity step 12 req/s: reached 12.13 req/s, worst p95 89 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:58:36 https://github.com/ConductionNL/filinq: capacity step 16 req/s: reached 16 req/s, worst p95 87 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:59:17 https://github.com/ConductionNL/filinq: capacity step 24 req/s: reached 24.13 req/s, worst p95 91 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:59:59 https://github.com/ConductionNL/filinq: capacity step 32 req/s: reached 32 req/s, worst p95 134 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:00:41 https://github.com/ConductionNL/filinq: capacity step 40 req/s: reached 39.73 req/s, worst p95 721 ms, 0.00% errors, 3 dropped, k6 0.03 cores: passed
+13:01:23 https://github.com/ConductionNL/filinq: capacity step 50 req/s: reached 41.47 req/s, worst p95 3315 ms, 0.00% errors, 64 dropped, k6 0.04 cores: broke on p95, rate
+13:01:23 https://github.com/ConductionNL/filinq: capacity 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 41.5 req/s, worst p95 3315 ms, 0% errors, 64 iterations dropped)
+13:01:23 https://github.com/ConductionNL/filinq: limit: 1 5xx response(s) at 50 VUs
+13:01:23 https://github.com/ConductionNL/filinq: limit: 1 5xx response(s) at 100 VUs
+13:01:23 https://github.com/ConductionNL/filinq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:01:23 https://github.com/ConductionNL/filinq: removing the containers
+13:01:27 https://github.com/ConductionNL/filinq: list@1 p95 61 ms, search@1 p95 51 ms, read@1 p95 63 ms, create@1 p95 87 ms, list@10 p95 284 ms, search@10 p95 243 ms, read@10 p95 300 ms, create@10 p95 394 ms, list@50 p95 3662 ms, search@50 p95 1698 ms, read@50 p95 2039 ms, create@50 p95 2599 ms, list@100 p95 7280 ms, search@100 p95 3721 ms, read@100 p95 4277 ms, create@100 p95 5712 ms
+13:01:27 https://github.com/ConductionNL/filinq: latest.json rated 4.6 -> 4.4 (Performance 4.2)

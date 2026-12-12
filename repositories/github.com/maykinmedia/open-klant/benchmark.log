@@ -1,9 +1,28 @@
-10:45:47 https://github.com/maykinmedia/open-klant at ac8b824d1e00: checking out
-10:45:48 https://github.com/maykinmedia/open-klant: repository-compose, scenario klantinteracties-partijen (Klantinteracties API in src/openklant/components/klantinteracties/openapi.yaml)
-10:45:48 building 1 image(s) at ac8b824d1e00
-10:47:38 https://github.com/maykinmedia/open-klant: up in 21 s
-10:47:38 https://github.com/maykinmedia/open-klant: seeding 1000 objects
-10:48:13 https://github.com/maykinmedia/open-klant: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-10:50:59 https://github.com/maykinmedia/open-klant: removing the containers
-10:51:10 https://github.com/maykinmedia/open-klant: list@1 p95 216 ms, search@1 p95 10 ms, read@1 p95 17 ms, create@1 p95 21 ms, list@10 p95 998 ms, search@10 p95 275 ms, read@10 p95 401 ms, create@10 p95 617 ms
-10:51:10 https://github.com/maykinmedia/open-klant: latest.json rated 3.1 -> 3.2 (Performance 3.6)
+13:31:03 https://github.com/maykinmedia/open-klant at ac8b824d1e00: checking out
+13:31:03 https://github.com/maykinmedia/open-klant: repository-compose, scenario klantinteracties-partijen (Klantinteracties API in src/openklant/components/klantinteracties/openapi.yaml)
+13:31:15 building 1 image(s) at ac8b824d1e00
+13:33:01 https://github.com/maykinmedia/open-klant: up in 20 s
+13:33:01 https://github.com/maykinmedia/open-klant: logging in with API token from the repository's development configuration (Authorization: Token)
+13:33:01 https://github.com/maykinmedia/open-klant: seeding 1000 objects
+13:33:29 https://github.com/maykinmedia/open-klant: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:38:26 https://github.com/maykinmedia/open-klant: 1 VUs: 28.53 req/s, p95 111 ms, 0.00% errors, 0 5xx, halves 28.57/28.5 req/s, k6 0.03 cores
+13:38:26 https://github.com/maykinmedia/open-klant: 10 VUs: 63.47 req/s, p95 418 ms, 0.00% errors, 0 5xx, halves 64.33/62.6 req/s, k6 0.05 cores
+13:38:26 https://github.com/maykinmedia/open-klant: 50 VUs: 61.87 req/s, p95 1410 ms, 0.00% errors, 0 5xx, halves 62.23/61.5 req/s, k6 0.05 cores
+13:38:26 https://github.com/maykinmedia/open-klant: 100 VUs: 64.87 req/s, p95 3478 ms, 0.00% errors, 0 5xx, halves 61.63/68.1 req/s, k6 0.04 cores
+13:38:31 https://github.com/maykinmedia/open-klant: capacity steps of 30 s from 4 req/s
+13:39:07 https://github.com/maykinmedia/open-klant: capacity step 4 req/s: reached 4.13 req/s, worst p95 182 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:39:48 https://github.com/maykinmedia/open-klant: capacity step 8 req/s: reached 8.13 req/s, worst p95 154 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:40:30 https://github.com/maykinmedia/open-klant: capacity step 12 req/s: reached 12 req/s, worst p95 167 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:41:11 https://github.com/maykinmedia/open-klant: capacity step 16 req/s: reached 16.13 req/s, worst p95 158 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:41:52 https://github.com/maykinmedia/open-klant: capacity step 24 req/s: reached 24.13 req/s, worst p95 152 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:42:34 https://github.com/maykinmedia/open-klant: capacity step 32 req/s: reached 32.13 req/s, worst p95 155 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:43:15 https://github.com/maykinmedia/open-klant: capacity step 40 req/s: reached 40.13 req/s, worst p95 191 ms, 0.00% errors, 0 dropped, k6 0.04 cores: passed
+13:43:56 https://github.com/maykinmedia/open-klant: capacity step 50 req/s: reached 50 req/s, worst p95 241 ms, 0.00% errors, 0 dropped, k6 0.05 cores: passed
+13:44:38 https://github.com/maykinmedia/open-klant: capacity step 60 req/s: reached 60.13 req/s, worst p95 412 ms, 0.00% errors, 0 dropped, k6 0.05 cores: passed
+13:45:19 https://github.com/maykinmedia/open-klant: capacity step 80 req/s: reached 69.07 req/s, worst p95 2247 ms, 0.00% errors, 83 dropped, k6 0.06 cores: broke on p95, rate
+13:45:19 https://github.com/maykinmedia/open-klant: capacity 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 69.1 req/s, worst p95 2247 ms, 0% errors, 83 iterations dropped)
+13:45:20 https://github.com/maykinmedia/open-klant: limit: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled)
+13:45:20 https://github.com/maykinmedia/open-klant: limit: benchmark-maykinmedia-open-klant-web: uWSGI listen queue full, 2 log line(s), first: {"source": "uwsgi", "type": "server", "timestamp": "2026-12-12T13:45:12+0000", "msg": "Sat Dec 12 13:45:12 2026 - *** uWSGI listen queue of socket \"127.0.0.1:35795\" (fd: 8) full !!! (101/100) ***", 
+13:45:20 https://github.com/maykinmedia/open-klant: removing the containers
+13:45:31 https://github.com/maykinmedia/open-klant: list@1 p95 177 ms, search@1 p95 9 ms, read@1 p95 16 ms, create@1 p95 21 ms, list@10 p95 530 ms, search@10 p95 186 ms, read@10 p95 257 ms, create@10 p95 401 ms, list@50 p95 1715 ms, search@50 p95 1181 ms, read@50 p95 1082 ms, create@50 p95 1203 ms, list@100 p95 3898 ms, search@100 p95 3291 ms, read@100 p95 1488 ms, create@100 p95 2995 ms
+13:45:31 https://github.com/maykinmedia/open-klant: latest.json rated 3.1 -> 3.3 (Performance 4.2)

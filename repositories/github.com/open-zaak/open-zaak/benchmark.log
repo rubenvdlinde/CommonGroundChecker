@@ -1,9 +1,25 @@
-10:46:13 https://github.com/open-zaak/open-zaak at 1e06c19d9a70: checking out
-10:46:14 https://github.com/open-zaak/open-zaak: repository-compose, scenario zgw-zaken (Zaken API in src/openzaak/components/zaken/openapi.yaml)
-10:46:14 building 1 image(s) at 1e06c19d9a70
-10:48:36 https://github.com/open-zaak/open-zaak: up in 70 s
-10:48:36 https://github.com/open-zaak/open-zaak: seeding 1000 objects
-10:49:19 https://github.com/open-zaak/open-zaak: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-10:52:04 https://github.com/open-zaak/open-zaak: removing the containers
-10:52:11 https://github.com/open-zaak/open-zaak: list@1 p95 271 ms, search@1 p95 26 ms, read@1 p95 34 ms, create@1 p95 36 ms, list@10 p95 1183 ms, search@10 p95 732 ms, read@10 p95 853 ms, create@10 p95 1005 ms
-10:52:11 https://github.com/open-zaak/open-zaak: latest.json rated 3.4 -> 3.3 (Performance 2.7)
+13:36:07 https://github.com/open-zaak/open-zaak at 1e06c19d9a70: checking out
+13:36:08 https://github.com/open-zaak/open-zaak: repository-compose, scenario zgw-zaken (Zaken API in src/openzaak/components/zaken/openapi.yaml)
+13:36:10 postgis/postgis:17-3.5 has no arm64 image; building it from https://github.com/postgis/docker-postgis 17-3.7 (PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds)
+13:36:28 building postgis/postgis:17-3.5 for arm64 from https://github.com/postgis/docker-postgis 17-3.7
+13:36:52 building 1 image(s) at 1e06c19d9a70
+13:40:18 https://github.com/open-zaak/open-zaak: up in 104 s
+13:40:18 https://github.com/open-zaak/open-zaak: logging in with ZGW JWT (HS256) for client admin from the repository's development configuration
+13:40:18 https://github.com/open-zaak/open-zaak: seeding 1000 objects
+13:41:07 https://github.com/open-zaak/open-zaak: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:46:09 https://github.com/open-zaak/open-zaak: 1 VUs: 18.53 req/s, p95 88 ms, 0.00% errors, 0 5xx, halves 18.73/18.33 req/s, k6 0.02 cores
+13:46:09 https://github.com/open-zaak/open-zaak: 10 VUs: 37.47 req/s, p95 678 ms, 0.00% errors, 0 5xx, halves 37.47/37.47 req/s, k6 0.02 cores
+13:46:09 https://github.com/open-zaak/open-zaak: 50 VUs: 38.4 req/s, p95 2384 ms, 0.00% errors, 0 5xx, halves 35.67/41.13 req/s, k6 0.02 cores
+13:46:09 https://github.com/open-zaak/open-zaak: 100 VUs: 40 req/s, p95 5208 ms, 0.00% errors, 0 5xx, halves 37.7/42.3 req/s, k6 0.02 cores
+13:46:14 https://github.com/open-zaak/open-zaak: capacity steps of 30 s from 4 req/s
+13:46:51 https://github.com/open-zaak/open-zaak: capacity step 4 req/s: reached 4.13 req/s, worst p95 232 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:47:32 https://github.com/open-zaak/open-zaak: capacity step 8 req/s: reached 8.13 req/s, worst p95 226 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:48:13 https://github.com/open-zaak/open-zaak: capacity step 12 req/s: reached 12.13 req/s, worst p95 249 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:48:55 https://github.com/open-zaak/open-zaak: capacity step 16 req/s: reached 16.13 req/s, worst p95 234 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:49:36 https://github.com/open-zaak/open-zaak: capacity step 24 req/s: reached 24 req/s, worst p95 299 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:50:18 https://github.com/open-zaak/open-zaak: capacity step 32 req/s: reached 31.6 req/s, worst p95 877 ms, 0.00% errors, 4 dropped, k6 0.03 cores: passed
+13:50:59 https://github.com/open-zaak/open-zaak: capacity step 40 req/s: reached 37.2 req/s, worst p95 1520 ms, 0.00% errors, 22 dropped, k6 0.03 cores: broke on p95, rate
+13:50:59 https://github.com/open-zaak/open-zaak: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 37.2 req/s, worst p95 1520 ms, 0% errors, 22 iterations dropped)
+13:50:59 https://github.com/open-zaak/open-zaak: removing the containers
+13:51:05 https://github.com/open-zaak/open-zaak: list@1 p95 224 ms, search@1 p95 30 ms, read@1 p95 41 ms, create@1 p95 43 ms, list@10 p95 770 ms, search@10 p95 472 ms, read@10 p95 591 ms, create@10 p95 696 ms, list@50 p95 2666 ms, search@50 p95 2097 ms, read@50 p95 1531 ms, create@50 p95 1927 ms, list@100 p95 5548 ms, search@100 p95 5093 ms, read@100 p95 1988 ms, create@100 p95 2548 ms
+13:51:05 https://github.com/open-zaak/open-zaak: latest.json rated 3.4 -> 3.4 (Performance 3.3)

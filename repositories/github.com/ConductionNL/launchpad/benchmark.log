@@ -1,22 +1,39 @@
-09:31:50 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
-09:31:55 https://github.com/ConductionNL/launchpad: nextcloud-app needing openregister, scenario openregister-app-objects (the register launchpad in lib/Settings/launchpad_register.json)
-09:31:55 dependency openregister at 2fa5dca7fd8c (main): checking out
-09:32:09 composer install --no-dev for openregister
-09:32:25 composer install --no-dev for launchpad
-09:33:09 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:33:23 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-09:33:26 https://github.com/ConductionNL/launchpad: up in 60 s
-09:33:26 https://github.com/ConductionNL/launchpad: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-09:33:26 https://github.com/ConductionNL/launchpad: register launchpad (id 28) has 11 schemas; candidates dashboard (12 properties, search on title), embed_usage_event (10 properties, search on tokenId), status_report (8 properties, search on summary), signing_key (8 properties, search on kid), tenant_theme (6 properties, search on name), render_target (3 properties, search on filenamePattern)
-09:33:26 https://github.com/ConductionNL/launchpad: schema scheduled_export left out: required property recipients is array items: an object with required properties
-09:33:26 https://github.com/ConductionNL/launchpad: schema recipient left out: no plain string property to search on
-09:33:26 https://github.com/ConductionNL/launchpad: schema scheduled_export_run left out: required property exportId is a reference to another object
-09:33:26 https://github.com/ConductionNL/launchpad: schema filter_event left out: required property dashboardId is a reference to another object
-09:33:26 https://github.com/ConductionNL/launchpad: schema embed_token left out: required property scope is an object with required properties
-09:33:26 https://github.com/ConductionNL/launchpad: seeding 1000 objects
-09:34:04 https://github.com/ConductionNL/launchpad: objects go into launchpad/dashboard, search on title
-09:34:16 https://github.com/ConductionNL/launchpad: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:37:02 https://github.com/ConductionNL/launchpad: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2166 after it; the load created 1159
-09:37:02 https://github.com/ConductionNL/launchpad: removing the containers
-09:37:05 https://github.com/ConductionNL/launchpad: list@1 p95 56 ms, search@1 p95 46 ms, read@1 p95 57 ms, create@1 p95 76 ms, list@10 p95 271 ms, search@10 p95 220 ms, read@10 p95 284 ms, create@10 p95 365 ms
-09:37:05 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.2 (Performance 4.2)
+12:48:42 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
+12:48:45 https://github.com/ConductionNL/launchpad: nextcloud-app needing openregister, scenario openregister-app-objects (the register launchpad in lib/Settings/launchpad_register.json)
+12:48:45 dependency openregister at 2fa5dca7fd8c (main): checking out
+12:48:53 composer install --no-dev for openregister
+12:49:10 composer install --no-dev for launchpad
+12:50:01 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+12:50:15 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+12:50:17 https://github.com/ConductionNL/launchpad: up in 67 s
+12:50:17 https://github.com/ConductionNL/launchpad: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+12:50:18 https://github.com/ConductionNL/launchpad: register launchpad (id 28) has 11 schemas; candidates dashboard (12 properties, search on title), embed_usage_event (10 properties, search on tokenId), status_report (8 properties, search on summary), signing_key (8 properties, search on kid), tenant_theme (6 properties, search on name), render_target (3 properties, search on filenamePattern)
+12:50:18 https://github.com/ConductionNL/launchpad: schema scheduled_export left out: required property recipients is array items: an object with required properties
+12:50:18 https://github.com/ConductionNL/launchpad: schema recipient left out: no plain string property to search on
+12:50:18 https://github.com/ConductionNL/launchpad: schema scheduled_export_run left out: required property exportId is a reference to another object
+12:50:18 https://github.com/ConductionNL/launchpad: schema filter_event left out: required property dashboardId is a reference to another object
+12:50:18 https://github.com/ConductionNL/launchpad: schema embed_token left out: required property scope is an object with required properties
+12:50:18 https://github.com/ConductionNL/launchpad: seeding 1000 objects
+12:50:54 https://github.com/ConductionNL/launchpad: objects go into launchpad/dashboard, search on title
+12:51:07 https://github.com/ConductionNL/launchpad: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+12:56:11 https://github.com/ConductionNL/launchpad: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3360 after it; the load created 2353
+12:56:11 https://github.com/ConductionNL/launchpad: 1 VUs: 17.13 req/s, p95 76 ms, 0.00% errors, 0 5xx, halves 17.07/17.2 req/s, k6 0.02 cores
+12:56:11 https://github.com/ConductionNL/launchpad: 10 VUs: 42.93 req/s, p95 327 ms, 0.00% errors, 0 5xx, halves 42.67/43.2 req/s, k6 0.03 cores
+12:56:11 https://github.com/ConductionNL/launchpad: 50 VUs: 40.47 req/s, p95 2192 ms, 0.25% errors, 6 5xx, halves 39.5/41.43 req/s, k6 0.02 cores
+12:56:11 https://github.com/ConductionNL/launchpad: 100 VUs: 40 req/s, p95 4501 ms, 0.08% errors, 2 5xx, halves 37.3/42.7 req/s, k6 0.02 cores
+12:56:16 https://github.com/ConductionNL/launchpad: capacity steps of 30 s from 4 req/s
+12:56:52 https://github.com/ConductionNL/launchpad: capacity step 4 req/s: reached 4 req/s, worst p95 79 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:57:33 https://github.com/ConductionNL/launchpad: capacity step 8 req/s: reached 8.13 req/s, worst p95 79 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:58:15 https://github.com/ConductionNL/launchpad: capacity step 12 req/s: reached 12.13 req/s, worst p95 78 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:58:56 https://github.com/ConductionNL/launchpad: capacity step 16 req/s: reached 16.13 req/s, worst p95 80 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:59:38 https://github.com/ConductionNL/launchpad: capacity step 24 req/s: reached 24.13 req/s, worst p95 88 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:00:19 https://github.com/ConductionNL/launchpad: capacity step 32 req/s: reached 32.13 req/s, worst p95 106 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:01:00 https://github.com/ConductionNL/launchpad: capacity step 40 req/s: reached 40.13 req/s, worst p95 450 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:01:42 https://github.com/ConductionNL/launchpad: capacity step 50 req/s: reached 42.8 req/s, worst p95 2908 ms, 0.00% errors, 55 dropped, k6 0.04 cores: broke on p95, rate
+13:01:42 https://github.com/ConductionNL/launchpad: capacity 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 42.8 req/s, worst p95 2908 ms, 0% errors, 55 iterations dropped)
+13:01:43 https://github.com/ConductionNL/launchpad: limit: 6 5xx response(s) at 50 VUs
+13:01:43 https://github.com/ConductionNL/launchpad: limit: 2 5xx response(s) at 100 VUs
+13:01:43 https://github.com/ConductionNL/launchpad: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:01:43 https://github.com/ConductionNL/launchpad: removing the containers
+13:01:46 https://github.com/ConductionNL/launchpad: list@1 p95 58 ms, search@1 p95 48 ms, read@1 p95 59 ms, create@1 p95 78 ms, list@10 p95 270 ms, search@10 p95 217 ms, read@10 p95 280 ms, create@10 p95 363 ms, list@50 p95 2662 ms, search@50 p95 1551 ms, read@50 p95 1893 ms, create@50 p95 2390 ms, list@100 p95 6765 ms, search@100 p95 3409 ms, read@100 p95 3869 ms, create@100 p95 4806 ms
+13:01:46 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.2 (Performance 4.4)

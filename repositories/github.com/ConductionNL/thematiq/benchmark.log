@@ -1,18 +1,29 @@
-09:31:51 https://github.com/ConductionNL/thematiq at acfa25638443: checking out
-09:31:53 https://github.com/ConductionNL/thematiq: nextcloud-app, scenario generic-openapi-get (GET list endpoints in openapi.json)
-09:31:53 composer install --no-dev for thematiq
-09:32:44 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:32:48 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-09:32:49 https://github.com/ConductionNL/thematiq: up in 49 s
-09:32:49 https://github.com/ConductionNL/thematiq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
-09:32:50 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/assistant-mark: HTTP 200, 17 bytes: {"enabled":false}
-09:32:50 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/dark-logo: HTTP 404, 0 bytes: 
-09:32:50 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/document-style: HTTP 200, 610 bytes: {"tokenSet":{"id":"nextcloud","name":"Nextcloud (Base)"},"organisation":"","logo":null,"cover":null,"colours":{"primary"
-09:32:50 https://github.com/ConductionNL/thematiq: leaving /index.php/apps/thematiq/api/v1/dark-logo out of the load: HTTP 404
-09:32:50 https://github.com/ConductionNL/thematiq: leaving /index.php/apps/thematiq/api/v1/document-style out of the load: no data
-09:32:50 https://github.com/ConductionNL/thematiq: seeding 0 objects
-09:33:10 https://github.com/ConductionNL/thematiq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:35:56 https://github.com/ConductionNL/thematiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 4 before the load, 6321 after it; the load created 6317
-09:35:56 https://github.com/ConductionNL/thematiq: removing the containers
-09:36:00 https://github.com/ConductionNL/thematiq: list@1 p95 41 ms, list@10 p95 243 ms
-09:36:00 https://github.com/ConductionNL/thematiq: latest.json rated 5 -> 4.8 (Performance 4.5)
+13:30:32 https://github.com/ConductionNL/thematiq at acfa25638443: checking out
+13:30:35 https://github.com/ConductionNL/thematiq: nextcloud-app, scenario generic-openapi-get (GET list endpoints in openapi.json)
+13:30:35 composer install --no-dev for thematiq
+13:31:32 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:31:36 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:31:37 https://github.com/ConductionNL/thematiq: up in 55 s
+13:31:37 https://github.com/ConductionNL/thematiq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+13:31:38 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/assistant-mark: HTTP 200, 17 bytes: {"enabled":false}
+13:31:38 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/dark-logo: HTTP 404, 0 bytes: 
+13:31:38 https://github.com/ConductionNL/thematiq: probe /index.php/apps/thematiq/api/v1/document-style: HTTP 200, 610 bytes: {"tokenSet":{"id":"nextcloud","name":"Nextcloud (Base)"},"organisation":"","logo":null,"cover":null,"colours":{"primary"
+13:31:38 https://github.com/ConductionNL/thematiq: leaving /index.php/apps/thematiq/api/v1/dark-logo out of the load: HTTP 404
+13:31:38 https://github.com/ConductionNL/thematiq: leaving /index.php/apps/thematiq/api/v1/document-style out of the load: no data
+13:31:38 https://github.com/ConductionNL/thematiq: seeding 0 objects
+13:31:59 https://github.com/ConductionNL/thematiq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:37:10 https://github.com/ConductionNL/thematiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 4 before the load, 12112 after it; the load created 12108
+13:37:10 https://github.com/ConductionNL/thematiq: 1 VUs: 24.9 req/s, p95 42 ms, 0.00% errors, 0 5xx, halves 25.17/24.63 req/s, k6 0.02 cores
+13:37:10 https://github.com/ConductionNL/thematiq: 10 VUs: 54.27 req/s, p95 229 ms, 0.00% errors, 0 5xx, halves 56.67/51.87 req/s, k6 0.03 cores
+13:37:10 https://github.com/ConductionNL/thematiq: 50 VUs: 53.33 req/s, p95 1441 ms, 0.00% errors, 0 5xx, halves 55.1/51.57 req/s, k6 0.03 cores
+13:37:10 https://github.com/ConductionNL/thematiq: 100 VUs: 44.67 req/s, p95 4215 ms, 3.73% errors, 0 5xx, halves 56.03/33.3 req/s, k6 0.02 cores
+13:37:15 https://github.com/ConductionNL/thematiq: capacity steps of 30 s from 4 req/s
+13:37:51 https://github.com/ConductionNL/thematiq: capacity step 4 req/s: reached 3.67 req/s, worst p95 6665 ms, 0.00% errors, 11 dropped, k6 0.01 cores: broke on p95, rate
+13:37:51 https://github.com/ConductionNL/thematiq: capacity below the first step; broke at 4 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 3.7 req/s, worst p95 6665 ms, 0% errors, 11 iterations dropped)
+13:37:52 https://github.com/ConductionNL/thematiq: limit: benchmark-conductionnl-thematiq-nextcloud was killed for memory (OOMKilled)
+13:37:52 https://github.com/ConductionNL/thematiq: limit: benchmark-conductionnl-thematiq-nextcloud: 14 process(es) killed for memory (cgroup oom_kill)
+13:37:52 https://github.com/ConductionNL/thematiq: limit: 100 request(s) without a response (timeout or refused) at 100 VUs
+13:37:52 https://github.com/ConductionNL/thematiq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:37:52 https://github.com/ConductionNL/thematiq: removing the containers
+13:38:11 https://github.com/ConductionNL/thematiq: list@1 p95 42 ms, list@10 p95 229 ms, list@50 p95 1441 ms, list@100 p95 4215 ms
+13:38:11 https://github.com/ConductionNL/thematiq: latest.json rated 5 -> 4.8 (Performance 4.6)

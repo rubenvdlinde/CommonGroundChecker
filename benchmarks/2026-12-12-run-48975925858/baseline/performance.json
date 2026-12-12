@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "kind": "nextcloud-baseline",
+ "measuredAt": "2026-12-12T12:46:36Z",
+ "deployment": {
+  "images": [
+   "nextcloud:34.0.6-apache",
+   "postgres:16.16-alpine",
+   "edoburu/pgbouncer:v1.26.1-p0",
+   "redis:7.4.9-alpine"
+  ],
+  "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking (not checked), deployment levers not checked, OpenRegister enabled with occ, rate limiter off",
+  "apps": {
+   "openregister": null
+  },
+  "appRefs": {
+   "openregister": null
+  },
+  "requestedRef": null,
+  "startupSeconds": null
+ },
+ "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
+ "limits": {
+  "cpus": 2,
+  "memoryMb": 2048
+ },
+ "load": {
+  "warmupSeconds": 30,
+  "durationSeconds": 60,
+  "vus": [
+   1,
+   10,
+   50,
+   100
+  ],
+  "k6": "1.4.2"
+ },
+ "runner": {
+  "label": "ubuntu-24.04-arm",
+  "name": "GitHub Actions 1000001022",
+  "environment": "github-hosted",
+  "arch": "ARM64",
+  "image": "ubuntu24-arm64",
+  "imageVersion": "20261207.207.1",
+  "cpuModel": "Neoverse-V3",
+  "cpus": 4,
+  "memoryMb": 15941,
+  "runId": "48975925858"
+ },
+ "endpoints": [
+  {
+   "endpoint": "/status.php",
+   "probe": null,
+   "vus": 1,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": null,
+   "vus": 10,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": null,
+   "vus": 50,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": null,
+   "vus": 100,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": null,
+   "vus": 1,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": null,
+   "vus": 10,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": null,
+   "vus": 50,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": null,
+   "vus": 100,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": null,
+   "vus": 1,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": null,
+   "vus": 10,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": null,
+   "vus": 50,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": null,
+   "vus": 100,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": null,
+   "vus": 1,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": null,
+   "vus": 10,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": null,
+   "vus": 50,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": null,
+   "vus": 100,
+   "requests": null,
+   "throughput": null,
+   "errorRate": null,
+   "p50Ms": null,
+   "p95Ms": null,
+   "p99Ms": null
+  }
+ ]
+}
