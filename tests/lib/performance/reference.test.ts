@@ -190,10 +190,10 @@ describe("the documented lean entry in the summary", () => {
   it("labels the run as not graded and shows the header counts", () => {
     const lines = leanEntryMarkdown(variant);
     expect(lines[0]).toBe("**Measured with the documented lean entry (not graded; official grade uses the default setup).**");
-    expect(lines).toContain("| list | 600 | 0 | 0 | not counted |");
-    expect(lines).toContain("| create | 0 | 600 | 0 | not counted |");
+    expect(lines).toContain("| list | 600 | 0 | 0 | 0 | not counted |");
+    expect(lines).toContain("| create | 0 | 600 | 0 | 0 | not counted |");
     const withReasons = leanEntryMarkdown({ ...variant, reasons: { list: [{ reason: "no reason header", count: 600 }], create: [{ reason: "config unreadable", count: 600 }] } });
-    expect(withReasons).toContain("| create | 0 | 600 | 0 | config unreadable 600 |");
+    expect(withReasons).toContain("| create | 0 | 600 | 0 | 0 | config unreadable 600 |");
     expect(withReasons).toContain("- create: 0 lean-minimal, 600 lean (reason: config unreadable 600)");
     expect(withReasons).toContain("- list: 600 lean-minimal, 0 lean (reason: no reason header 600)");
     expect(lines.join("\n")).toContain("Answers with a lean header: 100%; reads lean-minimal and creates lean, as the guide says.");
@@ -212,5 +212,31 @@ describe("the documented lean entry in the summary", () => {
     expect(lines.some((line) => line.startsWith("| openregister (default, official) |"))).toBe(true);
     expect(lines.some((line) => line.startsWith("| openregister (documented lean entry, not graded) | would be:"))).toBe(false);
     expect(setupComparisonMarkdown("x", plain, null, [10])).toEqual([]);
+  });
+});
+
+describe("a lean run the lean entry does not apply to", () => {
+  it("says so in the section and the grade row", () => {
+    const variant = {
+      name: "documented lean entry" as const,
+      rule: ["RewriteEngine On"],
+      switches: [],
+      preflight: { leanPhp: true, trustedDomain: "nextcloud listed", dataDirWritable: true, fullStackRequest: "the consumer probe" },
+      probe: { difference: null, v2Entry: "full", v2Reason: "event listeners" },
+      applicable: false,
+      notApplicableReason: "event listeners",
+      entryCounts: { list: { leanMinimal: 0, lean: 0, full: 600, none: 0 } },
+      reasons: { list: [{ reason: "event listeners", count: 600 }] },
+      leanShare: 0,
+      deviations: [],
+    };
+    const lines = leanEntryMarkdown(variant);
+    expect(lines[0]).toBe(
+      "**Measured with the documented lean entry set up, but it does not apply to this app: event listeners. lean.php handed the v2 requests to the full stack, so the load measured the full stack through v2 (not graded; official grade uses the default setup).**"
+    );
+    expect(lines.join("\n")).toContain("X-OpenRegister-Entry full (reason: event listeners).");
+    expect(lines).toContain("| list | 0 | 0 | 600 | 0 | event listeners 600 |");
+    const markdown = referenceMarkdown("https://github.com/ConductionNL/dossiq", run({ deploymentVariant: variant, levels: [level(10, 40)] }), [{ url: "https://github.com/c/d", run: run() }], [1]);
+    expect(markdown).toContain("| ConductionNL/dossiq (lean entry set up, not applicable: event listeners, not graded) | - | would be: 5 |");
   });
 });

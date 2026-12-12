@@ -170,18 +170,20 @@ export function limitsMarkdown(componentName: string, component: BenchmarkRun | 
 /** The label, the rule, the switches and the proof of a run with the documented lean entry. */
 export function leanEntryMarkdown(variant: LeanEntryRecord): string[] {
   const lines = [
-    `**Measured ${LEAN_ENTRY_LABEL}.**`,
+    variant.applicable === false
+      ? `**Measured with the documented lean entry set up, but it does not apply to this app: ${variant.notApplicableReason ?? "no reason header"}. lean.php handed the v2 requests to the full stack, so the load measured the full stack through v2 (not graded; official grade uses the default setup).**`
+      : `**Measured ${LEAN_ENTRY_LABEL}.**`,
     "",
     `Rule in the root .htaccess: \`${variant.rule.join(" / ")}\`. Switches: ${variant.switches.map((entry) => `\`${entry}\``).join(", ")}.`,
-    `Preflight: lean.php ${variant.preflight.leanPhp ? "present" : "missing"}, trusted domain ${variant.preflight.trustedDomain}, data directory writable ${variant.preflight.dataDirWritable}, full-stack request: ${variant.preflight.fullStackRequest}. Probe: v2 ${variant.probe.difference ? `differs from v1 (${variant.probe.difference})` : "answers as v1"}, X-OpenRegister-Entry ${variant.probe.v2Entry}.`,
+    `Preflight: lean.php ${variant.preflight.leanPhp ? "present" : "missing"}, trusted domain ${variant.preflight.trustedDomain}, data directory writable ${variant.preflight.dataDirWritable}, full-stack request: ${variant.preflight.fullStackRequest}. Probe: v2 ${variant.probe.difference ? `differs from v1 (${variant.probe.difference})` : "answers as v1"}, X-OpenRegister-Entry ${variant.probe.v2Entry}${variant.probe.v2Reason ? ` (reason: ${variant.probe.v2Reason})` : ""}.`,
     "",
-    "| operation | lean-minimal | lean | no header | why not lean-minimal (X-OpenRegister-Lean-Reason) |",
-    "|---|---|---|---|---|",
+    "| operation | lean-minimal | lean | full | no header | why not lean-minimal (X-OpenRegister-Lean-Reason) |",
+    "|---|---|---|---|---|---|",
   ];
   for (const [operation, count] of Object.entries(variant.entryCounts)) {
     // A run from before the reason was counted has no reasons at all, which is not the same as no reason header.
     const why = variant.reasons ? describeReasons(variant.reasons[operation as BenchmarkOperation]) : "not counted";
-    if (count) lines.push(`| ${operation} | ${count.leanMinimal} | ${count.lean} | ${count.none} | ${why} |`);
+    if (count) lines.push(`| ${operation} | ${count.leanMinimal} | ${count.lean} | ${count.full ?? 0} | ${count.none} | ${why} |`);
   }
   lines.push("", ...Object.entries(variant.entryCounts).filter(([, count]) => count).map(([operation, count]) => `- ${describeLeanOperation(operation, count!, variant.reasons)}`));
   lines.push("", `Answers with a lean header: ${variant.leanShare === null ? "-" : `${Math.round(variant.leanShare * 1000) / 10}%`}${variant.deviations.length > 0 ? `; not as the guide says: ${variant.deviations.join("; ")}` : "; reads lean-minimal and creates lean, as the guide says"}.`, "");

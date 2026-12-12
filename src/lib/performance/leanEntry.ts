@@ -96,13 +96,22 @@ export function compareV1V2(v1: { status: number; body: string }, v2: { status: 
   return null;
 }
 
-/** Responses per operation by their X-OpenRegister-Entry header. */
-export type EntryCounts = Partial<Record<BenchmarkOperation, { leanMinimal: number; lean: number; none: number }>>;
+/** Answers of one operation by their X-OpenRegister-Entry header; `full` is absent in runs from before OpenRegister sent it. */
+export interface EntryCount {
+  leanMinimal: number;
+  lean: number;
+  /** Handed to the full stack by lean.php, such as for an app that listens to OpenRegister events */
+  full?: number;
+  none: number;
+}
 
-/** The k6 tag value of an X-OpenRegister-Entry header (lean-minimal, lean, none for absent or anything else). */
-export function entryTag(header: string | undefined | null): "lean-minimal" | "lean" | "none" {
+/** Responses per operation by their X-OpenRegister-Entry header. */
+export type EntryCounts = Partial<Record<BenchmarkOperation, EntryCount>>;
+
+/** The k6 tag value of an X-OpenRegister-Entry header (lean-minimal, lean, full, none for absent or anything else). */
+export function entryTag(header: string | undefined | null): "lean-minimal" | "lean" | "full" | "none" {
   const value = (header ?? "").trim().toLowerCase();
-  return value === "lean-minimal" || value === "lean" ? value : "none";
+  return value === "lean-minimal" || value === "lean" || value === "full" ? value : "none";
 }
 
 /** Slots the k6 script counts X-OpenRegister-Lean-Reason values in (REASON_SLOTS in scripts/benchmark/k6/lib.js). */
@@ -154,53 +163,82 @@ export function describeReasons(list: Array<{ reason: string; count: number }> |
 }
 
 /** One operation's answers in words, such as "read: 0 lean-minimal, 2845 lean (reason: config unreadable 2845)". */
-export function describeLeanOperation(operation: string, count: { leanMinimal: number; lean: number; none: number }, reasons: ReasonCounts | undefined): string {
+export function describeLeanOperation(operation: string, count: EntryCount, reasons: ReasonCounts | undefined): string {
+  const full = (count.full ?? 0) > 0 ? `, ${count.full} full` : "";
   const none = count.none > 0 ? `, ${count.none} without the entry header` : "";
   const why = reasons ? ` (reason: ${describeReasons(reasons[operation as BenchmarkOperation])})` : "";
-  return `${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean${none}${why}`;
+  return `${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean${full}${none}${why}`;
 }
 
 /** Below this share of lean answers the lean entry did not take effect, and the run is not measured. */
 export const LEAN_MIN_SHARE = 0.5;
 
 export interface LeanVerdict {
-  /** Share of answers with a lean header, 0 to 1; null without requests */
+  /** Share of answers with a lean header (lean-minimal or lean), 0 to 1; null without requests. `full` does not count */
   leanShare: number | null;
+  /** Share of answers lean.php handed to the full stack (`full`), 0 to 1; null without requests */
+  fullShare: number | null;
   inEffect: boolean;
+  /** Most answers were `full`: the lean entry is set up but does not apply to this app; measured, not stopped */
+  notApplicable: boolean;
   /** Operations that did not answer as the guide says: reads lean-minimal, creates lean */
   deviations: string[];
 }
 
 /**
  * Whether the lean entry took effect: at least LEAN_MIN_SHARE of all answers
- * carry a lean header. Reads are expected lean-minimal and creates lean; any
- * other mix is named, not failed.
+ * carry a lean header (lean-minimal or lean). When instead most answers are
+ * `full`, lean.php handed them to the full stack on purpose (an app that
+ * listens to OpenRegister events): the lean entry does not apply to this app,
+ * which is a result, not a failure. Reads are expected lean-minimal and
+ * creates lean; any other mix is named, not failed.
  */
 export function leanVerdict(counts: EntryCounts, reasons?: ReasonCounts): LeanVerdict {
   let lean = 0;
+  let full = 0;
   let total = 0;
   const deviations: string[] = [];
   for (const [operation, count] of Object.entries(counts)) {
     if (!count) continue;
-    const all = count.leanMinimal + count.lean + count.none;
+    const all = count.leanMinimal + count.lean + (count.full ?? 0) + count.none;
     if (all === 0) continue;
     lean += count.leanMinimal + count.lean;
+    full += count.full ?? 0;
     total += all;
     const expected = operation === "create" ? count.lean : count.leanMinimal;
     if (expected < all) {
       const why = reasons ? `; reason: ${describeReasons(reasons[operation as BenchmarkOperation])}` : "";
-      deviations.push(`${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean, ${count.none} without the header (expected ${operation === "create" ? "lean" : "lean-minimal"}${why})`);
+      const fullPart = (count.full ?? 0) > 0 ? `, ${count.full} full` : "";
+      deviations.push(`${operation}: ${count.leanMinimal} lean-minimal, ${count.lean} lean${fullPart}, ${count.none} without the header (expected ${operation === "create" ? "lean" : "lean-minimal"}${why})`);
     }
   }
-  const leanShare = total > 0 ? Math.round((lean / total) * 1000) / 1000 : null;
-  return { leanShare, inEffect: leanShare !== null && leanShare >= LEAN_MIN_SHARE, deviations };
+  const share = (value: number) => (total > 0 ? Math.round((value / total) * 1000) / 1000 : null);
+  const leanShare = share(lean);
+  const fullShare = share(full);
+  const inEffect = leanShare !== null && leanShare >= LEAN_MIN_SHARE;
+  return { leanShare, fullShare, inEffect, notApplicable: !inEffect && fullShare !== null && fullShare >= LEAN_MIN_SHARE, deviations };
+}
+
+/** The most frequent reason over every operation, for "not applicable: <reason>"; NO_REASON when none was sent. */
+export function mainReason(reasons: ReasonCounts | undefined): string {
+  const totals = new Map<string, number>();
+  for (const list of Object.values(reasons ?? {})) {
+    for (const entry of list ?? []) if (entry.reason !== NO_REASON && entry.reason !== "other") totals.set(entry.reason, (totals.get(entry.reason) ?? 0) + entry.count);
+  }
+  const [top] = [...totals.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  return top ? top[0] : NO_REASON;
+}
+
+/** The label of a lean run the lean entry does not apply to. */
+export function notApplicableLabel(reason: string): string {
+  return `lean entry set up, not applicable: ${reason}`;
 }
 
 /** The entry counts in words, such as "list 600 lean-minimal / 0 lean / 0 none, create 600 / 0 / 0". */
 export function describeEntryCounts(counts: EntryCounts): string {
   return Object.entries(counts)
     .filter(([, count]) => count)
-    .map(([operation, count]) => `${operation} ${count!.leanMinimal} lean-minimal / ${count!.lean} lean / ${count!.none} none`)
+    .map(([operation, count]) => `${operation} ${count!.leanMinimal} lean-minimal / ${count!.lean} lean / ${count!.full ?? 0} full / ${count!.none} none`)
     .join(", ");
 }
 
@@ -211,8 +249,12 @@ export interface LeanEntryRecord {
   rule: string[];
   switches: string[];
   preflight: { leanPhp: boolean; trustedDomain: string; dataDirWritable: boolean | null; fullStackRequest: string };
-  /** v2 against v1 on one list request before the load: null when they match */
-  probe: { difference: string | null; v2Entry: string };
+  /** v2 against v1 on one list request before the load: null when they match; the reason header when v2 sent one */
+  probe: { difference: string | null; v2Entry: string; v2Reason?: string | null };
+  /** False when lean.php hands this app's requests to the full stack (`full`): the load then measured the full stack through v2 */
+  applicable?: boolean;
+  /** Why the lean entry does not apply, from X-OpenRegister-Lean-Reason */
+  notApplicableReason?: string;
   entryCounts: EntryCounts;
   /** Answers per operation by X-OpenRegister-Lean-Reason, top TOP_REASONS plus "other"; absent for runs before it was counted */
   reasons?: ReasonCounts;

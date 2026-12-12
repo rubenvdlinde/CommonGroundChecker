@@ -16,7 +16,7 @@ const failures = new Counter("cgc_failures");
 // Apdex zones per request: s (satisfied, at most T), t (tolerating, at most 4T), f (frustrated, slower or failed).
 const APDEX_T_MS = Number(__ENV.APDEX_T_MS || "200");
 const apdex = new Counter("cgc_apdex");
-// Answers by their X-OpenRegister-Entry header (lean-minimal, lean, none), the proof that OpenRegister's lean entry served them.
+// Answers by their X-OpenRegister-Entry header (lean-minimal, lean, full when lean.php handed it to the full stack, none), the proof that OpenRegister's lean entry served them.
 const entries = new Counter("cgc_entry");
 
 /** True when the load calls OpenRegister's objects API through its documented lean entry (the v2 path). */
@@ -32,7 +32,7 @@ function headerOf(response, wanted) {
 
 function entryOf(response) {
   const value = (headerOf(response, "x-openregister-entry") || "").trim().toLowerCase();
-  return value === "lean-minimal" || value === "lean" ? value : "none";
+  return value === "lean-minimal" || value === "lean" || value === "full" ? value : "none";
 }
 
 // Why a lean request fell back (X-OpenRegister-Lean-Reason). A summary holds only tag values declared up front, so each

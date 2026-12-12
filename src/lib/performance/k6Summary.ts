@@ -117,8 +117,8 @@ export function parseEntryCounts(raw: unknown): EntryCounts {
   const counts: EntryCounts = {};
   for (const operation of BENCHMARK_OPERATIONS) {
     const count = (entry: string) => values("cgc_entry", { op: operation, entry })?.count ?? 0;
-    const found = { leanMinimal: count("lean-minimal"), lean: count("lean"), none: count("none") };
-    if (found.leanMinimal + found.lean + found.none > 0) counts[operation] = found;
+    const found = { leanMinimal: count("lean-minimal"), lean: count("lean"), full: count("full"), none: count("none") };
+    if (found.leanMinimal + found.lean + found.full + found.none > 0) counts[operation] = found;
   }
   return counts;
 }

@@ -5,6 +5,8 @@ import {
   compareV1V2,
   describeLeanOperation,
   describeReasons,
+  mainReason,
+  notApplicableLabel,
   parseReasonLog,
   reasonCounts,
   describeEntryCounts,
@@ -77,7 +79,7 @@ describe("counting the X-OpenRegister-Entry header", () => {
     expect(entryTag("lean-minimal")).toBe("lean-minimal");
     expect(entryTag(" Lean ")).toBe("lean");
     expect(entryTag(undefined)).toBe("none");
-    expect(entryTag("full")).toBe("none");
+    expect(entryTag("something else")).toBe("none");
   });
 
   it("reads the counts per operation from the k6 summary", () => {
@@ -91,22 +93,22 @@ describe("counting the X-OpenRegister-Entry header", () => {
       },
     };
     expect(parseEntryCounts(summary)).toEqual({
-      list: { leanMinimal: 600, lean: 0, none: 2 },
-      create: { leanMinimal: 0, lean: 590, none: 10 },
+      list: { leanMinimal: 600, lean: 0, full: 0, none: 2 },
+      create: { leanMinimal: 0, lean: 590, full: 0, none: 10 },
     });
     expect(parseEntryCounts(null)).toEqual({});
   });
 
   it("calls the lean entry in effect when at least half the answers carry a lean header, and names what differs from the guide", () => {
     const good = leanVerdict({ list: { leanMinimal: 600, lean: 0, none: 0 }, create: { leanMinimal: 0, lean: 600, none: 0 } });
-    expect(good).toEqual({ leanShare: 1, inEffect: true, deviations: [] });
+    expect(good).toEqual({ leanShare: 1, fullShare: 0, inEffect: true, notApplicable: false, deviations: [] });
     const mixed = leanVerdict({ read: { leanMinimal: 0, lean: 500, none: 100 }, create: { leanMinimal: 0, lean: 600, none: 0 } });
     expect(mixed.inEffect).toBe(true);
     expect(mixed.deviations).toEqual(["read: 0 lean-minimal, 500 lean, 100 without the header (expected lean-minimal)"]);
     const none = leanVerdict({ list: { leanMinimal: 10, lean: 0, none: 590 }, create: { leanMinimal: 0, lean: 0, none: 600 } });
     expect(none).toMatchObject({ leanShare: 0.008, inEffect: false });
-    expect(leanVerdict({})).toEqual({ leanShare: null, inEffect: false, deviations: [] });
-    expect(describeEntryCounts({ list: { leanMinimal: 1, lean: 2, none: 3 } })).toBe("list 1 lean-minimal / 2 lean / 3 none");
+    expect(leanVerdict({})).toEqual({ leanShare: null, fullShare: null, inEffect: false, notApplicable: false, deviations: [] });
+    expect(describeEntryCounts({ list: { leanMinimal: 1, lean: 2, none: 3 } })).toBe("list 1 lean-minimal / 2 lean / 0 full / 3 none");
   });
 });
 
@@ -185,5 +187,45 @@ describe("the lean reason header", () => {
     const verdict = leanVerdict({ read: { leanMinimal: 0, lean: 2845, none: 0 } }, { read: [{ reason: "config unreadable", count: 2845 }] });
     expect(verdict.deviations).toEqual(["read: 0 lean-minimal, 2845 lean, 0 without the header (expected lean-minimal; reason: config unreadable 2845)"]);
     expect(leanVerdict({ read: { leanMinimal: 0, lean: 10, none: 0 } }, {}).deviations[0]).toContain("reason: no reason header");
+  });
+});
+
+describe("answers lean.php hands to the full stack (full)", () => {
+  it("are a category of their own in the tag and the counts", () => {
+    expect(entryTag("full")).toBe("full");
+    expect(entryTag("FULL ")).toBe("full");
+    const summary = {
+      metrics: {
+        "cgc_entry{op:read,entry:full}": { values: { count: 2800 } },
+        "cgc_entry{op:read,entry:lean}": { values: { count: 45 } },
+      },
+    };
+    expect(parseEntryCounts(summary)).toEqual({ read: { leanMinimal: 0, lean: 45, full: 2800, none: 0 } });
+    expect(describeLeanOperation("read", { leanMinimal: 0, lean: 45, full: 2800, none: 0 }, { read: [{ reason: "event listeners", count: 2800 }] })).toBe(
+      "read: 0 lean-minimal, 45 lean, 2800 full (reason: event listeners 2800)"
+    );
+    expect(describeEntryCounts({ read: { leanMinimal: 1, lean: 2, full: 3, none: 4 } })).toBe("read 1 lean-minimal / 2 lean / 3 full / 4 none");
+  });
+
+  it("do not count toward the lean share: mostly full is not applicable, not 'did not take effect'", () => {
+    const mostlyFull = leanVerdict({ list: { leanMinimal: 0, lean: 0, full: 600, none: 0 }, create: { leanMinimal: 0, lean: 0, full: 590, none: 10 } });
+    expect(mostlyFull).toMatchObject({ leanShare: 0, fullShare: 0.992, inEffect: false, notApplicable: true });
+    expect(mostlyFull.deviations[0]).toBe("list: 0 lean-minimal, 0 lean, 600 full, 0 without the header (expected lean-minimal)");
+    const mostlyNone = leanVerdict({ list: { leanMinimal: 0, lean: 0, full: 100, none: 500 } });
+    expect(mostlyNone).toMatchObject({ inEffect: false, notApplicable: false });
+    const lean = leanVerdict({ list: { leanMinimal: 400, lean: 0, full: 200, none: 0 } });
+    expect(lean).toMatchObject({ leanShare: 0.667, fullShare: 0.333, inEffect: true, notApplicable: false });
+    expect(leanVerdict({ list: { leanMinimal: 1, lean: 0, none: 0 } })).toMatchObject({ fullShare: 0, inEffect: true });
+  });
+
+  it("are labelled with the most frequent reason", () => {
+    expect(mainReason({ list: [{ reason: "event listeners", count: 600 }, { reason: NO_REASON, count: 900 }], create: [{ reason: "event listeners", count: 600 }, { reason: "other", count: 5000 }] })).toBe("event listeners");
+    expect(mainReason({ list: [{ reason: NO_REASON, count: 10 }] })).toBe(NO_REASON);
+    expect(mainReason(undefined)).toBe(NO_REASON);
+    expect(notApplicableLabel("event listeners")).toBe("lean entry set up, not applicable: event listeners");
+    expect(describeSetup({ deploymentVariant: { ...({} as LeanEntryRecord), name: "documented lean entry", applicable: false, notApplicableReason: "event listeners" } })).toBe(
+      "lean entry set up, not applicable: event listeners"
+    );
+    expect(describeSetup({ deploymentVariant: { ...({} as LeanEntryRecord), name: "documented lean entry", applicable: true } })).toBe("documented lean entry");
   });
 });
