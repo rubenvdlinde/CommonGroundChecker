@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addRun, checkPerformance, currentRun } from "@/lib/performance/check";
+import { addRun, checkPerformance, currentRun, parsePerformanceFile } from "@/lib/performance/check";
 import { computeRatings, criterionRating } from "@/lib/ratings";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "@/lib/checkers/config";
 import { run } from "./fixtures";
@@ -97,5 +97,22 @@ describe("addRun", () => {
     expect(file.runs).toHaveLength(10);
     expect(file.runs[0].measuredAt).toBe("2026-12-19T00:00:00Z");
     expect(currentRun(file)?.measuredAt).toBe("2026-12-19T00:00:00Z");
+  });
+});
+
+describe("parsePerformanceFile", () => {
+  it("reads a stored file", () => {
+    const file = { schemaVersion: 1 as const, runs: [run()] };
+    expect(parsePerformanceFile(JSON.stringify(file))).toEqual(file);
+  });
+
+  it("treats an absent, empty or invalid file as absent, so a crashed run does not stop the next one", () => {
+    for (const text of [null, undefined, "", "  \n", "{", "null", "[]", '"text"', "{}", '{"runs": null}', '{"runs": [null]}', '{"runs": [1]}']) {
+      expect(parsePerformanceFile(text)).toBeNull();
+    }
+  });
+
+  it("lets addRun start a new file after an empty one", () => {
+    expect(addRun(parsePerformanceFile(""), run()).runs).toHaveLength(1);
   });
 });

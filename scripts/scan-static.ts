@@ -147,7 +147,7 @@ async function main(argv: string[]): Promise<number> {
   type HistoryFile = import("../src/lib/staticSite/records").HistoryFile;
   type RepositoriesConfig = import("../src/lib/staticSite/config").RepositoriesConfig;
   type SlasConfig = import("../src/lib/staticSite/config").SlasConfig;
-  type PerformanceFile = import("../src/lib/performance/types").PerformanceFile;
+  const { parsePerformanceFile } = await import("../src/lib/performance/check");
 
   const repositoriesRaw = parseYaml(readFileSync(path.join(CHECKER_ROOT, "config/repositories.yml"), "utf-8"));
   const slasRaw = parseYaml(readFileSync(path.join(CHECKER_ROOT, "config/slas.yml"), "utf-8"));
@@ -198,7 +198,7 @@ async function main(argv: string[]): Promise<number> {
       const started = Date.now();
       try {
         const previous = await readJson<LatestFile>(path.join(dir, "latest.json"));
-        const benchmarks = await readJson<PerformanceFile>(path.join(dir, "performance.json"));
+        const benchmarks = parsePerformanceFile(existsSync(path.join(dir, "performance.json")) ? await readFile(path.join(dir, "performance.json"), "utf-8") : null);
         const scan = () => withTimeout(
           runChecks(url, {
             helmChartLocations: entry.hints?.helm ?? [],

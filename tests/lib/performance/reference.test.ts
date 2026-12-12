@@ -77,6 +77,16 @@ describe("referenceMarkdown", () => {
     expect(markdown).toContain("CPU: Neoverse-N2");
   });
 
+  it("names the ref and commit each run measured", () => {
+    const markdown = referenceMarkdown(
+      "https://github.com/a/b",
+      run({ ref: "refs/heads/perf/xyz", commit: "1".repeat(40) }),
+      [{ url: "https://github.com/c/d", run: run({ ref: null, commit: "2".repeat(40) }) }, { url: "https://github.com/e/f", run: null }],
+      [1]
+    );
+    expect(markdown).toContain(`Commits: a/b refs/heads/perf/xyz ${"1".repeat(12)}, c/d scanned commit ${"2".repeat(12)}`);
+  });
+
   it("says so when the component was not measured", () => {
     const markdown = referenceMarkdown("https://github.com/a/b", run({ notMeasured: "no scenario", operations: [] }), [{ url: "https://github.com/c/d", run: null }], [1]);
     expect(markdown).toContain("The component was not measured: no scenario.");

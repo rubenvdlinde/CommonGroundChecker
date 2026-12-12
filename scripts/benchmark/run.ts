@@ -7,6 +7,18 @@
  *   npm run benchmark -- --list          prints the repository URLs of config/repositories.yml as JSON
  *   npm run benchmark -- --apply-only    rates every latest.json in --data again from its performance.json
  *   npm run benchmark -- --plan [--only URL]...   says per repository how it would be started and loaded, starting nothing
+ *   npm run benchmark -- --baseline-compose PROJECT --app-dir DIR --work DIR
+ *       writes the runner's Nextcloud compose file for OpenRegister from DIR (and its opcache.ini) to
+ *       DIR/<PROJECT>.compose.yml in --work and prints its path, for the workflow's baseline job
+ *   npm run benchmark -- --check-levers PROJECT --work DIR
+ *       disables the apps the runner disables in that running Nextcloud and checks every deployment
+ *       lever; prints the levers, exit 2 when one is not in effect
+ *
+ * With --ref, each component is measured at that ref (a commit SHA, refs/...,
+ * or a branch or tag name matched exactly) when it has it, else at its usual
+ * commit; a dependency app such as OpenRegister follows the ref when it has a
+ * branch or tag of that name. A ref that no component and no dependency has
+ * stops the run.
  *
  * For each repository: check out the scanned commit (from the data directory's
  * latest.json, else the default branch), start it from its own deployment (a
@@ -26,6 +38,7 @@
  * Exit codes: 0 done (also with components not measured), 2 could not run.
  */
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -33,7 +46,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 import { findOpenApiFiles } from "../../src/lib/checkers/openapi";
-import { addRun, checkPerformance } from "../../src/lib/performance/check";
+import { addRun, checkPerformance, parsePerformanceFile } from "../../src/lib/performance/check";
 import { overallErrorRate } from "../../src/lib/performance/rating";
 import {
   DEFAULT_LIMITS,
@@ -41,7 +54,12 @@ import {
   NEXTCLOUD_IMAGE,
   NEXTCLOUD_DB_IMAGE,
   NEXTCLOUD_REDIS_IMAGE,
+  NEXTCLOUD_PGBOUNCER_IMAGE,
+  NEXTCLOUD_DISABLED_APPS,
   cachingMismatches,
+  leverMismatches,
+  nextcloudLeversDetail,
+  opcacheIni,
   dockerArch,
   lscpuModelName,
   manifestArchitectures,
@@ -72,12 +90,24 @@ import {
   type RejectedSchema,
 } from "../../src/lib/performance/appObjects";
 import { chooseScenario, genericReadFailed, splitProbedEndpoints, type ScenarioAuth, type ScenarioChoice, type SkippedEndpoint } from "../../src/lib/performance/scenarios";
-import type { BenchmarkLoad, BenchmarkRun, MachineInfo, PerformanceFile } from "../../src/lib/performance/types";
+import type { BenchmarkLoad, BenchmarkRun, MachineInfo } from "../../src/lib/performance/types";
 import { BENCHMARK_RUNNER_VERSION, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl, repositoryDataDir, repositoryPath } from "../../src/lib/staticSite/config";
 import { withPerformanceResult } from "../../src/lib/performance/apply";
 import { authSecrets, composerAuth, credentialsFromSetupConfiguration, describeAuth, parseAppPassword } from "../../src/lib/performance/credentials";
 import { Redactor } from "../../src/lib/performance/redact";
+import {
+  JWT_CONSUMER_NAME,
+  JWT_SECRET_BYTES,
+  countSessionKeys,
+  describeNextcloudAuth,
+  jwtConsumerAuth,
+  jwtConsumerRequest,
+  jwtProbeFailure,
+  signHs256Jwt,
+  usesJwtConsumer,
+} from "../../src/lib/performance/consumer";
+import { isCommitSha, pickRef, refCandidates } from "../../src/lib/performance/refs";
 import type { LatestFile } from "../../src/lib/staticSite/records";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -98,7 +128,11 @@ const NEXTCLOUD_ADMIN = { user: "admin", password: "admin" };
 const redactor = new Redactor().addEnvironment(process.env);
 
 export interface BenchmarkArgs {
-  mode: "run" | "list" | "apply" | "plan";
+  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers";
+  /** The compose project of --baseline-compose and --check-levers */
+  project: string | null;
+  /** The OpenRegister checkout --baseline-compose mounts */
+  appDir: string | null;
   only: string[];
   data: string;
   /** Where performance.json goes instead of the data directory, which is then only read; nothing is rated */
@@ -115,6 +149,8 @@ export interface BenchmarkArgs {
 export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
   const args: BenchmarkArgs = {
     mode: "run",
+    project: null,
+    appDir: null,
     only: [],
     data: "data",
     results: null,
@@ -153,9 +189,17 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
     else if (a === "--list") args.mode = "list";
     else if (a === "--apply-only") args.mode = "apply";
     else if (a === "--plan") args.mode = "plan";
+    else if (a === "--baseline-compose") {
+      args.mode = "baseline-compose";
+      args.project = value(i++, a);
+    } else if (a === "--check-levers") {
+      args.mode = "check-levers";
+      args.project = value(i++, a);
+    } else if (a === "--app-dir") args.appDir = value(i++, a);
     else throw new Error(`unknown argument ${a}`);
   }
   if (args.mode === "run" && args.only.length === 0) throw new Error("give at least one --only URL");
+  if (args.mode === "baseline-compose" && !args.appDir) throw new Error("--baseline-compose needs --app-dir");
   return args;
 }
 
@@ -233,12 +277,24 @@ async function machineInfo(): Promise<MachineInfo> {
   };
 }
 
-async function resolveCommit(url: string, ref: string | null): Promise<{ ref: string | null; commit: string }> {
-  const out = await must(run("git", ["ls-remote", url, ref ?? "HEAD", ...(ref ? [`refs/tags/${ref}^{}`] : [])]), "git ls-remote");
-  const lines = out.trim().split("\n").filter(Boolean);
-  const peeled = lines.find((line) => line.endsWith("^{}")) ?? lines[0];
-  if (!peeled) throw new Error(`${ref ?? "HEAD"} not found in ${url}`);
-  return { ref, commit: peeled.split(/\s+/)[0] };
+/** The head of the default branch. */
+async function resolveHead(url: string): Promise<{ ref: string | null; commit: string }> {
+  const out = await must(run("git", ["ls-remote", url, "HEAD"]), "git ls-remote");
+  const commit = out.trim().split(/\s+/)[0];
+  if (!commit) throw new Error(`HEAD not found in ${url}`);
+  return { ref: null, commit };
+}
+
+/**
+ * The commit of a requested ref, matched exactly (a commit SHA, refs/..., or
+ * a bare name as refs/heads/<name> then refs/tags/<name>); null when the
+ * repository has no such ref. A SHA is taken as it is: git fetch fails on it
+ * later if the repository does not hold it.
+ */
+async function resolveRef(url: string, ref: string): Promise<{ ref: string; commit: string } | null> {
+  if (isCommitSha(ref)) return { ref, commit: ref };
+  const names = refCandidates(ref).flatMap((name) => [name, `${name}^{}`]);
+  return pickRef(await must(run("git", ["ls-remote", url, ...names]), "git ls-remote"), ref);
 }
 
 async function checkout(url: string, commit: string, dir: string): Promise<string[]> {
@@ -355,8 +411,14 @@ interface Started {
   baseUrl: string;
   startupSeconds: number;
   deployment: NonNullable<BenchmarkRun["deployment"]>;
-  /** The login the load uses when the deployment made one, such as a Nextcloud app password */
+  /** The login the load uses when the deployment made one, such as an OpenRegister JWT consumer or a Nextcloud app password */
   auth?: ScenarioAuth;
+  /** The login for the scenario's setup when it differs from the load's, such as the app password that creates a schema */
+  setupAuth?: ScenarioAuth;
+  /** How the load logs in, for performance.json, when the deployment made the login */
+  authDescription?: string;
+  /** Counts the PHP sessions the deployment holds, where it keeps them in Redis */
+  sessions?: () => Promise<number | null>;
   down: () => Promise<void>;
 }
 
@@ -397,7 +459,9 @@ interface DependencyCheckout {
 }
 
 /**
- * Checks out each dependency app at a pinned commit: the commit the data
+ * Checks out each dependency app at a pinned commit: with --ref, the ref when
+ * the dependency has a branch or tag of exactly that name (so a branch of
+ * OpenRegister is measured under the apps on it too); else the commit the data
  * directory's latest scan of it used, else the head of its default branch.
  * A checkout of that commit with its composer install done is shared by the
  * runs of every app that needs it.
@@ -407,10 +471,12 @@ async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, proje
   for (const appId of appIds) {
     const { repoUrl } = DEPENDENCY_APPS[appId];
     const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repositoryPath(repoUrl)));
-    const latest = JSON.parse((await readText(path.join(dataDir, "latest.json"))) ?? "null") as LatestFile | null;
-    const pinned = latest?.analysis.scannedCommit
-      ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
-      : await resolveCommit(repoUrl, null);
+    const latest = parseJson(await readText(path.join(dataDir, "latest.json"))) as LatestFile | null;
+    const requested = args.ref && !isCommitSha(args.ref) ? await resolveRef(repoUrl, args.ref) : null;
+    const pinned = requested
+      ?? (latest?.analysis.scannedCommit
+        ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
+        : await resolveHead(repoUrl));
     const dir = path.join(path.resolve(args.work), "dependencies", `${appId}-${pinned.commit.slice(0, 12)}`);
     const label = `dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}`;
     if (existsSync(path.join(dir, "vendor", "autoload.php")) || (existsSync(path.join(dir, "appinfo")) && !existsSync(path.join(dir, "composer.json")))) {
@@ -492,6 +558,134 @@ async function createAppPassword(project: string, workDir: string): Promise<Scen
   return { type: "basic", user: NEXTCLOUD_ADMIN.user, password: token };
 }
 
+/** occ inside the Nextcloud container, as www-data. */
+function occ(project: string, args: string[]): Promise<Run> {
+  return docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "occ", ...args], { timeoutMs: OCC_TIMEOUT_MS });
+}
+
+/** Disables the shipped apps the runner does not want in the request path (NEXTCLOUD_DISABLED_APPS). */
+async function disableApps(project: string, workDir: string): Promise<void> {
+  const output: string[] = [];
+  for (const app of NEXTCLOUD_DISABLED_APPS) {
+    const result = await occ(project, ["app:disable", app]);
+    output.push(`app:disable ${app}: exit ${result.code} ${result.stdout.trim()} ${result.stderr.trim()}`);
+  }
+  await writeFile(path.join(workDir, "occ-disable.log"), redactor.redact(output.join("\n")));
+}
+
+/**
+ * Reads every deployment lever back from the running instance (apps
+ * disabled, the database behind PgBouncer in the intended pool mode with
+ * traffic through it, the OPcache sizes PHP loaded) and stops the run when one
+ * is not in effect.
+ */
+async function checkLevers(project: string, workDir: string): Promise<void> {
+  const admin = (command: string) =>
+    docker(
+      ["exec", "-e", "PGPASSWORD", `${project}-db`, "psql", "-h", "pgbouncer", "-U", "nextcloud", "-d", "pgbouncer", "-A", "-F", "|", "-P", "footer=off", "-c", command],
+      { timeoutMs: PROBE_TIMEOUT_MS, env: { PGPASSWORD: "nextcloud" } }
+    );
+  const php = `echo json_encode(array_combine($k = ["opcache.enable", "opcache.memory_consumption", "opcache.max_accelerated_files", "opcache.interned_strings_buffer"], array_map("ini_get", $k)));`;
+  const [appList, dbhost, config, pools, opcache] = await Promise.all([
+    occ(project, ["app:list", "--output=json"]),
+    occ(project, ["config:system:get", "dbhost"]),
+    admin("SHOW CONFIG"),
+    admin("SHOW POOLS"),
+    docker(["exec", "-u", "www-data", `${project}-nextcloud`, "php", "-r", php], { timeoutMs: PROBE_TIMEOUT_MS }),
+  ]);
+  const found = {
+    appList: appList.stdout,
+    dbhost: dbhost.stdout,
+    pgbouncerConfig: config.stdout,
+    pgbouncerPools: pools.stdout,
+    opcache: opcache.stdout,
+  };
+  await writeFile(
+    path.join(workDir, "levers.log"),
+    redactor.redact(
+      [
+        `dbhost: exit ${dbhost.code} ${dbhost.stdout.trim()}`,
+        `SHOW CONFIG: exit ${config.code}\n${config.stdout}${config.stderr}`,
+        `SHOW POOLS: exit ${pools.code}\n${pools.stdout}${pools.stderr}`,
+        `opcache: exit ${opcache.code} ${opcache.stdout.trim()} ${opcache.stderr.trim()}`,
+        `app:list: exit ${appList.code}\n${appList.stdout.slice(0, 4000)}`,
+      ].join("\n")
+    )
+  );
+  const wrong = leverMismatches(found);
+  if (wrong.length > 0) throw new NotMeasured(`the deployment did not start as intended: ${wrong.join("; ")}.`);
+  log(`levers: ${nextcloudLeversDetail()}; checked (dbhost ${dbhost.stdout.trim()}, opcache ${opcache.stdout.trim()})`);
+}
+
+/** A request from inside the network with a body; the body goes to curl through the environment, never on the command line. */
+async function httpPost(network: string, url: string, auth: string, body: string): Promise<{ status: number; body: string }> {
+  const out = await docker([
+    "run", "--rm", "--network", network, "-e", "CGC_LOGIN", "-e", "CGC_BODY", CURL_IMAGE, "-s", "-m", "30",
+    "--variable", "%CGC_LOGIN", "--expand-user", "{{CGC_LOGIN}}", "--variable", "%CGC_BODY", "--expand-data", "{{CGC_BODY}}",
+    "-H", "OCS-APIRequest: true", "-H", "Accept: application/json", "-H", "Content-Type: application/json",
+    "-H", "Host: " + new URL(url).host, "-w", "\n%{http_code}", url,
+  ], { timeoutMs: PROBE_TIMEOUT_MS, env: { CGC_LOGIN: auth, CGC_BODY: body } });
+  const lines = out.stdout.trimEnd().split("\n");
+  return { status: Number(lines.pop()) || 0, body: lines.join("\n") };
+}
+
+/** A GET with a bearer token from the environment; also answers the probe container's own address. */
+async function httpBearer(network: string, url: string, token: string): Promise<{ status: number; body: string; address: string }> {
+  const out = await docker([
+    "run", "--rm", "--network", network, "-e", "CGC_BEARER", CURL_IMAGE, "-s", "-m", "30",
+    "--variable", "%CGC_BEARER", "--expand-header", "Authorization: Bearer {{CGC_BEARER}}",
+    "-H", "Accept: application/json", "-H", "Host: " + new URL(url).host, "-w", "\n%{local_ip}\n%{http_code}", url,
+  ], { timeoutMs: PROBE_TIMEOUT_MS, env: { CGC_BEARER: token } });
+  const lines = out.stdout.trimEnd().split("\n");
+  const status = Number(lines.pop()) || 0;
+  const address = lines.pop() ?? "";
+  return { status, body: lines.join("\n"), address };
+}
+
+/**
+ * Creates the OpenRegister JWT consumer the load logs in with (one call with
+ * the app password) and proves OpenRegister checks its tokens: one signed
+ * with the secret is accepted, one signed with another secret is refused.
+ * The refusal counts as a failed login for the probe's address in Nextcloud's
+ * brute-force protection, which is reset again so no later request is slowed.
+ * Returns the login, or the reason the consumer cannot be used.
+ */
+async function createJwtConsumer(project: string, network: string, appPassword: ScenarioAuth, workDir: string): Promise<{ auth: ScenarioAuth } | { reason: string }> {
+  if (appPassword.type !== "basic") return { reason: "no app password to create the consumer with" };
+  const secret = randomBytes(JWT_SECRET_BYTES).toString("hex");
+  redactor.add(secret);
+  const api = "http://nextcloud/index.php/apps/openregister/api";
+  const created = await httpPost(network, `${api}/consumers`, `${appPassword.user}:${appPassword.password}`, JSON.stringify(jwtConsumerRequest(secret, NEXTCLOUD_ADMIN.user)));
+  const now = Math.floor(Date.now() / 1000);
+  const good = created.status === 201 || created.status === 200
+    ? await httpBearer(network, `${api}/registers?_limit=1`, signHs256Jwt(JWT_CONSUMER_NAME, secret, now))
+    : null;
+  const wrong = good ? await httpBearer(network, `${api}/registers?_limit=1`, signHs256Jwt(JWT_CONSUMER_NAME, randomBytes(JWT_SECRET_BYTES).toString("hex"), now)) : null;
+  const reset = wrong?.address ? await occ(project, ["security:bruteforce:reset", wrong.address]) : null;
+  await writeFile(
+    path.join(workDir, "jwt-consumer.log"),
+    redactor.redact(
+      [
+        `POST /consumers: HTTP ${created.status} ${created.body.slice(0, 600)}`,
+        good ? `GET /registers with the consumer's JWT: HTTP ${good.status} ${good.body.slice(0, 300)}` : "",
+        wrong ? `GET /registers with a JWT signed with another secret from ${wrong.address}: HTTP ${wrong.status} ${wrong.body.slice(0, 300)}` : "",
+        reset ? `security:bruteforce:reset ${wrong?.address}: exit ${reset.code} ${reset.stdout.trim()} ${reset.stderr.trim()}` : "",
+      ].filter(Boolean).join("\n")
+    )
+  );
+  if (!good || !wrong) return { reason: `POST /index.php/apps/openregister/api/consumers answered HTTP ${created.status}: ${redactor.redact(created.body).replace(/\s+/g, " ").slice(0, 200)}` };
+  const failure = jwtProbeFailure(good, wrong);
+  if (failure) return { reason: redactor.redact(failure) };
+  if (reset && reset.code !== 0) return { reason: `occ security:bruteforce:reset failed (exit ${reset.code}) after the refused probe` };
+  return { auth: jwtConsumerAuth(secret) };
+}
+
+/** The PHP sessions Nextcloud holds in Redis, or null when they cannot be counted. */
+async function sessionKeys(project: string): Promise<number | null> {
+  const result = await docker(["exec", `${project}-redis`, "redis-cli", "--scan", "--pattern", "PHPREDIS_SESSION:*"], { timeoutMs: PROBE_TIMEOUT_MS });
+  return result.code === 0 ? countSessionKeys(result.stdout) : null;
+}
+
 async function startNextcloudApp(
   appId: string,
   dir: string,
@@ -503,22 +697,40 @@ async function startNextcloudApp(
   await composerInstall(appId, dir, project, path.join(path.dirname(workDir), "composer-cache"));
   const composeFile = path.join(workDir, "nextcloud.compose.yml");
   const [subnet] = freeSubnets(await usedSubnets(), project, 1);
-  await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet, dependencies));
+  const opcacheFile = path.join(workDir, "opcache.ini");
+  await writeFile(opcacheFile, opcacheIni(), { mode: 0o644 });
+  await writeFile(composeFile, nextcloudCompose(appId, dir, project, DEFAULT_LIMITS, subnet, dependencies, opcacheFile));
   const compose = (args: string[], options: RunOptions = {}) => docker(["compose", "-p", project, "-f", composeFile, ...args], options);
   const network = `${project}-default`;
   const down = async () => void (await compose(["down", "-v", "--remove-orphans"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }));
   const started = Date.now();
   let auth: ScenarioAuth | undefined;
+  let setupAuth: ScenarioAuth | undefined;
+  let authDescription: string | undefined;
   try {
     await must(compose(["up", "-d"], { timeoutMs: COMPOSE_UP_TIMEOUT_MS }), "docker compose up");
     await waitFor("Nextcloud installation", async () => /"installed":true/.test((await httpStatus(network, "http://nextcloud/status.php")).body));
     await disableRateLimiter(project, workDir);
     await checkCaching(project, workDir);
+    await disableApps(project, workDir);
     for (const dep of dependencies) await enableApp(project, dep.appId, workDir);
     await enableApp(project, appId, workDir);
     const health = `http://nextcloud${choice.scenario.healthPath}`;
     await waitFor(`${health} to answer`, async () => choice.scenario.healthStatus.includes((await httpStatus(network, health)).status));
-    auth = await createAppPassword(project, workDir);
+    await checkLevers(project, workDir);
+    setupAuth = await createAppPassword(project, workDir);
+    auth = setupAuth;
+    authDescription = describeNextcloudAuth(false, NEXTCLOUD_ADMIN.user);
+    if (usesJwtConsumer(choice.scenario.id)) {
+      const consumer = await createJwtConsumer(project, network, setupAuth, workDir);
+      if ("auth" in consumer) {
+        auth = consumer.auth;
+        authDescription = describeNextcloudAuth(true, NEXTCLOUD_ADMIN.user);
+      } else {
+        log(`the OpenRegister JWT consumer cannot carry the load, falling back to the app password: ${consumer.reason}`);
+        authDescription = describeNextcloudAuth(false, NEXTCLOUD_ADMIN.user, consumer.reason);
+      }
+    }
   } catch (error) {
     await down();
     throw error;
@@ -530,14 +742,17 @@ async function startNextcloudApp(
     startupSeconds: Math.round((Date.now() - started) / 1000),
     deployment: {
       path: "nextcloud-app",
-      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, APCu local cache, Redis (${NEXTCLOUD_REDIS_IMAGE}) distributed cache and file locking, app ${appId} from the checkout (composer install --no-dev), enabled with occ, rate limiter off${
+      detail: `${NEXTCLOUD_IMAGE} with ${NEXTCLOUD_DB_IMAGE}, APCu local cache, Redis (${NEXTCLOUD_REDIS_IMAGE}) distributed cache and file locking, ${nextcloudLeversDetail()}, app ${appId} from the checkout (composer install --no-dev), enabled with occ, rate limiter off${
         dependencies.length > 0
           ? ` after ${dependencies.map((dep) => `${dep.appId} ${dep.ref ? `${dep.ref} ` : ""}${dep.commit.slice(0, 12)}`).join(", ")}`
           : ""
       }`,
-      images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_REDIS_IMAGE],
+      images: [NEXTCLOUD_IMAGE, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_PGBOUNCER_IMAGE, NEXTCLOUD_REDIS_IMAGE],
     },
     auth,
+    setupAuth,
+    authDescription,
+    sessions: () => sessionKeys(project),
     down,
   };
 }
@@ -876,11 +1091,13 @@ async function planOnly(urls: string[], work: string): Promise<void> {
 async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo): Promise<BenchmarkRun> {
   const repoPath = repositoryPath(url);
   const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repoPath));
-  const latest = JSON.parse((await readText(path.join(dataDir, "latest.json"))) ?? "null") as LatestFile | null;
-  const ref = args.ref ?? latest?.analysis.scannedRef ?? null;
-  const resolved = latest?.analysis.scannedCommit && !args.ref
-    ? { ref, commit: latest.analysis.scannedCommit }
-    : await resolveCommit(url, args.ref);
+  const latest = parseJson(await readText(path.join(dataDir, "latest.json"))) as LatestFile | null;
+  const requested = args.ref ? await resolveRef(url, args.ref) : null;
+  const resolved = requested
+    ?? (latest?.analysis.scannedCommit
+      ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit }
+      : await resolveHead(url));
+  if (args.ref && !requested) log(`${url} has no ref ${args.ref}; measuring ${resolved.ref ?? "the scanned commit"} ${resolved.commit.slice(0, 12)}`);
   const slug = `${repoPath.owner}-${repoPath.repo}`.toLowerCase().replace(/[^a-z0-9-]/g, "-").slice(0, 40);
   const project = `${args.prefix}-${slug}`;
   const workDir = path.join(path.resolve(args.work), slug);
@@ -891,6 +1108,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     runnerVersion: BENCHMARK_RUNNER_VERSION,
     repoUrl: url,
     ref: resolved.ref,
+    ...(args.ref ? { requestedRef: args.ref } : {}),
     commit: resolved.commit,
     measuredAt: new Date().toISOString(),
     notMeasured: null,
@@ -924,15 +1142,18 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
   }
   log(`${url}: up in ${started.startupSeconds} s`);
   const login = started.auth ?? auth;
-  redactor.add(...authSecrets(login));
-  const authUsed = describeAuth(login, started.auth !== undefined && deployment.path === "nextcloud-app");
+  const setupLogin = started.setupAuth ?? login;
+  redactor.add(...authSecrets(login), ...authSecrets(setupLogin));
+  const authUsed = started.authDescription ?? describeAuth(login);
   log(`${url}: logging in with ${authUsed}`);
   try {
     const probed = choice.scenario.generic ? await probeGenericRead(url, started, choice.paths ?? [], login) : null;
-    const appObjects = choice.register ? await appObjectCandidates(url, started, choice.register, login) : null;
+    const appObjects = choice.register ? await appObjectCandidates(url, started, choice.register, setupLogin) : null;
     const common = {
       SCENARIO: choice.scenario.id,
       AUTH: JSON.stringify(login),
+      // The scenario's setup (a schema and register, a probe object) uses the app password: OpenRegister admits a consumer token on its public API routes only.
+      ...(setupLogin !== login ? { SETUP_AUTH: JSON.stringify(setupLogin) } : {}),
       OBJECTS: String(choice.scenario.generic ? 0 : args.objects),
       OPERATIONS: JSON.stringify(choice.scenario.operations),
       PATHS: JSON.stringify(probed?.load ?? choice.paths ?? []),
@@ -954,6 +1175,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
     }
     await new Promise((resolve) => setTimeout(resolve, 10_000));
     const atRestMb = await memoryMb(started.project);
+    const sessionsBefore = started.sessions ? await started.sessions() : null;
     log(`${url}: load, ${args.load.warmupSeconds} s warm-up then ${args.load.durationSeconds} s at ${args.load.vus.join(" and ")} virtual users`);
     const load = await k6(
       started,
@@ -968,6 +1190,14 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       },
       "load"
     );
+    const sessionsAfter = started.sessions ? await started.sessions() : null;
+    if (started.sessions) {
+      log(
+        `${url}: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): ${sessionsBefore ?? "unknown"} before the load, ${sessionsAfter ?? "unknown"} after it${
+          sessionsBefore !== null && sessionsAfter !== null && sessionsAfter > sessionsBefore ? `; the load created ${sessionsAfter - sessionsBefore}` : ""
+        }`
+      );
+    }
     const measured = parseK6Summary(load.summary, args.load.vus, args.load.durationSeconds);
     const failed = measured.operations.length > 0 ? overallErrorRate(measured.operations) : 0;
     if (choice.scenario.generic && genericReadFailed(failed)) {
@@ -985,6 +1215,7 @@ async function benchmark(url: string, args: BenchmarkArgs, machine: MachineInfo)
       ...(target ? { target } : {}),
       startupSeconds: started.startupSeconds,
       memory: atRestMb !== null && load.peakMb !== null ? { atRestMb, underLoadMb: load.peakMb } : null,
+      ...(started.sessions ? { sessions: { beforeLoad: sessionsBefore, afterLoad: sessionsAfter } } : {}),
       operations: measured.operations,
     };
   } catch (error) {
@@ -1023,9 +1254,46 @@ async function main(argv: string[]): Promise<number> {
     await applyAll(path.resolve(args.data));
     return 0;
   }
+  if (args.mode === "baseline-compose" && args.project && args.appDir) {
+    const work = path.resolve(args.work);
+    await mkdir(work, { recursive: true });
+    const opcacheFile = path.join(work, "opcache.ini");
+    await writeFile(opcacheFile, opcacheIni(), { mode: 0o644 });
+    const composeFile = path.join(work, `${args.project}.compose.yml`);
+    await writeFile(composeFile, nextcloudCompose("openregister", path.resolve(args.appDir), args.project, DEFAULT_LIMITS, undefined, [], opcacheFile));
+    process.stdout.write(`${composeFile}\n`);
+    return 0;
+  }
+  if (args.mode === "check-levers" && args.project) {
+    const work = path.resolve(args.work);
+    await mkdir(work, { recursive: true });
+    try {
+      await disableApps(args.project, work);
+      await checkLevers(args.project, work);
+    } catch (error) {
+      process.stderr.write(`benchmark: ${(error as Error).message} See levers.log in ${work}.\n`);
+      return NO_RUN;
+    }
+    process.stdout.write(`${nextcloudLeversDetail()}\n`);
+    return 0;
+  }
   if ((await run("docker", ["compose", "version"])).code !== 0) {
     process.stderr.write("benchmark: needs docker with the compose plugin\n");
     return NO_RUN;
+  }
+  if (args.ref && !isCommitSha(args.ref)) {
+    // A ref no component and no dependency app has would quietly measure every default branch instead.
+    const repos = [...new Set([...args.only.map(normalizeRepositoryUrl), ...Object.values(DEPENDENCY_APPS).map((dep) => dep.repoUrl)])];
+    const holders: string[] = [];
+    for (const repo of repos) {
+      const found = await resolveRef(repo, args.ref);
+      if (found) holders.push(`${repo} ${found.ref} ${found.commit.slice(0, 12)}`);
+    }
+    if (holders.length === 0) {
+      process.stderr.write(`benchmark: no component or dependency app has a branch or tag named exactly ${args.ref}\n`);
+      return NO_RUN;
+    }
+    log(`--ref ${args.ref}: ${holders.join(", ")}`);
   }
   for (const raw of args.only) {
     const url = normalizeRepositoryUrl(raw);
@@ -1039,7 +1307,7 @@ async function main(argv: string[]): Promise<number> {
       continue;
     }
     const file = path.join(dataDir, "performance.json");
-    const previous = JSON.parse((await readText(file)) ?? "null") as PerformanceFile | null;
+    const previous = parsePerformanceFile(await readText(file));
     await mkdir(dataDir, { recursive: true });
     const next = addRun(previous, result);
     await writeFile(file, redactor.redact(`${JSON.stringify(next, null, 1)}\n`));
@@ -1060,8 +1328,8 @@ async function listedRepositories(): Promise<string[]> {
 /** Rates latest.json in a repository's data directory again with the performance criterion from its performance.json. */
 async function applyTo(dataDir: string, label: string): Promise<void> {
   const latestFile = path.join(dataDir, "latest.json");
-  const latest = JSON.parse((await readText(latestFile)) ?? "null") as LatestFile | null;
-  const file = JSON.parse((await readText(path.join(dataDir, "performance.json"))) ?? "null") as PerformanceFile | null;
+  const latest = parseJson(await readText(latestFile)) as LatestFile | null;
+  const file = parsePerformanceFile(await readText(path.join(dataDir, "performance.json")));
   if (!latest || !file) return;
   const criterion = checkPerformance(file, { commit: latest.analysis.scannedCommit ?? null, now: new Date() });
   const rated = withPerformanceResult(latest, criterion);

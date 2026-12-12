@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryWeightText } from "@/lib/criteria";
-import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE, NEXTCLOUD_REDIS_IMAGE } from "@/lib/performance/deployment";
+import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE, NEXTCLOUD_REDIS_IMAGE, nextcloudLeversDetail } from "@/lib/performance/deployment";
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
 import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
@@ -27,8 +27,15 @@ export default function AboutPerformance() {
           <li>
             The runner starts the component from its own deployment. A Nextcloud app runs in a pinned Nextcloud ({NEXTCLOUD_IMAGE}{" "}
             with {NEXTCLOUD_DB_IMAGE}) set up as the Nextcloud admin manual recommends for production: APCu as the local cache
-            and Redis ({NEXTCLOUD_REDIS_IMAGE}) for the distributed cache and file locking. Anything else runs from the compose
-            file in its repository, built at the scanned commit.
+            and Redis ({NEXTCLOUD_REDIS_IMAGE}) for the distributed cache and file locking. On top of that: {nextcloudLeversDetail()}.
+            The runner reads each of these back after the start and does not measure an instance where one is missing.
+            Anything else runs from the compose file in its repository, built at the scanned commit.
+          </li>
+          <li>
+            The load logs in as an API client. On OpenRegister&apos;s objects API that is a JWT consumer the runner creates once
+            per run, as Open Zaak and Open Klant are measured with their tokens; such a request skips Nextcloud&apos;s login
+            and filesystem setup. When the consumer cannot be used, the app password is the fallback, and the result
+            says so.
           </li>
           <li>
             Every service gets {DEFAULT_LIMITS.cpus} CPUs and {DEFAULT_LIMITS.memoryMb} MB. The load generator runs inside the

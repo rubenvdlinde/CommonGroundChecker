@@ -5,45 +5,51 @@ import encoding from "k6/encoding";
 
 export const BASE_URL = __ENV.BASE_URL;
 export const AUTH = JSON.parse(__ENV.AUTH || '{"type":"none"}');
+// The login for setup and probe calls when it differs from the load's, such as a Nextcloud app password beside an OpenRegister consumer token.
+const SETUP_AUTH = __ENV.SETUP_AUTH ? JSON.parse(__ENV.SETUP_AUTH) : AUTH;
 export const OBJECTS = Number(__ENV.OBJECTS || "1000");
 export const SEED = __ENV.SEED || "cgc-benchmark-1";
 
 let jwt = null;
 let jwtIssuedAt = 0;
+let jwtSecret = null;
 
-function zgwJwt() {
+function zgwJwt(auth) {
   const now = Math.floor(Date.now() / 1000);
-  if (jwt && now - jwtIssuedAt < 300) return jwt;
+  if (jwt && jwtSecret === auth.secret && now - jwtIssuedAt < 300) return jwt;
+  jwtSecret = auth.secret;
   const header = encoding.b64encode(JSON.stringify({ alg: "HS256", typ: "JWT" }), "rawurl");
   const payload = encoding.b64encode(
     JSON.stringify({
-      iss: AUTH.clientId,
+      iss: auth.clientId,
       iat: now,
-      client_id: AUTH.clientId,
+      client_id: auth.clientId,
       user_id: "benchmark",
       user_representation: "benchmark",
     }),
     "rawurl"
   );
-  const signature = crypto.hmac("sha256", AUTH.secret, `${header}.${payload}`, "base64rawurl");
+  const signature = crypto.hmac("sha256", auth.secret, `${header}.${payload}`, "base64rawurl");
   jwt = `${header}.${payload}.${signature}`;
   jwtIssuedAt = now;
   return jwt;
 }
 
-export function authHeaders() {
+/** Headers for a login; the setup and probe calls use SETUP_AUTH, every other operation AUTH. */
+export function authHeaders(op) {
+  const auth = op === "setup" || op === "probe" ? SETUP_AUTH : AUTH;
   // Basic auth is the Nextcloud login; Nextcloud skips its CSRF check only for requests marked as API requests.
-  if (AUTH.type === "basic") {
-    return { Authorization: `Basic ${encoding.b64encode(`${AUTH.user}:${AUTH.password}`)}`, "OCS-APIRequest": "true" };
+  if (auth.type === "basic") {
+    return { Authorization: `Basic ${encoding.b64encode(`${auth.user}:${auth.password}`)}`, "OCS-APIRequest": "true" };
   }
-  if (AUTH.type === "token") return { [AUTH.header]: `${AUTH.prefix}${AUTH.token}` };
-  if (AUTH.type === "zgw-jwt") return { Authorization: `Bearer ${zgwJwt()}` };
+  if (auth.type === "token") return { [auth.header]: `${auth.prefix}${auth.token}` };
+  if (auth.type === "zgw-jwt") return { Authorization: `Bearer ${zgwJwt(auth)}` };
   return {};
 }
 
 /** A request against the API, tagged with the operation so the summary splits per operation. */
 export function call(method, path, body, op, extraHeaders) {
-  const headers = Object.assign({ Accept: "application/json" }, authHeaders(), extraHeaders || {});
+  const headers = Object.assign({ Accept: "application/json" }, authHeaders(op), extraHeaders || {});
   if (body !== null && body !== undefined) headers["Content-Type"] = "application/json";
   const url = path.startsWith("http") ? path : `${BASE_URL}${path}`;
   const response = http.request(method, url, body === null || body === undefined ? null : JSON.stringify(body), {

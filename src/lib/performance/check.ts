@@ -27,6 +27,25 @@ function notMeasured(message: string, run?: BenchmarkRun): CheckResult {
   return { ...BASE, status: "info", message: `Not measured: ${message}`, evidence: [], ...(run ? { performance: run } : {}) };
 }
 
+/**
+ * performance.json as stored, or null when it is absent, empty, not JSON or
+ * holds no list of runs: a run that crashed while writing it leaves such a
+ * file, and it then counts as no benchmark at all.
+ */
+export function parsePerformanceFile(text: string | null | undefined): PerformanceFile | null {
+  if (!text || !text.trim()) return null;
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const runs = (parsed as { runs?: unknown }).runs;
+  if (!Array.isArray(runs) || !runs.every((run) => run !== null && typeof run === "object" && !Array.isArray(run))) return null;
+  return parsed as PerformanceFile;
+}
+
 /** The newest run of the current runner version, or null. */
 export function currentRun(file: PerformanceFile | null | undefined, runnerVersion = BENCHMARK_RUNNER_VERSION): BenchmarkRun | null {
   return file?.runs.find((run) => run.runnerVersion === runnerVersion) ?? null;
