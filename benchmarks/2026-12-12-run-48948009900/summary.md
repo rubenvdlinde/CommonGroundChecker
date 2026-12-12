@@ -28,14 +28,14 @@ OpenRegister: main 2fa5dca7fd8c56870d04a6ef46c5196844523072
 | component | ref | commit | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |
 |---|---|---|---|---|---|---|---|---|---|
 | https://github.com/ConductionNL/openregister | main | 2fa5dca7fd8c | openregister-objects | list@1 62, search@1 51, read@1 63, create@1 84, list@10 294, search@10 244, read@10 298, create@10 389 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0 | 4.1 | 4.7 -> 4.5 | Neoverse-N2 |  |
-| https://github.com/ConductionNL/dossiq | development | 90c106b38274 | openregister-app-objects | list@1 126, search@1 97, read@1 122, create@1 420, list@10 595, search@10 490, read@10 619, create@10 2167 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0 | None | 4.6 -> 4.5 | Neoverse-V3 |  |
+| https://github.com/ConductionNL/dossiq | development | 90c106b38274 | openregister-app-objects | list@1 67, search@1 55, read@1 65, create@1 315, list@10 411, search@10 366, read@10 420, create@10 1895 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.004, create@10 0 | 3.3 | 4.6 -> 4.4 | Neoverse-N2 |  |
 
 ### Login and sessions
 
 | component | login | PHP sessions in Redis before / after the load |
 |---|---|---|
 | https://github.com/ConductionNL/openregister | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1005 / 2079 |
-| https://github.com/ConductionNL/dossiq | Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest) | - |
+| https://github.com/ConductionNL/dossiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1513 |
 
 ## Same machine: components against the references
 
@@ -62,19 +62,17 @@ Ratio: the reference's p95 over the component's; above 1 the component is faster
 
 CPU: Neoverse-N2
 
-Commits: ConductionNL/dossiq development 90c106b38274
+Commits: ConductionNL/dossiq development 90c106b38274, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
 
 | operation | VUs | ConductionNL/dossiq p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| list | 1 | 126 | 1.4 | - | - | - | - | - | - |
-| list | 10 | 595 | 3.4 | - | - | - | - | - | - |
-| search | 1 | 97 | 1.4 | - | - | - | - | - | - |
-| search | 10 | 490 | 3.4 | - | - | - | - | - | - |
-| read | 1 | 122 | 1.4 | - | - | - | - | - | - |
-| read | 10 | 619 | 3.4 | - | - | - | - | - | - |
-| create | 1 | 420 | 1.4 | - | - | - | - | - | - |
-| create | 10 | 2167 | 3.4 | - | - | - | - | - | - |
+| list | 1 | 67 | 2.1 | 168 | 7.5 | 2.5 | 279 | 4.3 | 4.16 |
+| list | 10 | 411 | 4.4 | 496 | 16.3 | 1.21 | 858 | 8.7 | 2.09 |
+| search | 1 | 55 | 2.1 | 9 | 7.5 | 0.16 | 32 | 4.3 | 0.58 |
+| search | 10 | 366 | 4.4 | 173 | 16.3 | 0.47 | 539 | 8.7 | 1.47 |
+| read | 1 | 65 | 2.1 | 15 | 7.5 | 0.22 | 44 | 4.3 | 0.67 |
+| read | 10 | 421 | 4.4 | 263 | 16.3 | 0.63 | 679 | 8.7 | 1.61 |
+| create | 1 | 315 | 2.1 | 19 | 7.5 | 0.06 | 47 | 4.3 | 0.15 |
+| create | 10 | 1895 | 4.4 | 385 | 16.3 | 0.2 | 774 | 8.7 | 0.41 |
 
 Ratio: the reference's p95 over the component's; above 1 the component is faster.
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).

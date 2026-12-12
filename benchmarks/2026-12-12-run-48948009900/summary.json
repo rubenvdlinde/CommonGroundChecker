@@ -54,18 +54,21 @@
    "ref": "development",
    "requestedRef": null,
    "commit": "90c106b382744fbc39f502a4f22811731c6a6bb3",
-   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)",
-   "sessions": null,
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 1513
+   },
    "notMeasured": null,
    "p95": {
-    "list@1": 126,
-    "search@1": 97,
-    "read@1": 122,
-    "create@1": 420,
-    "list@10": 595,
-    "search@10": 490,
-    "read@10": 619,
-    "create@10": 2167
+    "list@1": 67,
+    "search@1": 55,
+    "read@1": 65,
+    "create@1": 315,
+    "list@10": 411,
+    "search@10": 366,
+    "read@10": 420,
+    "create@10": 1895
    },
    "errorRate": {
     "list@1": 0,
@@ -74,18 +77,18 @@
     "create@1": 0,
     "list@10": 0,
     "search@10": 0,
-    "read@10": 0,
+    "read@10": 0.004,
     "create@10": 0
    },
-   "performance": null,
+   "performance": 3.3,
    "ratingBefore": 4.6,
-   "ratingAfter": 4.5,
+   "ratingAfter": 4.4,
    "runner": {
     "label": "ubuntu-24.04-arm",
     "environment": "github-hosted",
     "image": "ubuntu24-arm64",
     "imageVersion": "20261207.207.1",
-    "cpuModel": "Neoverse-V3",
+    "cpuModel": "Neoverse-N2",
     "cpus": 4,
     "memoryMb": 15941
    },
