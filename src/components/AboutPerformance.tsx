@@ -2,12 +2,22 @@ import Link from "next/link";
 import { categoryWeightText } from "@/lib/criteria";
 import { DEFAULT_LIMITS, NEXTCLOUD_DB_IMAGE, NEXTCLOUD_IMAGE, NEXTCLOUD_REDIS_IMAGE, nextcloudLeversDetail } from "@/lib/performance/deployment";
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
+import {
+  APDEX_BANDS,
+  APDEX_MIN_SAMPLES,
+  GRADE_RUNNER,
+  GRADE_SOURCES,
+  LOAD_GRADE_VUS,
+  RESPONSE_TIME_STARS,
+  RESPONSE_TIME_VUS,
+} from "@/lib/performance/grade";
 import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
 import {
   CAPACITY_BAR,
   CAPACITY_STEPS,
   CAPACITY_STEP_SECONDS,
+  APDEX_T_MS,
   K6_CPUS,
   K6_SUSPECT,
   STABILITY_DROP,
@@ -103,6 +113,72 @@ export default function AboutPerformance() {
         <p className={TEXT}>
           A component the runner cannot start, or that has no OpenAPI file, is not measured. The page says why, and the
           rating leaves Performance out. It is never counted as 0, so a gap in our runner does not punish a supplier.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <h3 className={H3}>How we grade performance</h3>
+        <p className={TEXT}>
+          The grade uses fixed thresholds from public research and an industry standard, the same for every component.
+          It has two parts, response time and load, and the page shows both next to the total. The grade is new: until it
+          is reviewed, the rating in the overall score still follows the rule above.
+        </p>
+        <p className={TEXT}>
+          Response time is the p95 of each operation at {RESPONSE_TIME_VUS} virtual user. The p95 is the time 95% of the
+          requests stay under, so a few slow answers count and one lucky fast one does not. With one user nothing waits in
+          a queue, so the figure is the component&apos;s own time per request. Each operation gets stars:
+        </p>
+        <ul className={`${TEXT} list-disc pl-5 space-y-1`}>
+          {RESPONSE_TIME_STARS.map((band) => (
+            <li key={band.maxMs}>
+              {band.stars} stars at {band.maxMs} ms or less: {band.why} (
+              <a href={GRADE_SOURCES[band.source].url} className={LINK}>
+                {GRADE_SOURCES[band.source].title}
+              </a>
+              ).
+            </li>
+          ))}
+          <li>0 stars above {RESPONSE_TIME_STARS[RESPONSE_TIME_STARS.length - 1].maxMs} ms.</li>
+        </ul>
+        <p className={TEXT}>
+          The browser figures of RAIL and INP measure a whole interaction on a page, and INP reads the 75th percentile of
+          page loads. An API call is only part of such an interaction, so we hold it to the same numbers at the stricter
+          95th percentile.
+        </p>
+        <p className={TEXT}>
+          Load uses Apdex, the Application Performance Index of the Apdex Alliance (
+          <a href={GRADE_SOURCES.apdex.url} className={LINK}>
+            {GRADE_SOURCES.apdex.title}
+          </a>
+          ). Apdex counts every request at {LOAD_GRADE_VUS.join(", ")} virtual users, all operations together. A request is
+          satisfied when it answers within T = {APDEX_T_MS} ms, tolerating within 4T = {APDEX_T_MS * 4} ms, and frustrated
+          when it is slower. A failed request counts as frustrated whatever its time, as the specification does with
+          application errors. The index is the satisfied requests plus half the tolerating ones, divided by all requests,
+          from 0 to 1. We chose T = {APDEX_T_MS} ms because it is where{" "}
+          <a href={GRADE_SOURCES.inp.url} className={LINK}>
+            INP
+          </a>{" "}
+          stops calling responsiveness good; 4T then ends just under the 1 s{" "}
+          <a href={GRADE_SOURCES.nielsen.url} className={LINK}>
+            Nielsen
+          </a>{" "}
+          gives for keeping the flow of thought. Stars follow the specification&apos;s own bands:{" "}
+          {APDEX_BANDS.map((band) => `${band.rating} ${band.min === 0 ? "below 0.50" : `from ${band.min.toFixed(2)}`} is ${band.stars}`).join(", ")}.
+          The specification marks a level with fewer than {APDEX_MIN_SAMPLES} requests, and so do we.
+        </p>
+        <p className={TEXT}>
+          Every combination uses one rule: the mean of the parts, but at most the weakest part plus one star. It turns
+          the operations into the response-time grade, the levels into the load grade, and the two into the total. One
+          slow operation or one level where the component collapses cannot hide behind the others.
+        </p>
+        <p className={TEXT}>
+          Milliseconds depend on the machine. So every graded figure comes from the same fixed runner: {GRADE_RUNNER},
+          with {DEFAULT_LIMITS.cpus} CPUs and {DEFAULT_LIMITS.memoryMb / 1024} GB per service. A job that lands on another
+          CPU stops and runs again.
+        </p>
+        <p className={TEXT}>
+          The capacity figure, the highest request rate that keeps the p95 of every operation under 1 s with under 1%
+          errors, is shown next to the grade but not graded.
         </p>
       </div>
 
