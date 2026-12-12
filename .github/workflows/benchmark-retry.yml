@@ -3,6 +3,9 @@ name: Benchmark retry
 # A measuring job that lands on a runner with another CPU than EXPECTED_CPU_MODEL stops at once. When a
 # benchmark run failed only for that reason, its failed jobs are run again, at most three times, so every
 # figure still comes from the one processor.
+#
+# Neither this workflow nor Benchmark has a concurrency group, so a newly dispatched benchmark can no longer
+# cancel a pending rerun (a group keeps one pending run and cancels the older one).
 on:
   workflow_run:
     workflows: [Benchmark]

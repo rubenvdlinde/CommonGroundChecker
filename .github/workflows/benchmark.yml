@@ -45,11 +45,18 @@ on:
 permissions:
   contents: read
 
-# Shares the group of the static-site workflow, so a benchmark never runs
-# while the site is scanned or built, and the other way round.
-concurrency:
-  group: static-site
-  cancel-in-progress: false
+# No concurrency group. A group keeps at most one pending run and cancels the
+# older pending one when a newer run queues, which dropped a CPU-guard retry and
+# one of two paired dispatches (12 December). Runs need no exclusion:
+# - every measuring job has a runner of its own, so runs never share a machine;
+# - nothing here writes the data branch or deploys the site (static-site.yml
+#   does), so a benchmark cannot race the nightly scan;
+# - the scan's real neighbour was the token's API budget (1,000 requests an
+#   hour for the repository, which the scan nearly uses up): the measuring jobs
+#   install composer packages with git clones (CGC_COMPOSER_SOURCE) and get no
+#   token, so they spend none of it;
+# - the one shared write, the store job's push to benchmark-results, merges and
+#   retries instead (see its last step), so parallel runs never lose a result.
 
 env:
   RESULTS_BRANCH: benchmark-results
@@ -145,7 +152,8 @@ jobs:
           # Passed as one argument and validated by the runner (an allow-list of characters, typed values); never interpolated into a shell command.
           NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
           LEAN_ENTRY: ${{ inputs.lean-entry }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # composer installs from git clones without a token: no call on the repository's API budget, which the nightly scan needs.
+          CGC_COMPOSER_SOURCE: "1"
         run: |
           set -o pipefail
           if [ -n "$REF" ]; then set -- --ref "$REF"; else set --; fi
@@ -158,7 +166,7 @@ jobs:
         env:
           REPOSITORY: ${{ matrix.repository }}
           REFERENCE: ${{ inputs.reference }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CGC_COMPOSER_SOURCE: "1"
         run: |
           set -o pipefail
           perf="data/repositories/${REPOSITORY#https://}/performance.json"
@@ -617,6 +625,9 @@ jobs:
           fi
           cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the results to the results branch
+        # Runs store in parallel. When another run pushed first, this run's commit is replayed on top of the branch
+        # as it is now (scripts/benchmark/store-results.ts): a performance.json both runs wrote keeps the runs of
+        # both, every other file is this run's own. A push is never forced, and the step fails rather than drop a result.
         run: |
           cd data
           git config user.name "github-actions[bot]"
@@ -624,7 +635,26 @@ jobs:
           git add -A repositories benchmarks
           if git diff --cached --quiet; then
             echo "No results."
-          else
-            git commit -q -m "chore(benchmark): results of run $GITHUB_RUN_ID for review"
-            git push origin "HEAD:$RESULTS_BRANCH"
+            exit 0
           fi
+          git commit -q -m "chore(benchmark): results of run $GITHUB_RUN_ID for review"
+          ours=$(git rev-parse HEAD)
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if git push origin "HEAD:$RESULTS_BRANCH"; then
+              echo "Stored on attempt $attempt."
+              exit 0
+            fi
+            echo "The push was rejected (attempt $attempt); replaying run $GITHUB_RUN_ID on the newest $RESULTS_BRANCH."
+            sleep $((attempt * 5))
+            git fetch -q origin "$RESULTS_BRANCH"
+            git reset -q --hard FETCH_HEAD
+            (cd "$GITHUB_WORKSPACE" && npx tsx scripts/benchmark/store-results.ts --worktree "$GITHUB_WORKSPACE/data" --commit "$ours")
+            git add -A repositories benchmarks
+            if git diff --cached --quiet; then
+              echo "The branch already holds these results."
+              exit 0
+            fi
+            git commit -q -m "chore(benchmark): results of run $GITHUB_RUN_ID for review"
+          done
+          echo "::error::Run $GITHUB_RUN_ID could not store its results after 8 attempts; they are in this run's artifacts."
+          exit 1

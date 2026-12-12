@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addRun, checkPerformance, currentRun, parsePerformanceFile } from "@/lib/performance/check";
+import { addRun, checkPerformance, currentRun, mergePerformanceFiles, parsePerformanceFile } from "@/lib/performance/check";
 import { computeRatings, criterionRating } from "@/lib/ratings";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "@/lib/checkers/config";
 import { run, stats } from "./fixtures";
@@ -164,5 +164,17 @@ describe("parsePerformanceFile", () => {
 
   it("lets addRun start a new file after an empty one", () => {
     expect(addRun(parsePerformanceFile(""), run()).runs).toHaveLength(1);
+  });
+});
+
+describe("mergePerformanceFiles", () => {
+  it("keeps the runs of both versions, once each, newest first", () => {
+    const shared = run({ runId: "1", measuredAt: "2026-12-10T09:00:00.000Z" });
+    const plain = run({ runId: "2", measuredAt: "2026-12-12T09:00:00.000Z" });
+    const lean = run({ runId: "3", measuredAt: "2026-12-12T09:05:00.000Z", nextcloudConfig: [{ scope: "system", key: "x", value: "1", type: "integer" }] });
+    const merged = mergePerformanceFiles({ schemaVersion: 1, runs: [plain, shared] }, { schemaVersion: 1, runs: [lean, shared] });
+    expect(merged.runs.map((entry) => entry.runId)).toEqual(["3", "2", "1"]);
+    expect(mergePerformanceFiles(null, { schemaVersion: 1, runs: [plain] }).runs).toEqual([plain]);
+    expect(mergePerformanceFiles({ schemaVersion: 1, runs: [plain, lean, shared] }, null, 2).runs).toHaveLength(2);
   });
 });

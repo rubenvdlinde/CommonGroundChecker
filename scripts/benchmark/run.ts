@@ -508,14 +508,16 @@ interface Started {
 /**
  * composer install as the host user, with a composer cache kept in the work
  * directory between runs; with GITHUB_TOKEN set, composer downloads from
- * GitHub with it instead of anonymously. The token reaches the container only
+ * GitHub with it instead of anonymously; with CGC_COMPOSER_SOURCE=1 it clones
+ * the packages with git and calls no GitHub API. The token reaches the container only
  * through the environment (COMPOSER_AUTH), never on the command line.
  */
 async function composerInstall(appId: string, dir: string, project: string, cacheDir: string): Promise<void> {
   if (!existsSync(path.join(dir, "composer.json"))) return;
   log(`composer install --no-dev for ${appId}`);
   await mkdir(cacheDir, { recursive: true });
-  const token = process.env.GITHUB_TOKEN;
+  // CGC_COMPOSER_SOURCE=1: git clones only, no token and no GitHub API call, so a benchmark never spends the API budget of the token it runs under.
+  const token = process.env.CGC_COMPOSER_SOURCE === "1" ? undefined : process.env.GITHUB_TOKEN;
   const auth = token ? composerAuth(token) : null;
   redactor.add(token, auth);
   const install = (withAuth: boolean, prefer: "--prefer-dist" | "--prefer-source") =>
@@ -531,7 +533,7 @@ async function composerInstall(appId: string, dir: string, project: string, cach
     log(`composer install with the GitHub token failed for ${appId} (exit ${first.code}); retrying without it from git sources`);
   }
   // Without a token, git clones of the public packages avoid the anonymous GitHub API limit.
-  await must(install(false, auth ? "--prefer-source" : "--prefer-dist"), `composer install for ${appId}`);
+  await must(install(false, auth || process.env.CGC_COMPOSER_SOURCE === "1" ? "--prefer-source" : "--prefer-dist"), `composer install for ${appId}`);
 }
 
 interface DependencyCheckout {
