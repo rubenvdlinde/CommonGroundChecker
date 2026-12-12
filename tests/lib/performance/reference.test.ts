@@ -178,7 +178,7 @@ describe("a component another run measured", () => {
 describe("the documented lean entry in the summary", () => {
   const variant = {
     name: "documented lean entry" as const,
-    rule: ["RewriteEngine On", "RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /custom_apps/openregister/lean.php [QSA,END]"],
+    rule: ["RewriteEngine On", "RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /custom_apps/openregister/lean.php [QSA,END,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]"],
     switches: ["occ config:app:set openregister lean_api_enabled --value=1"],
     preflight: { leanPhp: true, trustedDomain: "nextcloud listed", dataDirWritable: true, fullStackRequest: "the consumer probe" },
     probe: { difference: null, v2Entry: "lean-minimal" },

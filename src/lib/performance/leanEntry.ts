@@ -34,7 +34,7 @@ const END = "# END Common Ground Checker benchmark: OpenRegister lean entry";
  * there, which is what the guide's "before Nextcloud's own rewrite rules" means.
  */
 export function leanRewriteRule(appsUrlDir: string): string[] {
-  return ["RewriteEngine On", `RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /${appsUrlDir}/openregister/lean.php [QSA,END]`];
+  return ["RewriteEngine On", `RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /${appsUrlDir}/openregister/lean.php [QSA,END,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]`];
 }
 
 /** The root .htaccess with the lean rule in front of everything else; applying it twice changes nothing. */

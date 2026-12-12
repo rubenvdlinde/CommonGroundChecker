@@ -26,7 +26,7 @@ describe("the Apache rule", () => {
   it("is the guide's rule for custom_apps, ending the rewriting so Nextcloud's front controller does not take lean.php", () => {
     expect(leanRewriteRule("custom_apps")).toEqual([
       "RewriteEngine On",
-      "RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /custom_apps/openregister/lean.php [QSA,END]",
+      "RewriteRule ^/?(?:index\\.php/)?apps/openregister/api/v2/objects/ /custom_apps/openregister/lean.php [QSA,END,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]",
     ]);
   });
 
