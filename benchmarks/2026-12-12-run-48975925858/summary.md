@@ -39,17 +39,17 @@ OpenRegister: scanned commit -
 | https://github.com/ConductionNL/decidiq | development | 9553c33640eb | openregister-app-objects | list@1 72, search@1 56, read@1 64, create@1 106, list@10 343, search@10 269, read@10 303, create@10 473, list@50 4618, search@50 1831, read@50 2013, create@50 3040, list@100 7631, search@100 3801, read@100 4389, create@100 6205 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0, list@50 0, search@50 0, read@50 0.012, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/dossiq | development | 90c106b38274 | openregister-app-objects | list@1 71, search@1 58, read@1 68, create@1 326, list@10 425, search@10 375, read@10 417, create@10 1862, list@50 28831, search@50 30000, read@50 30001, create@50 30001, list@100 30001, search@100 30000, read@100 30000 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.004, create@10 0, list@50 0.056, search@50 0.061, read@50 0.2, create@50 0.493, list@100 0.99, search@100 1, read@100 1 | 3.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/filinq | development | 0db22da4585e | openregister-app-objects | list@1 61, search@1 51, read@1 63, create@1 87, list@10 284, search@10 243, read@10 300, create@10 394, list@50 3662, search@50 1698, read@50 2038, create@50 2598, list@100 7280, search@100 3721, read@100 4277, create@100 5712 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0.002, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
-| https://github.com/ConductionNL/hermiq | development | 4261def96fb1 | openregister-app-objects | list@1 70, search@1 54, read@1 63, create@1 94, list@10 346, search@10 268, read@10 314, create@10 457 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.004, create@10 0 | None | 4.4 -> 4.3 | Neoverse-V3 |  |
+| https://github.com/ConductionNL/hermiq | development | 4261def96fb1 | openregister-app-objects | list@1 70, search@1 54, read@1 63, create@1 92, list@10 317, search@10 264, read@10 299, create@10 416, list@50 3352, search@50 1806, read@50 1950, create@50 2552, list@100 8064, search@100 3647, read@100 3802, create@100 5378 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0, list@50 0, search@50 0, read@50 0.015, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4.1 | 4.4 -> 4.3 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/humaniq | development | 76b3c99117b7 | openregister-app-objects | list@1 69, search@1 54, read@1 62, create@1 444, list@10 424, search@10 363, read@10 406, create@10 2594, list@50 6514, search@50 3747, read@50 5082, create@50 12945, list@100 30001, search@100 30001, read@100 30001, create@100 30001 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0.005, create@50 0, list@100 0.164, search@100 0.282, read@100 0.254, create@100 0.404 | 3.4 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/integriq | development | 441d42fbfc81 | openregister-app-objects | list@1 66, search@1 53, read@1 64, create@1 110, list@10 303, search@10 264, read@10 314, create@10 499, list@50 4465, search@50 1860, read@50 2146, create@50 3250, list@100 7862, search@100 4082, read@100 4641, create@100 7072 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.006, create@10 0, list@50 0, search@50 0, read@50 0.01, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 3.9 | 4.4 -> 4.3 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/larpinq | development | 740727d10862 | openregister-app-objects | list@1 60, search@1 49, read@1 60, create@1 84, list@10 271, search@10 237, read@10 284, create@10 384, list@50 2500, search@50 1487, read@50 1786, create@50 2312, list@100 5858, search@100 3379, read@100 3840, create@100 5178 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.003, create@10 0, list@50 0, search@50 0, read@50 0.002, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4.2 | 4.7 -> 4.5 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/launchpad | main | 877fc8e491d5 | openregister-app-objects | list@1 58, search@1 48, read@1 59, create@1 78, list@10 270, search@10 216, read@10 280, create@10 362, list@50 2662, search@50 1551, read@50 1893, create@50 2390, list@100 6765, search@100 3409, read@100 3869, create@100 4806 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0.01, create@50 0, list@100 0, search@100 0, read@100 0.003, create@100 0 | 4.4 | 4.3 -> 4.2 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/learniq | development | 5ca90fe9517b | openregister-app-objects | list@1 65, search@1 55, read@1 66, create@1 97, list@10 299, search@10 265, read@10 314, create@10 462 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0 | None | 4.6 -> 4.5 | Neoverse-V3 |  |
 | https://github.com/ConductionNL/opencatalogi | development | 20bd0f8b2a8b | openregister-app-objects | list@1 70, search@1 58, read@1 73, create@1 148, list@10 303, search@10 265, read@10 348, create@10 598, list@50 4644, search@50 1744, read@50 2084, create@50 3440, list@100 8599, search@100 3769, read@100 4868, create@100 7970 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.008, create@10 0, list@50 0, search@50 0, read@50 0.009, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 3.7 | 4.5 -> 4.3 | Neoverse-N2 |  |
-| https://github.com/ConductionNL/openregister | main | 2fa5dca7fd8c | openregister-objects | list@1 59, search@1 48, read@1 60, create@1 79, list@10 290, search@10 248, read@10 296, create@10 378, list@50 2518, search@50 1575, read@50 1850, create@50 2354, list@100 6557, search@100 3087, read@100 3740, create@100 4600 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0.002, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4.3 | 4.7 -> 4.5 | Neoverse-V3 |  |
+| https://github.com/ConductionNL/openregister | main | 2fa5dca7fd8c | openregister-objects | list@1 59, search@1 49, read@1 60, create@1 80, list@10 280, search@10 229, read@10 280, create@10 367, list@50 2581, search@50 1596, read@50 1943, create@50 2437, list@100 6266, search@100 3393, read@100 3872, create@100 4930 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.006, create@10 0, list@50 0, search@50 0, read@50 0.007, create@50 0, list@100 0, search@100 0, read@100 0.002, create@100 0 | 4.1 | 4.7 -> 4.5 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/pipelinq | development | 6ad018249921 | openregister-app-objects | list@1 62, search@1 51, read@1 62, create@1 93, list@10 262, search@10 210, read@10 275, create@10 561, list@50 2903, search@50 1089, read@50 1454, create@50 6426, list@100 8762, search@100 3188, read@100 5295, create@100 10329 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.003, create@10 0, list@50 0, search@50 0, read@50 0.005, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4.1 | 4.5 -> 4.3 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/planninq | development | b4511c864eef | openregister-app-objects | list@1 66, search@1 51, read@1 59, create@1 92, list@10 309, search@10 251, read@10 290, create@10 425, list@50 2999, search@50 1604, read@50 1812, create@50 2622, list@100 7509, search@100 3341, read@100 3802, create@100 5434 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.005, create@10 0, list@50 0, search@50 0, read@50 0.004, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4 | 4.8 -> 4.5 | Neoverse-N2 |  |
-| https://github.com/ConductionNL/portaliq | development | 8a7011755c1d | openregister-app-objects | list@1 60, search@1 49, read@1 60, create@1 166, list@10 258, search@10 210, read@10 277, create@10 662 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0 | None | 4.9 -> 4.7 | Neoverse-V3 |  |
+| https://github.com/ConductionNL/portaliq | development | 8a7011755c1d | openregister-app-objects | list@1 58, search@1 47, read@1 57, create@1 159, list@10 250, search@10 206, read@10 272, create@10 624, list@50 2851, search@50 1432, read@50 1684, create@50 3800, list@100 7373, search@100 4038, read@100 4329, create@100 8189 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0, list@50 0, search@50 0, read@50 0.002, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4.1 | 4.9 -> 4.6 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/stackiq | development | ad74826de1e8 | openregister-app-objects | list@1 65, search@1 52, read@1 65, create@1 142, list@10 282, search@10 232, read@10 292, create@10 567, list@50 3460, search@50 1581, read@50 1953, create@50 3055, list@100 7474, search@100 3187, read@100 3891, create@100 6105 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0, list@50 0, search@50 0, read@50 0.011, create@50 0, list@100 0, search@100 0, read@100 0, create@100 0 | 4.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/thematiq | main | acfa25638443 | generic-openapi-get | list@1 42, list@10 229, list@50 1441, list@100 4215 | list@1 0, list@10 0, list@50 0, list@100 0.037 | 4.6 | 5 -> 4.8 | Neoverse-N2 |  |
 | https://github.com/GPP-Woo/GPP-publicatiebank | 3.0.1 | de517f594f58 | generic-openapi-get | - | - | None | 2.9 -> 3 | Neoverse-N2 | the repository has no OpenAPI file to derive a scenario from. |
@@ -72,17 +72,17 @@ OpenRegister: scanned commit -
 | https://github.com/ConductionNL/decidiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2957 |
 | https://github.com/ConductionNL/dossiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1683 |
 | https://github.com/ConductionNL/filinq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3212 |
-| https://github.com/ConductionNL/hermiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1967 |
+| https://github.com/ConductionNL/hermiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3125 |
 | https://github.com/ConductionNL/humaniq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1799 |
 | https://github.com/ConductionNL/integriq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2960 |
 | https://github.com/ConductionNL/larpinq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3336 |
 | https://github.com/ConductionNL/launchpad | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3360 |
 | https://github.com/ConductionNL/learniq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2002 |
 | https://github.com/ConductionNL/opencatalogi | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2778 |
-| https://github.com/ConductionNL/openregister | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1005 / 3329 |
+| https://github.com/ConductionNL/openregister | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1005 / 3311 |
 | https://github.com/ConductionNL/pipelinq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3112 |
 | https://github.com/ConductionNL/planninq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 3167 |
-| https://github.com/ConductionNL/portaliq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1889 |
+| https://github.com/ConductionNL/portaliq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2964 |
 | https://github.com/ConductionNL/stackiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2986 |
 | https://github.com/ConductionNL/thematiq | Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest) | 4 / 12112 |
 | https://github.com/GPP-Woo/GPP-publicatiebank | - | - |
@@ -359,26 +359,65 @@ Not published. Response time: stars per operation from its p95 at 1 user (5 at 5
 
 CPU: Neoverse-N2
 
-Commits: ConductionNL/hermiq development 4261def96fb1
+Commits: ConductionNL/hermiq development 4261def96fb1, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
 
 | operation | VUs | ConductionNL/hermiq p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| list | 1 | 70 | 3.7 | - | - | - | - | - | - |
-| list | 10 | 346 | 8.9 | - | - | - | - | - | - |
-| search | 1 | 54 | 3.7 | - | - | - | - | - | - |
-| search | 10 | 268 | 8.9 | - | - | - | - | - | - |
-| read | 1 | 63 | 3.7 | - | - | - | - | - | - |
-| read | 10 | 315 | 8.9 | - | - | - | - | - | - |
-| create | 1 | 94 | 3.7 | - | - | - | - | - | - |
-| create | 10 | 457 | 8.9 | - | - | - | - | - | - |
+| list | 1 | 70 | 3.8 | 177 | 7.1 | 2.54 | 273 | 4.4 | 3.93 |
+| list | 10 | 317 | 9.4 | 532 | 15.2 | 1.68 | 841 | 8.9 | 2.65 |
+| list | 50 | 3352 | 9.1 | 1778 | 16.7 | 0.53 | 2993 | 9.1 | 0.89 |
+| list | 100 | 8064 | 9.3 | 3687 | 16.9 | 0.46 | 5984 | 10 | 0.74 |
+| search | 1 | 54 | 3.8 | 9 | 7.1 | 0.17 | 32 | 4.4 | 0.59 |
+| search | 10 | 264 | 9.4 | 188 | 15.2 | 0.71 | 509 | 8.9 | 1.93 |
+| search | 50 | 1806 | 9.1 | 1181 | 16.7 | 0.65 | 2495 | 9.1 | 1.38 |
+| search | 100 | 3647 | 9.3 | 3098 | 16.9 | 0.85 | 5277 | 10 | 1.45 |
+| read | 1 | 63 | 3.8 | 15 | 7.1 | 0.24 | 43 | 4.4 | 0.69 |
+| read | 10 | 299 | 9.4 | 268 | 15.2 | 0.89 | 667 | 8.9 | 2.23 |
+| read | 50 | 1951 | 9.1 | 891 | 16.7 | 0.46 | 1547 | 9.1 | 0.79 |
+| read | 100 | 3802 | 9.3 | 1507 | 16.9 | 0.4 | 2065 | 10 | 0.54 |
+| create | 1 | 93 | 3.8 | 20 | 7.1 | 0.22 | 45 | 4.4 | 0.49 |
+| create | 10 | 416 | 9.4 | 411 | 15.2 | 0.99 | 713 | 8.9 | 1.71 |
+| create | 50 | 2552 | 9.1 | 1103 | 16.7 | 0.43 | 2121 | 9.1 | 0.83 |
+| create | 100 | 5378 | 9.3 | 2590 | 16.9 | 0.48 | 2893 | 10 | 0.54 |
 
 Ratio: the reference's p95 over the component's; above 1 the component is faster.
 
+#### Per level, every operation together
+
+| VUs | ConductionNL/hermiq req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | maykinmedia/open-klant req/s | ratio | p95 ms | errors | req/s 1st / 2nd half | open-zaak/open-zaak req/s | ratio | p95 ms | errors | req/s 1st / 2nd half |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 15 | 63 / 90 / 93 | 0% | 0 | 14.93 / 15.07 | 28.4 | 0.53 | 111 | 0% | 28.07 / 28.73 | 17.5 | 0.86 | 90 | 0% | 17.67 / 17.27 |
+| 10 | 37.4 | 264 / 391 / 421 | 0.04% | 1 | 37.07 / 37.73 | 60.8 | 0.62 | 448 | 0% | 62.73 / 58.87 | 35.4 | 1.06 | 713 | 0% | 35.9 / 34.9 |
+| 50 | 36.3 | 1341 / 2383 / 4835 | 0.37% | 8 | 35.07 / 37.47 | 66.9 | 0.54 | 1372 | 0% | 64.47 / 69.27 | 36.3 | 1 | 2587 | 0% | 35.23 / 37.43 |
+| 100 | 37.3 | 2699 / 4959 / 9439 | 0.04% | 1 | 34.97 / 39.7 | 67.4 | 0.55 | 3192 | 0% | 68.33 / 66.47 | 39.9 | 0.93 | 5400 | 0% | 35.13 / 44.73 |
+
+Ratio: the component's req/s over the reference's; above 1 the component serves more. A level drops when its second half has 15% or fewer req/s than its first. "k6 suspect": k6 itself may have limited the load.
+
+#### Capacity
+
+The highest stepped request rate with p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached.
+
+| run | capacity req/s | component over this | how it ended |
+|---|---|---|---|
+| ConductionNL/hermiq | 32 | - | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more (reached 38.5 req/s, worst p95 1146 ms, 0% errors, 12 iterations dropped) |
+| maykinmedia/open-klant | 60 | 0.53 | 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 73.1 req/s, worst p95 1579 ms, 0% errors, 53 iterations dropped) |
+| open-zaak/open-zaak | 32 | 1 | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more (reached 38.5 req/s, worst p95 1140 ms, 0% errors, 12 iterations dropped) |
+
+#### Grade
+
+| run | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users (T 200 ms) | stress, not graded: Apdex at 50 and 100 users |
+|---|---|---|---|---|---|---|
+| ConductionNL/hermiq | 3 | 4 | list 70 ms 4, search 54 ms 4, read 63 ms 4, create 93 ms 4 | 2 | 0.56 Poor | 50: 0.08 Unacceptable, 100: 0.02 Unacceptable |
+| maykinmedia/open-klant | 3.5 | 4 | list 177 ms 3, search 9 ms 5, read 15 ms 5, create 20 ms 5 | 3 | 0.83 Fair | 50: 0.32 Unacceptable, 100: 0.10 Unacceptable |
+| open-zaak/open-zaak | 3 | 3 | list 273 ms 2, search 32 ms 5, read 43 ms 5, create 45 ms 5 | 3 | 0.70 Fair | 50: 0.05 Unacceptable, 100: 0.00 Unacceptable |
+
+Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the stars of the Apdex of every request at 10 users with T = 200 ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than 100 requests. The virtual users send requests back to back, so 50 and 100 users measure saturation; their Apdex is shown, not graded. Operations, and response time with load, are combined by the mean, capped at the weakest part + 1.
+
 #### Limits the runs ran into
 
-- ConductionNL/hermiq: not read
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).
+- ConductionNL/hermiq: 1 5xx response(s) at 10 VUs; 8 5xx response(s) at 50 VUs; 1 5xx response(s) at 100 VUs
+- maykinmedia/open-klant: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled); benchmark-maykinmedia-open-klant-celery stopped during the load (exited, exit 137)
+- open-zaak/open-zaak: no OOM kill, restart, logged limit, 5xx or lost request
 
 ### ConductionNL/humaniq against the references on the same machine
 
@@ -729,26 +768,26 @@ Not published. Response time: stars per operation from its p95 at 1 user (5 at 5
 
 CPU: Neoverse-N2
 
-Commits: ConductionNL/openregister main 2fa5dca7fd8c
+Commits: ConductionNL/openregister main 2fa5dca7fd8c, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
 
 | operation | VUs | ConductionNL/openregister p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| list | 1 | 59 | 4.2 | - | - | - | - | - | - |
-| list | 10 | 290 | 10.2 | - | - | - | - | - | - |
-| list | 50 | 2518 | 9.9 | - | - | - | - | - | - |
-| list | 100 | 6557 | 10.4 | - | - | - | - | - | - |
-| search | 1 | 49 | 4.2 | - | - | - | - | - | - |
-| search | 10 | 248 | 10.2 | - | - | - | - | - | - |
-| search | 50 | 1575 | 9.9 | - | - | - | - | - | - |
-| search | 100 | 3087 | 10.4 | - | - | - | - | - | - |
-| read | 1 | 60 | 4.2 | - | - | - | - | - | - |
-| read | 10 | 296 | 10.2 | - | - | - | - | - | - |
-| read | 50 | 1850 | 9.9 | - | - | - | - | - | - |
-| read | 100 | 3740 | 10.4 | - | - | - | - | - | - |
-| create | 1 | 79 | 4.2 | - | - | - | - | - | - |
-| create | 10 | 379 | 10.2 | - | - | - | - | - | - |
-| create | 50 | 2354 | 9.9 | - | - | - | - | - | - |
-| create | 100 | 4600 | 10.4 | - | - | - | - | - | - |
+| list | 1 | 59 | 4.2 | 186 | 7 | 3.14 | 238 | 4.5 | 4.02 |
+| list | 10 | 280 | 10.6 | 520 | 15.5 | 1.86 | 804 | 9.1 | 2.87 |
+| list | 50 | 2581 | 9.9 | 1772 | 15.7 | 0.69 | 2800 | 9 | 1.08 |
+| list | 100 | 6266 | 9.7 | 3884 | 16.2 | 0.62 | 6087 | 10 | 0.97 |
+| search | 1 | 49 | 4.2 | 9 | 7 | 0.19 | 31 | 4.5 | 0.64 |
+| search | 10 | 229 | 10.6 | 178 | 15.5 | 0.78 | 526 | 9.1 | 2.29 |
+| search | 50 | 1596 | 9.9 | 1176 | 15.7 | 0.74 | 2277 | 9 | 1.43 |
+| search | 100 | 3393 | 9.7 | 3216 | 16.2 | 0.95 | 5222 | 10 | 1.54 |
+| read | 1 | 60 | 4.2 | 16 | 7 | 0.26 | 42 | 4.5 | 0.71 |
+| read | 10 | 280 | 10.6 | 280 | 15.5 | 1 | 571 | 9.1 | 2.04 |
+| read | 50 | 1943 | 9.9 | 1006 | 15.7 | 0.52 | 1797 | 9 | 0.93 |
+| read | 100 | 3872 | 9.7 | 1893 | 16.2 | 0.49 | 2016 | 10 | 0.52 |
+| create | 1 | 80 | 4.2 | 21 | 7 | 0.26 | 45 | 4.5 | 0.56 |
+| create | 10 | 367 | 10.6 | 398 | 15.5 | 1.09 | 686 | 9.1 | 1.87 |
+| create | 50 | 2437 | 9.9 | 1281 | 15.7 | 0.53 | 2168 | 9 | 0.89 |
+| create | 100 | 4930 | 9.7 | 3004 | 16.2 | 0.61 | 2489 | 10 | 0.5 |
 
 Ratio: the reference's p95 over the component's; above 1 the component is faster.
 
@@ -756,10 +795,10 @@ Ratio: the reference's p95 over the component's; above 1 the component is faster
 
 | VUs | ConductionNL/openregister req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | maykinmedia/open-klant req/s | ratio | p95 ms | errors | req/s 1st / 2nd half | open-zaak/open-zaak req/s | ratio | p95 ms | errors | req/s 1st / 2nd half |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 16.9 | 57 / 78 / 79 | 0% | 0 | 17 / 16.73 | - | - | - | - | - | - | - | - | - | - |
-| 10 | 40.6 | 240 / 354 / 384 | 0% | 0 | 40.53 / 40.67 | - | - | - | - | - | - | - | - | - | - |
-| 50 | 39.7 | 1217 / 2165 / 4185 | 0.04% | 1 | 38.57 / 40.9 | - | - | - | - | - | - | - | - | - | - |
-| 100 | 41.7 | 2412 / 4258 / 7850 | 0.04% | 1 | 40 / 43.33 | - | - | - | - | - | - | - | - | - | - |
+| 1 | 16.9 | 57 / 77 / 81 | 0% | 0 | 16.83 / 16.9 | 27.9 | 0.6 | 111 | 0% | 28.17 / 27.7 | 17.9 | 0.94 | 90 | 0% | 18.2 / 17.67 |
+| 10 | 42.2 | 227 / 334 / 376 | 0.16% | 4 | 41.87 / 42.53 | 61.9 | 0.68 | 433 | 0% | 62 / 61.87 | 36.5 | 1.16 | 689 | 0% | 36.93 / 36.13 |
+| 50 | 39.6 | 1233 / 2201 / 4654 | 0.17% | 4 | 39 / 40.2 | 62.8 | 0.63 | 1404 | 0% | 61.83 / 63.77 | 36.1 | 1.1 | 2510 | 0% | 35.17 / 37.1 |
+| 100 | 38.8 | 2607 / 4585 / 8625 | 0.04% | 1 | 37.2 / 40.4 | 64.7 | 0.6 | 3475 | 0% | 61.87 / 67.6 | 40 | 0.97 | 5297 | 0% | 35.47 / 44.53 |
 
 Ratio: the component's req/s over the reference's; above 1 the component serves more. A level drops when its second half has 15% or fewer req/s than its first. "k6 suspect": k6 itself may have limited the load.
 
@@ -769,25 +808,25 @@ The highest stepped request rate with p95 of every operation under 1000 ms, unde
 
 | run | capacity req/s | component over this | how it ended |
 |---|---|---|---|
-| ConductionNL/openregister | 40 | - | 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 41.4 req/s, worst p95 3617 ms, 0% errors, 62 iterations dropped) |
-| maykinmedia/open-klant | - | - | not measured |
-| open-zaak/open-zaak | - | - | not measured |
+| ConductionNL/openregister | 40 | - | 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 43.7 req/s, worst p95 2790 ms, 0% errors, 48 iterations dropped) |
+| maykinmedia/open-klant | 60 | 0.67 | 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 71.9 req/s, worst p95 1741 ms, 0% errors, 62 iterations dropped) |
+| open-zaak/open-zaak | 32 | 1.25 | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more (reached 38.3 req/s, worst p95 1222 ms, 0% errors, 14 iterations dropped) |
 
 #### Grade
 
 | run | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users (T 200 ms) | stress, not graded: Apdex at 50 and 100 users |
 |---|---|---|---|---|---|---|
-| ConductionNL/openregister | 3 | 4.3 | list 59 ms 4, search 49 ms 5, read 60 ms 4, create 79 ms 4 | 2 | 0.60 Poor | 50: 0.10 Unacceptable, 100: 0.03 Unacceptable |
-| maykinmedia/open-klant | - | - | - | - | - | - |
-| open-zaak/open-zaak | - | - | - | - | - | - |
+| ConductionNL/openregister | 3 | 4.3 | list 59 ms 4, search 49 ms 5, read 60 ms 4, create 80 ms 4 | 2 | 0.63 Poor | 50: 0.11 Unacceptable, 100: 0.02 Unacceptable |
+| maykinmedia/open-klant | 3.5 | 4 | list 186 ms 3, search 9 ms 5, read 16 ms 5, create 21 ms 5 | 3 | 0.84 Fair | 50: 0.28 Unacceptable, 100: 0.08 Unacceptable |
+| open-zaak/open-zaak | 3 | 3 | list 238 ms 2, search 31 ms 5, read 42 ms 5, create 45 ms 5 | 3 | 0.71 Fair | 50: 0.05 Unacceptable, 100: 0.00 Unacceptable |
 
 Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the stars of the Apdex of every request at 10 users with T = 200 ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than 100 requests. The virtual users send requests back to back, so 50 and 100 users measure saturation; their Apdex is shown, not graded. Operations, and response time with load, are combined by the mean, capped at the weakest part + 1.
 
 #### Limits the runs ran into
 
-- ConductionNL/openregister: 1 5xx response(s) at 50 VUs; 1 5xx response(s) at 100 VUs
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).
+- ConductionNL/openregister: 4 5xx response(s) at 10 VUs; 4 5xx response(s) at 50 VUs; 1 5xx response(s) at 100 VUs
+- maykinmedia/open-klant: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled); benchmark-maykinmedia-open-klant-celery stopped during the load (exited, exit 137)
+- open-zaak/open-zaak: no OOM kill, restart, logged limit, 5xx or lost request
 
 ### ConductionNL/pipelinq against the references on the same machine
 
@@ -921,26 +960,65 @@ Not published. Response time: stars per operation from its p95 at 1 user (5 at 5
 
 CPU: Neoverse-N2
 
-Commits: ConductionNL/portaliq development 8a7011755c1d
+Commits: ConductionNL/portaliq development 8a7011755c1d, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
 
 | operation | VUs | ConductionNL/portaliq p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| list | 1 | 60 | 3.2 | - | - | - | - | - | - |
-| list | 10 | 258 | 8.5 | - | - | - | - | - | - |
-| search | 1 | 49 | 3.2 | - | - | - | - | - | - |
-| search | 10 | 210 | 8.5 | - | - | - | - | - | - |
-| read | 1 | 60 | 3.2 | - | - | - | - | - | - |
-| read | 10 | 277 | 8.5 | - | - | - | - | - | - |
-| create | 1 | 166 | 3.2 | - | - | - | - | - | - |
-| create | 10 | 662 | 8.5 | - | - | - | - | - | - |
+| list | 1 | 58 | 3.3 | 161 | 7.7 | 2.8 | 250 | 4.6 | 4.34 |
+| list | 10 | 250 | 8.9 | 459 | 17.9 | 1.84 | 810 | 9.3 | 3.24 |
+| list | 50 | 2851 | 8.8 | 1474 | 18.4 | 0.52 | 2668 | 9.7 | 0.94 |
+| list | 100 | 7373 | 8.5 | 3374 | 18.3 | 0.46 | 5503 | 10 | 0.75 |
+| search | 1 | 47 | 3.3 | 8 | 7.7 | 0.18 | 30 | 4.6 | 0.64 |
+| search | 10 | 206 | 8.9 | 136 | 17.9 | 0.66 | 514 | 9.3 | 2.49 |
+| search | 50 | 1432 | 8.8 | 956 | 18.4 | 0.67 | 2019 | 9.7 | 1.41 |
+| search | 100 | 4038 | 8.5 | 2852 | 18.3 | 0.71 | 4775 | 10 | 1.18 |
+| read | 1 | 57 | 3.3 | 14 | 7.7 | 0.24 | 41 | 4.6 | 0.71 |
+| read | 10 | 272 | 8.9 | 208 | 17.9 | 0.77 | 600 | 9.3 | 2.21 |
+| read | 50 | 1684 | 8.8 | 807 | 18.4 | 0.48 | 1684 | 9.7 | 1 |
+| read | 100 | 4329 | 8.5 | 1389 | 18.3 | 0.32 | 2087 | 10 | 0.48 |
+| create | 1 | 159 | 3.3 | 18 | 7.7 | 0.11 | 43 | 4.6 | 0.27 |
+| create | 10 | 625 | 8.9 | 344 | 17.9 | 0.55 | 681 | 9.3 | 1.09 |
+| create | 50 | 3800 | 8.8 | 997 | 18.4 | 0.26 | 2073 | 9.7 | 0.55 |
+| create | 100 | 8189 | 8.5 | 2496 | 18.3 | 0.3 | 2894 | 10 | 0.35 |
 
 Ratio: the reference's p95 over the component's; above 1 the component is faster.
 
+#### Per level, every operation together
+
+| VUs | ConductionNL/portaliq req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | maykinmedia/open-klant req/s | ratio | p95 ms | errors | req/s 1st / 2nd half | open-zaak/open-zaak req/s | ratio | p95 ms | errors | req/s 1st / 2nd half |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 13 | 55 / 156 / 160 | 0% | 0 | 13.1 / 12.9 | 30.8 | 0.42 | 116 | 0% | 30.7 / 30.9 | 18.2 | 0.71 | 88 | 0% | 18.3 / 18.1 |
+| 10 | 35.7 | 208 / 589 / 636 | 0.05% | 1 | 35.7 / 35.77 | 71.5 | 0.5 | 379 | 0% | 71.67 / 71.4 | 37 | 0.97 | 709 | 0% | 37.5 / 36.5 |
+| 50 | 35.3 | 1175 / 3326 / 4396 | 0.05% | 1 | 34.7 / 35.97 | 73.5 | 0.48 | 1170 | 0% | 72.1 / 74.97 | 38.7 | 0.91 | 2314 | 0% | 35.7 / 41.77 |
+| 100 | 33.9 | 2640 / 6748 / 9557 | 0% | 0 | 32.6 / 35.27 | 73.3 | 0.46 | 2950 | 0% | 71.2 / 75.47 | 40 | 0.85 | 5000 | 0% | 37.77 / 42.23 |
+
+Ratio: the component's req/s over the reference's; above 1 the component serves more. A level drops when its second half has 15% or fewer req/s than its first. "k6 suspect": k6 itself may have limited the load.
+
+#### Capacity
+
+The highest stepped request rate with p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached.
+
+| run | capacity req/s | component over this | how it ended |
+|---|---|---|---|
+| ConductionNL/portaliq | 32 | - | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 36.4 req/s, worst p95 2621 ms, 0% errors, 28 iterations dropped) |
+| maykinmedia/open-klant | 60 | 0.53 | 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more (reached 76 req/s, worst p95 1221 ms, 0% errors, 31 iterations dropped) |
+| open-zaak/open-zaak | 32 | 1 | 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 37.5 req/s, worst p95 1454 ms, 0% errors, 20 iterations dropped) |
+
+#### Grade
+
+| run | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users (T 200 ms) | stress, not graded: Apdex at 50 and 100 users |
+|---|---|---|---|---|---|---|
+| ConductionNL/portaliq | 3.5 | 4 | list 58 ms 4, search 47 ms 5, read 57 ms 4, create 159 ms 3 | 3 | 0.71 Fair | 50: 0.11 Unacceptable, 100: 0.02 Unacceptable |
+| maykinmedia/open-klant | 4 | 4 | list 161 ms 3, search 8 ms 5, read 14 ms 5, create 18 ms 5 | 4 | 0.87 Good | 50: 0.36 Unacceptable, 100: 0.13 Unacceptable |
+| open-zaak/open-zaak | 3 | 3 | list 250 ms 2, search 30 ms 5, read 41 ms 5, create 43 ms 5 | 3 | 0.71 Fair | 50: 0.03 Unacceptable, 100: 0.00 Unacceptable |
+
+Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the stars of the Apdex of every request at 10 users with T = 200 ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than 100 requests. The virtual users send requests back to back, so 50 and 100 users measure saturation; their Apdex is shown, not graded. Operations, and response time with load, are combined by the mean, capped at the weakest part + 1.
+
 #### Limits the runs ran into
 
-- ConductionNL/portaliq: not read
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).
+- ConductionNL/portaliq: 1 5xx response(s) at 10 VUs; 1 5xx response(s) at 50 VUs
+- maykinmedia/open-klant: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled); benchmark-maykinmedia-open-klant-celery stopped during the load (exited, exit 137)
+- open-zaak/open-zaak: no OOM kill, restart, logged limit, 5xx or lost request
 
 ### ConductionNL/stackiq against the references on the same machine
 

@@ -1,17 +1,33 @@
-09:50:28 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
-09:50:31 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario openregister-app-objects (the register portaliq in lib/Settings/portaliq_register.json)
-09:50:31 dependency openregister at 2fa5dca7fd8c (main): checking out
-09:50:45 composer install --no-dev for openregister
-09:51:00 composer install --no-dev for portaliq
-09:51:45 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:52:00 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-09:52:02 https://github.com/ConductionNL/portaliq: up in 61 s
-09:52:02 https://github.com/ConductionNL/portaliq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-09:52:02 https://github.com/ConductionNL/portaliq: register portaliq (id 28) has 63 schemas; candidates portal (79 properties, search on title), portalTrafficDaily (41 properties, search on portal), portalAccount (34 properties, search on audience), portalTrafficEvent (34 properties, search on pageLocation), portalFormBinding (34 properties, search on audience), portalMessage (24 properties, search on subject), portalCase (19 properties, search on subjectRef), activityOffer (19 properties, search on title)
-09:52:02 https://github.com/ConductionNL/portaliq: seeding 1000 objects
-09:53:03 https://github.com/ConductionNL/portaliq: objects go into portaliq/portal, search on title
-09:53:16 https://github.com/ConductionNL/portaliq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:56:01 https://github.com/ConductionNL/portaliq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 1889 after it; the load created 882
-09:56:01 https://github.com/ConductionNL/portaliq: removing the containers
-09:56:05 https://github.com/ConductionNL/portaliq: list@1 p95 60 ms, search@1 p95 49 ms, read@1 p95 60 ms, create@1 p95 166 ms, list@10 p95 258 ms, search@10 p95 210 ms, read@10 p95 277 ms, create@10 p95 662 ms
-09:56:05 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.6 (Performance 4.1)
+14:13:13 https://github.com/ConductionNL/portaliq at 8a7011755c1d: checking out
+14:13:16 https://github.com/ConductionNL/portaliq: nextcloud-app needing openregister, scenario openregister-app-objects (the register portaliq in lib/Settings/portaliq_register.json)
+14:13:16 dependency openregister at 2fa5dca7fd8c (main): checking out
+14:13:30 composer install --no-dev for openregister
+14:13:46 composer install --no-dev for portaliq
+14:14:30 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+14:14:44 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+14:14:46 https://github.com/ConductionNL/portaliq: up in 60 s
+14:14:46 https://github.com/ConductionNL/portaliq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+14:14:47 https://github.com/ConductionNL/portaliq: register portaliq (id 28) has 63 schemas; candidates portal (79 properties, search on title), portalTrafficDaily (41 properties, search on portal), portalAccount (34 properties, search on audience), portalTrafficEvent (34 properties, search on pageLocation), portalFormBinding (34 properties, search on audience), portalMessage (24 properties, search on subject), portalCase (19 properties, search on subjectRef), activityOffer (19 properties, search on title)
+14:14:47 https://github.com/ConductionNL/portaliq: seeding 1000 objects
+14:15:51 https://github.com/ConductionNL/portaliq: objects go into portaliq/portal, search on title
+14:16:04 https://github.com/ConductionNL/portaliq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+14:21:07 https://github.com/ConductionNL/portaliq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2964 after it; the load created 1957
+14:21:07 https://github.com/ConductionNL/portaliq: 1 VUs: 13 req/s, p95 156 ms, 0.00% errors, 0 5xx, halves 13.1/12.9 req/s, k6 0.01 cores
+14:21:07 https://github.com/ConductionNL/portaliq: 10 VUs: 35.73 req/s, p95 589 ms, 0.05% errors, 1 5xx, halves 35.7/35.77 req/s, k6 0.02 cores
+14:21:07 https://github.com/ConductionNL/portaliq: 50 VUs: 35.33 req/s, p95 3326 ms, 0.05% errors, 1 5xx, halves 34.7/35.97 req/s, k6 0.02 cores
+14:21:07 https://github.com/ConductionNL/portaliq: 100 VUs: 33.93 req/s, p95 6748 ms, 0.00% errors, 0 5xx, halves 32.6/35.27 req/s, k6 0.02 cores
+14:21:12 https://github.com/ConductionNL/portaliq: capacity steps of 30 s from 4 req/s
+14:21:49 https://github.com/ConductionNL/portaliq: capacity step 4 req/s: reached 4.13 req/s, worst p95 154 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:22:30 https://github.com/ConductionNL/portaliq: capacity step 8 req/s: reached 8.13 req/s, worst p95 155 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:23:11 https://github.com/ConductionNL/portaliq: capacity step 12 req/s: reached 12 req/s, worst p95 155 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:23:53 https://github.com/ConductionNL/portaliq: capacity step 16 req/s: reached 16.13 req/s, worst p95 160 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:24:34 https://github.com/ConductionNL/portaliq: capacity step 24 req/s: reached 24.13 req/s, worst p95 159 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+14:25:15 https://github.com/ConductionNL/portaliq: capacity step 32 req/s: reached 32.13 req/s, worst p95 385 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+14:25:56 https://github.com/ConductionNL/portaliq: capacity step 40 req/s: reached 36.4 req/s, worst p95 2621 ms, 0.00% errors, 28 dropped, k6 0.02 cores: broke on p95, rate
+14:25:56 https://github.com/ConductionNL/portaliq: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 36.4 req/s, worst p95 2621 ms, 0% errors, 28 iterations dropped)
+14:25:56 https://github.com/ConductionNL/portaliq: limit: 1 5xx response(s) at 10 VUs
+14:25:56 https://github.com/ConductionNL/portaliq: limit: 1 5xx response(s) at 50 VUs
+14:25:57 https://github.com/ConductionNL/portaliq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+14:25:57 https://github.com/ConductionNL/portaliq: removing the containers
+14:26:00 https://github.com/ConductionNL/portaliq: list@1 p95 58 ms, search@1 p95 47 ms, read@1 p95 57 ms, create@1 p95 159 ms, list@10 p95 250 ms, search@10 p95 206 ms, read@10 p95 272 ms, create@10 p95 625 ms, list@50 p95 2851 ms, search@50 p95 1432 ms, read@50 p95 1684 ms, create@50 p95 3800 ms, list@100 p95 7373 ms, search@100 p95 4038 ms, read@100 p95 4329 ms, create@100 p95 8189 ms
+14:26:00 https://github.com/ConductionNL/portaliq: latest.json rated 4.9 -> 4.6 (Performance 4.1)
