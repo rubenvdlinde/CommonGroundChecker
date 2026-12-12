@@ -10,6 +10,7 @@ import {
   LOAD_GRADE_VUS,
   RESPONSE_TIME_STARS,
   RESPONSE_TIME_VUS,
+  STRESS_VUS,
 } from "@/lib/performance/grade";
 import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
@@ -150,7 +151,7 @@ export default function AboutPerformance() {
           <a href={GRADE_SOURCES.apdex.url} className={LINK}>
             {GRADE_SOURCES.apdex.title}
           </a>
-          ). Apdex counts every request at {LOAD_GRADE_VUS.join(", ")} virtual users, all operations together. A request is
+          ). Apdex counts every request at {LOAD_GRADE_VUS} virtual users, all operations together. A request is
           satisfied when it answers within T = {APDEX_T_MS} ms, tolerating within 4T = {APDEX_T_MS * 4} ms, and frustrated
           when it is slower. A failed request counts as frustrated whatever its time, as the specification does with
           application errors. The index is the satisfied requests plus half the tolerating ones, divided by all requests,
@@ -164,12 +165,20 @@ export default function AboutPerformance() {
           </a>{" "}
           gives for keeping the flow of thought. Stars follow the specification&apos;s own bands:{" "}
           {APDEX_BANDS.map((band) => `${band.rating} ${band.min === 0 ? "below 0.50" : `from ${band.min.toFixed(2)}`} is ${band.stars}`).join(", ")}.
-          The specification marks a level with fewer than {APDEX_MIN_SAMPLES} requests, and so do we.
+          The specification marks a result with fewer than {APDEX_MIN_SAMPLES} requests, and so do we.
         </p>
         <p className={TEXT}>
-          Every combination uses one rule: the mean of the parts, but at most the weakest part plus one star. It turns
-          the operations into the response-time grade, the levels into the load grade, and the two into the total. One
-          slow operation or one level where the component collapses cannot hide behind the others.
+          Why only {LOAD_GRADE_VUS} users: a virtual user sends its next request as soon as the last one answers, without
+          the time a person spends reading or typing. So {STRESS_VUS.join(" and ")} virtual users do not stand for{" "}
+          {STRESS_VUS.join(" or ")} people. They keep the setup of {DEFAULT_LIMITS.cpus} CPUs per service fully busy and
+          measure how it behaves when saturated, and every system we measured, the reference components included, is then
+          slow. Those levels and the capacity figure are shown to see where and how a system breaks: whether it slows down
+          evenly, starts to fail, or runs out of memory or connections. They are not graded.
+        </p>
+        <p className={TEXT}>
+          The response-time grade is the mean of the operations&apos; stars, but at most the weakest operation plus one
+          star, so one slow operation cannot hide behind fast ones. The total combines the response-time grade and the
+          load grade the same way: their mean, at most the weaker plus one.
         </p>
         <p className={TEXT}>
           Milliseconds depend on the machine. So every graded figure comes from the same fixed runner: {GRADE_RUNNER},
@@ -177,8 +186,8 @@ export default function AboutPerformance() {
           CPU stops and runs again.
         </p>
         <p className={TEXT}>
-          The capacity figure, the highest request rate that keeps the p95 of every operation under 1 s with under 1%
-          errors, is shown next to the grade but not graded.
+          The capacity figure is the highest request rate that keeps the p95 of every operation under 1 s with under 1%
+          errors. Like the levels of {STRESS_VUS.join(" and ")} users, it is shown next to the grade but not graded.
         </p>
       </div>
 

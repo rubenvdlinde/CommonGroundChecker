@@ -88,7 +88,7 @@ describe("gradePerformance", () => {
     levels: [level(10, 900, 100, 0), level(50, 600, 300, 100), level(100, 300, 300, 400)],
   });
 
-  it("grades response time at 1 user and load by Apdex at 10, 50 and 100 users, each capped", () => {
+  it("grades response time at 1 user, capped, and load by the Apdex at 10 users only", () => {
     const grade = gradePerformance(graded)!;
     expect(grade.responseTimeByOperation).toEqual({
       list: { p95Ms: 40, stars: 5 },
@@ -97,25 +97,33 @@ describe("gradePerformance", () => {
       create: { p95Ms: 1200, stars: 0 },
     });
     expect(grade.responseTime).toBe(1);
-    expect(grade.apdexByLevel.map((entry) => [entry.vus, entry.apdex?.index, entry.apdex?.stars])).toEqual([
-      [10, 0.95, 5],
-      [50, 0.75, 3],
-      [100, 0.45, 1],
+    expect(grade.loadApdex).toMatchObject({ index: 0.95, stars: 5 });
+    expect(grade.stressApdex.map((entry) => [entry.vus, entry.apdex?.index])).toEqual([
+      [50, 0.75],
+      [100, 0.45],
     ]);
-    expect(grade.load).toBe(2);
-    expect(grade.overall).toBe(1.5);
+    expect(grade.load).toBe(5);
+    expect(grade.overall).toBe(2);
   });
 
-  it("leaves the load and the total out when a level is missing, and grades nothing not measured", () => {
-    const partial = gradePerformance(run({ operations: [stats("list", 1, 40)], levels: [level(10, 100, 0, 0)] }))!;
+  it("does not let the stress levels move the load grade", () => {
+    const calm = gradePerformance(run({ operations: [stats("list", 1, 40)], levels: [level(10, 850, 0, 150)] }))!;
+    const stressed = gradePerformance(run({ operations: [stats("list", 1, 40)], levels: [level(10, 850, 0, 150), level(50, 0, 0, 1000), level(100, 0, 0, 1000)] }))!;
+    expect(calm).toMatchObject({ load: 4, overall: 4.5 });
+    expect(stressed).toMatchObject({ load: 4, overall: 4.5 });
+    expect(calm.stressApdex.map((entry) => entry.apdex)).toEqual([null, null]);
+  });
+
+  it("leaves the load and the total out without the 10-user level, and grades nothing not measured", () => {
+    const partial = gradePerformance(run({ operations: [stats("list", 1, 40)], levels: [level(50, 100, 0, 0)] }))!;
     expect(partial).toMatchObject({ responseTime: 5, load: null, overall: null });
     expect(gradePerformance(run({ notMeasured: "no scenario" }))).toBeNull();
   });
 
-  it("writes a summary row", () => {
+  it("writes a summary row with the stress levels without stars", () => {
     expect(gradeMarkdown("a/b", graded)).toBe(
-      "| a/b | 1.5 | 1 | list 40 ms 5, search 90 ms 4, read 150 ms 3, create 1200 ms 0 | 2 | 10: 0.95 Excellent 5, 50: 0.75 Fair 3, 100: 0.45 Unacceptable 1 |"
+      "| a/b | 2 | 1 | list 40 ms 5, search 90 ms 4, read 150 ms 3, create 1200 ms 0 | 5 | 0.95 Excellent | 50: 0.75 Fair, 100: 0.45 Unacceptable |"
     );
-    expect(gradeMarkdown("c/d", null)).toBe("| c/d | - | - | - | - | - |");
+    expect(gradeMarkdown("c/d", null)).toBe("| c/d | - | - | - | - | - | - |");
   });
 });

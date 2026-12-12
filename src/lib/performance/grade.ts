@@ -4,10 +4,12 @@
  *
  * - Response time: the p95 of each operation at 1 virtual user, in stars from
  *   0 to 5 (RESPONSE_TIME_STARS).
- * - Load: the Apdex of every request at 10, 50 and 100 virtual users, with
- *   T = 200 ms, in stars from 1 to 5 by the Apdex specification's bands.
+ * - Load: the Apdex of every request at 10 virtual users, with T = 200 ms, in
+ *   stars from 1 to 5 by the Apdex specification's bands. The virtual users
+ *   send requests back to back, so 50 and 100 measure the saturation of the
+ *   2-CPU setup; their Apdex is shown without stars.
  * - Parts are combined by the mean, capped at the weakest part + 1, so one slow
- *   operation or one level that collapses cannot hide behind the others.
+ *   operation cannot hide behind the others.
  *
  * The capacity figure is shown, not graded.
  */
@@ -47,8 +49,11 @@ export function responseTimeStars(p95Ms: number): number {
   return RESPONSE_TIME_STARS.find((band) => p95Ms <= band.maxMs)?.stars ?? 0;
 }
 
-/** The levels of virtual users the load grade reads. */
-export const LOAD_GRADE_VUS = [10, 50, 100];
+/** The level of virtual users the load grade reads. */
+export const LOAD_GRADE_VUS = 10;
+
+/** The stress levels: their Apdex is shown to see where a system breaks, not graded. */
+export const STRESS_VUS = [50, 100];
 
 /** Below this many requests the Apdex specification marks a result as a small sample. */
 export const APDEX_MIN_SAMPLES = 100;
@@ -96,9 +101,11 @@ export interface PerformanceGrade {
   /** Stars per operation from its p95 at RESPONSE_TIME_VUS */
   responseTimeByOperation: Partial<Record<BenchmarkOperation, { p95Ms: number; stars: number }>>;
   responseTime: number | null;
-  /** Apdex per level of LOAD_GRADE_VUS */
-  apdexByLevel: Array<{ vus: number; apdex: ApdexResult | null }>;
-  /** Null when a level of LOAD_GRADE_VUS has no requests */
+  /** Apdex at LOAD_GRADE_VUS, whose stars are the load grade */
+  loadApdex: ApdexResult | null;
+  /** Apdex per stress level, shown without stars */
+  stressApdex: Array<{ vus: number; apdex: ApdexResult | null }>;
+  /** Null when LOAD_GRADE_VUS has no requests */
   load: number | null;
   /** Response time and load combined; null when either is missing */
   overall: number | null;
@@ -112,32 +119,33 @@ export function gradePerformance(run: Pick<BenchmarkRun, "operations" | "levels"
     responseTimeByOperation[stats.operation] = { p95Ms: stats.p95Ms, stars: responseTimeStars(stats.p95Ms) };
   }
   const responseTime = combineStars(Object.values(responseTimeByOperation).map((entry) => entry!.stars));
-  const apdexByLevel = LOAD_GRADE_VUS.map((vus) => {
+  const apdexAt = (vus: number): ApdexResult | null => {
     const level: LevelStats | undefined = run.levels?.find((entry) => entry.vus === vus);
-    return { vus, apdex: level?.apdexCounts ? apdex(level.apdexCounts) : null };
-  });
-  const load = apdexByLevel.every((entry) => entry.apdex) ? combineStars(apdexByLevel.map((entry) => entry.apdex!.stars)) : null;
+    return level?.apdexCounts ? apdex(level.apdexCounts) : null;
+  };
+  const loadApdex = apdexAt(LOAD_GRADE_VUS);
+  const stressApdex = STRESS_VUS.map((vus) => ({ vus, apdex: apdexAt(vus) }));
+  const load = loadApdex ? loadApdex.stars : null;
   const overall = responseTime !== null && load !== null ? combineStars([responseTime, load]) : null;
-  return { responseTimeByOperation, responseTime, apdexByLevel, load, overall };
+  return { responseTimeByOperation, responseTime, loadApdex, stressApdex, load, overall };
 }
 
 /** The grade as markdown lines for the summary. */
 export function gradeMarkdown(name: string, run: BenchmarkRun | null): string {
   const grade = run ? gradePerformance(run) : null;
-  if (!grade) return `| ${name} | - | - | - | - | - |`;
+  if (!grade) return `| ${name} | - | - | - | - | - | - |`;
   const operations = Object.entries(grade.responseTimeByOperation)
     .map(([operation, entry]) => `${operation} ${Math.round(entry!.p95Ms)} ms ${entry!.stars}`)
     .join(", ");
-  const levels = grade.apdexByLevel
-    .map((entry) => `${entry.vus}: ${entry.apdex ? `${entry.apdex.index.toFixed(2)}${entry.apdex.smallSample ? "*" : ""} ${entry.apdex.rating} ${entry.apdex.stars}` : "-"}`)
-    .join(", ");
-  return `| ${name} | ${grade.overall ?? "-"} | ${grade.responseTime ?? "-"} | ${operations || "-"} | ${grade.load ?? "-"} | ${levels} |`;
+  const index = (result: ApdexResult | null) => (result ? `${result.index.toFixed(2)}${result.smallSample ? "*" : ""} ${result.rating}` : "-");
+  const stress = grade.stressApdex.map((entry) => `${entry.vus}: ${index(entry.apdex)}`).join(", ");
+  return `| ${name} | ${grade.overall ?? "-"} | ${grade.responseTime ?? "-"} | ${operations || "-"} | ${grade.load ?? "-"} | ${index(grade.loadApdex)} | ${stress} |`;
 }
 
 /** The header of the grade table, and how to read it. */
 export const GRADE_TABLE_HEADER = [
-  "| run | grade | response time | p95 at 1 user, stars per operation | load | Apdex (T 200 ms) per level, stars |",
-  "|---|---|---|---|---|---|",
+  "| run | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users (T 200 ms) | stress, not graded: Apdex at 50 and 100 users |",
+  "|---|---|---|---|---|---|---|",
 ];
 
-export const GRADE_NOTE = `Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the Apdex of every request at 10, 50 and 100 users with T = ${APDEX_T_MS} ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than ${APDEX_MIN_SAMPLES} requests. Every combination is the mean, capped at the weakest part + 1.`;
+export const GRADE_NOTE = `Not published. Response time: stars per operation from its p95 at 1 user (5 at 50 ms or less, 4 at 100, 3 at 200, 2 at 500, 1 at 1000, 0 above). Load: the stars of the Apdex of every request at ${LOAD_GRADE_VUS} users with T = ${APDEX_T_MS} ms, failed requests counted frustrated, in the specification's bands (Excellent 5, Good 4, Fair 3, Poor 2, Unacceptable 1); * marks fewer than ${APDEX_MIN_SAMPLES} requests. The virtual users send requests back to back, so ${STRESS_VUS.join(" and ")} users measure saturation; their Apdex is shown, not graded. Operations, and response time with load, are combined by the mean, capped at the weakest part + 1.`;
