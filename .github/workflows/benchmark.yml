@@ -32,6 +32,10 @@ on:
         description: "Measure this git ref of the components instead of their scanned commit: a branch or tag name matched exactly (refs/heads/<name>, then refs/tags/<name>), a full refs/... name, or a commit SHA (with one component in only). OpenRegister follows it as a dependency and in the baseline when it has that branch or tag. Empty: the scanned commit. The references never follow it."
         required: false
         default: ""
+      nextcloud-config:
+        description: "Nextcloud settings set with occ after the apps are enabled and before seeding, in the component's Nextcloud and the baseline, separated by spaces: system:<key>=<value>:<boolean|integer|float|string> (config:system:set) or app:<appid>:<key>=<value> (config:app:set). Recorded with the result; such a run never counts as a default run. Empty: defaults."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -133,11 +137,13 @@ jobs:
         env:
           REPOSITORY: ${{ matrix.repository }}
           REF: ${{ inputs.ref }}
+          # Passed as one argument and validated by the runner (an allow-list of characters, typed values); never interpolated into a shell command.
+          NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
           if [ -n "$REF" ]; then set -- --ref "$REF"; else set --; fi
-          npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" "$@" | tee "$RUNNER_TEMP/benchmark.log"
+          npm run --silent benchmark -- --only "$REPOSITORY" --data data --work "$RUNNER_TEMP/benchmark" --nextcloud-config "$NEXTCLOUD_CONFIG" "$@" | tee "$RUNNER_TEMP/benchmark.log"
       - name: Benchmark the references on the same machine
         # After the component and one at a time, so the reference and the component never share the machine.
         # Their results go into the artifact under reference/<component>, never into the reference's own performance.json.
@@ -149,8 +155,8 @@ jobs:
         run: |
           set -o pipefail
           perf="data/repositories/${REPOSITORY#https://}/performance.json"
-          if [ ! -f "$perf" ] || [ -n "$(jq -r '.runs[0].notMeasured // empty' "$perf")" ]; then
-            echo "The component was not measured; no reference run."
+          if [ ! -f "$perf" ] || [ "$(jq -r '.runs[0].runId // empty' "$perf")" != "$GITHUB_RUN_ID" ] || [ -n "$(jq -r '.runs[0].notMeasured // empty' "$perf")" ]; then
+            echo "The component was not measured in this run; no reference run."
             exit 0
           fi
           results="$RUNNER_TEMP/artifact/reference/${REPOSITORY#https://}"
@@ -173,7 +179,14 @@ jobs:
           # so a stale copy of another component's result would overwrite that component's fresh one.
           own="$RUNNER_TEMP/artifact/repositories/${REPOSITORY#https://}"
           mkdir -p "$own"
-          for f in performance.json runner.json benchmark.log; do [ -f "$dir/$f" ] && cp "$dir/$f" "$own/"; done
+          for f in runner.json benchmark.log; do [ -f "$dir/$f" ] && cp "$dir/$f" "$own/"; done
+          # performance.json only when this run measured it: a job stopped before the benchmark (another CPU, a failure)
+          # still holds the file an earlier run left on the results branch, which must never pass as this run's result.
+          if [ -f "$dir/performance.json" ] && [ "$(jq -r '.runs[0].runId // empty' "$dir/performance.json")" = "$GITHUB_RUN_ID" ]; then
+            cp "$dir/performance.json" "$own/"
+          else
+            echo "No result of run $GITHUB_RUN_ID for $REPOSITORY; performance.json is left out of the artifact."
+          fi
           ls -la "$own"
       - name: Name the artifact
         if: always()
@@ -213,6 +226,7 @@ jobs:
       CURL_IMAGE: curlimages/curl:8.11.1
       K6_IMAGE: grafana/k6:1.4.2
       PROJECT: benchmark-baseline
+      NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
       # The same levels of virtual users as the runner's DEFAULT_LOAD.
       VUS: "[1,10,50,100]"
       # Generic Nextcloud endpoints: the PHP entry point without the app framework, an OCS call through the full login, the logged-in user, and an OpenRegister list route through the app framework.
@@ -319,6 +333,10 @@ jobs:
           npm run --silent benchmark -- --check-levers "$PROJECT" --work "$RUNNER_TEMP/baseline-work" | tee "$RUNNER_TEMP/levers.txt" \
             || { echo "::error::The baseline did not start as intended"; cat "$RUNNER_TEMP/baseline-work/levers.log" || true; exit 1; }
           echo "LEVERS=$(tail -1 "$RUNNER_TEMP/levers.txt")" >> "$GITHUB_ENV"
+          # The same Nextcloud settings as the components, validated and set by the runner with occ.
+          npm run --silent benchmark -- --apply-nextcloud-config "$PROJECT" --nextcloud-config "$NEXTCLOUD_CONFIG" --work "$RUNNER_TEMP/baseline-work" | tee "$RUNNER_TEMP/nextcloud-config.txt" \
+            || { echo "::error::A Nextcloud setting could not be set"; cat "$RUNNER_TEMP/baseline-work/occ-nextcloud-config.log" || true; exit 1; }
+          echo "NEXTCLOUD_CONFIG_SET=$(tail -1 "$RUNNER_TEMP/nextcloud-config.txt")" >> "$GITHUB_ENV"
           docker exec -u www-data "$PROJECT-nextcloud" php occ app:list --enabled | head -60
       - name: Create an app password for the load
         # As the runner does for a Nextcloud app: one app password per run, so the load logs in with a token and not with the login password on every request. Secrets go through the environment, never on a command line.
@@ -383,7 +401,8 @@ jobs:
               "measuredAt": __import__("datetime").datetime.utcnow().isoformat(timespec="seconds") + "Z",
               "deployment": {
                   "images": [os.environ["NEXTCLOUD_IMAGE"], os.environ["NEXTCLOUD_DB_IMAGE"], os.environ["NEXTCLOUD_PGBOUNCER_IMAGE"], os.environ["NEXTCLOUD_REDIS_IMAGE"]],
-                  "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), {os.environ.get('LEVERS') or 'deployment levers not checked'}, OpenRegister enabled with occ, rate limiter off",
+                  "detail": f"{os.environ['NEXTCLOUD_IMAGE']} with {os.environ['NEXTCLOUD_DB_IMAGE']}, APCu local cache, Redis ({os.environ['NEXTCLOUD_REDIS_IMAGE']}) distributed cache and file locking ({os.environ.get('CACHING', 'not checked')}), {os.environ.get('LEVERS') or 'deployment levers not checked'}, OpenRegister enabled with occ, rate limiter off, Nextcloud config: {os.environ.get('NEXTCLOUD_CONFIG_SET') or 'not set'}",
+                  "nextcloudConfig": os.environ.get("NEXTCLOUD_CONFIG_SET") or "default",
                   "apps": {"openregister": os.environ.get("OPENREGISTER_COMMIT")},
                   "appRefs": {"openregister": os.environ.get("OPENREGISTER_REF") or None},
                   "requestedRef": os.environ.get("REF") or None,
@@ -433,12 +452,16 @@ jobs:
         with:
           name: plan
           path: plan
-      - name: Drop the older results of the planned components
-        # A component whose job failed (for instance on another CPU) has no artifact; without this the summary
+      - name: Set the older results of the planned components aside
+        # A component whose job failed (for instance on another CPU) has no result of this run; without this the summary
         # and the ratings would show the result an earlier run left on the branch as if this run measured it.
         run: |
           jq -r '.url' plan/plan.jsonl | while read -r url; do
-            rm -f "data/repositories/${url#https://}/performance.json"
+            rel="repositories/${url#https://}"
+            if [ -f "data/$rel/performance.json" ]; then
+              mkdir -p "$RUNNER_TEMP/earlier/$rel"
+              mv "data/$rel/performance.json" "$RUNNER_TEMP/earlier/$rel/performance.json"
+            fi
           done
       - uses: actions/download-artifact@v8.0.2
         with:
@@ -450,6 +473,11 @@ jobs:
           name: baseline
           path: baseline-result
         continue-on-error: true
+      - name: Say per component whether this run measured it
+        # Only a result whose runId is this run counts; any other comes back as the branch's earlier file and is shown apart.
+        run: |
+          npx tsx scripts/benchmark/this-run.ts --data data --earlier "$RUNNER_TEMP/earlier" --run-id "$GITHUB_RUN_ID" \
+            --expected-cpu "$EXPECTED_CPU_MODEL" --plan plan/plan.jsonl | tee "$RUNNER_TEMP/this-run.jsonl"
       - name: Rate a copy, to show what the results would do to the ratings
         run: |
           cp -r data "$RUNNER_TEMP/rated"
@@ -457,6 +485,7 @@ jobs:
       - name: Write the summary
         env:
           REFERENCE: ${{ inputs.reference }}
+          NEXTCLOUD_CONFIG: ${{ inputs.nextcloud-config }}
         run: |
           day=$(date -u +%Y-%m-%d)
           out="data/benchmarks/$day-run-$GITHUB_RUN_ID"
@@ -471,6 +500,12 @@ jobs:
           rated = pathlib.Path(os.environ["RUNNER_TEMP"]) / "rated"
           out = pathlib.Path(os.environ["OUT"])
           plan = [json.loads(line) for line in (out / "plan.jsonl").read_text().splitlines() if line.strip()]
+          this_run_file = pathlib.Path(os.environ["RUNNER_TEMP"]) / "this-run.jsonl"
+          this_run = {c["url"]: c for c in (json.loads(line) for line in this_run_file.read_text().splitlines() if line.strip().startswith("{"))} if this_run_file.exists() else {}
+          def earlier_text(e):
+              if not e:
+                  return "-"
+              return f"run {e.get('runId') or 'unknown'}, {e['measuredAt'][:10]}, {e.get('ref') or 'scanned commit'} {e['commit'][:12]}"
           rows = []
           for entry in plan:
               if entry.get("deployment") is None or entry.get("notMeasured"):
@@ -480,6 +515,10 @@ jobs:
               runner_file = data / rel / "runner.json"
               run = json.loads(perf_file.read_text())["runs"][0] if perf_file.exists() else None
               runner = json.loads(runner_file.read_text()) if runner_file.exists() else None
+              verdict = this_run.get(entry["url"], {"measured": run is not None and run.get("runId") == os.environ["GITHUB_RUN_ID"], "reason": "no result of this run", "earlier": None})
+              if not verdict["measured"]:
+                  # Never this run's row or grade: the result an earlier run left is shown apart.
+                  run = None
               before = after = None
               if (data / rel / "latest.json").exists():
                   before = json.loads((data / rel / "latest.json").read_text())["analysis"]
@@ -495,12 +534,15 @@ jobs:
                   "commit": (run or {}).get("commit"),
                   "auth": (run or {}).get("auth"),
                   "sessions": (run or {}).get("sessions"),
-                  "notMeasured": (run or {}).get("notMeasured") if run else "no result (job failed or timed out)",
+                  "notMeasured": (run or {}).get("notMeasured") if run else f"not measured in this run ({verdict.get('reason') or 'no result'})",
+                  "earlier": None if verdict["measured"] else earlier_text(verdict.get("earlier")),
+                  "refReason": (run or {}).get("refReason"),
+                  "nextcloudConfig": (run or {}).get("nextcloudConfig") or [],
                   "p95": {key: round(o["p95Ms"]) for key, o in ops.items()},
                   "errorRate": {key: round(o["errorRate"], 3) for key, o in ops.items()},
                   "performance": (after or {}).get("categoryRatings", {}).get("Performance") if run and not run.get("notMeasured") else None,
                   "ratingBefore": (before or {}).get("rating"),
-                  "ratingAfter": (after or {}).get("rating"),
+                  "ratingAfter": (after or {}).get("rating") if run else None,
                   "runner": runner and {k: runner.get(k) for k in ("label", "environment", "image", "imageVersion", "cpuModel", "cpus", "memoryMb")},
                   "machineCpu": (run or {}).get("machine", {}) and run["machine"].get("cpuModel"),
               })
@@ -508,7 +550,9 @@ jobs:
           baseline = json.loads(baseline_file.read_text()) if baseline_file.exists() else None
           (out / "summary.json").write_text(json.dumps({"components": rows, "baseline": baseline}, indent=1) + "\n")
           lines = [f"# Benchmark run {os.environ['GITHUB_RUN_ID']}", "", "Not reviewed. These results are not on the data branch.", "",
-                   f"Measuring jobs ran on {os.environ['MEASURE_RUNNER']}, required CPU {os.environ['EXPECTED_CPU_MODEL']}; the CPU each job got is in the tables.", ""]
+                   f"Measuring jobs ran on {os.environ['MEASURE_RUNNER']}, required CPU {os.environ['EXPECTED_CPU_MODEL']}; the CPU each job got is in the tables.", "",
+                   f"Nextcloud config: {os.environ.get('NEXTCLOUD_CONFIG') or 'default'}" + (" (not a default run: these results never count as one)" if os.environ.get('NEXTCLOUD_CONFIG') else ""), "",
+                   "A component this run did not measure has no figures here; the result an earlier run left is named in the last column only.", ""]
           if baseline:
               lines += ["## Nextcloud 34.0.6 + OpenRegister baseline", "", f"Runner: {baseline['runner'].get('cpuModel')}, {baseline['runner'].get('cpus')} CPUs", "",
                         f"Setup: {baseline['deployment'].get('detail') or ', '.join(baseline['deployment'].get('images', []))}", "",
@@ -518,7 +562,7 @@ jobs:
                   p95 = "-" if r["p95Ms"] is None else round(r["p95Ms"])
                   lines.append(f"| {r['endpoint']} | {r['vus']} | {p95} | {r['errorRate']} | {r['throughput'] and round(r['throughput'], 1)} | {r['probe']} |")
               lines.append("")
-          lines += ["## Components", "", "| component | ref | commit | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured |", "|---|---|---|---|---|---|---|---|---|---|"]
+          lines += ["## Components", "", "| component | ref | commit | scenario | p95 (ms) | error rate | Performance | rating | runner CPU | not measured | last earlier result (not this run) |", "|---|---|---|---|---|---|---|---|---|---|---|"]
           for r in rows:
               p95 = ", ".join(f"{k} {v}" for k, v in r["p95"].items()) or "-"
               err = ", ".join(f"{k} {v}" for k, v in r["errorRate"].items()) or "-"
@@ -526,7 +570,13 @@ jobs:
               ref = r["ref"] or "scanned commit"
               if r["requestedRef"] and r["requestedRef"] not in (r["ref"] or ""):
                   ref += f" (has no {r['requestedRef']})"
-              lines.append(f"| {r['url']} | {ref} | {(r['commit'] or '-')[:12]} | {r['scenario']} | {p95} | {err} | {r['performance']} | {r['ratingBefore']} -> {r['ratingAfter']} | {cpu} | {r['notMeasured'] or ''} |")
+              rating = f"{r['ratingBefore']} -> {r['ratingAfter']}" if r["commit"] else f"{r['ratingBefore']} (unchanged)"
+              lines.append(f"| {r['url']} | {ref if r['commit'] else '-'} | {(r['commit'] or '-')[:12]} | {r['scenario']} | {p95} | {err} | {r['performance'] if r['commit'] else '-'} | {rating} | {cpu} | {r['notMeasured'] or ''} | {r['earlier'] or '-'} |")
+          lines += ["", "### What was measured and why", "", "| component | ref | why | Nextcloud config |", "|---|---|---|---|"]
+          for r in rows:
+              if r["commit"]:
+                  config = ", ".join(f"{c['key']}={c['value']} (system)" if c["scope"] == "system" else f"{c['app']}:{c['key']}={c['value']} (app)" for c in r["nextcloudConfig"]) or "default"
+                  lines.append(f"| {r['url']} | {r['ref'] or 'scanned commit'} {r['commit'][:12]} | {r['refReason'] or '-'} | {config} |")
           lines += ["", "### Login and sessions", "", "| component | login | PHP sessions in Redis before / after the load |", "|---|---|---|"]
           for r in rows:
               s = r["sessions"] or {}
@@ -538,7 +588,7 @@ jobs:
           if [ -d "$out/reference" ] && [ -n "$REFERENCE" ]; then
             set -- $(jq -r 'select(.deployment != null and .notMeasured == null) | "--component " + .url' "$out/plan.jsonl")
             for ref in $REFERENCE; do set -- "$@" --with "$ref"; done
-            { echo; echo "## Same machine: components against the references"; echo; npx tsx scripts/benchmark/reference-summary.ts --data data --reference "$out/reference" "$@"; } > "$RUNNER_TEMP/reference.md"
+            { echo; echo "## Same machine: components against the references"; echo; npx tsx scripts/benchmark/reference-summary.ts --data data --reference "$out/reference" --run-id "$GITHUB_RUN_ID" "$@"; } > "$RUNNER_TEMP/reference.md"
             cat "$RUNNER_TEMP/reference.md" >> "$out/summary.md"
           fi
           cat "$out/summary.md" >> "$GITHUB_STEP_SUMMARY"

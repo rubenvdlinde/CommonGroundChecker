@@ -1,3 +1,4 @@
+import { describeNextcloudConfig } from "./nextcloudConfig";
 import type { BenchmarkOperation, BenchmarkRun, OperationStats } from "./types";
 
 /**
@@ -110,6 +111,8 @@ export function comparisonKey(run: BenchmarkRun): string | null {
     run.dataset.objects,
     `${run.limits.cpus}cpu/${run.limits.memoryMb}mb`,
     `${run.load.warmupSeconds}+${run.load.durationSeconds}s@${run.load.vus.join(",")}`,
+    // A run with Nextcloud settings (a feature flag) compares only with runs of the same settings.
+    ...(run.nextcloudConfig && run.nextcloudConfig.length > 0 ? [`config:${describeNextcloudConfig(run.nextcloudConfig)}`] : []),
   ].join("|");
 }
 

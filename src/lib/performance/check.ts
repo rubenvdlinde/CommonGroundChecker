@@ -3,6 +3,7 @@ import { ratingToStars } from "../stars";
 import { PASS_RATING, WARN_RATING, overallErrorRate, peakOperations, ratePerformance } from "./rating";
 import type { BenchmarkRun, PerformanceFile } from "./types";
 import { ratedOperations } from "./matrix";
+import { describeNextcloudConfig } from "./nextcloudConfig";
 import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, RATED_VUS } from "./version";
 
 export const PERFORMANCE_CHECK_ID = "performance";
@@ -47,9 +48,9 @@ export function parsePerformanceFile(text: string | null | undefined): Performan
   return parsed as PerformanceFile;
 }
 
-/** The newest run of the current runner version, or null. */
+/** The newest run of the current runner version with Nextcloud's default settings, or null; a run with a feature flag set never counts. */
 export function currentRun(file: PerformanceFile | null | undefined, runnerVersion = BENCHMARK_RUNNER_VERSION): BenchmarkRun | null {
-  return file?.runs.find((run) => run.runnerVersion === runnerVersion) ?? null;
+  return file?.runs.find((run) => run.runnerVersion === runnerVersion && !(run.nextcloudConfig && run.nextcloudConfig.length > 0)) ?? null;
 }
 
 function shortCommit(commit: string): string {
@@ -109,10 +110,12 @@ export function checkPerformance(file: PerformanceFile | null | undefined, optio
   };
 }
 
-/** Keeps the newest run per runner version, newest first, at most `keep` runs. */
+/** Keeps the newest run per runner version, commit and Nextcloud settings, newest first, at most `keep` runs. */
 export function addRun(file: PerformanceFile | null | undefined, run: BenchmarkRun, keep = 10): PerformanceFile {
+  // A run with Nextcloud settings and a default run of the same commit are kept side by side.
+  const settings = (entry: BenchmarkRun) => describeNextcloudConfig(entry.nextcloudConfig);
   const others = (file?.runs ?? []).filter(
-    (existing) => !(existing.runnerVersion === run.runnerVersion && existing.commit === run.commit)
+    (existing) => !(existing.runnerVersion === run.runnerVersion && existing.commit === run.commit && settings(existing) === settings(run))
   );
   const runs = [run, ...others].sort((a, b) => b.measuredAt.localeCompare(a.measuredAt)).slice(0, keep);
   return { schemaVersion: 1, runs };

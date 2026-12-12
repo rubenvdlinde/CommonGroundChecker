@@ -2,26 +2,34 @@
  * Prints, per component, the same-machine comparison with the reference
  * components as markdown.
  *
- *   tsx scripts/benchmark/reference-summary.ts --data DIR --reference DIR [--vus 1,10] --component URL... --with URL...
+ *   tsx scripts/benchmark/reference-summary.ts --data DIR --reference DIR [--vus 1,10] [--run-id ID] --component URL... --with URL...
  *
  * The component's run is read from <data>/repositories/<host>/<owner>/<repo>/performance.json,
  * each reference's from <reference>/<component host/owner/repo>/repositories/<host>/<owner>/<repo>/performance.json,
- * where the benchmark job stored it with --results.
+ * where the benchmark job stored it with --results. With --run-id, a run that
+ * another workflow run measured is shown as not measured in this run.
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { referenceMarkdown, type ReferenceRun } from "../../src/lib/performance/reference";
+import { describeEarlier, thisRunResult } from "../../src/lib/performance/thisRun";
 import { parsePerformanceFile } from "../../src/lib/performance/check";
 import type { BenchmarkRun } from "../../src/lib/performance/types";
 import { DEFAULT_LOAD } from "../../src/lib/performance/version";
 import { normalizeRepositoryUrl } from "../../src/lib/staticSite/config";
 
-async function latestRun(file: string): Promise<BenchmarkRun | null> {
+async function latestRun(file: string, runId: string | null): Promise<{ run: BenchmarkRun | null; note: string | null }> {
+  let text: string | null = null;
   try {
-    return parsePerformanceFile(await readFile(file, "utf-8"))?.runs[0] ?? null;
+    text = await readFile(file, "utf-8");
   } catch {
-    return null;
+    return { run: null, note: null };
   }
+  const parsed = parsePerformanceFile(text);
+  if (!runId) return { run: parsed?.runs[0] ?? null, note: null };
+  const result = thisRunResult(parsed, runId, null, null);
+  if (result.measured) return { run: result.run, note: null };
+  return { run: null, note: `not measured in this run; last earlier result: ${describeEarlier(result.earlier)}` };
 }
 
 function repoDir(url: string): string {
@@ -32,6 +40,7 @@ async function main(argv: string[]): Promise<void> {
   let data = "data";
   let reference = "reference";
   let vus = DEFAULT_LOAD.vus;
+  let runId: string | null = null;
   const components: string[] = [];
   const references: string[] = [];
   for (let i = 0; i < argv.length; i += 1) {
@@ -41,6 +50,7 @@ async function main(argv: string[]): Promise<void> {
     if (flag === "--data") data = value;
     else if (flag === "--reference") reference = value;
     else if (flag === "--vus") vus = value.split(",").map(Number);
+    else if (flag === "--run-id") runId = value;
     else if (flag === "--component") components.push(normalizeRepositoryUrl(value));
     else if (flag === "--with") references.push(normalizeRepositoryUrl(value));
     else throw new Error(`unknown argument ${flag}`);
@@ -48,16 +58,16 @@ async function main(argv: string[]): Promise<void> {
   }
   const sections: string[] = [];
   for (const component of components) {
-    const run = await latestRun(path.join(data, "repositories", repoDir(component), "performance.json"));
+    const own = await latestRun(path.join(data, "repositories", repoDir(component), "performance.json"), runId);
     const runs: ReferenceRun[] = await Promise.all(
       references
         .filter((url) => url !== component)
         .map(async (url) => ({
           url,
-          run: await latestRun(path.join(reference, repoDir(component), "repositories", repoDir(url), "performance.json")),
+          run: (await latestRun(path.join(reference, repoDir(component), "repositories", repoDir(url), "performance.json"), runId)).run,
         }))
     );
-    if (runs.length > 0) sections.push(referenceMarkdown(component, run, runs, vus));
+    if (runs.length > 0) sections.push(referenceMarkdown(component, own.run, runs, vus, own.note));
   }
   process.stdout.write(sections.join("\n"));
 }

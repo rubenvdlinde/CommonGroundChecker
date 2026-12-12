@@ -109,6 +109,22 @@ describe("addRun", () => {
   });
 });
 
+describe("runs with Nextcloud settings", () => {
+  const flagged = run({ measuredAt: "2026-12-12T09:00:00.000Z", nextcloudConfig: [{ scope: "system", key: "openregister.lean_boot", value: "true", type: "boolean" }] });
+  const plain = run({ measuredAt: "2026-12-11T09:00:00.000Z" });
+
+  it("never count as the current run, so a feature flag cannot pass as a default run", () => {
+    expect(currentRun({ schemaVersion: 1, runs: [flagged, plain] })).toBe(plain);
+    expect(currentRun({ schemaVersion: 1, runs: [flagged] })).toBeNull();
+  });
+
+  it("are kept beside the default run of the same commit", () => {
+    const file = addRun(addRun(null, plain), flagged);
+    expect(file.runs).toEqual([flagged, plain]);
+    expect(addRun(file, run({ measuredAt: "2026-12-12T10:00:00.000Z" })).runs.length).toBe(2);
+  });
+});
+
 describe("parsePerformanceFile", () => {
   it("reads a stored file", () => {
     const file = { schemaVersion: 1 as const, runs: [run()] };
