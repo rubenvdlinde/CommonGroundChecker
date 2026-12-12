@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { chooseBenchmarkRef, conductionAppName, parseFleetMainBranch } from "@/lib/performance/branchChoice";
+import { chooseBenchmarkRef, conductionAppName, parseFleetMainBranch, requestedRefNotUsed } from "@/lib/performance/branchChoice";
 
 const fleet = parseFleetMainBranch({ swept: ["dossiq", "decidiq"], "main-branch": ["openregister", "dossiq", "Pipelinq"], deprecated: [] });
 
@@ -52,5 +52,13 @@ describe("chooseBenchmarkRef", () => {
     expect(chooseBenchmarkRef({ url: "https://github.com/ConductionNL/dossiq", requestedRef: "perf/x", scanned: scannedDevelopment, mainBranchApps: fleet })).toEqual({ source: "requested", ref: "perf/x", reason: "requested with --ref perf/x" });
     expect(chooseBenchmarkRef({ url: "https://github.com/maykinmedia/open-klant", requestedRef: null, scanned: null, mainBranchApps: fleet })).toEqual({ source: "default-branch", reason: "the head of the default branch: no scan of it yet" });
     expect(chooseBenchmarkRef({ url: "https://github.com/ConductionNL/pipelinq", requestedRef: null, scanned: null, mainBranchApps: fleet })).toMatchObject({ source: "fleet-main-branch", ref: "main" });
+  });
+});
+
+describe("requestedRefNotUsed", () => {
+  it("records the requested ref and what was measured instead", () => {
+    expect(requestedRefNotUsed("4aefee35", "main: ConductionNL/dossiq develops on main")).toBe(
+      "requested 4aefee35, which this repository does not have (no branch, tag or commit of that name); measured instead main: ConductionNL/dossiq develops on main"
+    );
   });
 });

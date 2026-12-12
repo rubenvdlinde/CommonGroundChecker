@@ -14,6 +14,9 @@
  *   npm run benchmark -- --apply-nextcloud-config PROJECT --nextcloud-config "..." --work DIR
  *       sets the Nextcloud settings in that running Nextcloud with occ, for the workflow's baseline job;
  *       prints them in words, exit 2 when one fails
+ *   npm run benchmark -- --resolve-ref URL --ref REF
+ *       prints the branch, tag or commit (7 to 40 hex characters) REF names in that repository as
+ *       JSON {ref, commit}, or an empty line when it has none; for the workflow's baseline job
  *   npm run benchmark -- --apply-lean-entry PROJECT --work DIR
  *       puts OpenRegister's documented lean entry (Apache rule, switches, preflight) into that running
  *       Nextcloud, for the workflow's baseline job; prints it in words, exit 2 when it cannot
@@ -21,11 +24,12 @@
  *       disables the apps the runner disables in that running Nextcloud and checks every deployment
  *       lever; prints the levers, exit 2 when one is not in effect
  *
- * With --ref, each component is measured at that ref (a commit SHA, refs/...,
- * or a branch or tag name matched exactly) when it has it, else at its usual
- * commit; a dependency app such as OpenRegister follows the ref when it has a
- * branch or tag of that name. A ref that no component and no dependency has
- * stops the run.
+ * With --ref, each component is measured at that ref (refs/..., a branch or
+ * tag name matched exactly, or a commit SHA of 7 to 40 hex characters, an
+ * exact branch or tag name winning over a SHA) when it has it, else at its
+ * usual commit, and the result says why; a dependency app such as OpenRegister
+ * follows the ref when it has it. A ref that no component and no dependency
+ * has stops the run.
  *
  * With --lean-entry, an OpenRegister-based component is measured through
  * OpenRegister's documented lean entry (docs/Installation/lean-api-entry.md):
@@ -58,7 +62,7 @@
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -147,8 +151,8 @@ import {
   signHs256Jwt,
   usesJwtConsumer,
 } from "../../src/lib/performance/consumer";
-import { isCommitSha, pickRef, refCandidates } from "../../src/lib/performance/refs";
-import { FLEET_APPS_URL, chooseBenchmarkRef, parseFleetMainBranch } from "../../src/lib/performance/branchChoice";
+import { classifyRequestedRef, fetchSaysCommitAbsent, parseRevParse, refCandidates, refHoldersVerdict } from "../../src/lib/performance/refs";
+import { FLEET_APPS_URL, chooseBenchmarkRef, parseFleetMainBranch, requestedRefNotUsed } from "../../src/lib/performance/branchChoice";
 import { describeNextcloudConfig, occArgs, parseNextcloudConfig, type NextcloudConfigEntry } from "../../src/lib/performance/nextcloudConfig";
 import {
   LEAN_ENTRY_SCENARIOS,
@@ -183,7 +187,7 @@ const NEXTCLOUD_ADMIN = { user: "admin", password: "admin" };
 const redactor = new Redactor().addEnvironment(process.env);
 
 export interface BenchmarkArgs {
-  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers" | "apply-nextcloud-config" | "apply-lean-entry";
+  mode: "run" | "list" | "apply" | "plan" | "baseline-compose" | "check-levers" | "apply-nextcloud-config" | "apply-lean-entry" | "resolve-ref";
   /** The compose project of --baseline-compose and --check-levers */
   project: string | null;
   /** The OpenRegister checkout --baseline-compose mounts */
@@ -256,6 +260,9 @@ export function parseBenchmarkArgs(argv: string[]): BenchmarkArgs {
       const raw = argv[i + 1] ?? "";
       i += 1;
       args.nextcloudConfig = parseNextcloudConfig(raw);
+    } else if (a === "--resolve-ref") {
+      args.mode = "resolve-ref";
+      args.only.push(value(i++, a));
     } else if (a === "--lean-entry") args.leanEntry = true;
     else if (a === "--apply-lean-entry") {
       args.mode = "apply-lean-entry";
@@ -365,15 +372,57 @@ async function resolveHead(url: string): Promise<{ ref: string | null; commit: s
 }
 
 /**
- * The commit of a requested ref, matched exactly (a commit SHA, refs/..., or
- * a bare name as refs/heads/<name> then refs/tags/<name>); null when the
- * repository has no such ref. A SHA is taken as it is: git fetch fails on it
- * later if the repository does not hold it.
+ * Whether a repository holds a commit, and its full SHA. A full SHA is
+ * fetched on its own (shallow, no blobs); "not our ref" means the repository
+ * does not hold it. A short SHA is looked up in a treeless clone, which holds
+ * every commit of its branches and tags. Throws on any other failure, so a
+ * network error never passes for an absent commit.
  */
-async function resolveRef(url: string, ref: string): Promise<{ ref: string; commit: string } | null> {
-  if (isCommitSha(ref)) return { ref, commit: ref };
-  const names = refCandidates(ref).flatMap((name) => [name, `${name}^{}`]);
-  return pickRef(await must(run("git", ["ls-remote", url, ...names]), "git ls-remote"), ref);
+async function commitInRepository(url: string, sha: string): Promise<string | null> {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "cgc-ref-"));
+  try {
+    if (sha.length === 40) {
+      await must(run("git", ["init", "-q"], { cwd: dir }), "git init");
+      const fetched = await run("git", ["fetch", "-q", "--depth", "1", "--filter=blob:none", url, sha], { cwd: dir, timeoutMs: COMPOSER_TIMEOUT_MS });
+      if (fetched.code !== 0) {
+        if (fetchSaysCommitAbsent(fetched.stderr)) return null;
+        throw new Error(`git fetch ${sha} from ${url} failed (exit ${fetched.code}): ${fetched.stderr.trim().slice(-300)}`);
+      }
+      return parseRevParse((await run("git", ["rev-parse", "--verify", "FETCH_HEAD^{commit}"], { cwd: dir })).stdout);
+    }
+    await must(run("git", ["clone", "-q", "--bare", "--filter=tree:0", url, dir], { timeoutMs: COMPOSER_TIMEOUT_MS }), `git clone ${url}`);
+    const parsed = await run("git", ["rev-parse", "--verify", "-q", `${sha}^{commit}`], { cwd: dir });
+    return parsed.code === 0 ? parseRevParse(parsed.stdout) : null;
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}
+
+const resolvedRefs = new Map<string, Promise<{ ref: string; commit: string } | null>>();
+
+/**
+ * The commit of a requested ref in one repository: a branch or tag of exactly
+ * that name first (refs/..., or a bare name as refs/heads/<name> then
+ * refs/tags/<name>), then, for 7 to 40 hex characters, the commit with that
+ * SHA when the repository holds it; null when it has neither. A commit is
+ * recorded with its full SHA. Answers are kept per repository and ref.
+ */
+function resolveRef(url: string, ref: string): Promise<{ ref: string; commit: string } | null> {
+  const key = `${url} ${ref}`;
+  let found = resolvedRefs.get(key);
+  if (!found) {
+    found = (async () => {
+      const names = refCandidates(ref).flatMap((name) => [name, `${name}^{}`]);
+      const listed = await must(run("git", ["ls-remote", url, ...names]), "git ls-remote");
+      const kind = classifyRequestedRef(listed, ref);
+      if (kind.kind === "name") return { ref: kind.ref, commit: kind.commit };
+      if (kind.kind === "none") return null;
+      const commit = await commitInRepository(url, kind.sha);
+      return commit ? { ref: commit, commit } : null;
+    })();
+    resolvedRefs.set(key, found);
+  }
+  return found;
 }
 
 async function checkout(url: string, commit: string, dir: string): Promise<string[]> {
@@ -557,8 +606,8 @@ async function checkoutDependencies(appIds: string[], args: BenchmarkArgs, proje
     const { repoUrl } = DEPENDENCY_APPS[appId];
     const dataDir = path.join(path.resolve(args.data), repositoryDataDir(repositoryPath(repoUrl)));
     const latest = parseJson(await readText(path.join(dataDir, "latest.json"))) as LatestFile | null;
-    const requested = args.ref && !isCommitSha(args.ref) ? await resolveRef(repoUrl, args.ref) : null;
-    const pinned = requested ?? (await pickCommit(repoUrl, null, latest));
+    // The dependency follows a requested ref (a branch, tag or commit) when it has it, else its usual commit.
+    const pinned = await pickCommit(repoUrl, args.ref, latest);
     const dir = path.join(path.resolve(args.work), "dependencies", `${appId}-${pinned.commit.slice(0, 12)}`);
     const label = `dependency ${appId} at ${pinned.commit.slice(0, 12)}${pinned.ref ? ` (${pinned.ref})` : ""}`;
     if (existsSync(path.join(dir, "vendor", "autoload.php")) || (existsSync(path.join(dir, "appinfo")) && !existsSync(path.join(dir, "composer.json")))) {
@@ -598,10 +647,17 @@ function mainBranchApps(): Promise<Set<string> | null> {
 async function pickCommit(url: string, requestedRef: string | null, latest: LatestFile | null): Promise<{ ref: string | null; commit: string; reason: string; requested: boolean }> {
   const scanned = latest?.analysis.scannedCommit ? { ref: latest.analysis.scannedRef ?? null, commit: latest.analysis.scannedCommit } : null;
   const choice = chooseBenchmarkRef({ url, requestedRef, scanned, mainBranchApps: await mainBranchApps() });
-  if (choice.source === "requested" || choice.source === "fleet-main-branch") {
+  if (choice.source === "requested") {
     const found = await resolveRef(url, choice.ref);
-    if (found) return { ...found, reason: choice.reason, requested: choice.source === "requested" };
-    if (choice.source === "fleet-main-branch") log(`${url} has no branch main; falling back to its scan`);
+    if (found) return { ...found, reason: choice.reason, requested: true };
+    // A component that lacks the requested ref is measured as it would be without one, and says why.
+    const fallback = await pickCommit(url, null, latest);
+    return { ...fallback, reason: requestedRefNotUsed(choice.ref, fallback.reason), requested: false };
+  }
+  if (choice.source === "fleet-main-branch") {
+    const found = await resolveRef(url, choice.ref);
+    if (found) return { ...found, reason: choice.reason, requested: false };
+    log(`${url} has no branch main; falling back to its scan`);
   }
   if (scanned) return { ...scanned, reason: chooseBenchmarkRef({ url, requestedRef: null, scanned, mainBranchApps: new Set() }).reason, requested: false };
   return { ...(await resolveHead(url)), reason: "the head of the default branch: no scan of it yet", requested: false };
@@ -1692,6 +1748,16 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(`${describeNextcloudConfig(args.nextcloudConfig)}\n`);
     return 0;
   }
+  if (args.mode === "resolve-ref") {
+    // For the workflow's baseline: the branch, tag or commit --ref names in one repository, as JSON, or an empty line when it has none.
+    if (!args.ref) {
+      process.stderr.write("benchmark: --resolve-ref needs --ref\n");
+      return NO_RUN;
+    }
+    const found = await resolveRef(normalizeRepositoryUrl(args.only[0]), args.ref);
+    process.stdout.write(`${found ? JSON.stringify(found) : ""}\n`);
+    return 0;
+  }
   if (args.mode === "apply-lean-entry" && args.project) {
     const work = path.resolve(args.work);
     await mkdir(work, { recursive: true });
@@ -1721,19 +1787,17 @@ async function main(argv: string[]): Promise<number> {
     process.stderr.write("benchmark: needs docker with the compose plugin\n");
     return NO_RUN;
   }
-  if (args.ref && !isCommitSha(args.ref)) {
-    // A ref no component and no dependency app has would quietly measure every default branch instead.
+  if (args.ref) {
+    // A ref no component and no dependency app has would quietly measure every usual commit instead.
     const repos = [...new Set([...args.only.map(normalizeRepositoryUrl), ...Object.values(DEPENDENCY_APPS).map((dep) => dep.repoUrl)])];
-    const holders: string[] = [];
-    for (const repo of repos) {
-      const found = await resolveRef(repo, args.ref);
-      if (found) holders.push(`${repo} ${found.ref} ${found.commit.slice(0, 12)}`);
-    }
-    if (holders.length === 0) {
-      process.stderr.write(`benchmark: no component or dependency app has a branch or tag named exactly ${args.ref}\n`);
+    const results = [];
+    for (const repo of repos) results.push({ repo, found: await resolveRef(repo, args.ref) });
+    const verdict = refHoldersVerdict(args.ref, results);
+    if (verdict.stop) {
+      process.stderr.write(`benchmark: ${verdict.message}\n`);
       return NO_RUN;
     }
-    log(`--ref ${args.ref}: ${holders.join(", ")}`);
+    log(verdict.message);
   }
   for (const raw of args.only) {
     const url = normalizeRepositoryUrl(raw);
