@@ -3,6 +3,1330 @@
  "runs": [
   {
    "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/learniq",
+   "ref": "development",
+   "refReason": "the commit of its latest scan (development)",
+   "runId": "48991242808",
+   "commit": "5ca90fe9517b1f45d37605f83c367bca1cf8d130",
+   "measuredAt": "2026-12-12T15:26:16.273Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app learniq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 0.7
+   },
+   "startupSeconds": 78,
+   "memory": {
+    "atRestMb": 573,
+    "underLoadMb": 2314
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 218,
+     "throughput": 3.63,
+     "errorRate": 0,
+     "p50Ms": 62.6,
+     "p95Ms": 68.6,
+     "p99Ms": 72.7
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 218,
+     "throughput": 3.63,
+     "errorRate": 0,
+     "p50Ms": 51.9,
+     "p95Ms": 55.3,
+     "p99Ms": 59.4
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 218,
+     "throughput": 3.63,
+     "errorRate": 0,
+     "p50Ms": 63.4,
+     "p95Ms": 69.4,
+     "p99Ms": 76.3
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 218,
+     "throughput": 3.63,
+     "errorRate": 0,
+     "p50Ms": 94.2,
+     "p95Ms": 101.1,
+     "p99Ms": 108.3
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 561,
+     "throughput": 9.35,
+     "errorRate": 0,
+     "p50Ms": 244.2,
+     "p95Ms": 294.4,
+     "p99Ms": 312
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 561,
+     "throughput": 9.35,
+     "errorRate": 0,
+     "p50Ms": 202.4,
+     "p95Ms": 257.5,
+     "p99Ms": 297.4
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 561,
+     "throughput": 9.35,
+     "errorRate": 0.0017825311942959,
+     "p50Ms": 254.3,
+     "p95Ms": 299.4,
+     "p99Ms": 328.3
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 561,
+     "throughput": 9.35,
+     "errorRate": 0,
+     "p50Ms": 378.9,
+     "p95Ms": 439.4,
+     "p99Ms": 473.5
+    },
+    {
+     "operation": "list",
+     "vus": 50,
+     "requests": 535,
+     "throughput": 8.92,
+     "errorRate": 0,
+     "p50Ms": 1325.5,
+     "p95Ms": 3637.4,
+     "p99Ms": 7091.8
+    },
+    {
+     "operation": "search",
+     "vus": 50,
+     "requests": 535,
+     "throughput": 8.92,
+     "errorRate": 0,
+     "p50Ms": 1127.7,
+     "p95Ms": 1778,
+     "p99Ms": 1970.8
+    },
+    {
+     "operation": "read",
+     "vus": 50,
+     "requests": 535,
+     "throughput": 8.92,
+     "errorRate": 0.005607476635514018,
+     "p50Ms": 1325.7,
+     "p95Ms": 2064.2,
+     "p99Ms": 2266.8
+    },
+    {
+     "operation": "create",
+     "vus": 50,
+     "requests": 535,
+     "throughput": 8.92,
+     "errorRate": 0,
+     "p50Ms": 1876.9,
+     "p95Ms": 2858.7,
+     "p99Ms": 3130.4
+    },
+    {
+     "operation": "list",
+     "vus": 100,
+     "requests": 534,
+     "throughput": 8.9,
+     "errorRate": 0,
+     "p50Ms": 2909.4,
+     "p95Ms": 7607.2,
+     "p99Ms": 12154.7
+    },
+    {
+     "operation": "search",
+     "vus": 100,
+     "requests": 534,
+     "throughput": 8.9,
+     "errorRate": 0,
+     "p50Ms": 2385.1,
+     "p95Ms": 3471.2,
+     "p99Ms": 4080.4
+    },
+    {
+     "operation": "read",
+     "vus": 100,
+     "requests": 534,
+     "throughput": 8.9,
+     "errorRate": 0,
+     "p50Ms": 2751.5,
+     "p95Ms": 3914.6,
+     "p99Ms": 4218.3
+    },
+    {
+     "operation": "create",
+     "vus": 100,
+     "requests": 534,
+     "throughput": 8.9,
+     "errorRate": 0,
+     "p50Ms": 4001.4,
+     "p95Ms": 5840.5,
+     "p99Ms": 6830.8
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "learniq",
+    "schema": "learning-plan",
+    "searchField": "coordinatorId",
+    "config": "lib/Settings/learniq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "accessibility-limitation",
+      "reason": "required property accessibilityStatementId is a reference to another object"
+     },
+     {
+      "schema": "accessibility-statement",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "admissions-round",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "admission",
+      "reason": "required property admissionsRoundId is a reference to another object"
+     },
+     {
+      "schema": "exam",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "assessment-reliability",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "assessment-result",
+      "reason": "required property assessmentId is a reference to another object"
+     },
+     {
+      "schema": "assignment",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "attendance-flag",
+      "reason": "required property attendanceThresholdId is a reference to another object"
+     },
+     {
+      "schema": "attendance-record",
+      "reason": "required property sessionId is a reference to another object"
+     },
+     {
+      "schema": "attendance-threshold",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "attestation",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "behaviour-incident",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "bpv-placement",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "bpv-visit",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "bpv-visit-report",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "bsa-decision",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "bsa-progress-flag",
+      "reason": "required property bsaTrajectoryId is a reference to another object"
+     },
+     {
+      "schema": "bsa-trajectory",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "bsa-warning",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "cohort",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "competency",
+      "reason": "required property frameworkId is a reference to another object"
+     },
+     {
+      "schema": "competency-attainment",
+      "reason": "required property competencyId is a reference to another object"
+     },
+     {
+      "schema": "competency-framework",
+      "reason": "required property proficiencyLevels is array items: an object with required properties"
+     },
+     {
+      "schema": "conference-invitation",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "conference-report",
+      "reason": "required property conferenceSlotId is a reference to another object"
+     },
+     {
+      "schema": "conference-round",
+      "reason": "required property cohortIds is a reference to another object"
+     },
+     {
+      "schema": "conference-signup",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "conference-slot",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "course",
+      "reason": "required property language is a pattern"
+     },
+     {
+      "schema": "course-evaluation-response",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "course-package-import-report",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-quality-score",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "course-template",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "credential",
+      "reason": "required property learnerId is a reference to another object"
+     },
+     {
+      "schema": "curriculum-plan",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "deliberation-record",
+      "reason": "required property pupilVoice is an object with required properties"
+     },
+     {
+      "schema": "dossier-note",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-level",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-risk-flag",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "engagement-risk-threshold",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-score",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "enrolment",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "entitlement",
+      "reason": "required property feeItemId is a reference to another object"
+     },
+     {
+      "schema": "evaluation-campaign",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "evaluation-invitation",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "exam-accommodation",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "excuse-request",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "exemption-case",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "external-assessor",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "external-training-record",
+      "reason": "required property learnerId is a reference to another object"
+     },
+     {
+      "schema": "fee-item",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "final-grade",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "fraud-case",
+      "reason": "required property accusedLearnerId is a reference to another object"
+     },
+     {
+      "schema": "grade-entry",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "grade-notification",
+      "reason": "required property sourceId is a reference to another object"
+     },
+     {
+      "schema": "group-plan",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "group-plan-evaluation",
+      "reason": "required property groupPlanId is a reference to another object"
+     },
+     {
+      "schema": "group-plan-subgroup",
+      "reason": "required property groupPlanId is a reference to another object"
+     },
+     {
+      "schema": "improvement-action",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "item",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "item-bank",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "item-revision-flag",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "item-statistics",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "leaderboard",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learner-engagement",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learner-profile",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learning-plan-evaluation",
+      "reason": "required property learningPlanId is a reference to another object"
+     },
+     {
+      "schema": "learning-record-import",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "learning-record-share",
+      "reason": "required property learningRecordExportId is a reference to another object"
+     },
+     {
+      "schema": "lesson",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-completion",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-onboarding-file",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "lti-tool-placement",
+      "reason": "required property openconnectorDeploymentId is a reference to another object"
+     },
+     {
+      "schema": "material",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "peer-feedback-summary",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "peer-review",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "permission-request",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "permission-response",
+      "reason": "required property permissionRequestId is a reference to another object"
+     },
+     {
+      "schema": "point-award",
+      "reason": "required property pointRuleId is a reference to another object"
+     },
+     {
+      "schema": "point-rule",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "pok-signature",
+      "reason": "required property subjectId is a reference to another object"
+     },
+     {
+      "schema": "portfolio",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "portfolio-entry",
+      "reason": "required property portfolioId is a reference to another object"
+     },
+     {
+      "schema": "portfolio-share",
+      "reason": "required property portfolioId is a reference to another object"
+     },
+     {
+      "schema": "praktijkopleider",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "praktijkovereenkomst",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "proctoring-session",
+      "reason": "required property assessmentResultId is a reference to another object"
+     },
+     {
+      "schema": "programme",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "regulation",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "report-card",
+      "reason": "required property reportPeriodId is a reference to another object"
+     },
+     {
+      "schema": "report-card-parent-notification",
+      "reason": "required property sourceId is a reference to another object"
+     },
+     {
+      "schema": "report-period",
+      "reason": "required property cohortIds is a reference to another object"
+     },
+     {
+      "schema": "room",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "rubric",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "self-assessment",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "session",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "signature",
+      "reason": "required property subjectId is a reference to another object"
+     },
+     {
+      "schema": "subject-choice",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "submission",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "support-request",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "teacher-availability",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "timetable-conflict",
+      "reason": "required property sessionIds is a reference to another object"
+     },
+     {
+      "schema": "tlv-application",
+      "reason": "required property supportRequestId is a reference to another object"
+     },
+     {
+      "schema": "wellbeing-check-in",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "werkproces-assessment",
+      "reason": "required property assessorId is a reference to another object"
+     },
+     {
+      "schema": "werkproces-progress",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "xapi-statement",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "dossier-review",
+      "reason": "required property exchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "timetable-visibility-policy",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "standby-slot",
+      "reason": "required property endsAt is a pattern"
+     },
+     {
+      "schema": "hour-plan",
+      "reason": "required property intakeYear is a pattern"
+     },
+     {
+      "schema": "lesson-note",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "accessibility-criterion-result",
+      "reason": "required property accessibilityStatementId is a reference to another object"
+     },
+     {
+      "schema": "school-event",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "school-document",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "exam-assessor-assignment",
+      "reason": "required property examSittingId is a reference to another object"
+     },
+     {
+      "schema": "practical-exam-assessment",
+      "reason": "required property assessorId is a reference to another object"
+     },
+     {
+      "schema": "leave-request",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "exam-objection",
+      "reason": "required property gradeEntryId is a reference to another object"
+     },
+     {
+      "schema": "keuzedeel-choice",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "learner-document",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "course-notice",
+      "reason": "required property bookingRef is a reference to another object"
+     },
+     {
+      "schema": "admission-advice",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "enrolment-forecast",
+      "reason": "required property targetYear is a pattern"
+     },
+     {
+      "schema": "elective-offer",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "elective-sign-up",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "elective-lesson",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "exam-period",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "exam-sitting",
+      "reason": "required property assessmentId is a reference to another object"
+     },
+     {
+      "schema": "invigilator-availability",
+      "reason": "required property examPeriodId is a reference to another object"
+     },
+     {
+      "schema": "invigilator-assignment",
+      "reason": "required property examSittingId is a reference to another object"
+     },
+     {
+      "schema": "curriculum-coverage",
+      "reason": "required property frameworkId is a reference to another object"
+     },
+     {
+      "schema": "school",
+      "reason": "required property brin is a pattern"
+     },
+     {
+      "schema": "vestiging",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "display-screen",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "staff",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "subjectteacherassignment",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "lvs-result",
+      "reason": "required property dataExchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "first-aid-incident",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "report-card-template",
+      "reason": "required property sections is array items: an object with required properties"
+     },
+     {
+      "schema": "oso-import-dossier",
+      "reason": "required property dataExchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "observation-instrument",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "trajectory",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "trajectory-status-update",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "sso-attribute-mapping",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "school-advies",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "confidential-note",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-share-consent",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-teacher-note",
+      "reason": "required property lessonId is a reference to another object"
+     },
+     {
+      "schema": "submission-mark",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "work-group",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "check-in-window",
+      "reason": "required property sessionId is a reference to another object"
+     },
+     {
+      "schema": "session-change-batch",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "data-correction-request",
+      "reason": "required property gradeEntryId is a reference to another object"
+     },
+     {
+      "schema": "attendance-summary",
+      "reason": "required property schoolYear is a pattern"
+     },
+     {
+      "schema": "bpv-hour-week",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "report-subject-grade",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "client-organisation",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-booking",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "exam-registration",
+      "reason": "required property cohortId is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 3062
+   },
+   "levels": [
+    {
+     "phase": "vus1",
+     "requests": 872,
+     "throughput": 14.53,
+     "errorRate": 0,
+     "p50Ms": 63,
+     "p95Ms": 96.5,
+     "p99Ms": 101.5,
+     "worstOperationP95Ms": 101.1,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 872,
+      "tolerating": 0,
+      "frustrated": 0
+     },
+     "stability": {
+      "firstHalf": 14.43,
+      "secondHalf": 14.63,
+      "change": 0.014,
+      "unstable": false
+     },
+     "vus": 1,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.02,
+      "hostBusy": 0.266,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus10",
+     "requests": 2244,
+     "throughput": 37.4,
+     "errorRate": 0.000445632798573975,
+     "p50Ms": 251.9,
+     "p95Ms": 403.8,
+     "p99Ms": 445,
+     "worstOperationP95Ms": 439.4,
+     "serverErrors": 1,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 312,
+      "tolerating": 1931,
+      "frustrated": 1
+     },
+     "stability": {
+      "firstHalf": 37.17,
+      "secondHalf": 37.63,
+      "change": 0.013,
+      "unstable": false
+     },
+     "vus": 10,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.09,
+      "hostBusy": 0.693,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus50",
+     "requests": 2140,
+     "throughput": 35.67,
+     "errorRate": 0.0014018691588785046,
+     "p50Ms": 1347.8,
+     "p95Ms": 2504,
+     "p99Ms": 5041.3,
+     "worstOperationP95Ms": 3637.4,
+     "serverErrors": 3,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 14,
+      "tolerating": 291,
+      "frustrated": 1835
+     },
+     "stability": {
+      "firstHalf": 34.8,
+      "secondHalf": 36.53,
+      "change": 0.05,
+      "unstable": false
+     },
+     "vus": 50,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.09,
+      "hostBusy": 0.69,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus100",
+     "requests": 2136,
+     "throughput": 35.6,
+     "errorRate": 0,
+     "p50Ms": 2830.1,
+     "p95Ms": 5288.2,
+     "p99Ms": 8705.4,
+     "worstOperationP95Ms": 7607.2,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 1,
+      "tolerating": 67,
+      "frustrated": 2068
+     },
+     "stability": {
+      "firstHalf": 32.67,
+      "secondHalf": 38.53,
+      "change": 0.18,
+      "unstable": false
+     },
+     "vus": 100,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.12,
+      "hostBusy": 0.686,
+      "suspect": false
+     }
+    }
+   ],
+   "capacity": {
+    "reqPerSecond": 32,
+    "brokeAt": 40,
+    "broke": [
+     "p95",
+     "rate"
+    ],
+    "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+    "steps": [
+     {
+      "phase": "rate4",
+      "requests": 124,
+      "throughput": 4.13,
+      "errorRate": 0,
+      "p50Ms": 63.7,
+      "p95Ms": 97.2,
+      "p99Ms": 98.6,
+      "worstOperationP95Ms": 98.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 124,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 4,
+       "secondHalf": 4.27,
+       "change": 0.067,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.093,
+       "suspect": false
+      },
+      "targetRate": 4,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate8",
+      "requests": 244,
+      "throughput": 8.13,
+      "errorRate": 0,
+      "p50Ms": 64.4,
+      "p95Ms": 100.2,
+      "p99Ms": 104.6,
+      "worstOperationP95Ms": 104.3,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 244,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 8,
+       "secondHalf": 8.27,
+       "change": 0.033,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.164,
+       "suspect": false
+      },
+      "targetRate": 8,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate12",
+      "requests": 364,
+      "throughput": 12.13,
+      "errorRate": 0,
+      "p50Ms": 64.8,
+      "p95Ms": 99.2,
+      "p99Ms": 103,
+      "worstOperationP95Ms": 102.8,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 364,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 12,
+       "secondHalf": 12.27,
+       "change": 0.022,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.231,
+       "suspect": false
+      },
+      "targetRate": 12,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate16",
+      "requests": 484,
+      "throughput": 16.13,
+      "errorRate": 0,
+      "p50Ms": 64.9,
+      "p95Ms": 100.7,
+      "p99Ms": 105.6,
+      "worstOperationP95Ms": 105.4,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 484,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 16,
+       "secondHalf": 16.27,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.02,
+       "hostBusy": 0.306,
+       "suspect": false
+      },
+      "targetRate": 16,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate24",
+      "requests": 724,
+      "throughput": 24.13,
+      "errorRate": 0,
+      "p50Ms": 67.1,
+      "p95Ms": 105.6,
+      "p99Ms": 119.1,
+      "worstOperationP95Ms": 110.9,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 721,
+       "tolerating": 3,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 23.93,
+       "secondHalf": 24.33,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.03,
+       "hostBusy": 0.462,
+       "suspect": false
+      },
+      "targetRate": 24,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate32",
+      "requests": 964,
+      "throughput": 32.13,
+      "errorRate": 0,
+      "p50Ms": 72.7,
+      "p95Ms": 156.4,
+      "p99Ms": 261.9,
+      "worstOperationP95Ms": 223.4,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 942,
+       "tolerating": 20,
+       "frustrated": 2
+      },
+      "stability": {
+       "firstHalf": 31.87,
+       "secondHalf": 32.4,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.04,
+       "hostBusy": 0.613,
+       "suspect": false
+      },
+      "targetRate": 32,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate40",
+      "requests": 1084,
+      "throughput": 36.13,
+      "errorRate": 0,
+      "p50Ms": 843.1,
+      "p95Ms": 1895.2,
+      "p99Ms": 2257,
+      "worstOperationP95Ms": 2179.3,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 99,
+       "tolerating": 399,
+       "frustrated": 586
+      },
+      "stability": {
+       "firstHalf": 34.33,
+       "secondHalf": 37.93,
+       "change": 0.105,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.05,
+       "hostBusy": 0.685,
+       "suspect": false
+      },
+      "targetRate": 40,
+      "droppedIterations": 30,
+      "passed": false,
+      "broke": [
+       "p95",
+       "rate"
+      ]
+     }
+    ]
+   },
+   "runLimits": {
+    "containers": [
+     {
+      "name": "benchmark-conductionnl-learniq-nextcloud",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-learniq-pgbouncer",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-learniq-db",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-learniq-redis",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     }
+    ],
+    "logEvents": [],
+    "causes": [
+     "1 5xx response(s) at 10 VUs",
+     "3 5xx response(s) at 50 VUs"
+    ]
+   }
+  },
+  {
+   "schemaVersion": 1,
    "runnerVersion": "1.2.0",
    "repoUrl": "https://github.com/ConductionNL/learniq",
    "ref": "development",
