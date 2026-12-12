@@ -3,6 +3,853 @@
  "runs": [
   {
    "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/dossiq",
+   "ref": "development",
+   "commit": "90c106b382744fbc39f502a4f22811731c6a6bb3",
+   "measuredAt": "2026-12-12T11:41:48.694Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app dossiq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.1
+   },
+   "startupSeconds": 134,
+   "memory": {
+    "atRestMb": 1003,
+    "underLoadMb": 2363
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 121,
+     "throughput": 2.02,
+     "errorRate": 0,
+     "p50Ms": 65.8,
+     "p95Ms": 67.9,
+     "p99Ms": 73
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 121,
+     "throughput": 2.02,
+     "errorRate": 0,
+     "p50Ms": 54.7,
+     "p95Ms": 56.1,
+     "p99Ms": 57.7
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 121,
+     "throughput": 2.02,
+     "errorRate": 0,
+     "p50Ms": 64.3,
+     "p95Ms": 67.8,
+     "p99Ms": 69.4
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 121,
+     "throughput": 2.02,
+     "errorRate": 0,
+     "p50Ms": 313.1,
+     "p95Ms": 319.3,
+     "p99Ms": 323.3
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 259,
+     "throughput": 4.32,
+     "errorRate": 0,
+     "p50Ms": 308.7,
+     "p95Ms": 407.1,
+     "p99Ms": 476.7
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 259,
+     "throughput": 4.32,
+     "errorRate": 0,
+     "p50Ms": 263.4,
+     "p95Ms": 373.4,
+     "p99Ms": 390.9
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 259,
+     "throughput": 4.32,
+     "errorRate": 0.003861003861003861,
+     "p50Ms": 315.8,
+     "p95Ms": 405.3,
+     "p99Ms": 446.9
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 259,
+     "throughput": 4.32,
+     "errorRate": 0,
+     "p50Ms": 1445.3,
+     "p95Ms": 1886.4,
+     "p99Ms": 2122.6
+    },
+    {
+     "operation": "list",
+     "vus": 50,
+     "requests": 114,
+     "throughput": 1.9,
+     "errorRate": 0.02631578947368421,
+     "p50Ms": 4946.6,
+     "p95Ms": 21625.8,
+     "p99Ms": 30000.7
+    },
+    {
+     "operation": "search",
+     "vus": 50,
+     "requests": 109,
+     "throughput": 1.82,
+     "errorRate": 0.05504587155963303,
+     "p50Ms": 1309.3,
+     "p95Ms": 28179.8,
+     "p99Ms": 30001.3
+    },
+    {
+     "operation": "read",
+     "vus": 50,
+     "requests": 94,
+     "throughput": 1.57,
+     "errorRate": 0.10638297872340426,
+     "p50Ms": 2145.2,
+     "p95Ms": 30000.6,
+     "p99Ms": 30001.2
+    },
+    {
+     "operation": "create",
+     "vus": 50,
+     "requests": 77,
+     "throughput": 1.28,
+     "errorRate": 0.3246753246753247,
+     "p50Ms": 21968.3,
+     "p95Ms": 30000.9,
+     "p99Ms": 30001.1
+    },
+    {
+     "operation": "list",
+     "vus": 100,
+     "requests": 121,
+     "throughput": 2.02,
+     "errorRate": 0.6694214876033058,
+     "p50Ms": 29981.1,
+     "p95Ms": 30002.3,
+     "p99Ms": 30003.4
+    },
+    {
+     "operation": "search",
+     "vus": 100,
+     "requests": 113,
+     "throughput": 1.88,
+     "errorRate": 0.336283185840708,
+     "p50Ms": 22429,
+     "p95Ms": 30001,
+     "p99Ms": 30001.9
+    },
+    {
+     "operation": "read",
+     "vus": 100,
+     "requests": 92,
+     "throughput": 1.53,
+     "errorRate": 0.21739130434782608,
+     "p50Ms": 10314,
+     "p95Ms": 30000.5,
+     "p99Ms": 30001.1
+    },
+    {
+     "operation": "create",
+     "vus": 100,
+     "requests": 59,
+     "throughput": 0.98,
+     "errorRate": 1,
+     "p50Ms": 7953.5,
+     "p95Ms": 30000.8,
+     "p99Ms": 30001.3
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "dossiq",
+    "schema": "caseType",
+    "searchField": "title",
+    "config": "lib/Settings/dossiq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "statusType",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "resultType",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "case",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "role",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "result",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "statusRecord",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "documentLink",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "zaaktypeInformatieobjecttype",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "caseProperty",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "caseDocument",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "caseObject",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "customerContact",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "decisionDocument",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "workflowTemplate",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "objection",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "hearingSession",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "advisoryReport",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "appealDecision",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "case-location",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "inspectieRapport",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "handhavingsactie",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "lhsRecommendation",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "inspectieChecklist",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "inspectionChecklistRun",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "adviesAanvraag",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "hearing",
+      "reason": "required property complaint is a reference to another object"
+     },
+     {
+      "schema": "complaintDisposition",
+      "reason": "required property complaint is a reference to another object"
+     },
+     {
+      "schema": "tenantConfiguration",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "tenantQuota",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "tenantUser",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "tenantMandate",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "tenantBillingEvent",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "tenantOnboardingTask",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "supplierUser",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "supplierTender",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "supplierContract",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "caseSupplierInvoice",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "supplierMessage",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "supplierKpi",
+      "reason": "required property supplierRef is a reference to another object"
+     },
+     {
+      "schema": "emailTemplate",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "adviceRequest",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "adviceResponse",
+      "reason": "required property consultation is a reference to another object"
+     },
+     {
+      "schema": "automaticAction",
+      "reason": "required property tenantId is a reference to another object"
+     },
+     {
+      "schema": "bacAdviceRequest",
+      "reason": "required property bezwaar is a reference to another object"
+     },
+     {
+      "schema": "beroep",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "bezwaarDecision",
+      "reason": "required property bezwaar is a reference to another object"
+     },
+     {
+      "schema": "casetransfer",
+      "reason": "required property caseId is a reference to another object"
+     },
+     {
+      "schema": "consultation",
+      "reason": "required property parentCase is a reference to another object"
+     },
+     {
+      "schema": "obligation",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "inspectionChecklist",
+      "reason": "required property caseTypeRef is a reference to another object"
+     },
+     {
+      "schema": "inspectionResult",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "objectionProceeding",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "zgwCatalogus",
+      "reason": "required property domein is a pattern"
+     },
+     {
+      "schema": "kvkCompany",
+      "reason": "required property kvkNumber is a pattern"
+     },
+     {
+      "schema": "wmoZaak",
+      "reason": "required property gdprClassification is an object with required properties"
+     },
+     {
+      "schema": "jeugdwetZaak",
+      "reason": "required property gdprClassification is an object with required properties"
+     },
+     {
+      "schema": "participatiewetZaak",
+      "reason": "required property gdprClassification is an object with required properties"
+     },
+     {
+      "schema": "subsidieAanvraag",
+      "reason": "required property subsidyScheme is a reference to another object"
+     },
+     {
+      "schema": "subsidieBeoordeling",
+      "reason": "required property subsidieaanvraag is a reference to another object"
+     },
+     {
+      "schema": "subsidieBeschikking",
+      "reason": "required property subsidieaanvraag is a reference to another object"
+     },
+     {
+      "schema": "subsidieUitvoering",
+      "reason": "required property subsidieaanvraag is a reference to another object"
+     },
+     {
+      "schema": "interimReport",
+      "reason": "required property subsidieuitvoering is a reference to another object"
+     },
+     {
+      "schema": "subsidieVaststelling",
+      "reason": "required property subsidieuitvoering is a reference to another object"
+     },
+     {
+      "schema": "terugvordering",
+      "reason": "required property subsidieuitvoering is a reference to another object"
+     },
+     {
+      "schema": "caseModel",
+      "reason": "required property caseType is a reference to another object"
+     },
+     {
+      "schema": "plannedAction",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "stufEndpoint",
+      "reason": "required property authentication is an object with required properties"
+     },
+     {
+      "schema": "wooDocumentAssessment",
+      "reason": "required property caseRef is a reference to another object"
+     },
+     {
+      "schema": "wooSearchPlan",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "wooRequestConfiguration",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "wooExclusion",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "wooCollectionQuery",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "wooDeliveredSet",
+      "reason": "required property setHash is a pattern"
+     },
+     {
+      "schema": "documentReview",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "triageRule",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "reviewBatch",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "stoppingRule",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "recallSample",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "bid",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "tenderQuestion",
+      "reason": "required property tender is a reference to another object"
+     },
+     {
+      "schema": "evaluation",
+      "reason": "required property bid is a reference to another object"
+     },
+     {
+      "schema": "scoringFormula",
+      "reason": "required property key is a pattern"
+     },
+     {
+      "schema": "finding",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "tenantSubscription",
+      "reason": "required property tenantRef is a reference to another object"
+     },
+     {
+      "schema": "decisionAdvice",
+      "reason": "required property case is a reference to another object"
+     },
+     {
+      "schema": "publicationNotice",
+      "reason": "required property tender is a reference to another object"
+     },
+     {
+      "schema": "supervisionPlanCategory",
+      "reason": "required property plan is a reference to another object"
+     },
+     {
+      "schema": "supplierDelivery",
+      "reason": "required property supplier is a reference to another object"
+     },
+     {
+      "schema": "supplierQualification",
+      "reason": "required property supplier is a reference to another object"
+     },
+     {
+      "schema": "awardCriterion",
+      "reason": "required property key is a pattern"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 1855
+   },
+   "levels": [
+    {
+     "phase": "vus1",
+     "requests": 484,
+     "throughput": 8.07,
+     "errorRate": 0,
+     "p50Ms": 65.2,
+     "p95Ms": 316.4,
+     "p99Ms": 319.8,
+     "worstOperationP95Ms": 319.3,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 363,
+      "tolerating": 121,
+      "frustrated": 0
+     },
+     "stability": {
+      "firstHalf": 8.13,
+      "secondHalf": 8,
+      "change": -0.016,
+      "unstable": false
+     },
+     "vus": 1,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.05,
+      "hostBusy": 0.268,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus10",
+     "requests": 1036,
+     "throughput": 17.27,
+     "errorRate": 0.0009652509652509653,
+     "p50Ms": 321.6,
+     "p95Ms": 1717.8,
+     "p99Ms": 1898,
+     "worstOperationP95Ms": 1886.4,
+     "serverErrors": 1,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 33,
+      "tolerating": 744,
+      "frustrated": 259
+     },
+     "stability": {
+      "firstHalf": 17.73,
+      "secondHalf": 16.8,
+      "change": -0.053,
+      "unstable": false
+     },
+     "vus": 10,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.02,
+      "hostBusy": 0.625,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus50",
+     "requests": 394,
+     "throughput": 6.57,
+     "errorRate": 0.1116751269035533,
+     "p50Ms": 4037.3,
+     "p95Ms": 30000.7,
+     "p99Ms": 30001.2,
+     "worstOperationP95Ms": 30000.9,
+     "serverErrors": 2,
+     "clientErrors": 0,
+     "noResponse": 42,
+     "apdexCounts": {
+      "satisfied": 24,
+      "tolerating": 64,
+      "frustrated": 306
+     },
+     "stability": {
+      "firstHalf": 8.77,
+      "secondHalf": 4.37,
+      "change": -0.502,
+      "unstable": true
+     },
+     "vus": 50,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.01,
+      "hostBusy": 0.269,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus100",
+     "requests": 385,
+     "throughput": 6.42,
+     "errorRate": 0.5142857142857142,
+     "p50Ms": 20734.7,
+     "p95Ms": 30001,
+     "p99Ms": 30003,
+     "worstOperationP95Ms": 30002.3,
+     "serverErrors": 10,
+     "clientErrors": 0,
+     "noResponse": 188,
+     "apdexCounts": {
+      "satisfied": 4,
+      "tolerating": 0,
+      "frustrated": 381
+     },
+     "stability": {
+      "firstHalf": 4.43,
+      "secondHalf": 8.4,
+      "change": 0.895,
+      "unstable": false
+     },
+     "vus": 100,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.01,
+      "hostBusy": 0.334,
+      "suspect": false
+     }
+    }
+   ],
+   "capacity": {
+    "reqPerSecond": null,
+    "brokeAt": 4,
+    "broke": [
+     "p95",
+     "rate"
+    ],
+    "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+    "steps": [
+     {
+      "phase": "rate4",
+      "requests": 48,
+      "throughput": 1.6,
+      "errorRate": 0,
+      "p50Ms": 1276.5,
+      "p95Ms": 20599.1,
+      "p99Ms": 22190.3,
+      "worstOperationP95Ms": 21799.2,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 10,
+       "tolerating": 11,
+       "frustrated": 27
+      },
+      "stability": {
+       "firstHalf": 0.67,
+       "secondHalf": 2.53,
+       "change": null,
+       "unstable": null
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.252,
+       "suspect": false
+      },
+      "targetRate": 4,
+      "droppedIterations": 14,
+      "passed": false,
+      "broke": [
+       "p95",
+       "rate"
+      ]
+     }
+    ]
+   },
+   "runLimits": {
+    "containers": [
+     {
+      "name": "benchmark-conductionnl-dossiq-nextcloud",
+      "oomKilled": true,
+      "oomKillEvents": 84,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-dossiq-pgbouncer",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-dossiq-db",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-dossiq-redis",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     }
+    ],
+    "logEvents": [
+     {
+      "container": "benchmark-conductionnl-dossiq-nextcloud",
+      "limit": "Apache MaxRequestWorkers reached",
+      "count": 1,
+      "example": "[Sat Dec 12 11:50:55.551707 2026] [mpm_prefork:error] [pid 1:tid 1] AH00161: server reached MaxRequestWorkers setting, consider raising the MaxRequestWorkers setting"
+     }
+    ],
+    "causes": [
+     "benchmark-conductionnl-dossiq-nextcloud was killed for memory (OOMKilled)",
+     "benchmark-conductionnl-dossiq-nextcloud: 84 process(es) killed for memory (cgroup oom_kill)",
+     "benchmark-conductionnl-dossiq-nextcloud: Apache MaxRequestWorkers reached, 1 log line(s), first: [Sat Dec 12 11:50:55.551707 2026] [mpm_prefork:error] [pid 1:tid 1] AH00161: server reached MaxRequestWorkers setting, consider raising the MaxRequestWorkers setting",
+     "1 5xx response(s) at 10 VUs",
+     "2 5xx response(s) at 50 VUs",
+     "42 request(s) without a response (timeout or refused) at 50 VUs",
+     "10 5xx response(s) at 100 VUs",
+     "188 request(s) without a response (timeout or refused) at 100 VUs"
+    ]
+   }
+  },
+  {
+   "schemaVersion": 1,
    "runnerVersion": "1.2.0",
    "repoUrl": "https://github.com/ConductionNL/dossiq",
    "ref": "development",

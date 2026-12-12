@@ -1,0 +1,51 @@
+11:54:54 https://github.com/maykinmedia/open-klant at ac8b824d1e00: checking out
+11:54:54 https://github.com/maykinmedia/open-klant: repository-compose, scenario klantinteracties-partijen (Klantinteracties API in src/openklant/components/klantinteracties/openapi.yaml)
+11:55:02 building 1 image(s) at ac8b824d1e00
+11:56:35 https://github.com/maykinmedia/open-klant: up in 19 s
+11:56:35 https://github.com/maykinmedia/open-klant: logging in with API token from the repository's development configuration (Authorization: Token)
+11:56:35 https://github.com/maykinmedia/open-klant: seeding 1000 objects
+11:57:03 https://github.com/maykinmedia/open-klant: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+12:01:59 https://github.com/maykinmedia/open-klant: 1 VUs: 28.67 req/s, p95 111 ms, 0.00% errors, 0 5xx, halves 28.83/28.5 req/s, k6 0.02 cores
+12:01:59 https://github.com/maykinmedia/open-klant: 10 VUs: 63.33 req/s, p95 431 ms, 0.00% errors, 0 5xx, halves 65.4/61.27 req/s, k6 0.04 cores
+12:01:59 https://github.com/maykinmedia/open-klant: 50 VUs: 64.47 req/s, p95 1376 ms, 0.00% errors, 0 5xx, halves 64.2/64.73 req/s, k6 0.04 cores
+12:01:59 https://github.com/maykinmedia/open-klant: 100 VUs: 65 req/s, p95 3317 ms, 0.00% errors, 0 5xx, halves 63.23/66.77 req/s, k6 0.05 cores
+12:02:04 https://github.com/maykinmedia/open-klant: capacity steps of 30 s from 4 req/s
+12:02:40 https://github.com/maykinmedia/open-klant: capacity step 4 req/s: reached 4 req/s, worst p95 146 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:03:21 https://github.com/maykinmedia/open-klant: capacity step 8 req/s: reached 8 req/s, worst p95 146 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:04:03 https://github.com/maykinmedia/open-klant: capacity step 12 req/s: reached 12 req/s, worst p95 153 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:04:44 https://github.com/maykinmedia/open-klant: capacity step 16 req/s: reached 16.13 req/s, worst p95 152 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:05:26 https://github.com/maykinmedia/open-klant: capacity step 24 req/s: reached 24 req/s, worst p95 148 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:06:07 https://github.com/maykinmedia/open-klant: capacity step 32 req/s: reached 32.13 req/s, worst p95 154 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+12:06:48 https://github.com/maykinmedia/open-klant: capacity step 40 req/s: reached 40 req/s, worst p95 204 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+12:07:30 https://github.com/maykinmedia/open-klant: capacity step 50 req/s: reached 50 req/s, worst p95 255 ms, 0.00% errors, 0 dropped, k6 0.04 cores: passed
+12:08:11 https://github.com/maykinmedia/open-klant: capacity step 60 req/s: reached 60.13 req/s, worst p95 520 ms, 0.00% errors, 0 dropped, k6 0.05 cores: passed
+12:08:53 https://github.com/maykinmedia/open-klant: capacity step 80 req/s: reached 68.8 req/s, worst p95 2172 ms, 0.00% errors, 84 dropped, k6 0.05 cores: broke on p95, rate
+12:08:53 https://github.com/maykinmedia/open-klant: capacity 60 req/s; broke at 80 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 68.8 req/s, worst p95 2172 ms, 0% errors, 84 iterations dropped)
+12:08:53 https://github.com/maykinmedia/open-klant: limit: benchmark-maykinmedia-open-klant-celery was killed for memory (OOMKilled)
+12:08:53 https://github.com/maykinmedia/open-klant: limit: benchmark-maykinmedia-open-klant-celery stopped during the load (exited, exit 137)
+12:08:53 https://github.com/maykinmedia/open-klant: limit: benchmark-maykinmedia-open-klant-web: uWSGI listen queue full, 2 log line(s), first: {"source": "uwsgi", "type": "server", "timestamp": "2026-12-12T12:08:45+0000", "msg": "Sat Dec 12 12:08:45 2026 - *** uWSGI listen queue of socket \"127.0.0.1:42579\" (fd: 8) full !!! (100/100) ***", 
+12:08:53 https://github.com/maykinmedia/open-klant: removing the containers
+12:09:04 https://github.com/maykinmedia/open-klant: list@1 p95 173 ms, search@1 p95 9 ms, read@1 p95 16 ms, create@1 p95 21 ms, list@10 p95 534 ms, search@10 p95 182 ms, read@10 p95 276 ms, create@10 p95 411 ms, list@50 p95 1729 ms, search@50 p95 1099 ms, read@50 p95 993 ms, create@50 p95 1200 ms, list@100 p95 3817 ms, search@100 p95 3137 ms, read@100 p95 1651 ms, create@100 p95 2816 ms
+12:09:05 https://github.com/open-zaak/open-zaak at 1e06c19d9a70: checking out
+12:09:05 https://github.com/open-zaak/open-zaak: repository-compose, scenario zgw-zaken (Zaken API in src/openzaak/components/zaken/openapi.yaml)
+12:09:07 postgis/postgis:17-3.5 has no arm64 image; building it from https://github.com/postgis/docker-postgis 17-3.7 (PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds)
+12:09:15 building postgis/postgis:17-3.5 for arm64 from https://github.com/postgis/docker-postgis 17-3.7
+12:09:30 building 1 image(s) at 1e06c19d9a70
+12:12:34 https://github.com/open-zaak/open-zaak: up in 106 s
+12:12:34 https://github.com/open-zaak/open-zaak: logging in with ZGW JWT (HS256) for client admin from the repository's development configuration
+12:12:34 https://github.com/open-zaak/open-zaak: seeding 1000 objects
+12:13:23 https://github.com/open-zaak/open-zaak: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+12:18:20 https://github.com/open-zaak/open-zaak: 1 VUs: 16.6 req/s, p95 99 ms, 0.00% errors, 0 5xx, halves 16.7/16.5 req/s, k6 0.02 cores
+12:18:20 https://github.com/open-zaak/open-zaak: 10 VUs: 32.27 req/s, p95 806 ms, 0.00% errors, 0 5xx, halves 33.57/30.97 req/s, k6 0.03 cores
+12:18:20 https://github.com/open-zaak/open-zaak: 50 VUs: 32.93 req/s, p95 2712 ms, 0.00% errors, 0 5xx, halves 32.03/33.83 req/s, k6 0.03 cores
+12:18:20 https://github.com/open-zaak/open-zaak: 100 VUs: 33.33 req/s, p95 5741 ms, 0.00% errors, 0 5xx, halves 32.53/34.13 req/s, k6 0.03 cores
+12:18:25 https://github.com/open-zaak/open-zaak: capacity steps of 30 s from 4 req/s
+12:19:01 https://github.com/open-zaak/open-zaak: capacity step 4 req/s: reached 4 req/s, worst p95 218 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:19:43 https://github.com/open-zaak/open-zaak: capacity step 8 req/s: reached 8.13 req/s, worst p95 246 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:20:24 https://github.com/open-zaak/open-zaak: capacity step 12 req/s: reached 12 req/s, worst p95 275 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+12:21:05 https://github.com/open-zaak/open-zaak: capacity step 16 req/s: reached 16 req/s, worst p95 318 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:21:47 https://github.com/open-zaak/open-zaak: capacity step 24 req/s: reached 24.13 req/s, worst p95 409 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+12:22:29 https://github.com/open-zaak/open-zaak: capacity step 32 req/s: reached 31.07 req/s, worst p95 1266 ms, 0.00% errors, 8 dropped, k6 0.03 cores: broke on p95
+12:22:29 https://github.com/open-zaak/open-zaak: capacity 24 req/s; broke at 32 req/s: p95 of an operation at 1000 ms or more (reached 31.1 req/s, worst p95 1266 ms, 0% errors, 8 iterations dropped)
+12:22:29 https://github.com/open-zaak/open-zaak: removing the containers
+12:22:35 https://github.com/open-zaak/open-zaak: list@1 p95 281 ms, search@1 p95 33 ms, read@1 p95 46 ms, create@1 p95 48 ms, list@10 p95 911 ms, search@10 p95 631 ms, read@10 p95 755 ms, create@10 p95 786 ms, list@50 p95 3048 ms, search@50 p95 2520 ms, read@50 p95 1828 ms, create@50 p95 2342 ms, list@100 p95 6169 ms, search@100 p95 5610 ms, read@100 p95 2800 ms, create@100 p95 3410 ms
