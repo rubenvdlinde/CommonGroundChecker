@@ -1,0 +1,228 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/integriq",
+   "ref": "development",
+   "commit": "441d42fbfc81b8e2d9718e141cf7fb438eac5230",
+   "measuredAt": "2026-12-12T09:32:05.761Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app integriq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.1
+   },
+   "startupSeconds": 84,
+   "memory": {
+    "atRestMb": 615,
+    "underLoadMb": 766
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 197,
+     "throughput": 3.28,
+     "errorRate": 0,
+     "p50Ms": 67.6,
+     "p95Ms": 69.8,
+     "p99Ms": 72.1
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 197,
+     "throughput": 3.28,
+     "errorRate": 0,
+     "p50Ms": 54.3,
+     "p95Ms": 56.5,
+     "p99Ms": 58.8
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 197,
+     "throughput": 3.28,
+     "errorRate": 0,
+     "p50Ms": 66,
+     "p95Ms": 68.6,
+     "p99Ms": 71.2
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 197,
+     "throughput": 3.28,
+     "errorRate": 0,
+     "p50Ms": 114.9,
+     "p95Ms": 119.4,
+     "p99Ms": 124.1
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 495,
+     "throughput": 8.25,
+     "errorRate": 0,
+     "p50Ms": 279,
+     "p95Ms": 326,
+     "p99Ms": 356.6
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 495,
+     "throughput": 8.25,
+     "errorRate": 0,
+     "p50Ms": 213.1,
+     "p95Ms": 278.4,
+     "p99Ms": 322.3
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 495,
+     "throughput": 8.25,
+     "errorRate": 0,
+     "p50Ms": 282.6,
+     "p95Ms": 341.6,
+     "p99Ms": 365.4
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 495,
+     "throughput": 8.25,
+     "errorRate": 0,
+     "p50Ms": 457.7,
+     "p95Ms": 544.5,
+     "p99Ms": 599.9
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "integriq",
+    "schema": "source",
+    "searchField": "name",
+    "config": "lib/Settings/integriq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "lti_identity_link",
+      "reason": "required property ltiPlatformId is a reference to another object"
+     },
+     {
+      "schema": "notificaties_abonnement",
+      "reason": "required property sourceId is a reference to another object"
+     },
+     {
+      "schema": "ris_sync_record",
+      "reason": "required property caseId is a reference to another object"
+     },
+     {
+      "schema": "idpRegistration",
+      "reason": "required property organisation is a reference to another object"
+     },
+     {
+      "schema": "api_design_finding",
+      "reason": "required property product is a reference to another object"
+     },
+     {
+      "schema": "api_product_subscription",
+      "reason": "required property consumer is a reference to another object"
+     },
+     {
+      "schema": "dso_activity_mapping",
+      "reason": "required property caseTypes is array items: an object with required properties"
+     },
+     {
+      "schema": "exchange_rate",
+      "reason": "required property baseCurrency is a pattern"
+     },
+     {
+      "schema": "environment",
+      "reason": "required property sourceRef is a reference to another object"
+     },
+     {
+      "schema": "eudi_credential_offer",
+      "reason": "required property consumerId is a reference to another object"
+     },
+     {
+      "schema": "eudi_issuance_session",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "execution_trace",
+      "reason": "required property traceId is a reference to another object"
+     },
+     {
+      "schema": "objecttype",
+      "reason": "required property publishedUuid is a reference to another object"
+     },
+     {
+      "schema": "serviceFetch",
+      "reason": "required property outputMapping is a reference to another object"
+     },
+     {
+      "schema": "flow_run",
+      "reason": "required property flowId is a reference to another object"
+     },
+     {
+      "schema": "flow_run_log",
+      "reason": "required property flowRunId is a reference to another object"
+     },
+     {
+      "schema": "catalogi_binding",
+      "reason": "required property publishedUuid is a reference to another object"
+     },
+     {
+      "schema": "product_change_notice",
+      "reason": "required property product is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 1890
+   }
+  }
+ ]
+}

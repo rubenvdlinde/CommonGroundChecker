@@ -1,0 +1,27 @@
+09:50:55 https://github.com/ConductionNL/buildiq at a962186ed791: checking out
+09:50:57 https://github.com/ConductionNL/buildiq: nextcloud-app needing openregister, scenario openregister-app-objects (the register buildiq in lib/Settings/openbuild_register.json)
+09:50:57 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:51:01 composer install --no-dev for openregister
+09:51:19 composer install --no-dev for buildiq
+09:52:07 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:52:19 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:52:22 https://github.com/ConductionNL/buildiq: up in 62 s
+09:52:22 https://github.com/ConductionNL/buildiq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:52:22 https://github.com/ConductionNL/buildiq: register buildiq (id 28) has 24 schemas; candidates registrationForm (21 properties, search on name), pageLayout (18 properties, search on register), app-health-sample (16 properties, search on applicationUuid), rule-execution-log (13 properties, search on ruleSetId), automation-run (12 properties, search on automation), app-test-run (9 properties, search on application), condition-action-rule (9 properties, search on name), journey (9 properties, search on title)
+09:52:22 https://github.com/ConductionNL/buildiq: schema agent-run left out: required property agentId is a reference to another object
+09:52:22 https://github.com/ConductionNL/buildiq: schema built-app left out: required property slug is a pattern
+09:52:22 https://github.com/ConductionNL/buildiq: schema application-template left out: required property slug is a pattern
+09:52:22 https://github.com/ConductionNL/buildiq: schema applicationVersion left out: required property application is a reference to another object
+09:52:22 https://github.com/ConductionNL/buildiq: schema automation left out: required property slug is a pattern
+09:52:22 https://github.com/ConductionNL/buildiq: schema built-app-route left out: no plain string property to search on
+09:52:22 https://github.com/ConductionNL/buildiq: schema component-block left out: required property slug is a pattern
+09:52:22 https://github.com/ConductionNL/buildiq: schema export-job left out: required property applicationUuid is a reference to another object
+09:52:22 https://github.com/ConductionNL/buildiq: schema rule-set left out: required property slug is a pattern
+09:52:22 https://github.com/ConductionNL/buildiq: schema form-template left out: required property form is an object with required properties
+09:52:22 https://github.com/ConductionNL/buildiq: seeding 1000 objects
+09:53:00 https://github.com/ConductionNL/buildiq: objects go into buildiq/registrationForm, search on name
+09:53:13 https://github.com/ConductionNL/buildiq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:55:58 https://github.com/ConductionNL/buildiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2049 after it; the load created 1042
+09:55:58 https://github.com/ConductionNL/buildiq: removing the containers
+09:56:07 https://github.com/ConductionNL/buildiq: list@1 p95 59 ms, search@1 p95 49 ms, read@1 p95 60 ms, create@1 p95 96 ms, list@10 p95 287 ms, search@10 p95 242 ms, read@10 p95 300 ms, create@10 p95 454 ms
+09:56:07 https://github.com/ConductionNL/buildiq: latest.json rated 4.8 -> 4.5 (Performance 4.1)

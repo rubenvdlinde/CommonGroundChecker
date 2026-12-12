@@ -1,0 +1,35 @@
+09:32:05 https://github.com/ConductionNL/integriq at 441d42fbfc81: checking out
+09:32:09 https://github.com/ConductionNL/integriq: nextcloud-app needing openregister, scenario openregister-app-objects (the register integriq in lib/Settings/integriq_register.json)
+09:32:09 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:32:13 composer install --no-dev for openregister
+09:32:31 composer install --no-dev for integriq
+09:33:28 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:33:56 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:33:59 https://github.com/ConductionNL/integriq: up in 84 s
+09:33:59 https://github.com/ConductionNL/integriq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:33:59 https://github.com/ConductionNL/integriq: register integriq (id 28) has 95 schemas; candidates source (59 properties, search on name), call_log (49 properties, search on connectionId), endpoint (45 properties, search on name), job (43 properties, search on name), synchronization (36 properties, search on name), approval_request (30 properties, search on approverGroup), sync_item_dead_letter (27 properties, search on correctedBy), synchronization_contract (23 properties, search on originHash)
+09:33:59 https://github.com/ConductionNL/integriq: schema lti_identity_link left out: required property ltiPlatformId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema notificaties_abonnement left out: required property sourceId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema ris_sync_record left out: required property caseId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema idpRegistration left out: required property organisation is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema api_design_finding left out: required property product is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema api_product_subscription left out: required property consumer is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema dso_activity_mapping left out: required property caseTypes is array items: an object with required properties
+09:33:59 https://github.com/ConductionNL/integriq: schema exchange_rate left out: required property baseCurrency is a pattern
+09:33:59 https://github.com/ConductionNL/integriq: schema environment left out: required property sourceRef is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema eudi_credential_offer left out: required property consumerId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema eudi_issuance_session left out: required property offerId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema execution_trace left out: required property traceId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema objecttype left out: required property publishedUuid is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema serviceFetch left out: required property outputMapping is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema flow_run left out: required property flowId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema flow_run_log left out: required property flowRunId is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema catalogi_binding left out: required property publishedUuid is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: schema product_change_notice left out: required property product is a reference to another object
+09:33:59 https://github.com/ConductionNL/integriq: seeding 1000 objects
+09:34:52 https://github.com/ConductionNL/integriq: objects go into integriq/source, search on name
+09:35:05 https://github.com/ConductionNL/integriq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:37:51 https://github.com/ConductionNL/integriq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 1890 after it; the load created 883
+09:37:51 https://github.com/ConductionNL/integriq: removing the containers
+09:38:00 https://github.com/ConductionNL/integriq: list@1 p95 70 ms, search@1 p95 57 ms, read@1 p95 69 ms, create@1 p95 119 ms, list@10 p95 326 ms, search@10 p95 278 ms, read@10 p95 342 ms, create@10 p95 545 ms
+09:38:00 https://github.com/ConductionNL/integriq: latest.json rated 4.4 -> 4.3 (Performance 4)

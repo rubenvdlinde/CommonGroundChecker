@@ -1,0 +1,143 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/open-zaak/open-zaak",
+   "ref": "1.31.0",
+   "commit": "1e06c19d9a701bbdb9de9260185514c3455b3a5c",
+   "measuredAt": "2026-12-12T09:43:16.732Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "zgw-zaken",
+    "version": "1",
+    "title": "ZGW Zaken API",
+    "generic": false
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, db built for arm64 from https://github.com/postgis/docker-postgis 17-3.7 at 75d915bceb66 (postgis/postgis:17-3.5 has no arm64 image; PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds), API on web.local:8000, arm64",
+    "images": [
+     "benchmark-open-zaak-open-zaak-db-source:arm64@619eb2c4aa0f",
+     "benchmark-open-zaak-open-zaak-web-local:1e06c19d9a70@3026bfa1ba98",
+     "nginx:latest@2bd2f120cd5a",
+     "redis:8@ce92e0e9858a"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 3.9
+   },
+   "startupSeconds": 109,
+   "memory": {
+    "atRestMb": 1843,
+    "underLoadMb": 1987
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 245,
+     "throughput": 4.08,
+     "errorRate": 0,
+     "p50Ms": 92.6,
+     "p95Ms": 268.5,
+     "p99Ms": 319
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 245,
+     "throughput": 4.08,
+     "errorRate": 0,
+     "p50Ms": 31.6,
+     "p95Ms": 33.9,
+     "p99Ms": 35.5
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 245,
+     "throughput": 4.08,
+     "errorRate": 0,
+     "p50Ms": 43.9,
+     "p95Ms": 46.5,
+     "p99Ms": 216.9
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 245,
+     "throughput": 4.08,
+     "errorRate": 0,
+     "p50Ms": 46.7,
+     "p95Ms": 49.6,
+     "p99Ms": 142.9
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 474,
+     "throughput": 7.9,
+     "errorRate": 0,
+     "p50Ms": 388.2,
+     "p95Ms": 920.5,
+     "p99Ms": 1117
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 474,
+     "throughput": 7.9,
+     "errorRate": 0,
+     "p50Ms": 167.8,
+     "p95Ms": 584.1,
+     "p99Ms": 772.6
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 474,
+     "throughput": 7.9,
+     "errorRate": 0,
+     "p50Ms": 209.7,
+     "p95Ms": 706.9,
+     "p99Ms": 906.2
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 474,
+     "throughput": 7.9,
+     "errorRate": 0,
+     "p50Ms": 284.2,
+     "p95Ms": 824.3,
+     "p99Ms": 1013.5
+    }
+   ],
+   "auth": "ZGW JWT (HS256) for client admin from the repository's development configuration"
+  }
+ ]
+}

@@ -1,0 +1,456 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/decidiq",
+   "ref": "development",
+   "commit": "9553c33640eb8332bb2e10ff85cc7c14ede823e6",
+   "measuredAt": "2026-12-12T09:50:45.805Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app decidiq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15942,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.6
+   },
+   "startupSeconds": 67,
+   "memory": {
+    "atRestMb": 596,
+    "underLoadMb": 797
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 238,
+     "throughput": 3.97,
+     "errorRate": 0,
+     "p50Ms": 61.6,
+     "p95Ms": 64,
+     "p99Ms": 65.1
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 238,
+     "throughput": 3.97,
+     "errorRate": 0,
+     "p50Ms": 46.6,
+     "p95Ms": 49,
+     "p99Ms": 50
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 238,
+     "throughput": 3.97,
+     "errorRate": 0,
+     "p50Ms": 53.4,
+     "p95Ms": 55.9,
+     "p99Ms": 56.8
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 238,
+     "throughput": 3.97,
+     "errorRate": 0,
+     "p50Ms": 89.6,
+     "p95Ms": 93.1,
+     "p99Ms": 94
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 602,
+     "throughput": 10.03,
+     "errorRate": 0,
+     "p50Ms": 245.9,
+     "p95Ms": 293.6,
+     "p99Ms": 310.3
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 602,
+     "throughput": 10.03,
+     "errorRate": 0,
+     "p50Ms": 183.9,
+     "p95Ms": 226.9,
+     "p99Ms": 257.8
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 602,
+     "throughput": 10.03,
+     "errorRate": 0.0033222591362126247,
+     "p50Ms": 216.3,
+     "p95Ms": 269.9,
+     "p99Ms": 288.4
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 602,
+     "throughput": 10.03,
+     "errorRate": 0,
+     "p50Ms": 353.2,
+     "p95Ms": 411.9,
+     "p99Ms": 454.5
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "decidiq",
+    "schema": "decision",
+    "searchField": "title",
+    "config": "lib/Settings/decidesk_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "advice-request",
+      "reason": "required property advisoryBody is a reference to another object"
+     },
+     {
+      "schema": "advies",
+      "reason": "required property adviceRequest is a reference to another object"
+     },
+     {
+      "schema": "ancillary-position",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "authority-delegation",
+      "reason": "required property decision is a reference to another object"
+     },
+     {
+      "schema": "bevoegdheidstoedeling",
+      "reason": "required property decision is a reference to another object"
+     },
+     {
+      "schema": "body-participation",
+      "reason": "required property participant is a reference to another object"
+     },
+     {
+      "schema": "confidentiality-restriction",
+      "reason": "required property ground is a reference to another object"
+     },
+     {
+      "schema": "conflict-of-interest",
+      "reason": "required property boardMember is a reference to another object"
+     },
+     {
+      "schema": "consultation-request",
+      "reason": "required property director is a reference to another object"
+     },
+     {
+      "schema": "cyclus-stap",
+      "reason": "required property cyclus is a reference to another object"
+     },
+     {
+      "schema": "declared-gift",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "engagement-record",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "geheimhouding",
+      "reason": "required property ground is a reference to another object"
+     },
+     {
+      "schema": "geschenk",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "governance-commitment",
+      "reason": "required property directedTo is a reference to another object"
+     },
+     {
+      "schema": "governance-consultation",
+      "reason": "required property askingBody is a reference to another object"
+     },
+     {
+      "schema": "governance-consultation-response",
+      "reason": "required property consultation is a reference to another object"
+     },
+     {
+      "schema": "governing-document",
+      "reason": "required property governingBody is a reference to another object"
+     },
+     {
+      "schema": "governing-document-versie",
+      "reason": "required property document is a reference to another object"
+     },
+     {
+      "schema": "ingekomen-stuk",
+      "reason": "required property directedTo is a reference to another object"
+     },
+     {
+      "schema": "integriteitsbeleid",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "interpellatieverzoek",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "kascommissie-verklaring",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "member-consultation-response",
+      "reason": "required property consultation is a reference to another object"
+     },
+     {
+      "schema": "member-offboarding",
+      "reason": "required property body is a reference to another object"
+     },
+     {
+      "schema": "member-onboarding",
+      "reason": "required property person is a reference to another object"
+     },
+     {
+      "schema": "mondelinge-vraag",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "nevenfunctie",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "offboarding-traject",
+      "reason": "required property body is a reference to another object"
+     },
+     {
+      "schema": "onboarding-traject",
+      "reason": "required property person is a reference to another object"
+     },
+     {
+      "schema": "pc-cyclus",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "planned-agenda-item",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "planning-cycle",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "planning-cycle-step",
+      "reason": "required property cycle is a reference to another object"
+     },
+     {
+      "schema": "proxy-authorization",
+      "reason": "required property grantor is a reference to another object"
+     },
+     {
+      "schema": "raadsinformatiebrief",
+      "reason": "required property directedTo is a reference to another object"
+     },
+     {
+      "schema": "regeling",
+      "reason": "required property determiningBody is a reference to another object"
+     },
+     {
+      "schema": "regeling-versie",
+      "reason": "required property determinedBy is a reference to another object"
+     },
+     {
+      "schema": "rooster-regel",
+      "reason": "required property schedule is a reference to another object"
+     },
+     {
+      "schema": "rooster-van-aftreden",
+      "reason": "required property body is a reference to another object"
+     },
+     {
+      "schema": "technische-vraag",
+      "reason": "required property rib is a reference to another object"
+     },
+     {
+      "schema": "termijn-regeling",
+      "reason": "required property body is a reference to another object"
+     },
+     {
+      "schema": "termijnagenda-item",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "toezegging",
+      "reason": "required property directedTo is a reference to another object"
+     },
+     {
+      "schema": "vragenuur-configuratie",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "vve-configuration",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "woo-bestuursorgaan",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "woo-categorie-mapping",
+      "reason": "required property informatiecategorie is a pattern"
+     },
+     {
+      "schema": "zienswijze",
+      "reason": "required property participant is a reference to another object"
+     },
+     {
+      "schema": "zienswijzeronde",
+      "reason": "required property sharedBody is a reference to another object"
+     },
+     {
+      "schema": "meeting-attendance",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "archival-dossier",
+      "reason": "required property meeting is a reference to another object"
+     },
+     {
+      "schema": "board-competence",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "member-competence",
+      "reason": "required property competence is a reference to another object"
+     },
+     {
+      "schema": "mandate-remuneration",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "mandate-substitution",
+      "reason": "required property incomingParticipant is a reference to another object"
+     },
+     {
+      "schema": "paper-summary",
+      "reason": "required property agendaItem is a reference to another object"
+     },
+     {
+      "schema": "meeting-broadcast",
+      "reason": "required property meeting is a reference to another object"
+     },
+     {
+      "schema": "voting-group",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "implementation-update",
+      "reason": "required property decision is a reference to another object"
+     },
+     {
+      "schema": "meeting-pack",
+      "reason": "required property fingerprint is a pattern"
+     },
+     {
+      "schema": "change-recommendation",
+      "reason": "required property motion is a reference to another object"
+     },
+     {
+      "schema": "external-identifier",
+      "reason": "required property localObjectType is a pattern"
+     },
+     {
+      "schema": "sync-conflict",
+      "reason": "required property externalIdentifier is a reference to another object"
+     },
+     {
+      "schema": "authority-use",
+      "reason": "required property allocation is a reference to another object"
+     },
+     {
+      "schema": "speaking-request",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "speaking-policy",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "meeting-type",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "position-type",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "position-hold",
+      "reason": "required property membership is a reference to another object"
+     },
+     {
+      "schema": "governance-body-composition",
+      "reason": "required property component is a reference to another object"
+     },
+     {
+      "schema": "body-governance-configuration",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "audit-statement",
+      "reason": "required property governanceBody is a reference to another object"
+     },
+     {
+      "schema": "goal",
+      "reason": "required property body is a reference to another object"
+     },
+     {
+      "schema": "room-system-message",
+      "reason": "required property meeting is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2070
+   }
+  }
+ ]
+}

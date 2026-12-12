@@ -1,0 +1,40 @@
+09:51:00 https://github.com/ConductionNL/hermiq at 4261def96fb1: checking out
+09:51:03 https://github.com/ConductionNL/hermiq: nextcloud-app needing openregister, scenario openregister-app-objects (the register hermiq in lib/Settings/hermiq_register.json)
+09:51:03 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:51:07 composer install --no-dev for openregister
+09:51:25 composer install --no-dev for hermiq
+09:52:15 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:52:35 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:52:37 https://github.com/ConductionNL/hermiq: up in 71 s
+09:52:37 https://github.com/ConductionNL/hermiq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:52:38 https://github.com/ConductionNL/hermiq: register hermiq (id 28) has 51 schemas; candidates agent (67 properties, search on name), approval (29 properties, search on binding), agentskill (26 properties, search on name), agentaifeature (24 properties, search on name), agenttemplate (21 properties, search on name), delegatedrun (17 properties, search on owner), courserecommendation (12 properties, search on learnerId), agentrecordsummary (10 properties, search on summary)
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentgoal left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agenthandoff left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentsession left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentsessionturn left out: required property sessionId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentskilldraft left out: required property skillId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentwebhook left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema conversation left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema evalrun left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema evalschedule left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema feedback left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema graphrelation left out: required property fromEntity is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema guardrailpolicy left out: no plain string property to search on
+09:52:38 https://github.com/ConductionNL/hermiq: schema memory left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema message left out: required property conversationId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema modelpolicy left out: no plain string property to search on
+09:52:38 https://github.com/ConductionNL/hermiq: schema schedule left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema toolAccessRequest left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema userprofile left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema customtool left out: required property slug is a pattern
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentpublicchannel left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentpublicconversation left out: required property channelId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema agentanswercache left out: required property agentId is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: schema computertarget left out: required property source is a reference to another object
+09:52:38 https://github.com/ConductionNL/hermiq: seeding 1000 objects
+09:53:23 https://github.com/ConductionNL/hermiq: objects go into hermiq/agent, search on name
+09:53:36 https://github.com/ConductionNL/hermiq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:56:22 https://github.com/ConductionNL/hermiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 1967 after it; the load created 960
+09:56:22 https://github.com/ConductionNL/hermiq: removing the containers
+09:56:33 https://github.com/ConductionNL/hermiq: list@1 p95 70 ms, search@1 p95 54 ms, read@1 p95 63 ms, create@1 p95 94 ms, list@10 p95 346 ms, search@10 p95 268 ms, read@10 p95 315 ms, create@10 p95 457 ms
+09:56:33 https://github.com/ConductionNL/hermiq: latest.json rated 4.4 -> 4.2 (Performance 3.9)

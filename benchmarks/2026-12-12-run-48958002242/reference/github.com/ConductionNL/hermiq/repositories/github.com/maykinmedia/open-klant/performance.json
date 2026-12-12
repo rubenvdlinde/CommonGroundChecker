@@ -1,0 +1,142 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/maykinmedia/open-klant",
+   "ref": "2.19.2",
+   "commit": "ac8b824d1e00c1d2db58d8f8f2015b29a8e20210",
+   "measuredAt": "2026-12-12T09:56:33.987Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "klantinteracties-partijen",
+    "version": "1",
+    "title": "Klantinteracties API (partijen)",
+    "generic": false
+   },
+   "deployment": {
+    "path": "repository-compose",
+    "detail": "docker-compose.yml from the repository, services with a build section built at the commit, API on web:8000, arm64",
+    "images": [
+     "benchmark-maykinmedia-open-klant-web:ac8b824d1e00@ebfc671116ab",
+     "postgres:17@47b5f34bd8b2",
+     "redis:8@ce92e0e9858a"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 2.6
+   },
+   "startupSeconds": 19,
+   "memory": {
+    "atRestMb": 562,
+    "underLoadMb": 665
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 427,
+     "throughput": 7.12,
+     "errorRate": 0,
+     "p50Ms": 70.2,
+     "p95Ms": 177.3,
+     "p99Ms": 188.8
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 427,
+     "throughput": 7.12,
+     "errorRate": 0,
+     "p50Ms": 8.3,
+     "p95Ms": 9.6,
+     "p99Ms": 10.9
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 427,
+     "throughput": 7.12,
+     "errorRate": 0,
+     "p50Ms": 14.4,
+     "p95Ms": 15.8,
+     "p99Ms": 17.7
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 427,
+     "throughput": 7.12,
+     "errorRate": 0,
+     "p50Ms": 19.7,
+     "p95Ms": 22.8,
+     "p99Ms": 89.8
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 952,
+     "throughput": 15.87,
+     "errorRate": 0,
+     "p50Ms": 294.6,
+     "p95Ms": 516.1,
+     "p99Ms": 617.1
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 952,
+     "throughput": 15.87,
+     "errorRate": 0,
+     "p50Ms": 43.5,
+     "p95Ms": 170,
+     "p99Ms": 211.1
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 952,
+     "throughput": 15.87,
+     "errorRate": 0,
+     "p50Ms": 79,
+     "p95Ms": 268.9,
+     "p99Ms": 319.9
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 952,
+     "throughput": 15.87,
+     "errorRate": 0,
+     "p50Ms": 137.5,
+     "p95Ms": 395.3,
+     "p99Ms": 484.8
+    }
+   ],
+   "auth": "API token from the repository's development configuration (Authorization: Token)"
+  }
+ ]
+}

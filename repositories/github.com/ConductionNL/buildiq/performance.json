@@ -1,0 +1,196 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/buildiq",
+   "ref": "development",
+   "commit": "a962186ed791e1e3df80760821ca340f4aa2bc63",
+   "measuredAt": "2026-12-12T09:50:55.077Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app buildiq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 0.9
+   },
+   "startupSeconds": 62,
+   "memory": {
+    "atRestMb": 538,
+    "underLoadMb": 720
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 56.9,
+     "p95Ms": 59.4,
+     "p99Ms": 60.6
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 46.6,
+     "p95Ms": 48.8,
+     "p99Ms": 49.5
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 56.8,
+     "p95Ms": 59.8,
+     "p99Ms": 61
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 92.1,
+     "p95Ms": 96.1,
+     "p99Ms": 97.5
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 574,
+     "throughput": 9.57,
+     "errorRate": 0,
+     "p50Ms": 233.3,
+     "p95Ms": 287,
+     "p99Ms": 303.7
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 574,
+     "throughput": 9.57,
+     "errorRate": 0,
+     "p50Ms": 195,
+     "p95Ms": 242.3,
+     "p99Ms": 267.3
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 574,
+     "throughput": 9.57,
+     "errorRate": 0.003484320557491289,
+     "p50Ms": 240.4,
+     "p95Ms": 300.4,
+     "p99Ms": 317.2
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 574,
+     "throughput": 9.57,
+     "errorRate": 0,
+     "p50Ms": 377.6,
+     "p95Ms": 453.6,
+     "p99Ms": 491
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "buildiq",
+    "schema": "registrationForm",
+    "searchField": "name",
+    "config": "lib/Settings/openbuild_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "agent-run",
+      "reason": "required property agentId is a reference to another object"
+     },
+     {
+      "schema": "built-app",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "application-template",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "applicationVersion",
+      "reason": "required property application is a reference to another object"
+     },
+     {
+      "schema": "automation",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "built-app-route",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "component-block",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "export-job",
+      "reason": "required property applicationUuid is a reference to another object"
+     },
+     {
+      "schema": "rule-set",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "form-template",
+      "reason": "required property form is an object with required properties"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2049
+   }
+  }
+ ]
+}

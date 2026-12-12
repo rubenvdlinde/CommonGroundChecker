@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/larpinq",
+   "ref": "development",
+   "commit": "740727d10862198f0d2fc8972e7120ed26df5436",
+   "measuredAt": "2026-12-12T09:31:41.155Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app larpinq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 0.7
+   },
+   "startupSeconds": 65,
+   "memory": {
+    "atRestMb": 521,
+    "underLoadMb": 711
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 215,
+     "throughput": 3.58,
+     "errorRate": 0,
+     "p50Ms": 65.3,
+     "p95Ms": 71.5,
+     "p99Ms": 74.9
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 215,
+     "throughput": 3.58,
+     "errorRate": 0,
+     "p50Ms": 53.4,
+     "p95Ms": 59.5,
+     "p99Ms": 61.2
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 215,
+     "throughput": 3.58,
+     "errorRate": 0,
+     "p50Ms": 65.1,
+     "p95Ms": 74.2,
+     "p99Ms": 77.9
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 215,
+     "throughput": 3.58,
+     "errorRate": 0,
+     "p50Ms": 91.4,
+     "p95Ms": 103.2,
+     "p99Ms": 109.6
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 529,
+     "throughput": 8.82,
+     "errorRate": 0,
+     "p50Ms": 266.4,
+     "p95Ms": 307.9,
+     "p99Ms": 334
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 529,
+     "throughput": 8.82,
+     "errorRate": 0,
+     "p50Ms": 215.2,
+     "p95Ms": 275.7,
+     "p99Ms": 293.7
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 529,
+     "throughput": 8.82,
+     "errorRate": 0.005671077504725898,
+     "p50Ms": 282.6,
+     "p95Ms": 343,
+     "p99Ms": 414.6
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 529,
+     "throughput": 8.82,
+     "errorRate": 0,
+     "p50Ms": 386,
+     "p95Ms": 457,
+     "p99Ms": 492.6
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "larpinq",
+    "schema": "larping_event",
+    "searchField": "name",
+    "config": "lib/Settings/larpinq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "character",
+      "reason": "required property ocName is a reference to another object"
+     },
+     {
+      "schema": "xpAward",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_character_field",
+      "reason": "required property key is a pattern"
+     },
+     {
+      "schema": "larping_faction_member",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "larping_relationship",
+      "reason": "required property from is a reference to another object"
+     },
+     {
+      "schema": "larping_character_build",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_plot_part",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_help_message",
+      "reason": "required property question is a reference to another object"
+     },
+     {
+      "schema": "larping_event_message",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_casting_preference",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_crew_role",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_crew_assignment",
+      "reason": "required property crewRole is a reference to another object"
+     },
+     {
+      "schema": "larping_event_care_record",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_registration",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_ticket_type",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_registration_option",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_access_code",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_history_entry",
+      "reason": "required property setting is a reference to another object"
+     },
+     {
+      "schema": "larping_map_pin",
+      "reason": "required property map is a reference to another object"
+     },
+     {
+      "schema": "larping_attendance",
+      "reason": "required property character is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 1962
+   }
+  }
+ ]
+}

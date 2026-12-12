@@ -1,20 +1,22 @@
-09:12:15 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
-09:12:19 https://github.com/ConductionNL/launchpad: nextcloud-app needing openregister, scenario openregister-app-objects (the register launchpad in lib/Settings/launchpad_register.json)
-09:12:19 dependency openregister at 2fa5dca7fd8c (main): checking out
-09:12:37 composer install --no-dev for openregister
-09:12:51 composer install --no-dev for launchpad
-09:13:37 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:13:52 https://github.com/ConductionNL/launchpad: up in 61 s
-09:13:52 https://github.com/ConductionNL/launchpad: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
-09:13:52 https://github.com/ConductionNL/launchpad: register launchpad (id 28) has 11 schemas; candidates dashboard (12 properties, search on title), embed_usage_event (10 properties, search on tokenId), status_report (8 properties, search on summary), signing_key (8 properties, search on kid), tenant_theme (6 properties, search on name), render_target (3 properties, search on filenamePattern)
-09:13:52 https://github.com/ConductionNL/launchpad: schema scheduled_export left out: required property recipients is array items: an object with required properties
-09:13:52 https://github.com/ConductionNL/launchpad: schema recipient left out: no plain string property to search on
-09:13:52 https://github.com/ConductionNL/launchpad: schema scheduled_export_run left out: required property exportId is a reference to another object
-09:13:52 https://github.com/ConductionNL/launchpad: schema filter_event left out: required property dashboardId is a reference to another object
-09:13:52 https://github.com/ConductionNL/launchpad: schema embed_token left out: required property scope is an object with required properties
-09:13:52 https://github.com/ConductionNL/launchpad: seeding 1000 objects
-09:14:38 https://github.com/ConductionNL/launchpad: objects go into launchpad/dashboard, search on title
-09:14:50 https://github.com/ConductionNL/launchpad: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:17:36 https://github.com/ConductionNL/launchpad: removing the containers
-09:17:39 https://github.com/ConductionNL/launchpad: list@1 p95 107 ms, search@1 p95 80 ms, read@1 p95 90 ms, create@1 p95 112 ms, list@10 p95 416 ms, search@10 p95 322 ms, read@10 p95 356 ms, create@10 p95 427 ms
-09:17:39 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.2 (Performance 4)
+09:31:50 https://github.com/ConductionNL/launchpad at 877fc8e491d5: checking out
+09:31:55 https://github.com/ConductionNL/launchpad: nextcloud-app needing openregister, scenario openregister-app-objects (the register launchpad in lib/Settings/launchpad_register.json)
+09:31:55 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:32:09 composer install --no-dev for openregister
+09:32:25 composer install --no-dev for launchpad
+09:33:09 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:33:23 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:33:26 https://github.com/ConductionNL/launchpad: up in 60 s
+09:33:26 https://github.com/ConductionNL/launchpad: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:33:26 https://github.com/ConductionNL/launchpad: register launchpad (id 28) has 11 schemas; candidates dashboard (12 properties, search on title), embed_usage_event (10 properties, search on tokenId), status_report (8 properties, search on summary), signing_key (8 properties, search on kid), tenant_theme (6 properties, search on name), render_target (3 properties, search on filenamePattern)
+09:33:26 https://github.com/ConductionNL/launchpad: schema scheduled_export left out: required property recipients is array items: an object with required properties
+09:33:26 https://github.com/ConductionNL/launchpad: schema recipient left out: no plain string property to search on
+09:33:26 https://github.com/ConductionNL/launchpad: schema scheduled_export_run left out: required property exportId is a reference to another object
+09:33:26 https://github.com/ConductionNL/launchpad: schema filter_event left out: required property dashboardId is a reference to another object
+09:33:26 https://github.com/ConductionNL/launchpad: schema embed_token left out: required property scope is an object with required properties
+09:33:26 https://github.com/ConductionNL/launchpad: seeding 1000 objects
+09:34:04 https://github.com/ConductionNL/launchpad: objects go into launchpad/dashboard, search on title
+09:34:16 https://github.com/ConductionNL/launchpad: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:37:02 https://github.com/ConductionNL/launchpad: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2166 after it; the load created 1159
+09:37:02 https://github.com/ConductionNL/launchpad: removing the containers
+09:37:05 https://github.com/ConductionNL/launchpad: list@1 p95 56 ms, search@1 p95 46 ms, read@1 p95 57 ms, create@1 p95 76 ms, list@10 p95 271 ms, search@10 p95 220 ms, read@10 p95 284 ms, create@10 p95 365 ms
+09:37:05 https://github.com/ConductionNL/launchpad: latest.json rated 4.3 -> 4.2 (Performance 4.2)

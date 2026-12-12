@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/planninq",
+   "ref": "development",
+   "commit": "b4511c864eef40a8a78216383844a448b9c4c6a3",
+   "measuredAt": "2026-12-12T09:51:52.521Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app planninq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 0.7
+   },
+   "startupSeconds": 65,
+   "memory": {
+    "atRestMb": 552,
+    "underLoadMb": 716
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 61.8,
+     "p95Ms": 63.8,
+     "p99Ms": 64.7
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 47.7,
+     "p95Ms": 49.6,
+     "p99Ms": 51.8
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 55.3,
+     "p95Ms": 57.7,
+     "p99Ms": 59.1
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 237,
+     "throughput": 3.95,
+     "errorRate": 0,
+     "p50Ms": 87.5,
+     "p95Ms": 90.4,
+     "p99Ms": 91.4
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 591,
+     "throughput": 9.85,
+     "errorRate": 0,
+     "p50Ms": 248.6,
+     "p95Ms": 295.8,
+     "p99Ms": 320.3
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 591,
+     "throughput": 9.85,
+     "errorRate": 0,
+     "p50Ms": 193.4,
+     "p95Ms": 240.8,
+     "p99Ms": 267.9
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 591,
+     "throughput": 9.85,
+     "errorRate": 0.00338409475465313,
+     "p50Ms": 227,
+     "p95Ms": 285.1,
+     "p99Ms": 306.2
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 591,
+     "throughput": 9.85,
+     "errorRate": 0,
+     "p50Ms": 349.9,
+     "p95Ms": 403.7,
+     "p99Ms": 416.6
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "planninq",
+    "schema": "project",
+    "searchField": "title",
+    "config": "lib/Settings/planninq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "projectPhase",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "column",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "plannedTimeEntry",
+      "reason": "required property task is a reference to another object"
+     },
+     {
+      "schema": "dependency",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "projectLogEntry",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "risk",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "projectStatusReport",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "projectField",
+      "reason": "required property key is a pattern"
+     },
+     {
+      "schema": "projectRelease",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "boardFilter",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "boardView",
+      "reason": "required property projects is array items: a reference to another object"
+     },
+     {
+      "schema": "wikiPage",
+      "reason": "required property project is a reference to another object"
+     },
+     {
+      "schema": "clientMoneyLine",
+      "reason": "required property project is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2066
+   }
+  }
+ ]
+}

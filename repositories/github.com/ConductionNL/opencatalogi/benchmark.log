@@ -1,32 +1,34 @@
-09:12:06 https://github.com/ConductionNL/opencatalogi at 20bd0f8b2a8b: checking out
-09:12:09 https://github.com/ConductionNL/opencatalogi: nextcloud-app needing openregister, scenario openregister-app-objects (the register publication in lib/Settings/publication_register.json)
-09:12:09 dependency openregister at 2fa5dca7fd8c (main): checking out
-09:12:21 composer install --no-dev for openregister
-09:12:35 composer install --no-dev for opencatalogi
-09:13:24 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-09:14:00 https://github.com/ConductionNL/opencatalogi: up in 82 s
-09:14:00 https://github.com/ConductionNL/opencatalogi: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
-09:14:01 https://github.com/ConductionNL/opencatalogi: register publication (id 28) has 46 schemas; candidates publication (65 properties, search on title), wooAssessment (24 properties, search on documentReference), catalog (22 properties, search on title), publiccode (22 properties, search on name), wooBatch (20 properties, search on caseReference), wooRequest (19 properties, search on reference), theme (16 properties, search on title), commentPeriod (13 properties, search on publication)
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema listing left out: required property catalogusId is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema usageCounter left out: required property publication is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema attachmentReading left out: required property publication is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema tableView left out: required property table is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema feedConsumer left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema course left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema program left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema offering left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema publishedTable left out: required property publication is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema documentReference left out: required property format is a pattern
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema publicationVersion left out: no plain string property to search on
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema serviceCatalogueEntry left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema noticeBoard left out: required property catalog is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema wooCategoryMapping left out: required property informatiecategorie is a pattern
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema withheldDocument left out: required property grounds is array items: an object with required properties
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema informationCategory left out: required property code is a pattern
-09:14:01 https://github.com/ConductionNL/opencatalogi: schema metadataSuggestion left out: required property publication is a reference to another object
-09:14:01 https://github.com/ConductionNL/opencatalogi: seeding 1000 objects
-09:15:09 https://github.com/ConductionNL/opencatalogi: objects go into publication/publication, search on title
-09:15:22 https://github.com/ConductionNL/opencatalogi: load, 30 s warm-up then 60 s at 1 and 10 virtual users
-09:18:07 https://github.com/ConductionNL/opencatalogi: removing the containers
-09:18:11 https://github.com/ConductionNL/opencatalogi: list@1 p95 106 ms, search@1 p95 81 ms, read@1 p95 110 ms, create@1 p95 193 ms, list@10 p95 373 ms, search@10 p95 300 ms, read@10 p95 395 ms, create@10 p95 678 ms
-09:18:11 https://github.com/ConductionNL/opencatalogi: latest.json rated 4.5 -> 4.3 (Performance 3.9)
+09:31:51 https://github.com/ConductionNL/opencatalogi at 20bd0f8b2a8b: checking out
+09:31:54 https://github.com/ConductionNL/opencatalogi: nextcloud-app needing openregister, scenario openregister-app-objects (the register publication in lib/Settings/publication_register.json)
+09:31:54 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:32:09 composer install --no-dev for openregister
+09:32:24 composer install --no-dev for opencatalogi
+09:33:13 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:33:47 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:33:50 https://github.com/ConductionNL/opencatalogi: up in 83 s
+09:33:50 https://github.com/ConductionNL/opencatalogi: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:33:50 https://github.com/ConductionNL/opencatalogi: register publication (id 28) has 46 schemas; candidates publication (65 properties, search on title), wooAssessment (24 properties, search on documentReference), catalog (22 properties, search on title), publiccode (22 properties, search on name), wooBatch (20 properties, search on caseReference), wooRequest (19 properties, search on reference), theme (16 properties, search on title), commentPeriod (13 properties, search on publication)
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema listing left out: required property catalogusId is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema usageCounter left out: required property publication is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema attachmentReading left out: required property publication is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema tableView left out: required property table is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema feedConsumer left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema course left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema program left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema offering left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema publishedTable left out: required property publication is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema documentReference left out: required property format is a pattern
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema publicationVersion left out: no plain string property to search on
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema serviceCatalogueEntry left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema noticeBoard left out: required property catalog is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema wooCategoryMapping left out: required property informatiecategorie is a pattern
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema withheldDocument left out: required property grounds is array items: an object with required properties
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema informationCategory left out: required property code is a pattern
+09:33:50 https://github.com/ConductionNL/opencatalogi: schema metadataSuggestion left out: required property publication is a reference to another object
+09:33:50 https://github.com/ConductionNL/opencatalogi: seeding 1000 objects
+09:34:43 https://github.com/ConductionNL/opencatalogi: objects go into publication/publication, search on title
+09:34:56 https://github.com/ConductionNL/opencatalogi: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:37:41 https://github.com/ConductionNL/opencatalogi: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 1911 after it; the load created 904
+09:37:41 https://github.com/ConductionNL/opencatalogi: removing the containers
+09:37:45 https://github.com/ConductionNL/opencatalogi: list@1 p95 62 ms, search@1 p95 51 ms, read@1 p95 65 ms, create@1 p95 130 ms, list@10 p95 293 ms, search@10 p95 252 ms, read@10 p95 314 ms, create@10 p95 558 ms
+09:37:45 https://github.com/ConductionNL/opencatalogi: latest.json rated 4.5 -> 4.3 (Performance 4.1)

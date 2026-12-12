@@ -1,0 +1,800 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/learniq",
+   "ref": "development",
+   "commit": "5ca90fe9517b1f45d37605f83c367bca1cf8d130",
+   "measuredAt": "2026-12-12T09:50:24.543Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app learniq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1
+   },
+   "startupSeconds": 73,
+   "memory": {
+    "atRestMb": 574,
+    "underLoadMb": 784
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 228,
+     "throughput": 3.8,
+     "errorRate": 0,
+     "p50Ms": 59.4,
+     "p95Ms": 65,
+     "p99Ms": 66.2
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 228,
+     "throughput": 3.8,
+     "errorRate": 0,
+     "p50Ms": 49.8,
+     "p95Ms": 54.7,
+     "p99Ms": 56.4
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 228,
+     "throughput": 3.8,
+     "errorRate": 0,
+     "p50Ms": 60.5,
+     "p95Ms": 66,
+     "p99Ms": 67.3
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 228,
+     "throughput": 3.8,
+     "errorRate": 0,
+     "p50Ms": 90,
+     "p95Ms": 97.4,
+     "p99Ms": 101.5
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 542,
+     "throughput": 9.03,
+     "errorRate": 0,
+     "p50Ms": 248.4,
+     "p95Ms": 298.6,
+     "p99Ms": 339.8
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 542,
+     "throughput": 9.03,
+     "errorRate": 0,
+     "p50Ms": 208.8,
+     "p95Ms": 265.4,
+     "p99Ms": 295
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 542,
+     "throughput": 9.03,
+     "errorRate": 0,
+     "p50Ms": 269,
+     "p95Ms": 314.1,
+     "p99Ms": 340.3
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 542,
+     "throughput": 9.03,
+     "errorRate": 0,
+     "p50Ms": 392,
+     "p95Ms": 462,
+     "p99Ms": 488.3
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "learniq",
+    "schema": "learning-plan",
+    "searchField": "coordinatorId",
+    "config": "lib/Settings/learniq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "accessibility-limitation",
+      "reason": "required property accessibilityStatementId is a reference to another object"
+     },
+     {
+      "schema": "accessibility-statement",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "admissions-round",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "admission",
+      "reason": "required property admissionsRoundId is a reference to another object"
+     },
+     {
+      "schema": "exam",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "assessment-reliability",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "assessment-result",
+      "reason": "required property assessmentId is a reference to another object"
+     },
+     {
+      "schema": "assignment",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "attendance-flag",
+      "reason": "required property attendanceThresholdId is a reference to another object"
+     },
+     {
+      "schema": "attendance-record",
+      "reason": "required property sessionId is a reference to another object"
+     },
+     {
+      "schema": "attendance-threshold",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "attestation",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "behaviour-incident",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "bpv-placement",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "bpv-visit",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "bpv-visit-report",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "bsa-decision",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "bsa-progress-flag",
+      "reason": "required property bsaTrajectoryId is a reference to another object"
+     },
+     {
+      "schema": "bsa-trajectory",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "bsa-warning",
+      "reason": "required property programmeId is a reference to another object"
+     },
+     {
+      "schema": "cohort",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "competency",
+      "reason": "required property frameworkId is a reference to another object"
+     },
+     {
+      "schema": "competency-attainment",
+      "reason": "required property competencyId is a reference to another object"
+     },
+     {
+      "schema": "competency-framework",
+      "reason": "required property proficiencyLevels is array items: an object with required properties"
+     },
+     {
+      "schema": "conference-invitation",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "conference-report",
+      "reason": "required property conferenceSlotId is a reference to another object"
+     },
+     {
+      "schema": "conference-round",
+      "reason": "required property cohortIds is a reference to another object"
+     },
+     {
+      "schema": "conference-signup",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "conference-slot",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "course",
+      "reason": "required property language is a pattern"
+     },
+     {
+      "schema": "course-evaluation-response",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "course-package-import-report",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-quality-score",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "course-template",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "credential",
+      "reason": "required property learnerId is a reference to another object"
+     },
+     {
+      "schema": "curriculum-plan",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "deliberation-record",
+      "reason": "required property pupilVoice is an object with required properties"
+     },
+     {
+      "schema": "dossier-note",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-level",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-risk-flag",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "engagement-risk-threshold",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "engagement-score",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "enrolment",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "entitlement",
+      "reason": "required property feeItemId is a reference to another object"
+     },
+     {
+      "schema": "evaluation-campaign",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "evaluation-invitation",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "exam-accommodation",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "excuse-request",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "exemption-case",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "external-assessor",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "external-training-record",
+      "reason": "required property learnerId is a reference to another object"
+     },
+     {
+      "schema": "fee-item",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "final-grade",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "fraud-case",
+      "reason": "required property accusedLearnerId is a reference to another object"
+     },
+     {
+      "schema": "grade-entry",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "grade-notification",
+      "reason": "required property sourceId is a reference to another object"
+     },
+     {
+      "schema": "group-plan",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "group-plan-evaluation",
+      "reason": "required property groupPlanId is a reference to another object"
+     },
+     {
+      "schema": "group-plan-subgroup",
+      "reason": "required property groupPlanId is a reference to another object"
+     },
+     {
+      "schema": "improvement-action",
+      "reason": "required property campaignId is a reference to another object"
+     },
+     {
+      "schema": "item",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "item-bank",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "item-revision-flag",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "item-statistics",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "leaderboard",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learner-engagement",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learner-profile",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "learning-plan-evaluation",
+      "reason": "required property learningPlanId is a reference to another object"
+     },
+     {
+      "schema": "learning-record-import",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "learning-record-share",
+      "reason": "required property learningRecordExportId is a reference to another object"
+     },
+     {
+      "schema": "lesson",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-completion",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-onboarding-file",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "lti-tool-placement",
+      "reason": "required property openconnectorDeploymentId is a reference to another object"
+     },
+     {
+      "schema": "material",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "peer-feedback-summary",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "peer-review",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "permission-request",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "permission-response",
+      "reason": "required property permissionRequestId is a reference to another object"
+     },
+     {
+      "schema": "point-award",
+      "reason": "required property pointRuleId is a reference to another object"
+     },
+     {
+      "schema": "point-rule",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "pok-signature",
+      "reason": "required property subjectId is a reference to another object"
+     },
+     {
+      "schema": "portfolio",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "portfolio-entry",
+      "reason": "required property portfolioId is a reference to another object"
+     },
+     {
+      "schema": "portfolio-share",
+      "reason": "required property portfolioId is a reference to another object"
+     },
+     {
+      "schema": "praktijkopleider",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "praktijkovereenkomst",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "proctoring-session",
+      "reason": "required property assessmentResultId is a reference to another object"
+     },
+     {
+      "schema": "programme",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "regulation",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "report-card",
+      "reason": "required property reportPeriodId is a reference to another object"
+     },
+     {
+      "schema": "report-card-parent-notification",
+      "reason": "required property sourceId is a reference to another object"
+     },
+     {
+      "schema": "report-period",
+      "reason": "required property cohortIds is a reference to another object"
+     },
+     {
+      "schema": "room",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "rubric",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "self-assessment",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "session",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "signature",
+      "reason": "required property subjectId is a reference to another object"
+     },
+     {
+      "schema": "subject-choice",
+      "reason": "required property curriculumPlanId is a reference to another object"
+     },
+     {
+      "schema": "submission",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "support-request",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "teacher-availability",
+      "reason": "required property conferenceRoundId is a reference to another object"
+     },
+     {
+      "schema": "timetable-conflict",
+      "reason": "required property sessionIds is a reference to another object"
+     },
+     {
+      "schema": "tlv-application",
+      "reason": "required property supportRequestId is a reference to another object"
+     },
+     {
+      "schema": "wellbeing-check-in",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "werkproces-assessment",
+      "reason": "required property assessorId is a reference to another object"
+     },
+     {
+      "schema": "werkproces-progress",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "xapi-statement",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "dossier-review",
+      "reason": "required property exchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "timetable-visibility-policy",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "standby-slot",
+      "reason": "required property endsAt is a pattern"
+     },
+     {
+      "schema": "hour-plan",
+      "reason": "required property intakeYear is a pattern"
+     },
+     {
+      "schema": "lesson-note",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "accessibility-criterion-result",
+      "reason": "required property accessibilityStatementId is a reference to another object"
+     },
+     {
+      "schema": "school-event",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "school-document",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "exam-assessor-assignment",
+      "reason": "required property examSittingId is a reference to another object"
+     },
+     {
+      "schema": "practical-exam-assessment",
+      "reason": "required property assessorId is a reference to another object"
+     },
+     {
+      "schema": "leave-request",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "exam-objection",
+      "reason": "required property gradeEntryId is a reference to another object"
+     },
+     {
+      "schema": "keuzedeel-choice",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "learner-document",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "course-notice",
+      "reason": "required property bookingRef is a reference to another object"
+     },
+     {
+      "schema": "admission-advice",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "enrolment-forecast",
+      "reason": "required property targetYear is a pattern"
+     },
+     {
+      "schema": "elective-offer",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "elective-sign-up",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "elective-lesson",
+      "reason": "required property offerId is a reference to another object"
+     },
+     {
+      "schema": "exam-period",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "exam-sitting",
+      "reason": "required property assessmentId is a reference to another object"
+     },
+     {
+      "schema": "invigilator-availability",
+      "reason": "required property examPeriodId is a reference to another object"
+     },
+     {
+      "schema": "invigilator-assignment",
+      "reason": "required property examSittingId is a reference to another object"
+     },
+     {
+      "schema": "curriculum-coverage",
+      "reason": "required property frameworkId is a reference to another object"
+     },
+     {
+      "schema": "school",
+      "reason": "required property brin is a pattern"
+     },
+     {
+      "schema": "vestiging",
+      "reason": "required property schoolId is a reference to another object"
+     },
+     {
+      "schema": "display-screen",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "staff",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "subjectteacherassignment",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "lvs-result",
+      "reason": "required property dataExchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "first-aid-incident",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "report-card-template",
+      "reason": "required property sections is array items: an object with required properties"
+     },
+     {
+      "schema": "oso-import-dossier",
+      "reason": "required property dataExchangeJobId is a reference to another object"
+     },
+     {
+      "schema": "observation-instrument",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "trajectory",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "trajectory-status-update",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "sso-attribute-mapping",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "school-advies",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "confidential-note",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-share-consent",
+      "reason": "required property courseId is a reference to another object"
+     },
+     {
+      "schema": "lesson-teacher-note",
+      "reason": "required property lessonId is a reference to another object"
+     },
+     {
+      "schema": "submission-mark",
+      "reason": "required property assignmentId is a reference to another object"
+     },
+     {
+      "schema": "work-group",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "check-in-window",
+      "reason": "required property sessionId is a reference to another object"
+     },
+     {
+      "schema": "session-change-batch",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "data-correction-request",
+      "reason": "required property gradeEntryId is a reference to another object"
+     },
+     {
+      "schema": "attendance-summary",
+      "reason": "required property schoolYear is a pattern"
+     },
+     {
+      "schema": "bpv-hour-week",
+      "reason": "required property bpvPlacementId is a reference to another object"
+     },
+     {
+      "schema": "report-subject-grade",
+      "reason": "required property learnerRef is a reference to another object"
+     },
+     {
+      "schema": "client-organisation",
+      "reason": "required property tenant_id is a reference to another object"
+     },
+     {
+      "schema": "course-booking",
+      "reason": "required property cohortId is a reference to another object"
+     },
+     {
+      "schema": "exam-registration",
+      "reason": "required property cohortId is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2002
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+09:51:52 https://github.com/ConductionNL/planninq at b4511c864eef: checking out
+09:51:54 https://github.com/ConductionNL/planninq: nextcloud-app needing openregister, scenario openregister-app-objects (the register planninq in lib/Settings/planninq_register.json)
+09:51:54 dependency openregister at 2fa5dca7fd8c (main): checking out
+09:52:09 composer install --no-dev for openregister
+09:52:28 composer install --no-dev for planninq
+09:53:18 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+09:53:31 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+09:53:34 https://github.com/ConductionNL/planninq: up in 65 s
+09:53:34 https://github.com/ConductionNL/planninq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+09:53:34 https://github.com/ConductionNL/planninq: register planninq (id 28) has 25 schemas; candidates project (51 properties, search on title), task (45 properties, search on title), forgeLink (17 properties, search on title), timetableSession (16 properties, search on subject), timetableScenario (14 properties, search on title), financeLine (13 properties, search on description), taskReport (12 properties, search on title), installation (10 properties, search on title)
+09:53:34 https://github.com/ConductionNL/planninq: schema projectPhase left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema column left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema plannedTimeEntry left out: required property task is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema dependency left out: no plain string property to search on
+09:53:34 https://github.com/ConductionNL/planninq: schema projectLogEntry left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema risk left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema projectStatusReport left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema projectField left out: required property key is a pattern
+09:53:34 https://github.com/ConductionNL/planninq: schema projectRelease left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema boardFilter left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema boardView left out: required property projects is array items: a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema wikiPage left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: schema clientMoneyLine left out: required property project is a reference to another object
+09:53:34 https://github.com/ConductionNL/planninq: seeding 1000 objects
+09:54:12 https://github.com/ConductionNL/planninq: objects go into planninq/project, search on title
+09:54:25 https://github.com/ConductionNL/planninq: load, 30 s warm-up then 60 s at 1 and 10 virtual users
+09:57:09 https://github.com/ConductionNL/planninq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 2066 after it; the load created 1059
+09:57:09 https://github.com/ConductionNL/planninq: removing the containers
+09:57:18 https://github.com/ConductionNL/planninq: list@1 p95 64 ms, search@1 p95 50 ms, read@1 p95 58 ms, create@1 p95 90 ms, list@10 p95 296 ms, search@10 p95 241 ms, read@10 p95 285 ms, create@10 p95 404 ms
+09:57:18 https://github.com/ConductionNL/planninq: latest.json rated 4.8 -> 4.6 (Performance 4.2)
