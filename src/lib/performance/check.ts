@@ -2,7 +2,8 @@ import type { CheckResult } from "../types";
 import { ratingToStars } from "../stars";
 import { PASS_RATING, WARN_RATING, overallErrorRate, peakOperations, ratePerformance } from "./rating";
 import type { BenchmarkRun, PerformanceFile } from "./types";
-import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS } from "./version";
+import { ratedOperations } from "./matrix";
+import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, RATED_VUS } from "./version";
 
 export const PERFORMANCE_CHECK_ID = "performance";
 
@@ -12,7 +13,7 @@ const BASE = {
   id: PERFORMANCE_CHECK_ID,
   title: "Performance benchmark",
   description:
-    "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1 and 10 virtual users. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests.",
+    `Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1, 10, 50 and 100 virtual users, and a capacity figure. Rated on the p95 latency per operation at ${RATED_VUS} virtual users and the share of failed requests up to that level; the heavier levels and the capacity are shown, not rated.`,
   referenceUrl: "/docs/performance",
 } as const;
 
@@ -81,10 +82,12 @@ export function checkPerformance(file: PerformanceFile | null | undefined, optio
     );
   }
 
-  const rated = ratePerformance(run);
+  // The rating reads the levels up to RATED_VUS; the heavier levels are shown, not rated.
+  const operations = ratedOperations(run.operations);
+  const rated = ratePerformance({ operations });
   if (!rated) return notMeasured("the benchmark measured no operation.", run);
 
-  const peak = peakOperations(run.operations);
+  const peak = peakOperations(operations);
   const status = rated.rating >= PASS_RATING ? "pass" : rated.rating >= WARN_RATING ? "warn" : "fail";
   const scenario = run.scenario ? `${run.scenario.title}${run.scenario.generic ? " (generic)" : ""}` : "unknown scenario";
   const commitNote = sameCommit ? "" : ` Measured on commit ${shortCommit(run.commit)}, not the scanned commit.`;
@@ -97,7 +100,7 @@ export function checkPerformance(file: PerformanceFile | null | undefined, optio
     message:
       `${scenario}, ${run.dataset?.objects ?? 0} objects, ${peak[0]?.vus ?? 0} virtual users: ` +
       peak.map((stats) => `${stats.operation} p95 ${Math.round(stats.p95Ms)} ms`).join(", ") +
-      `; ${(overallErrorRate(run.operations) * 100).toFixed(2)}% of all requests failed.${commitNote}`,
+      `; ${(overallErrorRate(operations) * 100).toFixed(2)}% of the requests up to ${RATED_VUS} virtual users failed.${commitNote}`,
     evidence: peak.map(
       (stats) =>
         `${stats.operation}: p50 ${Math.round(stats.p50Ms)} ms, p95 ${Math.round(stats.p95Ms)} ms, p99 ${Math.round(stats.p99Ms)} ms, ${stats.throughput.toFixed(1)} req/s, ${(stats.errorRate * 100).toFixed(2)}% failed`

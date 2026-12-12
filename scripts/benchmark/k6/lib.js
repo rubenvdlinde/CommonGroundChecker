@@ -2,6 +2,7 @@
 import http from "k6/http";
 import crypto from "k6/crypto";
 import encoding from "k6/encoding";
+import { Counter } from "k6/metrics";
 
 export const BASE_URL = __ENV.BASE_URL;
 export const AUTH = JSON.parse(__ENV.AUTH || '{"type":"none"}');
@@ -9,6 +10,12 @@ export const AUTH = JSON.parse(__ENV.AUTH || '{"type":"none"}');
 const SETUP_AUTH = __ENV.SETUP_AUTH ? JSON.parse(__ENV.SETUP_AUTH) : AUTH;
 export const OBJECTS = Number(__ENV.OBJECTS || "1000");
 export const SEED = __ENV.SEED || "cgc-benchmark-1";
+
+// Failed requests by class (5xx, 4xx, none for no response), so a summary can name server errors per period.
+const failures = new Counter("cgc_failures");
+// Apdex zones per request: s (satisfied, at most T), t (tolerating, at most 4T), f (frustrated, slower or failed).
+const APDEX_T_MS = Number(__ENV.APDEX_T_MS || "200");
+const apdex = new Counter("cgc_apdex");
 
 let jwt = null;
 let jwtIssuedAt = 0;
@@ -57,7 +64,13 @@ export function call(method, path, body, op, extraHeaders) {
     tags: { op: op || "setup" },
     timeout: "30s",
   });
-  if (response.status >= 400 || response.status === 0) logFailure(method, path, op, response);
+  const failed = response.status >= 400 || response.status === 0;
+  const ms = response.timings.duration;
+  apdex.add(1, { op: op || "setup", zone: failed || ms > 4 * APDEX_T_MS ? "f" : ms > APDEX_T_MS ? "t" : "s" });
+  if (failed) {
+    failures.add(1, { op: op || "setup", class: response.status === 0 ? "none" : response.status >= 500 ? "5xx" : "4xx" });
+    logFailure(method, path, op, response);
+  }
   return response;
 }
 

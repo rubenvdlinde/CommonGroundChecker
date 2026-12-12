@@ -1,4 +1,5 @@
-import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type OperationStats } from "./types";
+import { stabilityOf } from "./matrix";
+import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type OperationStats, type PhaseStats } from "./types";
 
 type MetricValues = Record<string, number>;
 
@@ -27,10 +28,13 @@ export interface ParsedK6Summary {
  * virtual users and operation the duration percentiles, the request count and
  * the failed share. Throughput is the count over the measured period.
  */
-export function parseK6Summary(raw: unknown, vus: number[], durationSeconds = 0): ParsedK6Summary {
-  const summary = (raw ?? {}) as { metrics?: Record<string, { values?: MetricValues }>; setup_data?: unknown };
+type Lookup = (metric: string, tags: Record<string, string>) => MetricValues | null;
+
+/** Finds a submetric of a k6 summary by its exact tags, in any order. */
+function lookup(raw: unknown): Lookup {
+  const summary = (raw ?? {}) as { metrics?: Record<string, { values?: MetricValues }> };
   const metrics = summary.metrics ?? {};
-  const values = (metric: string, tags: Record<string, string>): MetricValues | null => {
+  return (metric, tags) => {
     for (const [name, entry] of Object.entries(metrics)) {
       const parsed = submetric(name);
       if (
@@ -44,26 +48,77 @@ export function parseK6Summary(raw: unknown, vus: number[], durationSeconds = 0)
     }
     return null;
   };
+}
 
+/** Each operation's figures in one phase (vus10, rate40, ...), with vus as given. */
+function phaseOperations(values: Lookup, phase: string, vus: number, durationSeconds: number): OperationStats[] {
   const operations: OperationStats[] = [];
-  for (const count of vus) {
-    for (const operation of BENCHMARK_OPERATIONS as BenchmarkOperation[]) {
-      const tags = { phase: `vus${count}`, op: operation };
-      const duration = values("http_req_duration", tags);
-      const requests = values("http_reqs", tags)?.count ?? 0;
-      if (!duration || requests === 0) continue;
-      operations.push({
-        operation,
-        vus: count,
-        requests,
-        throughput: durationSeconds > 0 ? Math.round((requests / durationSeconds) * 100) / 100 : 0,
-        errorRate: values("http_req_failed", tags)?.rate ?? 0,
-        p50Ms: round(duration["p(50)"] ?? duration.med ?? 0),
-        p95Ms: round(duration["p(95)"] ?? 0),
-        p99Ms: round(duration["p(99)"] ?? 0),
-      });
-    }
+  for (const operation of BENCHMARK_OPERATIONS as BenchmarkOperation[]) {
+    const tags = { phase, op: operation };
+    const duration = values("http_req_duration", tags);
+    const requests = values("http_reqs", tags)?.count ?? 0;
+    if (!duration || requests === 0) continue;
+    operations.push({
+      operation,
+      vus,
+      requests,
+      throughput: durationSeconds > 0 ? Math.round((requests / durationSeconds) * 100) / 100 : 0,
+      errorRate: values("http_req_failed", tags)?.rate ?? 0,
+      p50Ms: round(duration["p(50)"] ?? duration.med ?? 0),
+      p95Ms: round(duration["p(95)"] ?? 0),
+      p99Ms: round(duration["p(99)"] ?? 0),
+    });
   }
+  return operations;
+}
+
+/** The operations of one capacity step, such as phase rate40. */
+export function parseStepOperations(raw: unknown, phase: string, durationSeconds: number): OperationStats[] {
+  return phaseOperations(lookup(raw), phase, 0, durationSeconds);
+}
+
+/**
+ * Every request of one phase together: rate, percentiles, errors split into
+ * 5xx, 4xx and no response, req/s per half, and the worst operation's p95.
+ * Null when the phase has no request.
+ */
+export function parsePhase(raw: unknown, phase: string, durationSeconds: number): PhaseStats | null {
+  const values = lookup(raw);
+  const requests = values("http_reqs", { phase })?.count ?? 0;
+  const duration = values("http_req_duration", { phase });
+  if (!duration || requests === 0) return null;
+  const count = (tags: Record<string, string>, metric = "cgc_failures") => values(metric, { phase, ...tags })?.count ?? 0;
+  const operations = phaseOperations(values, phase, 0, durationSeconds);
+  return {
+    phase,
+    requests,
+    throughput: durationSeconds > 0 ? Math.round((requests / durationSeconds) * 100) / 100 : 0,
+    errorRate: values("http_req_failed", { phase })?.rate ?? 0,
+    p50Ms: round(duration["p(50)"] ?? duration.med ?? 0),
+    p95Ms: round(duration["p(95)"] ?? 0),
+    p99Ms: round(duration["p(99)"] ?? 0),
+    worstOperationP95Ms: Math.max(0, ...operations.map((stats) => stats.p95Ms)),
+    serverErrors: count({ class: "5xx" }),
+    clientErrors: count({ class: "4xx" }),
+    noResponse: count({ class: "none" }),
+    apdexCounts: {
+      satisfied: count({ zone: "s" }, "cgc_apdex"),
+      tolerating: count({ zone: "t" }, "cgc_apdex"),
+      frustrated: count({ zone: "f" }, "cgc_apdex"),
+    },
+    stability: stabilityOf(count({ half: "1" }, "http_reqs"), count({ half: "2" }, "http_reqs"), durationSeconds),
+  };
+}
+
+/** Iterations k6 dropped in a scenario because every virtual user was busy. */
+export function droppedIterations(raw: unknown, scenario: string): number {
+  return lookup(raw)("dropped_iterations", { scenario })?.count ?? 0;
+}
+
+export function parseK6Summary(raw: unknown, vus: number[], durationSeconds = 0): ParsedK6Summary {
+  const summary = (raw ?? {}) as { setup_data?: unknown };
+  const values = lookup(raw);
+  const operations = vus.flatMap((count) => phaseOperations(values, `vus${count}`, count, durationSeconds));
   const seed = values("http_req_failed", { op: "create" });
   return {
     operations,

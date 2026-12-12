@@ -2,7 +2,8 @@
  * Same-machine comparison: a component and the reference components that ran
  * after it in the same job, on the same runner, under the same limits and load.
  */
-import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type BenchmarkRun, type OperationStats } from "./types";
+import { STABILITY_DROP, describeCapacity } from "./matrix";
+import { BENCHMARK_OPERATIONS, type BenchmarkOperation, type BenchmarkRun, type LevelStats, type OperationStats } from "./types";
 
 /** A reference run, with the repository it measured. */
 export interface ReferenceRun {
@@ -70,6 +71,98 @@ export function compareWithReferences(component: BenchmarkRun | null, references
   return rows;
 }
 
+/** Component over reference, two decimals: above 1 the component does more; null when either is missing or the reference's is 0. */
+export function throughputRatio(component: number | null, reference: number | null): number | null {
+  if (component === null || reference === null || reference <= 0) return null;
+  return Math.round((component / reference) * 100) / 100;
+}
+
+/** A run's figures at one level of virtual users, every operation together; null when it has none. */
+export function levelOf(run: BenchmarkRun | null, vus: number): LevelStats | null {
+  if (!run || run.notMeasured) return null;
+  return run.levels?.find((level) => level.vus === vus) ?? null;
+}
+
+function percent(value: number | null | undefined): string {
+  return value === null || value === undefined ? "-" : `${Math.round(value * 10000) / 100}%`;
+}
+
+/** The stability of a level, such as "12.1 / 11.8" or "12.1 / 9.0 drops 26%". */
+export function stabilityCell(level: LevelStats | null): string {
+  if (!level) return "-";
+  const { firstHalf, secondHalf, change, unstable } = level.stability;
+  const halves = `${firstHalf} / ${secondHalf}`;
+  if (change === null) return `${halves} (too few requests)`;
+  return unstable ? `${halves} drops ${Math.round(-change * 100)}%` : halves;
+}
+
+function levelCell(level: LevelStats | null): string {
+  if (!level) return "-";
+  return `${rate(level.throughput)}${level.k6Cpu?.suspect ? " (k6 suspect)" : ""}`;
+}
+
+/**
+ * The levels as a markdown table: per level of virtual users, every operation
+ * together, the component's req/s, p50/p95/p99, errors, 5xx and stability, and
+ * per reference its req/s with the ratio, p95, errors and stability.
+ */
+export function levelMarkdown(componentName: string, component: BenchmarkRun | null, references: ReferenceRun[], vus: number[]): string[] {
+  const names = references.map((reference) => shortName(reference.url));
+  const lines = [
+    `| VUs | ${componentName} req/s | p50 / p95 / p99 ms | errors | 5xx | req/s 1st / 2nd half | ${names
+      .map((name) => `${name} req/s | ratio | p95 ms | errors | req/s 1st / 2nd half`)
+      .join(" | ")} |`,
+    `|---|---|---|---|---|---|${names.map(() => "---|---|---|---|---|").join("")}`,
+  ];
+  let any = false;
+  for (const count of vus) {
+    const own = levelOf(component, count);
+    const others = references.map((reference) => levelOf(reference.run, count));
+    if (!own && others.every((level) => !level)) continue;
+    any = true;
+    const ownCells = own
+      ? `${levelCell(own)} | ${ms(own.p50Ms)} / ${ms(own.p95Ms)} / ${ms(own.p99Ms)} | ${percent(own.errorRate)} | ${own.serverErrors} | ${stabilityCell(own)}`
+      : "- | - | - | - | -";
+    const refCells = others.map(
+      (level) =>
+        `${levelCell(level)} | ${throughputRatio(own?.throughput ?? null, level?.throughput ?? null) ?? "-"} | ${ms(level?.p95Ms ?? null)} | ${percent(level?.errorRate)} | ${stabilityCell(level)}`
+    );
+    lines.push(`| ${count} | ${ownCells} | ${refCells.join(" | ")} |`);
+  }
+  return any ? lines : [];
+}
+
+/** The capacity of each run in a table, with the component's capacity over each reference's. */
+export function capacityMarkdown(componentName: string, component: BenchmarkRun | null, references: ReferenceRun[]): string[] {
+  const runs = [{ name: componentName, run: component }, ...references.map((reference) => ({ name: shortName(reference.url), run: reference.run }))];
+  if (runs.every((entry) => !entry.run?.capacity)) return [];
+  const own = component?.capacity?.reqPerSecond ?? null;
+  const lines = ["| run | capacity req/s | component over this | how it ended |", "|---|---|---|---|"];
+  for (const entry of runs) {
+    const capacity = entry.run && !entry.run.notMeasured ? entry.run.capacity ?? null : null;
+    const ratio = entry.run === component ? "-" : throughputRatio(own, capacity?.reqPerSecond ?? null) ?? "-";
+    lines.push(`| ${entry.name} | ${capacity?.reqPerSecond ?? "-"} | ${ratio} | ${describeCapacity(capacity)} |`);
+  }
+  return lines;
+}
+
+/** Per run, the limits it ran into and the levels k6 may have limited. */
+export function limitsMarkdown(componentName: string, component: BenchmarkRun | null, references: ReferenceRun[]): string[] {
+  const runs = [{ name: componentName, run: component }, ...references.map((reference) => ({ name: shortName(reference.url), run: reference.run }))];
+  const lines: string[] = [];
+  for (const entry of runs) {
+    if (!entry.run || entry.run.notMeasured) continue;
+    const causes = entry.run.runLimits?.causes ?? null;
+    lines.push(`- ${entry.name}: ${causes === null ? "not read" : causes.length === 0 ? "no OOM kill, restart, logged limit, 5xx or lost request" : causes.join("; ")}`);
+    const suspect = [
+      ...(entry.run.levels ?? []).filter((level) => level.k6Cpu?.suspect).map((level) => `${level.vus} VUs (k6 ${level.k6Cpu?.meanCores} cores)`),
+      ...(entry.run.capacity?.steps ?? []).filter((step) => step.k6Cpu?.suspect).map((step) => `step ${step.targetRate} req/s (k6 ${step.k6Cpu?.meanCores} cores)`),
+    ];
+    if (suspect.length > 0) lines.push(`  - k6 may have limited the load at ${suspect.join(", ")}`);
+  }
+  return lines;
+}
+
 function shortName(url: string): string {
   return url.replace(/^https?:\/\/[^/]+\//, "");
 }
@@ -114,6 +207,24 @@ export function referenceMarkdown(componentUrl: string, component: BenchmarkRun 
     }
     lines.push("", "Ratio: the reference's p95 over the component's; above 1 the component is faster.");
   }
+  const levels = levelMarkdown(shortName(componentUrl), component, references, vus);
+  if (levels.length > 0) {
+    lines.push(
+      "",
+      "#### Per level, every operation together",
+      "",
+      ...levels,
+      "",
+      `Ratio: the component's req/s over the reference's; above 1 the component serves more. A level drops when its second half has ${STABILITY_DROP * 100}% or fewer req/s than its first. "k6 suspect": k6 itself may have limited the load.`
+    );
+  }
+  const capacity = capacityMarkdown(shortName(componentUrl), component, references);
+  if (capacity.length > 0) {
+    const bar = [component, ...references.map((reference) => reference.run)].find((entry) => entry?.capacity)?.capacity?.bar;
+    lines.push("", "#### Capacity", "", `The highest stepped request rate with ${bar ?? "the bar met"}.`, "", ...capacity);
+  }
+  const limits = limitsMarkdown(shortName(componentUrl), component, references);
+  if (limits.length > 0) lines.push("", "#### Limits the runs ran into", "", ...limits);
   for (const reference of references) {
     if (!reference.run) lines.push(`- ${shortName(reference.url)}: no result (the job failed or timed out).`);
     else if (reference.run.notMeasured) lines.push(`- ${shortName(reference.url)}: not measured: ${reference.run.notMeasured}`);
