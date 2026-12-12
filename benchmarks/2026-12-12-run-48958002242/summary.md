@@ -36,7 +36,7 @@ OpenRegister: main 2fa5dca7fd8c56870d04a6ef46c5196844523072
 | https://github.com/ConductionNL/stackiq | development | ad74826de1e8 | openregister-app-objects | list@1 62, search@1 50, read@1 63, create@1 137, list@10 291, search@10 252, read@10 313, create@10 587 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0 | 4.1 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/larpinq | development | 740727d10862 | openregister-app-objects | list@1 72, search@1 60, read@1 74, create@1 103, list@10 308, search@10 276, read@10 343, create@10 457 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.006, create@10 0 | 3.8 | 4.7 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/dossiq | development | 90c106b38274 | openregister-app-objects | list@1 65, search@1 55, read@1 64, create@1 314, list@10 400, search@10 352, read@10 400, create@10 1858 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.008, create@10 0 | 3.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
-| https://github.com/ConductionNL/pipelinq | scanned commit | - | openregister-app-objects | - | - | None | 4.5 -> 4.5 | Neoverse-V3 | no result (job failed or timed out) |
+| https://github.com/ConductionNL/pipelinq | development | 6ad018249921 | openregister-app-objects | list@1 59, search@1 49, read@1 59, create@1 91, list@10 241, search@10 198, read@10 263, create@10 548 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0 | 4.3 | 4.5 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/learniq | development | 5ca90fe9517b | openregister-app-objects | list@1 65, search@1 55, read@1 66, create@1 97, list@10 299, search@10 265, read@10 314, create@10 462 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0, create@10 0 | 4.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/portaliq | development | 8a7011755c1d | openregister-app-objects | list@1 60, search@1 49, read@1 60, create@1 166, list@10 258, search@10 210, read@10 277, create@10 662 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.002, create@10 0 | 4.1 | 4.9 -> 4.6 | Neoverse-N2 |  |
 | https://github.com/ConductionNL/decidiq | development | 9553c33640eb | openregister-app-objects | list@1 64, search@1 49, read@1 56, create@1 93, list@10 294, search@10 227, read@10 270, create@10 412 | list@1 0, search@1 0, read@1 0, create@1 0, list@10 0, search@10 0, read@10 0.003, create@10 0 | 4.2 | 4.6 -> 4.4 | Neoverse-N2 |  |
@@ -58,7 +58,7 @@ OpenRegister: main 2fa5dca7fd8c56870d04a6ef46c5196844523072
 | https://github.com/ConductionNL/stackiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1908 |
 | https://github.com/ConductionNL/larpinq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1962 |
 | https://github.com/ConductionNL/dossiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1515 |
-| https://github.com/ConductionNL/pipelinq | - | - |
+| https://github.com/ConductionNL/pipelinq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2084 |
 | https://github.com/ConductionNL/learniq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2002 |
 | https://github.com/ConductionNL/portaliq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 1889 |
 | https://github.com/ConductionNL/decidiq | OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password | 1007 / 2070 |
@@ -242,10 +242,22 @@ Ratio: the reference's p95 over the component's; above 1 the component is faster
 
 ### ConductionNL/pipelinq against the references on the same machine
 
-The component was not measured.
+CPU: Neoverse-N2
 
-- maykinmedia/open-klant: no result (the job failed or timed out).
-- open-zaak/open-zaak: no result (the job failed or timed out).
+Commits: ConductionNL/pipelinq development 6ad018249921, maykinmedia/open-klant 2.19.2 ac8b824d1e00, open-zaak/open-zaak 1.31.0 1e06c19d9a70
+
+| operation | VUs | ConductionNL/pipelinq p95 ms | req/s | maykinmedia/open-klant p95 ms | req/s | ratio | open-zaak/open-zaak p95 ms | req/s | ratio |
+|---|---|---|---|---|---|---|---|---|---|
+| list | 1 | 59 | 4 | 161 | 7.6 | 2.73 | 255 | 4.5 | 4.32 |
+| list | 10 | 241 | 10.1 | 486 | 17.2 | 2.02 | 827 | 9 | 3.43 |
+| search | 1 | 49 | 4 | 9 | 7.6 | 0.18 | 31 | 4.5 | 0.63 |
+| search | 10 | 198 | 10.1 | 156 | 17.2 | 0.79 | 585 | 9 | 2.95 |
+| read | 1 | 59 | 4 | 14 | 7.6 | 0.24 | 43 | 4.5 | 0.72 |
+| read | 10 | 263 | 10.1 | 228 | 17.2 | 0.87 | 603 | 9 | 2.3 |
+| create | 1 | 91 | 4 | 19 | 7.6 | 0.21 | 44 | 4.5 | 0.49 |
+| create | 10 | 548 | 10.1 | 344 | 17.2 | 0.63 | 699 | 9 | 1.28 |
+
+Ratio: the reference's p95 over the component's; above 1 the component is faster.
 
 ### ConductionNL/learniq against the references on the same machine
 

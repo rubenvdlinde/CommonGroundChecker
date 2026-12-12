@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.2.0",
+   "repoUrl": "https://github.com/ConductionNL/pipelinq",
+   "ref": "development",
+   "commit": "6ad018249921e74b2b4df365ec3637604ad83944",
+   "measuredAt": "2026-12-12T10:11:49.563Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app pipelinq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 0.9
+   },
+   "startupSeconds": 76,
+   "memory": {
+    "atRestMb": 633,
+    "underLoadMb": 807
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 240,
+     "throughput": 4,
+     "errorRate": 0,
+     "p50Ms": 57.2,
+     "p95Ms": 59.1,
+     "p99Ms": 59.9
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 240,
+     "throughput": 4,
+     "errorRate": 0,
+     "p50Ms": 46.9,
+     "p95Ms": 48.7,
+     "p99Ms": 50.4
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 240,
+     "throughput": 4,
+     "errorRate": 0,
+     "p50Ms": 57.3,
+     "p95Ms": 59.4,
+     "p99Ms": 60
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 240,
+     "throughput": 4,
+     "errorRate": 0,
+     "p50Ms": 88.2,
+     "p95Ms": 90.8,
+     "p99Ms": 92.4
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 604,
+     "throughput": 10.07,
+     "errorRate": 0,
+     "p50Ms": 195.4,
+     "p95Ms": 241.2,
+     "p99Ms": 265.7
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 604,
+     "throughput": 10.07,
+     "errorRate": 0,
+     "p50Ms": 156.1,
+     "p95Ms": 198.1,
+     "p99Ms": 221.2
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 604,
+     "throughput": 10.07,
+     "errorRate": 0,
+     "p50Ms": 203.7,
+     "p95Ms": 262.6,
+     "p99Ms": 281.3
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 604,
+     "throughput": 10.07,
+     "errorRate": 0,
+     "p50Ms": 444,
+     "p95Ms": 548.4,
+     "p99Ms": 620.1
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "pipelinq",
+    "schema": "ticket",
+    "searchField": "title",
+    "config": "lib/Settings/pipelinq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "lead",
+      "reason": "required property pipeline is a reference to another object"
+     },
+     {
+      "schema": "leadProduct",
+      "reason": "required property lead is a reference to another object"
+     },
+     {
+      "schema": "relationship",
+      "reason": "required property fromContact is a reference to another object"
+     },
+     {
+      "schema": "agentProfile",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "posTransaction",
+      "reason": "required property cashier is format user"
+     },
+     {
+      "schema": "posTransactionLine",
+      "reason": "required property transaction is a reference to another object"
+     },
+     {
+      "schema": "receiptPrintLog",
+      "reason": "required property transaction is a reference to another object"
+     },
+     {
+      "schema": "posRefund",
+      "reason": "required property cashier is format user"
+     },
+     {
+      "schema": "posRefundLine",
+      "reason": "required property originalLine is a reference to another object"
+     },
+     {
+      "schema": "bsnValidatie",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "brpLookupVerzoek",
+      "reason": "required property requestedBy is format user"
+     },
+     {
+      "schema": "bsnAuditRecord",
+      "reason": "required property actor is format user"
+     },
+     {
+      "schema": "webForm",
+      "reason": "required property key is a pattern"
+     },
+     {
+      "schema": "exportJob",
+      "reason": "required property createdBy is format user"
+     },
+     {
+      "schema": "cashShift",
+      "reason": "required property operator is format user"
+     },
+     {
+      "schema": "cashDrop",
+      "reason": "required property droppedBy is format user"
+     },
+     {
+      "schema": "posCashCount",
+      "reason": "required property countedBy is format user"
+     },
+     {
+      "schema": "cashDiff",
+      "reason": "required property count is a reference to another object"
+     },
+     {
+      "schema": "forecastOverride",
+      "reason": "required property created_by is format user"
+     },
+     {
+      "schema": "salesQuota",
+      "reason": "required property set_by is format user"
+     },
+     {
+      "schema": "posTender",
+      "reason": "required property tenderType is a reference to another object"
+     },
+     {
+      "schema": "programmeTask",
+      "reason": "required property programme is a reference to another object"
+     },
+     {
+      "schema": "programmeTeamMember",
+      "reason": "required property programme is a reference to another object"
+     },
+     {
+      "schema": "programmeWorkItem",
+      "reason": "required property domainObjectRef is a reference to another object"
+     },
+     {
+      "schema": "programmeEstimate",
+      "reason": "required property workItem is a reference to another object"
+     },
+     {
+      "schema": "programmeCycle",
+      "reason": "required property programme is a reference to another object"
+     },
+     {
+      "schema": "ctiAgentPresence",
+      "reason": "required property user_id is format user"
+     },
+     {
+      "schema": "vngActor",
+      "reason": "required property nextcloudUserId is format user"
+     },
+     {
+      "schema": "commercial-template",
+      "reason": "required property slug is a pattern"
+     },
+     {
+      "schema": "salesQuote",
+      "reason": "required property lead is a reference to another object"
+     },
+     {
+      "schema": "salesQuoteLine",
+      "reason": "required property quote is a reference to another object"
+     },
+     {
+      "schema": "eventRegistration",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "campaign",
+      "reason": "required property utmCampaign is a pattern"
+     },
+     {
+      "schema": "webChatChannel",
+      "reason": "required property channelToken is a pattern"
+     },
+     {
+      "schema": "callReview",
+      "reason": "required property contactMoment is a reference to another object"
+     },
+     {
+      "schema": "partyLink",
+      "reason": "required property party is a reference to another object"
+     },
+     {
+      "schema": "partyIndicatorValue",
+      "reason": "required property party is a reference to another object"
+     },
+     {
+      "schema": "slaPolicy",
+      "reason": "required property targets is array items: an object with required properties"
+     },
+     {
+      "schema": "satisfactionSurveyInvitation",
+      "reason": "required property surveyRef is a reference to another object"
+     },
+     {
+      "schema": "surveyResponse",
+      "reason": "required property surveyRef is a reference to another object"
+     },
+     {
+      "schema": "salesContract",
+      "reason": "required property clientRef is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2084
+   }
+  }
+ ]
+}

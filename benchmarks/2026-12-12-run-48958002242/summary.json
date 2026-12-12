@@ -415,27 +415,48 @@
    "url": "https://github.com/ConductionNL/pipelinq",
    "deployment": "nextcloud-app pipelinq",
    "scenario": "openregister-app-objects",
-   "ref": null,
+   "ref": "development",
    "requestedRef": null,
-   "commit": null,
-   "auth": null,
-   "sessions": null,
-   "notMeasured": "no result (job failed or timed out)",
-   "p95": {},
-   "errorRate": {},
-   "performance": null,
+   "commit": "6ad018249921e74b2b4df365ec3637604ad83944",
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 2084
+   },
+   "notMeasured": null,
+   "p95": {
+    "list@1": 59,
+    "search@1": 49,
+    "read@1": 59,
+    "create@1": 91,
+    "list@10": 241,
+    "search@10": 198,
+    "read@10": 263,
+    "create@10": 548
+   },
+   "errorRate": {
+    "list@1": 0,
+    "search@1": 0,
+    "read@1": 0,
+    "create@1": 0,
+    "list@10": 0,
+    "search@10": 0,
+    "read@10": 0,
+    "create@10": 0
+   },
+   "performance": 4.3,
    "ratingBefore": 4.5,
-   "ratingAfter": 4.5,
+   "ratingAfter": 4.4,
    "runner": {
     "label": "ubuntu-24.04-arm",
     "environment": "github-hosted",
     "image": "ubuntu24-arm64",
     "imageVersion": "20261207.207.1",
-    "cpuModel": "Neoverse-V3",
+    "cpuModel": "Neoverse-N2",
     "cpus": 4,
     "memoryMb": 15941
    },
-   "machineCpu": {}
+   "machineCpu": "Neoverse-N2"
   },
   {
    "url": "https://github.com/ConductionNL/learniq",
