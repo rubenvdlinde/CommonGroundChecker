@@ -1,32 +1,32 @@
-21:20:52 --ref df18724638c891f01f5d8dc958e1689474871a07: https://github.com/ConductionNL/openregister df18724638c891f01f5d8dc958e1689474871a07 df18724638c8
-21:20:53 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
-21:20:53 https://github.com/ConductionNL/openregister: measuring df18724638c891f01f5d8dc958e1689474871a07 df18724638c8: requested with --ref df18724638c891f01f5d8dc958e1689474871a07
-21:20:53 https://github.com/ConductionNL/openregister at df18724638c8: checking out
-21:20:57 https://github.com/ConductionNL/openregister: nextcloud-app, scenario openregister-objects (the Nextcloud app openregister)
-21:20:57 composer install --no-dev for openregister
-21:23:02 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-21:23:12 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-21:23:15 https://github.com/ConductionNL/openregister: up in 61 s
-21:23:15 https://github.com/ConductionNL/openregister: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-21:23:15 https://github.com/ConductionNL/openregister: seeding 1000 objects
-21:23:57 https://github.com/ConductionNL/openregister: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
-21:28:53 https://github.com/ConductionNL/openregister: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1005 before the load, 3990 after it; the load created 2985
-21:28:53 https://github.com/ConductionNL/openregister: 1 VUs: 23.8 req/s, p95 55 ms, 0.00% errors, 0 5xx, halves 23.33/24.27 req/s, k6 0.02 cores
-21:28:53 https://github.com/ConductionNL/openregister: 10 VUs: 52.4 req/s, p95 282 ms, 0.00% errors, 0 5xx, halves 53.23/51.57 req/s, k6 0.03 cores
-21:28:53 https://github.com/ConductionNL/openregister: 50 VUs: 49.07 req/s, p95 1690 ms, 0.00% errors, 0 5xx, halves 47.77/50.37 req/s, k6 0.03 cores
-21:28:53 https://github.com/ConductionNL/openregister: 100 VUs: 51.07 req/s, p95 3491 ms, 0.00% errors, 0 5xx, halves 48.5/53.63 req/s, k6 0.03 cores
-21:28:58 https://github.com/ConductionNL/openregister: capacity steps of 30 s from 4 req/s
-21:29:35 https://github.com/ConductionNL/openregister: capacity step 4 req/s: reached 4.13 req/s, worst p95 55 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-21:30:16 https://github.com/ConductionNL/openregister: capacity step 8 req/s: reached 8.13 req/s, worst p95 54 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-21:30:57 https://github.com/ConductionNL/openregister: capacity step 12 req/s: reached 12.13 req/s, worst p95 54 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-21:31:39 https://github.com/ConductionNL/openregister: capacity step 16 req/s: reached 16 req/s, worst p95 55 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-21:32:20 https://github.com/ConductionNL/openregister: capacity step 24 req/s: reached 24.13 req/s, worst p95 56 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-21:33:01 https://github.com/ConductionNL/openregister: capacity step 32 req/s: reached 32.13 req/s, worst p95 60 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-21:33:43 https://github.com/ConductionNL/openregister: capacity step 40 req/s: reached 40.13 req/s, worst p95 58 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-21:34:24 https://github.com/ConductionNL/openregister: capacity step 50 req/s: reached 50.13 req/s, worst p95 297 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
-21:35:06 https://github.com/ConductionNL/openregister: capacity step 60 req/s: reached 51.2 req/s, worst p95 3489 ms, 0.00% errors, 67 dropped, k6 0.03 cores: broke on p95, rate
-21:35:06 https://github.com/ConductionNL/openregister: capacity 50 req/s; broke at 60 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 51.2 req/s, worst p95 3489 ms, 0% errors, 67 iterations dropped)
-21:35:06 https://github.com/ConductionNL/openregister: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
-21:35:06 https://github.com/ConductionNL/openregister: removing the containers
-21:35:14 https://github.com/ConductionNL/openregister: list@1 p95 43 ms, search@1 p95 38 ms, read@1 p95 39 ms, create@1 p95 56 ms, list@10 p95 216 ms, search@10 p95 201 ms, read@10 p95 204 ms, create@10 p95 297 ms, list@50 p95 1747 ms, search@50 p95 1384 ms, read@50 p95 1412 ms, create@50 p95 1920 ms, list@100 p95 3878 ms, search@100 p95 2788 ms, read@100 p95 2806 ms, create@100 p95 3958 ms
-21:35:14 https://github.com/ConductionNL/openregister: latest.json rated 4.7 -> 4.5 (Performance 4.6)
+12:54:39 --ref 0fb1583688fdf7769fb202de7ab9adde800f644c: https://github.com/ConductionNL/openregister 0fb1583688fdf7769fb202de7ab9adde800f644c 0fb1583688fd
+12:54:39 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+12:54:39 https://github.com/ConductionNL/openregister: measuring 0fb1583688fdf7769fb202de7ab9adde800f644c 0fb1583688fd: requested with --ref 0fb1583688fdf7769fb202de7ab9adde800f644c
+12:54:39 https://github.com/ConductionNL/openregister at 0fb1583688fd: checking out
+12:54:55 https://github.com/ConductionNL/openregister: nextcloud-app, scenario openregister-objects (the Nextcloud app openregister)
+12:54:55 composer install --no-dev for openregister
+12:56:52 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+12:57:02 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+12:57:04 https://github.com/ConductionNL/openregister: up in 59 s
+12:57:04 https://github.com/ConductionNL/openregister: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+12:57:04 https://github.com/ConductionNL/openregister: seeding 1000 objects
+12:57:47 https://github.com/ConductionNL/openregister: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:02:44 https://github.com/ConductionNL/openregister: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1005 before the load, 3832 after it; the load created 2827
+13:02:44 https://github.com/ConductionNL/openregister: 1 VUs: 22.6 req/s, p95 57 ms, 0.00% errors, 0 5xx, halves 22.63/22.57 req/s, k6 0.02 cores
+13:02:44 https://github.com/ConductionNL/openregister: 10 VUs: 49.47 req/s, p95 293 ms, 0.00% errors, 0 5xx, halves 49.63/49.3 req/s, k6 0.04 cores
+13:02:44 https://github.com/ConductionNL/openregister: 50 VUs: 47.4 req/s, p95 1840 ms, 0.00% errors, 0 5xx, halves 46.17/48.63 req/s, k6 0.04 cores
+13:02:44 https://github.com/ConductionNL/openregister: 100 VUs: 46.8 req/s, p95 3864 ms, 0.00% errors, 0 5xx, halves 45.37/48.23 req/s, k6 0.03 cores
+13:02:49 https://github.com/ConductionNL/openregister: capacity steps of 30 s from 4 req/s
+13:03:25 https://github.com/ConductionNL/openregister: capacity step 4 req/s: reached 4.13 req/s, worst p95 60 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:04:07 https://github.com/ConductionNL/openregister: capacity step 8 req/s: reached 8 req/s, worst p95 59 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:04:48 https://github.com/ConductionNL/openregister: capacity step 12 req/s: reached 12 req/s, worst p95 58 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:05:29 https://github.com/ConductionNL/openregister: capacity step 16 req/s: reached 16.13 req/s, worst p95 58 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:06:11 https://github.com/ConductionNL/openregister: capacity step 24 req/s: reached 24 req/s, worst p95 59 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:06:52 https://github.com/ConductionNL/openregister: capacity step 32 req/s: reached 32.13 req/s, worst p95 65 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:07:33 https://github.com/ConductionNL/openregister: capacity step 40 req/s: reached 40 req/s, worst p95 74 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:08:15 https://github.com/ConductionNL/openregister: capacity step 50 req/s: reached 49.73 req/s, worst p95 749 ms, 0.00% errors, 3 dropped, k6 0.03 cores: passed
+13:08:57 https://github.com/ConductionNL/openregister: capacity step 60 req/s: reached 50.8 req/s, worst p95 3011 ms, 0.00% errors, 69 dropped, k6 0.05 cores: broke on p95, rate
+13:08:57 https://github.com/ConductionNL/openregister: capacity 50 req/s; broke at 60 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 50.8 req/s, worst p95 3011 ms, 0% errors, 69 iterations dropped)
+13:08:58 https://github.com/ConductionNL/openregister: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:08:58 https://github.com/ConductionNL/openregister: removing the containers
+13:09:02 https://github.com/ConductionNL/openregister: list@1 p95 45 ms, search@1 p95 39 ms, read@1 p95 41 ms, create@1 p95 58 ms, list@10 p95 251 ms, search@10 p95 205 ms, read@10 p95 213 ms, create@10 p95 308 ms, list@50 p95 1837 ms, search@50 p95 1437 ms, read@50 p95 1522 ms, create@50 p95 2091 ms, list@100 p95 4739 ms, search@100 p95 3076 ms, read@100 p95 3185 ms, create@100 p95 4227 ms
+13:09:02 https://github.com/ConductionNL/openregister: latest.json rated 4.7 -> 4.5 (Performance 4.5)

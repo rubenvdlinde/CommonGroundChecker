@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "kind": "nextcloud-baseline",
+ "measuredAt": "2026-12-13T13:15:05Z",
+ "deployment": {
+  "images": [
+   "nextcloud:34.0.6-apache",
+   "postgres:16.16-alpine",
+   "edoburu/pgbouncer:v1.26.1-p0",
+   "redis:7.4.9-alpine"
+  ],
+  "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking (memcache.local \\OC\\Memcache\\APCu, memcache.distributed \\OC\\Memcache\\Redis, memcache.locking \\OC\\Memcache\\Redis), firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, OpenRegister enabled with occ, rate limiter off, Nextcloud config: default",
+  "nextcloudConfig": "default",
+  "deploymentVariant": null,
+  "apps": {
+   "openregister": "0fb1583688fdf7769fb202de7ab9adde800f644c"
+  },
+  "appRefs": {
+   "openregister": "0fb1583688fdf7769fb202de7ab9adde800f644c"
+  },
+  "requestedRef": "0fb1583688fdf7769fb202de7ab9adde800f644c",
+  "startupSeconds": 60
+ },
+ "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest), as the runner logs into a Nextcloud app",
+ "limits": {
+  "cpus": 2,
+  "memoryMb": 2048
+ },
+ "load": {
+  "warmupSeconds": 30,
+  "durationSeconds": 60,
+  "vus": [
+   1,
+   10,
+   50,
+   100
+  ],
+  "k6": "1.4.2"
+ },
+ "runner": {
+  "label": "ubuntu-24.04-arm",
+  "name": "GitHub Actions 1000001182",
+  "environment": "github-hosted",
+  "arch": "ARM64",
+  "image": "ubuntu24-arm64",
+  "imageVersion": "20261207.207.1",
+  "cpuModel": "Neoverse-N2",
+  "cpus": 4,
+  "memoryMb": 15941,
+  "runId": "49111996630"
+ },
+ "endpoints": [
+  {
+   "endpoint": "/status.php",
+   "probe": "probe /status.php: 200, 170 bytes",
+   "vus": 1,
+   "requests": 6386,
+   "throughput": 106.43333333333334,
+   "errorRate": 0,
+   "p50Ms": 9.098623499999999,
+   "p95Ms": 9.96913225,
+   "p99Ms": 11.392504399999993
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": "probe /status.php: 200, 170 bytes",
+   "vus": 10,
+   "requests": 12029,
+   "throughput": 200.48333333333332,
+   "errorRate": 0,
+   "p50Ms": 43.80935,
+   "p95Ms": 89.4438996,
+   "p99Ms": 97.28908968
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": "probe /status.php: 200, 170 bytes",
+   "vus": 50,
+   "requests": 11497,
+   "throughput": 191.61666666666667,
+   "errorRate": 0,
+   "p50Ms": 254.612544,
+   "p95Ms": 400.6207586,
+   "p99Ms": 500.14633072
+  },
+  {
+   "endpoint": "/status.php",
+   "probe": "probe /status.php: 200, 170 bytes",
+   "vus": 100,
+   "requests": 11065,
+   "throughput": 184.41666666666666,
+   "errorRate": 0,
+   "p50Ms": 518.048275,
+   "p95Ms": 806.1817131999999,
+   "p99Ms": 1278.5341607999997
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+   "vus": 1,
+   "requests": 896,
+   "throughput": 14.933333333333334,
+   "errorRate": 0,
+   "p50Ms": 66.018629,
+   "p95Ms": 70.9763675,
+   "p99Ms": 72.65800975
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+   "vus": 10,
+   "requests": 2096,
+   "throughput": 34.93333333333333,
+   "errorRate": 0,
+   "p50Ms": 290.81793600000003,
+   "p95Ms": 331.41154349999994,
+   "p99Ms": 363.5709472
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+   "vus": 50,
+   "requests": 1988,
+   "throughput": 33.13333333333333,
+   "errorRate": 0,
+   "p50Ms": 1472.4518819999998,
+   "p95Ms": 2390.26595465,
+   "p99Ms": 4637.407850939999
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/capabilities?format=json",
+   "probe": "probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes",
+   "vus": 100,
+   "requests": 1943,
+   "throughput": 32.38333333333333,
+   "errorRate": 0,
+   "p50Ms": 3037.401899,
+   "p95Ms": 5182.563202399999,
+   "p99Ms": 7680.902439959999
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+   "vus": 1,
+   "requests": 1185,
+   "throughput": 19.75,
+   "errorRate": 0,
+   "p50Ms": 50.28605,
+   "p95Ms": 51.8968362,
+   "p99Ms": 52.74487404
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+   "vus": 10,
+   "requests": 2782,
+   "throughput": 46.36666666666667,
+   "errorRate": 0,
+   "p50Ms": 210.789694,
+   "p95Ms": 264.32409344999996,
+   "p99Ms": 279.39383845
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+   "vus": 50,
+   "requests": 2640,
+   "throughput": 44.0,
+   "errorRate": 0,
+   "p50Ms": 1101.410502,
+   "p95Ms": 1722.1226127999998,
+   "p99Ms": 3092.9605549299986
+  },
+  {
+   "endpoint": "/ocs/v2.php/cloud/user?format=json",
+   "probe": "probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes",
+   "vus": 100,
+   "requests": 2643,
+   "throughput": 44.05,
+   "errorRate": 0,
+   "p50Ms": 2125.045796,
+   "p95Ms": 3895.0810827,
+   "p99Ms": 6654.864598819997
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+   "vus": 1,
+   "requests": 1224,
+   "throughput": 20.4,
+   "errorRate": 0,
+   "p50Ms": 48.531593,
+   "p95Ms": 50.546373849999995,
+   "p99Ms": 55.38889776999999
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+   "vus": 10,
+   "requests": 2709,
+   "throughput": 45.15,
+   "errorRate": 0,
+   "p50Ms": 215.867963,
+   "p95Ms": 269.349724,
+   "p99Ms": 283.67836392
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+   "vus": 50,
+   "requests": 2559,
+   "throughput": 42.65,
+   "errorRate": 0,
+   "p50Ms": 1135.473788,
+   "p95Ms": 1790.3055743,
+   "p99Ms": 3745.770542279996
+  },
+  {
+   "endpoint": "/index.php/apps/openregister/api/registers",
+   "probe": "probe /index.php/apps/openregister/api/registers: 200, 23937 bytes",
+   "vus": 100,
+   "requests": 2532,
+   "throughput": 42.2,
+   "errorRate": 0,
+   "p50Ms": 2363.4390065,
+   "p95Ms": 3709.2212543999995,
+   "p99Ms": 7708.697076389998
+  }
+ ]
+}
