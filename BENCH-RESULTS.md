@@ -63,3 +63,26 @@ Commit ConductionNL/thematiq 86f46594dea9986f2135e7287d9747c19431930c (main afte
 Peak memory at 100 users (the item perf-thematiq-d1 asked for) cannot be read from this run. To measure thematiq, the generic read needs a GET endpoint that answers 2xx with data on a fresh install (or a seeded scenario for thematiq); that is an app-side or scenario-side change, not a runner problem, so the run is not retried as is.
 
 No earlier thematiq section to compare with.
+
+## 4aec97f6 (2026-12-13T16:49:58Z)
+
+Commit ConductionNL/openregister 4aec97f6c4fe69d906cc71a7b2d995bbcab48f81 (main after #15575: OpenRegister's own UserRateLimit/AnonRateLimit dropped from plain read actions, per Ruben's 12:43:56Z decision). Default run 49123643293 (graded). Runner Neoverse-N2, 4 CPUs. Benchmark setup has Nextcloud's rate limiter off.
+
+| component | grade | response time | load | Apdex at 10 users |
+|---|---|---|---|---|
+| ConductionNL/openregister | 3.9 | 4.8 | 3 | 0.77 Fair |
+| maykinmedia/open-klant | 3.5 | 4 | 3 | 0.84 Fair |
+| open-zaak/open-zaak | 2.5 | 3 | 2 | 0.67 Poor |
+
+| VUs | openregister req/s | p50 / p95 ms | open-klant req/s |
+|---|---|---|---|
+| 1 | 21.8 | 43 / 60 | 27.7 |
+| 10 | 48.5 | 198 / 298 | 61.4 |
+| 50 | 46.3 | 1008 / 1975 | 59.9 |
+| 100 | 46.4 | 2123 / 3988 | 62.9 |
+
+Capacity: openregister 40 req/s (broke at 50: reached 47.5, worst p95 1427 ms, 0% errors), open-klant 60, open-zaak 32.
+
+Limits: openregister none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137), uWSGI listen queue full; open-zaak none.
+
+Reading (against 0fb15836, same runner type): req/s at 10 users 48.5 vs 49.5 (-2 percent), Apdex at 10 users 0.77 vs 0.79 (-0.02): both within noise, grade unchanged at 3.9. Capacity one step lower (40 vs 50) while req/s at every level stays within 5 percent of 0fb15836, so read as the coarse capacity step landing on the other side, not a regression. #15575 does not move the benchmark: expected, because the plain-read rate limits were not what bounded throughput here (no logged limit and no 429 in either run). open-klant's grade 4 -> 3.5 is its Apdex 0.85 -> 0.84 crossing the Good/Fair band edge, reference noise.
