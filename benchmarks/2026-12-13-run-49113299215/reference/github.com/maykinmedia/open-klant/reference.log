@@ -1,0 +1,26 @@
+14:15:52 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+14:15:52 https://github.com/open-zaak/open-zaak: measuring 1.31.0 1e06c19d9a70: the commit of its latest scan (1.31.0)
+14:15:52 https://github.com/open-zaak/open-zaak at 1e06c19d9a70: checking out
+14:15:53 https://github.com/open-zaak/open-zaak: repository-compose, scenario zgw-zaken (Zaken API in src/openzaak/components/zaken/openapi.yaml)
+14:15:55 postgis/postgis:17-3.5 has no arm64 image; building it from https://github.com/postgis/docker-postgis 17-3.7 (PostgreSQL 17 with PostGIS 3.7 instead of 3.5, which upstream no longer builds)
+14:16:06 building postgis/postgis:17-3.5 for arm64 from https://github.com/postgis/docker-postgis 17-3.7
+14:16:22 building 1 image(s) at 1e06c19d9a70
+14:19:25 https://github.com/open-zaak/open-zaak: up in 103 s
+14:19:25 https://github.com/open-zaak/open-zaak: logging in with ZGW JWT (HS256) for client admin from the repository's development configuration
+14:19:25 https://github.com/open-zaak/open-zaak: seeding 1000 objects
+14:20:14 https://github.com/open-zaak/open-zaak: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+14:25:18 https://github.com/open-zaak/open-zaak: 1 VUs: 16.87 req/s, p95 94 ms, 0.00% errors, 0 5xx, halves 17.3/16.43 req/s, k6 0.02 cores
+14:25:18 https://github.com/open-zaak/open-zaak: 10 VUs: 34.13 req/s, p95 765 ms, 0.00% errors, 0 5xx, halves 34.93/33.33 req/s, k6 0.03 cores
+14:25:18 https://github.com/open-zaak/open-zaak: 50 VUs: 35.47 req/s, p95 2489 ms, 0.00% errors, 0 5xx, halves 35.23/35.7 req/s, k6 0.02 cores
+14:25:18 https://github.com/open-zaak/open-zaak: 100 VUs: 39.47 req/s, p95 5390 ms, 0.00% errors, 0 5xx, halves 35.87/43.07 req/s, k6 0.03 cores
+14:25:23 https://github.com/open-zaak/open-zaak: capacity steps of 30 s from 4 req/s
+14:26:00 https://github.com/open-zaak/open-zaak: capacity step 4 req/s: reached 4.13 req/s, worst p95 244 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:26:41 https://github.com/open-zaak/open-zaak: capacity step 8 req/s: reached 8 req/s, worst p95 248 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:27:22 https://github.com/open-zaak/open-zaak: capacity step 12 req/s: reached 12.13 req/s, worst p95 275 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+14:28:04 https://github.com/open-zaak/open-zaak: capacity step 16 req/s: reached 16 req/s, worst p95 268 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+14:28:45 https://github.com/open-zaak/open-zaak: capacity step 24 req/s: reached 24.13 req/s, worst p95 334 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+14:29:27 https://github.com/open-zaak/open-zaak: capacity step 32 req/s: reached 31.33 req/s, worst p95 921 ms, 0.00% errors, 6 dropped, k6 0.03 cores: passed
+14:30:08 https://github.com/open-zaak/open-zaak: capacity step 40 req/s: reached 37.33 req/s, worst p95 1362 ms, 0.00% errors, 20 dropped, k6 0.03 cores: broke on p95, rate
+14:30:08 https://github.com/open-zaak/open-zaak: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 37.3 req/s, worst p95 1362 ms, 0% errors, 20 iterations dropped)
+14:30:08 https://github.com/open-zaak/open-zaak: removing the containers
+14:30:15 https://github.com/open-zaak/open-zaak: list@1 p95 295 ms, search@1 p95 32 ms, read@1 p95 45 ms, create@1 p95 48 ms, list@10 p95 875 ms, search@10 p95 622 ms, read@10 p95 692 ms, create@10 p95 772 ms, list@50 p95 3028 ms, search@50 p95 2101 ms, read@50 p95 1820 ms, create@50 p95 2213 ms, list@100 p95 5788 ms, search@100 p95 5142 ms, read@100 p95 2292 ms, create@100 p95 3549 ms

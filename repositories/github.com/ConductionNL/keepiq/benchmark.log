@@ -1,0 +1,31 @@
+13:08:55 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+13:08:55 https://github.com/ConductionNL/keepiq: measuring refs/heads/main 0ce732738d2f: main: ConductionNL/keepiq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development
+13:08:55 https://github.com/ConductionNL/keepiq at 0ce732738d2f: checking out
+13:08:58 https://github.com/ConductionNL/keepiq: nextcloud-app, scenario generic-openapi-get (GET list endpoints in openapi.json)
+13:08:58 composer install --no-dev for keepiq
+13:10:13 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:10:17 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:10:18 https://github.com/ConductionNL/keepiq: up in 59 s
+13:10:18 https://github.com/ConductionNL/keepiq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+13:10:18 https://github.com/ConductionNL/keepiq: probe /index.php/apps/keepiq/api/v1/access-requests: HTTP 200, 12 bytes: {"items":[]}
+13:10:18 https://github.com/ConductionNL/keepiq: probe /index.php/apps/keepiq/api/v1/admin: HTTP 200, 1975 bytes: {"apiVersion":1,"versions":["v1"],"areas":["general","policies","applications","people","audit"],"paths":[{"method":"GET
+13:10:19 https://github.com/ConductionNL/keepiq: probe /index.php/apps/keepiq/api/v1/admin/applications: HTTP 200, 2 bytes: []
+13:10:19 https://github.com/ConductionNL/keepiq: leaving /index.php/apps/keepiq/api/v1/access-requests out of the load: no data
+13:10:19 https://github.com/ConductionNL/keepiq: leaving /index.php/apps/keepiq/api/v1/admin/applications out of the load: no data
+13:10:19 https://github.com/ConductionNL/keepiq: seeding 0 objects
+13:10:40 https://github.com/ConductionNL/keepiq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:15:50 https://github.com/ConductionNL/keepiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 4 before the load, 11189 after it; the load created 11185
+13:15:50 https://github.com/ConductionNL/keepiq: 1 VUs: 22.85 req/s, p95 45 ms, 0.00% errors, 0 5xx, halves 22.77/22.93 req/s, k6 0.02 cores
+13:15:50 https://github.com/ConductionNL/keepiq: 10 VUs: 52.32 req/s, p95 250 ms, 0.00% errors, 0 5xx, halves 53.8/50.83 req/s, k6 0.04 cores
+13:15:50 https://github.com/ConductionNL/keepiq: 50 VUs: 49.78 req/s, p95 1538 ms, 0.00% errors, 0 5xx, halves 50.97/48.6 req/s, k6 0.03 cores
+13:15:50 https://github.com/ConductionNL/keepiq: 100 VUs: 39.9 req/s, p95 7628 ms, 4.18% errors, 0 5xx, halves 50.2/29.6 req/s, k6 0.03 cores
+13:15:55 https://github.com/ConductionNL/keepiq: capacity steps of 30 s from 4 req/s
+13:16:32 https://github.com/ConductionNL/keepiq: capacity step 4 req/s: reached 2.6 req/s, worst p95 19812 ms, 0.00% errors, 38 dropped, k6 0.01 cores: broke on p95, rate
+13:16:32 https://github.com/ConductionNL/keepiq: capacity below the first step; broke at 4 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 2.6 req/s, worst p95 19812 ms, 0% errors, 38 iterations dropped)
+13:16:32 https://github.com/ConductionNL/keepiq: limit: benchmark-conductionnl-keepiq-nextcloud was killed for memory (OOMKilled)
+13:16:32 https://github.com/ConductionNL/keepiq: limit: benchmark-conductionnl-keepiq-nextcloud: 9 process(es) killed for memory (cgroup oom_kill)
+13:16:32 https://github.com/ConductionNL/keepiq: limit: 100 request(s) without a response (timeout or refused) at 100 VUs
+13:16:32 https://github.com/ConductionNL/keepiq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:16:32 https://github.com/ConductionNL/keepiq: removing the containers
+13:16:52 https://github.com/ConductionNL/keepiq: list@1 p95 45 ms, list@10 p95 250 ms, list@50 p95 1538 ms, list@100 p95 7628 ms
+13:16:52 https://github.com/ConductionNL/keepiq: latest.json rated 4.6 -> 4.5 (Performance 4.4)

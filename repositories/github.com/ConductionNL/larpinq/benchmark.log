@@ -1,54 +1,56 @@
-12:48:34 https://github.com/ConductionNL/larpinq at 740727d10862: checking out
-12:48:35 https://github.com/ConductionNL/larpinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register larpinq in lib/Settings/larpinq_register.json)
-12:48:35 dependency openregister at 2fa5dca7fd8c (main): checking out
-12:48:49 composer install --no-dev for openregister
-12:49:04 composer install --no-dev for larpinq
-12:49:52 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-12:50:07 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-12:50:10 https://github.com/ConductionNL/larpinq: up in 64 s
-12:50:10 https://github.com/ConductionNL/larpinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-12:50:10 https://github.com/ConductionNL/larpinq: register larpinq (id 28) has 35 schemas; candidates larping_event (21 properties, search on name), player (13 properties, search on name), larping_skill (12 properties, search on name), larping_help_question (10 properties, search on subject), larping_item (9 properties, search on name), condition (8 properties, search on name), larping_staff_invite (8 properties, search on tokenHash), larping_lore_page (8 properties, search on title)
-12:50:10 https://github.com/ConductionNL/larpinq: schema character left out: required property ocName is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema xpAward left out: required property character is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_character_field left out: required property key is a pattern
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_faction_member left out: no plain string property to search on
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_relationship left out: required property from is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_character_build left out: required property character is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_plot_part left out: required property character is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_help_message left out: required property question is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_event_message left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_casting_preference left out: required property character is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_crew_role left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_crew_assignment left out: required property crewRole is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_event_care_record left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_registration left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_ticket_type left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_registration_option left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_access_code left out: required property event is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_history_entry left out: required property setting is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_map_pin left out: required property map is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: schema larping_attendance left out: required property character is a reference to another object
-12:50:10 https://github.com/ConductionNL/larpinq: seeding 1000 objects
-12:50:48 https://github.com/ConductionNL/larpinq: objects go into larpinq/larping_event, search on name
-12:51:00 https://github.com/ConductionNL/larpinq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
-12:56:03 https://github.com/ConductionNL/larpinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3336 after it; the load created 2329
-12:56:03 https://github.com/ConductionNL/larpinq: 1 VUs: 16.6 req/s, p95 82 ms, 0.00% errors, 0 5xx, halves 16.8/16.4 req/s, k6 0.02 cores
-12:56:03 https://github.com/ConductionNL/larpinq: 10 VUs: 41.6 req/s, p95 358 ms, 0.08% errors, 2 5xx, halves 41.9/41.3 req/s, k6 0.03 cores
-12:56:03 https://github.com/ConductionNL/larpinq: 50 VUs: 40.4 req/s, p95 2124 ms, 0.04% errors, 1 5xx, halves 39.47/41.33 req/s, k6 0.03 cores
-12:56:03 https://github.com/ConductionNL/larpinq: 100 VUs: 41.27 req/s, p95 4585 ms, 0.04% errors, 1 5xx, halves 39.4/43.13 req/s, k6 0.03 cores
-12:56:08 https://github.com/ConductionNL/larpinq: capacity steps of 30 s from 4 req/s
-12:56:44 https://github.com/ConductionNL/larpinq: capacity step 4 req/s: reached 4.13 req/s, worst p95 83 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:57:26 https://github.com/ConductionNL/larpinq: capacity step 8 req/s: reached 8 req/s, worst p95 83 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:58:07 https://github.com/ConductionNL/larpinq: capacity step 12 req/s: reached 12 req/s, worst p95 84 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:58:48 https://github.com/ConductionNL/larpinq: capacity step 16 req/s: reached 16 req/s, worst p95 85 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-12:59:30 https://github.com/ConductionNL/larpinq: capacity step 24 req/s: reached 24.13 req/s, worst p95 129 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-13:00:11 https://github.com/ConductionNL/larpinq: capacity step 32 req/s: reached 32.13 req/s, worst p95 117 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
-13:00:54 https://github.com/ConductionNL/larpinq: capacity step 40 req/s: reached 37.2 req/s, worst p95 1717 ms, 0.00% errors, 22 dropped, k6 0.03 cores: broke on p95, rate
-13:00:54 https://github.com/ConductionNL/larpinq: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 37.2 req/s, worst p95 1717 ms, 0% errors, 22 iterations dropped)
-13:00:54 https://github.com/ConductionNL/larpinq: limit: 2 5xx response(s) at 10 VUs
-13:00:54 https://github.com/ConductionNL/larpinq: limit: 1 5xx response(s) at 50 VUs
-13:00:54 https://github.com/ConductionNL/larpinq: limit: 1 5xx response(s) at 100 VUs
-13:00:54 https://github.com/ConductionNL/larpinq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
-13:00:54 https://github.com/ConductionNL/larpinq: removing the containers
-13:01:03 https://github.com/ConductionNL/larpinq: list@1 p95 60 ms, search@1 p95 49 ms, read@1 p95 60 ms, create@1 p95 84 ms, list@10 p95 271 ms, search@10 p95 237 ms, read@10 p95 284 ms, create@10 p95 384 ms, list@50 p95 2500 ms, search@50 p95 1487 ms, read@50 p95 1786 ms, create@50 p95 2312 ms, list@100 p95 5858 ms, search@100 p95 3379 ms, read@100 p95 3841 ms, create@100 p95 5178 ms
-13:01:03 https://github.com/ConductionNL/larpinq: latest.json rated 4.7 -> 4.5 (Performance 4.2)
+13:09:22 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+13:09:22 https://github.com/ConductionNL/larpinq: measuring refs/heads/main 81428c787993: main: ConductionNL/larpinq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development
+13:09:22 https://github.com/ConductionNL/larpinq at 81428c787993: checking out
+13:09:24 https://github.com/ConductionNL/larpinq: nextcloud-app needing openregister, scenario openregister-app-objects (the register larpinq in lib/Settings/larpinq_register.json)
+13:09:24 dependency openregister at 2fa5dca7fd8c (main): checking out
+13:09:28 composer install --no-dev for openregister
+13:11:20 composer install --no-dev for larpinq
+13:12:06 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:12:19 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:12:21 https://github.com/ConductionNL/larpinq: up in 59 s
+13:12:21 https://github.com/ConductionNL/larpinq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+13:12:22 https://github.com/ConductionNL/larpinq: register larpinq (id 28) has 35 schemas; candidates larping_event (21 properties, search on name), player (13 properties, search on name), larping_skill (12 properties, search on name), larping_help_question (10 properties, search on subject), larping_item (9 properties, search on name), condition (8 properties, search on name), larping_staff_invite (8 properties, search on tokenHash), larping_lore_page (8 properties, search on title)
+13:12:22 https://github.com/ConductionNL/larpinq: schema character left out: required property ocName is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema xpAward left out: required property character is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_character_field left out: required property key is a pattern
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_faction_member left out: no plain string property to search on
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_relationship left out: required property from is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_character_build left out: required property character is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_plot_part left out: required property character is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_help_message left out: required property question is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_event_message left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_attendance left out: required property character is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_casting_preference left out: required property character is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_crew_role left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_crew_assignment left out: required property crewRole is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_event_care_record left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_registration left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_ticket_type left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_registration_option left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_access_code left out: required property event is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_history_entry left out: required property setting is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: schema larping_map_pin left out: required property map is a reference to another object
+13:12:22 https://github.com/ConductionNL/larpinq: seeding 1000 objects
+13:12:58 https://github.com/ConductionNL/larpinq: objects go into larpinq/larping_event, search on name
+13:13:11 https://github.com/ConductionNL/larpinq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:18:14 https://github.com/ConductionNL/larpinq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3372 after it; the load created 2365
+13:18:14 https://github.com/ConductionNL/larpinq: 1 VUs: 17.07 req/s, p95 79 ms, 0.00% errors, 0 5xx, halves 17.57/16.57 req/s, k6 0.01 cores
+13:18:14 https://github.com/ConductionNL/larpinq: 10 VUs: 43.8 req/s, p95 334 ms, 0.04% errors, 1 5xx, halves 43.5/44.1 req/s, k6 0.03 cores
+13:18:14 https://github.com/ConductionNL/larpinq: 50 VUs: 39 req/s, p95 2273 ms, 0.17% errors, 4 5xx, halves 36.6/41.4 req/s, k6 0.03 cores
+13:18:14 https://github.com/ConductionNL/larpinq: 100 VUs: 41.47 req/s, p95 4431 ms, 0.00% errors, 0 5xx, halves 40.67/42.27 req/s, k6 0.02 cores
+13:18:19 https://github.com/ConductionNL/larpinq: capacity steps of 30 s from 4 req/s
+13:18:55 https://github.com/ConductionNL/larpinq: capacity step 4 req/s: reached 4.13 req/s, worst p95 87 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:19:36 https://github.com/ConductionNL/larpinq: capacity step 8 req/s: reached 8.13 req/s, worst p95 81 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:20:18 https://github.com/ConductionNL/larpinq: capacity step 12 req/s: reached 12 req/s, worst p95 84 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:21:00 https://github.com/ConductionNL/larpinq: capacity step 16 req/s: reached 16.13 req/s, worst p95 189 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:21:41 https://github.com/ConductionNL/larpinq: capacity step 24 req/s: reached 24.13 req/s, worst p95 91 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:22:22 https://github.com/ConductionNL/larpinq: capacity step 32 req/s: reached 32 req/s, worst p95 128 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:23:03 https://github.com/ConductionNL/larpinq: capacity step 40 req/s: reached 40.13 req/s, worst p95 311 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:23:45 https://github.com/ConductionNL/larpinq: capacity step 50 req/s: reached 43.2 req/s, worst p95 2832 ms, 0.00% errors, 52 dropped, k6 0.03 cores: broke on p95, rate
+13:23:45 https://github.com/ConductionNL/larpinq: capacity 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 43.2 req/s, worst p95 2832 ms, 0% errors, 52 iterations dropped)
+13:23:46 https://github.com/ConductionNL/larpinq: limit: 1 5xx response(s) at 10 VUs
+13:23:46 https://github.com/ConductionNL/larpinq: limit: 4 5xx response(s) at 50 VUs
+13:23:46 https://github.com/ConductionNL/larpinq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:23:46 https://github.com/ConductionNL/larpinq: removing the containers
+13:23:49 https://github.com/ConductionNL/larpinq: list@1 p95 65 ms, search@1 p95 57 ms, read@1 p95 67 ms, create@1 p95 97 ms, list@10 p95 265 ms, search@10 p95 213 ms, read@10 p95 274 ms, create@10 p95 370 ms, list@50 p95 2834 ms, search@50 p95 1523 ms, read@50 p95 1980 ms, create@50 p95 2523 ms, list@100 p95 5315 ms, search@100 p95 3210 ms, read@100 p95 3773 ms, create@100 p95 4946 ms
+13:23:49 https://github.com/ConductionNL/larpinq: latest.json rated 4.7 -> 4.5 (Performance 4.3)

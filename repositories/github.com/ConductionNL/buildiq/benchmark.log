@@ -1,43 +1,46 @@
-12:48:36 https://github.com/ConductionNL/buildiq at a962186ed791: checking out
-12:48:38 https://github.com/ConductionNL/buildiq: nextcloud-app needing openregister, scenario openregister-app-objects (the register buildiq in lib/Settings/openbuild_register.json)
-12:48:38 dependency openregister at 2fa5dca7fd8c (main): checking out
-12:48:53 composer install --no-dev for openregister
-12:49:09 composer install --no-dev for buildiq
-12:50:02 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
-12:50:16 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
-12:50:18 https://github.com/ConductionNL/buildiq: up in 68 s
-12:50:18 https://github.com/ConductionNL/buildiq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
-12:50:19 https://github.com/ConductionNL/buildiq: register buildiq (id 28) has 24 schemas; candidates registrationForm (21 properties, search on name), pageLayout (18 properties, search on register), app-health-sample (16 properties, search on applicationUuid), rule-execution-log (13 properties, search on ruleSetId), automation-run (12 properties, search on automation), app-test-run (9 properties, search on application), condition-action-rule (9 properties, search on name), journey (9 properties, search on title)
-12:50:19 https://github.com/ConductionNL/buildiq: schema agent-run left out: required property agentId is a reference to another object
-12:50:19 https://github.com/ConductionNL/buildiq: schema built-app left out: required property slug is a pattern
-12:50:19 https://github.com/ConductionNL/buildiq: schema application-template left out: required property slug is a pattern
-12:50:19 https://github.com/ConductionNL/buildiq: schema applicationVersion left out: required property application is a reference to another object
-12:50:19 https://github.com/ConductionNL/buildiq: schema automation left out: required property slug is a pattern
-12:50:19 https://github.com/ConductionNL/buildiq: schema built-app-route left out: no plain string property to search on
-12:50:19 https://github.com/ConductionNL/buildiq: schema component-block left out: required property slug is a pattern
-12:50:19 https://github.com/ConductionNL/buildiq: schema export-job left out: required property applicationUuid is a reference to another object
-12:50:19 https://github.com/ConductionNL/buildiq: schema rule-set left out: required property slug is a pattern
-12:50:19 https://github.com/ConductionNL/buildiq: schema form-template left out: required property form is an object with required properties
-12:50:19 https://github.com/ConductionNL/buildiq: seeding 1000 objects
-12:51:03 https://github.com/ConductionNL/buildiq: objects go into buildiq/registrationForm, search on name
-12:51:16 https://github.com/ConductionNL/buildiq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
-12:56:20 https://github.com/ConductionNL/buildiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3088 after it; the load created 2081
-12:56:20 https://github.com/ConductionNL/buildiq: 1 VUs: 14.87 req/s, p95 99 ms, 0.00% errors, 0 5xx, halves 14.9/14.83 req/s, k6 0.01 cores
-12:56:20 https://github.com/ConductionNL/buildiq: 10 VUs: 37.33 req/s, p95 419 ms, 0.09% errors, 2 5xx, halves 37.27/37.4 req/s, k6 0.03 cores
-12:56:20 https://github.com/ConductionNL/buildiq: 50 VUs: 35.93 req/s, p95 2596 ms, 0.32% errors, 7 5xx, halves 34.83/37.03 req/s, k6 0.03 cores
-12:56:20 https://github.com/ConductionNL/buildiq: 100 VUs: 36.67 req/s, p95 5024 ms, 0.00% errors, 0 5xx, halves 35.03/38.3 req/s, k6 0.02 cores
-12:56:25 https://github.com/ConductionNL/buildiq: capacity steps of 30 s from 4 req/s
-12:57:01 https://github.com/ConductionNL/buildiq: capacity step 4 req/s: reached 4 req/s, worst p95 106 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:57:42 https://github.com/ConductionNL/buildiq: capacity step 8 req/s: reached 8.13 req/s, worst p95 101 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:58:24 https://github.com/ConductionNL/buildiq: capacity step 12 req/s: reached 12 req/s, worst p95 100 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
-12:59:05 https://github.com/ConductionNL/buildiq: capacity step 16 req/s: reached 16.13 req/s, worst p95 104 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-12:59:47 https://github.com/ConductionNL/buildiq: capacity step 24 req/s: reached 24 req/s, worst p95 112 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
-13:00:28 https://github.com/ConductionNL/buildiq: capacity step 32 req/s: reached 32.13 req/s, worst p95 241 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
-13:01:09 https://github.com/ConductionNL/buildiq: capacity step 40 req/s: reached 36.67 req/s, worst p95 1941 ms, 0.00% errors, 25 dropped, k6 0.03 cores: broke on p95, rate
-13:01:09 https://github.com/ConductionNL/buildiq: capacity 32 req/s; broke at 40 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 36.7 req/s, worst p95 1941 ms, 0% errors, 25 iterations dropped)
-13:01:10 https://github.com/ConductionNL/buildiq: limit: 2 5xx response(s) at 10 VUs
-13:01:10 https://github.com/ConductionNL/buildiq: limit: 7 5xx response(s) at 50 VUs
-13:01:10 https://github.com/ConductionNL/buildiq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
-13:01:10 https://github.com/ConductionNL/buildiq: removing the containers
-13:01:19 https://github.com/ConductionNL/buildiq: list@1 p95 62 ms, search@1 p95 51 ms, read@1 p95 63 ms, create@1 p95 101 ms, list@10 p95 293 ms, search@10 p95 256 ms, read@10 p95 305 ms, create@10 p95 463 ms, list@50 p95 3551 ms, search@50 p95 1667 ms, read@50 p95 1978 ms, create@50 p95 2859 ms, list@100 p95 7596 ms, search@100 p95 3236 ms, read@100 p95 3938 ms, create@100 p95 5425 ms
-13:01:19 https://github.com/ConductionNL/buildiq: latest.json rated 4.8 -> 4.5 (Performance 4)
+13:08:47 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+13:08:47 https://github.com/ConductionNL/buildiq: measuring refs/heads/main c2d226c65ded: main: ConductionNL/buildiq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development
+13:08:47 https://github.com/ConductionNL/buildiq at c2d226c65ded: checking out
+13:08:50 https://github.com/ConductionNL/buildiq: nextcloud-app needing openregister, scenario openregister-app-objects (the register buildiq in lib/Settings/openbuild_register.json)
+13:08:50 dependency openregister at 2fa5dca7fd8c (main): checking out
+13:09:04 composer install --no-dev for openregister
+13:10:12 composer install --no-dev for buildiq
+13:10:56 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:11:09 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:11:11 https://github.com/ConductionNL/buildiq: up in 59 s
+13:11:11 https://github.com/ConductionNL/buildiq: logging in with OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password
+13:11:11 https://github.com/ConductionNL/buildiq: register buildiq (id 28) has 24 schemas; candidates registrationForm (21 properties, search on name), pageLayout (18 properties, search on register), app-health-sample (16 properties, search on applicationUuid), rule-execution-log (13 properties, search on ruleSetId), automation-run (12 properties, search on automation), app-test-run (9 properties, search on application), condition-action-rule (9 properties, search on name), journey (9 properties, search on title)
+13:11:11 https://github.com/ConductionNL/buildiq: schema agent-run left out: required property agentId is a reference to another object
+13:11:11 https://github.com/ConductionNL/buildiq: schema built-app left out: required property slug is a pattern
+13:11:11 https://github.com/ConductionNL/buildiq: schema application-template left out: required property slug is a pattern
+13:11:11 https://github.com/ConductionNL/buildiq: schema applicationVersion left out: required property application is a reference to another object
+13:11:11 https://github.com/ConductionNL/buildiq: schema automation left out: required property slug is a pattern
+13:11:11 https://github.com/ConductionNL/buildiq: schema built-app-route left out: no plain string property to search on
+13:11:11 https://github.com/ConductionNL/buildiq: schema component-block left out: required property slug is a pattern
+13:11:11 https://github.com/ConductionNL/buildiq: schema export-job left out: required property applicationUuid is a reference to another object
+13:11:11 https://github.com/ConductionNL/buildiq: schema rule-set left out: required property slug is a pattern
+13:11:11 https://github.com/ConductionNL/buildiq: schema form-template left out: required property form is an object with required properties
+13:11:11 https://github.com/ConductionNL/buildiq: seeding 1000 objects
+13:11:49 https://github.com/ConductionNL/buildiq: objects go into buildiq/registrationForm, search on name
+13:12:02 https://github.com/ConductionNL/buildiq: load, 30 s warm-up then 60 s at 1 and 10 and 50 and 100 virtual users
+13:17:05 https://github.com/ConductionNL/buildiq: Nextcloud sessions in Redis (PHPREDIS_SESSION:*): 1007 before the load, 3242 after it; the load created 2235
+13:17:05 https://github.com/ConductionNL/buildiq: 1 VUs: 15.8 req/s, p95 93 ms, 0.00% errors, 0 5xx, halves 15.83/15.77 req/s, k6 0.02 cores
+13:17:05 https://github.com/ConductionNL/buildiq: 10 VUs: 40.73 req/s, p95 390 ms, 0.08% errors, 2 5xx, halves 40.57/40.9 req/s, k6 0.03 cores
+13:17:05 https://github.com/ConductionNL/buildiq: 50 VUs: 38.53 req/s, p95 2333 ms, 0.13% errors, 3 5xx, halves 37.67/39.4 req/s, k6 0.03 cores
+13:17:05 https://github.com/ConductionNL/buildiq: 100 VUs: 38.93 req/s, p95 4876 ms, 0.00% errors, 0 5xx, halves 37/40.87 req/s, k6 0.03 cores
+13:17:10 https://github.com/ConductionNL/buildiq: capacity steps of 30 s from 4 req/s
+13:17:46 https://github.com/ConductionNL/buildiq: capacity step 4 req/s: reached 4.13 req/s, worst p95 99 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:18:27 https://github.com/ConductionNL/buildiq: capacity step 8 req/s: reached 8.13 req/s, worst p95 95 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:19:09 https://github.com/ConductionNL/buildiq: capacity step 12 req/s: reached 12.13 req/s, worst p95 94 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:19:50 https://github.com/ConductionNL/buildiq: capacity step 16 req/s: reached 16.13 req/s, worst p95 95 ms, 0.00% errors, 0 dropped, k6 0.01 cores: passed
+13:20:31 https://github.com/ConductionNL/buildiq: capacity step 24 req/s: reached 24.13 req/s, worst p95 98 ms, 0.00% errors, 0 dropped, k6 0.02 cores: passed
+13:21:13 https://github.com/ConductionNL/buildiq: capacity step 32 req/s: reached 32.13 req/s, worst p95 112 ms, 0.00% errors, 0 dropped, k6 0.03 cores: passed
+13:21:55 https://github.com/ConductionNL/buildiq: capacity step 40 req/s: reached 39.73 req/s, worst p95 846 ms, 0.00% errors, 3 dropped, k6 0.03 cores: passed
+13:22:37 https://github.com/ConductionNL/buildiq: capacity step 50 req/s: reached 42.8 req/s, worst p95 3028 ms, 0.00% errors, 54 dropped, k6 0.03 cores: broke on p95, rate
+13:22:37 https://github.com/ConductionNL/buildiq: capacity 40 req/s; broke at 50 req/s: p95 of an operation at 1000 ms or more, less than 95% of the target rate reached (reached 42.8 req/s, worst p95 3028 ms, 0% errors, 54 iterations dropped)
+13:22:37 https://github.com/ConductionNL/buildiq: limit: 2 5xx response(s) at 10 VUs
+13:22:37 https://github.com/ConductionNL/buildiq: limit: 3 5xx response(s) at 50 VUs
+13:22:37 https://github.com/ConductionNL/buildiq: server limits in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100
+13:22:37 https://github.com/ConductionNL/buildiq: removing the containers
+13:22:41 https://github.com/ConductionNL/buildiq: list@1 p95 58 ms, search@1 p95 48 ms, read@1 p95 60 ms, create@1 p95 96 ms, list@10 p95 272 ms, search@10 p95 226 ms, read@10 p95 282 ms, create@10 p95 412 ms, list@50 p95 2880 ms, search@50 p95 1564 ms, read@50 p95 1791 ms, create@50 p95 2627 ms, list@100 p95 6787 ms, search@100 p95 3422 ms, read@100 p95 4016 ms, create@100 p95 5472 ms
+13:22:41 https://github.com/ConductionNL/buildiq: latest.json rated 4.8 -> 4.5 (Performance 4.2)

@@ -1,0 +1,17 @@
+13:53:28 fleet-apps.json: main-branch apps openregister, thematiq, launchpad, pipelinq, dossiq, versioniq, keepiq, larpinq, planninq, buildiq, hermiq, learniq, shillinq, stackiq, humaniq, opencatalogi, integriq, filinq, portaliq, decidiq
+13:53:28 https://github.com/ConductionNL/shillinq: measuring refs/heads/main 224b76b5bbfa: main: ConductionNL/shillinq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development
+13:53:28 https://github.com/ConductionNL/shillinq at 224b76b5bbfa: checking out
+13:53:33 https://github.com/ConductionNL/shillinq: nextcloud-app needing openregister, scenario generic-openapi-get (GET list endpoints in openapi.json)
+13:53:33 dependency openregister at 2fa5dca7fd8c (main): checking out
+13:53:48 composer install --no-dev for openregister
+13:55:21 composer install --no-dev for shillinq
+13:56:09 caching: memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis
+13:57:10 levers: firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB; checked (dbhost pgbouncer, opcache {"opcache.enable":"1","opcache.memory_consumption":"256","opcache.max_accelerated_files":"50000","opcache.interned_strings_buffer":"64"})
+13:57:11 https://github.com/ConductionNL/shillinq: up in 109 s
+13:57:11 https://github.com/ConductionNL/shillinq: logging in with Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)
+13:57:12 https://github.com/ConductionNL/shillinq: probe /index.php/apps/shillinq/api/v1/accountant/dashboard: HTTP 200, 39 bytes: {"userId":"admin","administrations":[]}
+13:57:12 https://github.com/ConductionNL/shillinq: probe /index.php/apps/shillinq/api/v1/accounts: HTTP 404, 126 bytes: {"type":"about:blank","title":"Not Found","status":404,"detail":"Administration not found","error":"Administration not f
+13:57:12 https://github.com/ConductionNL/shillinq: probe /index.php/apps/shillinq/api/v1/accounts/hierarchy: HTTP 404, 126 bytes: {"type":"about:blank","title":"Not Found","status":404,"detail":"Administration not found","error":"Administration not f
+13:57:12 https://github.com/ConductionNL/shillinq: removing the containers
+13:57:25 https://github.com/ConductionNL/shillinq: not measured: no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/shillinq/api/v1/accountant/dashboard: no data, /index.php/apps/shillinq/api/v1/accounts: HTTP 404, /index.php/apps/shillinq/api/v1/accounts/hierarchy: HTTP 404); nothing is seeded for a generic read, so the run would time errors or empty answers.
+13:57:25 https://github.com/ConductionNL/shillinq: latest.json rated 4.6 -> 4.5 (Performance not measured)
