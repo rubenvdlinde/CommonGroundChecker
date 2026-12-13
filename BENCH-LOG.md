@@ -4,3 +4,5 @@
 - 2026-12-13T13:53:59Z 0fb15836 MEASURED run 49111996630
 - 2026-12-13T13:53:59Z 0fb15836 MEASURED run 49112007624
 - 2026-12-13T13:53:59Z 86f46594 86f46594dea9986f2135e7287d9747c19431930c default run 49118020588 DISPATCHED (request: coordinator MEASURE REQUEST 13:43:59Z thematiq, perf-thematiq-d1 MEASURE PLEASE 13:20:25Z; read peak memory at 100 users on the generic OpenAPI GET scenario)
+- 2026-12-13T14:48:08Z 86f46594 MEASURED run 49118020588 (no figures: generic read found no 2xx endpoint with data)
+- 2026-12-13T14:48:08Z 4aec97f6 4aec97f6c4fe69d906cc71a7b2d995bbcab48f81 default run 49123643293 DISPATCHED (request: coordinator MEASURE REQUEST 14:40:40Z openregister, perf-read MEASURE PLEASE 14:08:53Z, #15575 own read rate limits dropped; grade on the default path)

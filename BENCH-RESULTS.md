@@ -52,3 +52,14 @@ Reading: on the same commit, the lean entry serves about 1.5x the default path's
 ### 0fb15836 against the earlier openregister runs on the benchmark-results branch
 
 Default path, req/s at 10 users / Apdex at 10 users: d05f21c9 50.8 / 0.79, 417e5c71 50.5 / 0.81, df187246 52.4 / 0.83, 0fb15836 49.5 / 0.79. All within noise: #15359 and #15363 (register() alias map) did not move the default path. Lean entry: d05f21c9 67.0 / 0.88, 0fb15836 72.9 / 0.89: req/s up about 9 percent, beyond noise; Apdex within noise.
+
+
+## 86f46594 (2026-12-13T14:48:08Z)
+
+Commit ConductionNL/thematiq 86f46594dea9986f2135e7287d9747c19431930c (main after all 16 perf-thematiq-d1 PRs). Default run 49118020588, scenario generic-openapi-get, runner Neoverse-N2, 4 CPUs.
+
+**Not measured.** The run completed, but thematiq got no figures: no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/thematiq/api/v1/assistant-mark: HTTP 404, /api/v1/bell-count: HTTP 404, /api/v1/dark-logo: HTTP 404); nothing is seeded for a generic read, so the runner refused to time errors or empty answers. Summary rating column: "5 -> 4.8", Performance None, p95 and error rate "-". No Grade table, no per-level req/s, no capacity, no limits for thematiq; no Open Klant / Open Zaak comparison in this run (it measured only the component plus the Nextcloud + OpenRegister baseline).
+
+Peak memory at 100 users (the item perf-thematiq-d1 asked for) cannot be read from this run. To measure thematiq, the generic read needs a GET endpoint that answers 2xx with data on a fresh install (or a seeded scenario for thematiq); that is an app-side or scenario-side change, not a runner problem, so the run is not retried as is.
+
+No earlier thematiq section to compare with.
