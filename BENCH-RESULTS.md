@@ -48,3 +48,7 @@ Entry and reason counts: list 4141 lean-minimal, search/read/create 4131 lean-mi
 Limits: openregister none; open-klant celery OOMKilled (exit 137); open-zaak none.
 
 Reading: on the same commit, the lean entry serves about 1.5x the default path's req/s at 10 to 100 users (beyond noise) and lifts Apdex at 10 users from 0.79 to 0.89; the default path is the graded one and its load score (Apdex 0.79, Fair) is what holds the grade at 3.9 against open-klant's 4.
+
+### 0fb15836 against the earlier openregister runs on the benchmark-results branch
+
+Default path, req/s at 10 users / Apdex at 10 users: d05f21c9 50.8 / 0.79, 417e5c71 50.5 / 0.81, df187246 52.4 / 0.83, 0fb15836 49.5 / 0.79. All within noise: #15359 and #15363 (register() alias map) did not move the default path. Lean entry: d05f21c9 67.0 / 0.88, 0fb15836 72.9 / 0.89: req/s up about 9 percent, beyond noise; Apdex within noise.
