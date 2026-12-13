@@ -2,3 +2,49 @@
 
 Noise on the same commit: Apdex at 10 users about plus or minus 0.03, req/s about plus or minus 5 percent.
 
+
+## 0fb15836 (2026-12-13T13:53:59Z)
+
+Commit ConductionNL/openregister 0fb1583688fdf7769fb202de7ab9adde800f644c (main after perf-lean #15363 boot aliases and #15358 lean fallback header). Default run 49111996630 (graded), lean run 49112007624 (documented lean entry, not graded). Runner Neoverse-N2, 4 CPUs. First section in this file: no earlier section for openregister to compare with.
+
+### Default path (run 49111996630)
+
+| component | grade | response time | load | Apdex at 10 users |
+|---|---|---|---|---|
+| ConductionNL/openregister | 3.9 | 4.8 | 3 | 0.79 Fair |
+| maykinmedia/open-klant | 4 | 4 | 4 | 0.85 Good |
+| open-zaak/open-zaak | 2.5 | 3 | 2 | 0.63 Poor |
+
+| VUs | openregister req/s | p50 / p95 ms | open-klant req/s |
+|---|---|---|---|
+| 1 | 22.6 | 42 / 57 | 28.4 |
+| 10 | 49.5 | 195 / 293 | 63.3 |
+| 50 | 47.4 | 1026 / 1840 | 64.7 |
+| 100 | 46.8 | 2113 / 3864 | 64.7 |
+
+Capacity: openregister 50 req/s (broke at 60), open-klant 60, open-zaak 24.
+
+Limits: openregister none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137), uWSGI listen queue full; open-zaak none.
+
+### Lean entry (run 49112007624, not graded)
+
+| component | grade | response time | load | Apdex at 10 users |
+|---|---|---|---|---|
+| ConductionNL/openregister (lean, not graded) | would be 4.4 | would be 4.8 | would be 4 | 0.89 Good |
+| maykinmedia/open-klant | 4 | 4 | 4 | 0.86 Good |
+| open-zaak/open-zaak | 2.5 | 3 | 2 | 0.68 Poor |
+
+| VUs | openregister req/s | p50 / p95 ms | open-klant req/s |
+|---|---|---|---|
+| 1 | 31.5 | 26 / 51 | 30.8 |
+| 10 | 72.9 | 110 / 260 | 69.5 |
+| 50 | 69.8 | 616 / 1476 | 69.7 |
+| 100 | 70.4 | 1282 / 3088 | 71.2 |
+
+Capacity: openregister 60 req/s (broke at 80), open-klant 60, open-zaak 32.
+
+Entry and reason counts: list 4141 lean-minimal, search/read/create 4131 lean-minimal each; 0 lean, 0 full, 0 without header; no reason header. Note from the summary: create answered lean-minimal where the guide expects lean.
+
+Limits: openregister none; open-klant celery OOMKilled (exit 137); open-zaak none.
+
+Reading: on the same commit, the lean entry serves about 1.5x the default path's req/s at 10 to 100 users (beyond noise) and lifts Apdex at 10 users from 0.79 to 0.89; the default path is the graded one and its load score (Apdex 0.79, Fair) is what holds the grade at 3.9 against open-klant's 4.
