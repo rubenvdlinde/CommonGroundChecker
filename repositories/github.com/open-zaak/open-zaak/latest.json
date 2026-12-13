@@ -35,10 +35,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-12T17:12:32.966Z",
+  "lastCheckedAt": "2026-12-13T16:05:10.359Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:41.154Z",
-  "updatedAt": "2026-12-12T17:12:32.966Z",
+  "updatedAt": "2026-12-13T16:05:10.359Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -54,11 +54,11 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-12T17-12-32-966Z",
+  "id": "2026-12-13T16-05-10-359Z",
   "repoId": "github.com/open-zaak/open-zaak",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-12T17:12:32.966Z",
-  "createdAt": "2026-12-12T17:12:32.966Z",
+  "checkedAt": "2026-12-13T16:05:10.359Z",
+  "createdAt": "2026-12-13T16:05:10.359Z",
   "version": "v1.31.2",
   "checklistVersion": "2026.5",
   "scannedRef": "1.31.0",
@@ -598,7 +598,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-12",
+     "checkedOn": "2026-12-13",
      "files": [],
      "answers": {},
      "warnings": []
@@ -1013,7 +1013,7 @@
       "history": {
        "lastDocsChange": "2026-10-13T13:31:23+02:00",
        "lastCodeChange": "2026-10-13T13:31:23+02:00",
-       "windowStart": "2025-12-12"
+       "windowStart": "2025-12-13"
       }
      }
     },
@@ -1378,7 +1378,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-12T17:13:33.771Z"
+      "checkedAt": "2026-12-13T16:06:08.597Z"
      },
      "linkHealth": {
       "counted": 53,
@@ -1597,12 +1597,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.82 (threshold: 15)",
      "Max CCN: 31.00 (threshold: 30)",
-     "1      1      7      0       1 (anonymous)@17-17@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/js/forms/error-list.js",
-     "11      2     63      1      12 ErrorList@9-20@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/js/forms/error-list.js",
-     "26     10    161      1      43 get_error_responses@107-149@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/utils/schema.py",
-     "9      5     66      3      10 _handle_errors@85-94@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/utils/serializers.py",
-     "9      1     43      2      10 azure_error_handler@51-60@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/utils/views.py",
-     "5      2     29      2       7 _publish_validation_errors@341-347@/tmp/cgchecker-repo-UNzg6s/repo/src/openzaak/components/catalogi/admin/zaaktypen.py"
+     "1      1      7      0       1 (anonymous)@17-17@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/js/forms/error-list.js",
+     "11      2     63      1      12 ErrorList@9-20@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/js/forms/error-list.js",
+     "9      1     43      2      10 azure_error_handler@51-60@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/utils/views.py",
+     "9      5     66      3      10 _handle_errors@85-94@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/utils/serializers.py",
+     "26     10    161      1      43 get_error_responses@107-149@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/utils/schema.py",
+     "7      5     70      2      17 format_serializer_errors@27-43@/tmp/cgchecker-repo-avuel3/repo/src/openzaak/components/catalogi/admin/utils.py"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -3058,15 +3058,27 @@
     "message": "Gitleaks found 8 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 43 in tests, 0 in example data, 2 in documentation; they are listed so you can check them.",
     "evidence": [
      "private-key: docker/certs/openzaak.key:4",
-     "generic-api-key: docker/setup_configuration/data.yaml:76",
      "private-key: docker/certs/mocks.key:4",
+     "generic-api-key: docker/setup_configuration/data.yaml:76",
      "generic-api-key: docker/docker-compose.azurite.yml:31",
-     "generic-api-key: src/openzaak/conf/ci.py:33",
+     "generic-api-key: src/openzaak/conf/dev.py:46",
      "generic-api-key: docker/keycloak/data/test-realm.json:756",
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
-     "generic-api-key: src/openzaak/conf/dev.py:46",
+     "generic-api-key: src/openzaak/conf/ci.py:33",
      "Not counted: 43 in tests, 0 in example data, 2 in documentation.",
      "generic-api-key: src/openzaak/accounts/tests/factories.py:80 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
@@ -3079,25 +3091,6 @@
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:10 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:70 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:140 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_auth_use_connection_string.yaml:70 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -3107,6 +3100,13 @@
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:250 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_auth_use_connection_string.yaml:70 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:10 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:70 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:140 (tests, not counted)",
      "... and 4 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -3221,10 +3221,10 @@
     "status": "info",
     "message": "Usage from 4 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "publiccode.yml usedBy: 8 organisations named (2026-12-12)",
-     "Docker Hub openzaak/open-zaak: 688,329 pulls in total (2026-12-12)",
-     "GitHub open-zaak/open-zaak: 61 stars, 44 forks, 10 watchers (2026-12-12)",
-     "GitHub commits open-zaak/open-zaak: 21 contributors, 15 from the owning organisation, 2 from other organisations, 4 unknown (2026-12-12)"
+     "publiccode.yml usedBy: 8 organisations named (2026-12-13)",
+     "Docker Hub openzaak/open-zaak: 688,643 pulls in total (2026-12-13)",
+     "GitHub open-zaak/open-zaak: 61 stars, 44 forks, 10 watchers (2026-12-13)",
+     "GitHub commits open-zaak/open-zaak: 21 contributors, 15 from the owning organisation, 2 from other organisations, 4 unknown (2026-12-13)"
     ],
     "usage": {
      "sources": [
@@ -3234,7 +3234,7 @@
        "source": "publiccode.yml usedBy",
        "subject": null,
        "url": null,
-       "measuredAt": "2026-12-12",
+       "measuredAt": "2026-12-13",
        "caveat": "Self-declared by the maintainers and not verified.",
        "figures": [
         {
@@ -3260,11 +3260,11 @@
        "subject": "openzaak/open-zaak",
        "url": "https://hub.docker.com/r/openzaak/open-zaak",
        "caveat": "Counts every pull since the image was published, including CI pulls and automatic updates.",
-       "measuredAt": "2026-12-12",
+       "measuredAt": "2026-12-13",
        "figures": [
         {
          "label": "pulls in total",
-         "value": 688329
+         "value": 688643
         }
        ]
       },
@@ -3274,7 +3274,7 @@
        "source": "GitHub",
        "subject": "open-zaak/open-zaak",
        "url": "https://github.com/open-zaak/open-zaak",
-       "measuredAt": "2026-12-12",
+       "measuredAt": "2026-12-13",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -3298,7 +3298,7 @@
        "subject": "open-zaak/open-zaak",
        "url": "https://github.com/open-zaak/open-zaak/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (maykin.nl, maykinmedia.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-12",
+       "measuredAt": "2026-12-13",
        "figures": [
         {
          "label": "contributors",
@@ -3368,7 +3368,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "median 3.1 days",
-      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-13 and 2026-12-05. 14 got a response; 1 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment or review by someone other than the author, over the 15 latest change requests opened by people between 2026-09-14 and 2026-12-06. 14 got a response; 1 had none yet. Bots are left out.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -3379,7 +3379,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "median 4.8 days",
-      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-13 and 2026-12-05. 5 got a response; 10 had none yet. Bots are left out.",
+      "explanation": "The median time to the first comment by someone other than the author, over the 15 latest issues opened by people between 2026-09-14 and 2026-12-06. 5 got a response; 10 had none yet. Bots are left out.",
       "target": {
        "text": "at most 120 hours",
        "met": true
@@ -3399,27 +3399,27 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-13",
-     "to": "2026-12-12",
+     "from": "2026-09-14",
+     "to": "2026-12-13",
      "categories": [
       {
        "category": "bug",
        "label": "Other bug",
        "respondDays": 5,
        "fixDays": "next-release",
-       "count": 47,
+       "count": 45,
        "response": {
-        "measured": 24,
-        "median": 4.9,
+        "measured": 23,
+        "median": 4.1,
         "worst": 454.7,
-        "breaches": 26,
-        "waiting": 14
+        "breaches": 24,
+        "waiting": 13
        },
        "fix": {
-        "measured": 17,
+        "measured": 15,
         "median": 21.8,
         "worst": 180,
-        "breaches": 20,
+        "breaches": 19,
         "waiting": 26
        }
       },
@@ -3443,12 +3443,12 @@
        "label": "Feature request",
        "respondDays": 10,
        "fixDays": null,
-       "count": 58,
+       "count": 57,
        "response": {
-        "measured": 22,
+        "measured": 21,
         "median": 10,
         "worst": 292.9,
-        "breaches": 32,
+        "breaches": 31,
         "waiting": 25
        },
        "fix": null
@@ -3612,12 +3612,12 @@
        "due": "2026-08-13T10:59:21.000Z"
       }
      ],
-     "fixesByRelease": 15,
-     "fixesByClose": 2,
+     "fixesByRelease": 14,
+     "fixesByClose": 1,
      "notes": [
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "20 of 130 issues were opened by the maintainers themselves; they have a fix term but no response term.",
+      "20 of 127 issues were opened by the maintainers themselves; they have a fix term but no response term.",
       "No issue carries a blocking label (such as blocker or critical), so every bug counts as an other bug."
      ]
     },
@@ -7642,10 +7642,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 64.9,
+  "durationSeconds": 63.5,
   "scanMode": "full",
   "scanModeReason": "the checker or its tools changed",
-  "toolFingerprint": "sha256:31fcd27f802b33dfe6b80c0190cee903",
+  "toolFingerprint": "sha256:a05736de2dd3f1824987be06a2dff959",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
