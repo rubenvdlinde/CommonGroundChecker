@@ -7,3 +7,4 @@
 - 2026-12-13T14:48:08Z 86f46594 MEASURED run 49118020588 (no figures: generic read found no 2xx endpoint with data)
 - 2026-12-13T14:48:08Z 4aec97f6 4aec97f6c4fe69d906cc71a7b2d995bbcab48f81 default run 49123643293 DISPATCHED (request: coordinator MEASURE REQUEST 14:40:40Z openregister, perf-read MEASURE PLEASE 14:08:53Z, #15575 own read rate limits dropped; grade on the default path)
 - 2026-12-13T16:49:58Z 4aec97f6 MEASURED run 49123643293
+- 2026-12-13T23:16:18Z a67155a3 a67155a3edceae205dd3947290804d438712717a default run 49177666297 DISPATCHED (request: perf-dossiq-n1 MEASURE PLEASE 23:14:54Z dossiq, main with dossiq#9910 #9915; 5xx at 10/50 users and create at 1 user)
