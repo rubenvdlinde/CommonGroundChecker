@@ -10,30 +10,30 @@ A component this run did not measure has no figures here; the result an earlier 
 
 ## Nextcloud 34.0.6 + OpenRegister baseline
 
-Runner: Neoverse-V3, 4 CPUs
+Runner: Neoverse-N2, 4 CPUs
 
-Setup: nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking (not checked), deployment levers not checked, OpenRegister enabled with occ, rate limiter off, Nextcloud config: not set
+Setup: nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking (memcache.local \OC\Memcache\APCu, memcache.distributed \OC\Memcache\Redis, memcache.locking \OC\Memcache\Redis), firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, OpenRegister enabled with occ, rate limiter off, Nextcloud config: default
 
-OpenRegister: scanned commit -
+OpenRegister: 4aec97f6c4fe69d906cc71a7b2d995bbcab48f81 4aec97f6c4fe69d906cc71a7b2d995bbcab48f81
 
 | endpoint | VUs | p95 ms | error rate | req/s | probe |
 |---|---|---|---|---|---|
-| /status.php | 1 | - | None | None | None |
-| /status.php | 10 | - | None | None | None |
-| /status.php | 50 | - | None | None | None |
-| /status.php | 100 | - | None | None | None |
-| /ocs/v2.php/cloud/capabilities?format=json | 1 | - | None | None | None |
-| /ocs/v2.php/cloud/capabilities?format=json | 10 | - | None | None | None |
-| /ocs/v2.php/cloud/capabilities?format=json | 50 | - | None | None | None |
-| /ocs/v2.php/cloud/capabilities?format=json | 100 | - | None | None | None |
-| /ocs/v2.php/cloud/user?format=json | 1 | - | None | None | None |
-| /ocs/v2.php/cloud/user?format=json | 10 | - | None | None | None |
-| /ocs/v2.php/cloud/user?format=json | 50 | - | None | None | None |
-| /ocs/v2.php/cloud/user?format=json | 100 | - | None | None | None |
-| /index.php/apps/openregister/api/registers | 1 | - | None | None | None |
-| /index.php/apps/openregister/api/registers | 10 | - | None | None | None |
-| /index.php/apps/openregister/api/registers | 50 | - | None | None | None |
-| /index.php/apps/openregister/api/registers | 100 | - | None | None | None |
+| /status.php | 1 | 9 | 0 | 119.0 | probe /status.php: 200, 170 bytes |
+| /status.php | 10 | 85 | 0 | 218.0 | probe /status.php: 200, 170 bytes |
+| /status.php | 50 | 392 | 0 | 195.4 | probe /status.php: 200, 170 bytes |
+| /status.php | 100 | 809 | 0 | 198.0 | probe /status.php: 200, 170 bytes |
+| /ocs/v2.php/cloud/capabilities?format=json | 1 | 65 | 0 | 15.9 | probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes |
+| /ocs/v2.php/cloud/capabilities?format=json | 10 | 315 | 0 | 36.0 | probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes |
+| /ocs/v2.php/cloud/capabilities?format=json | 50 | 2339 | 0 | 33.4 | probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes |
+| /ocs/v2.php/cloud/capabilities?format=json | 100 | 6007 | 0 | 35.1 | probe /ocs/v2.php/cloud/capabilities?format=json: 200, 25711 bytes |
+| /ocs/v2.php/cloud/user?format=json | 1 | 46 | 0 | 22.6 | probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes |
+| /ocs/v2.php/cloud/user?format=json | 10 | 247 | 0 | 50.7 | probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes |
+| /ocs/v2.php/cloud/user?format=json | 50 | 1599 | 0 | 49.1 | probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes |
+| /ocs/v2.php/cloud/user?format=json | 100 | 3589 | 0 | 47.8 | probe /ocs/v2.php/cloud/user?format=json: 200, 1204 bytes |
+| /index.php/apps/openregister/api/registers | 1 | 46 | 0 | 22.6 | probe /index.php/apps/openregister/api/registers: 200, 23937 bytes |
+| /index.php/apps/openregister/api/registers | 10 | 257 | 0 | 49.0 | probe /index.php/apps/openregister/api/registers: 200, 23937 bytes |
+| /index.php/apps/openregister/api/registers | 50 | 1651 | 0 | 46.8 | probe /index.php/apps/openregister/api/registers: 200, 23937 bytes |
+| /index.php/apps/openregister/api/registers | 100 | 3385 | 0 | 46.2 | probe /index.php/apps/openregister/api/registers: 200, 23937 bytes |
 
 ## Components
 
