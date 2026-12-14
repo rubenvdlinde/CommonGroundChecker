@@ -109,3 +109,30 @@ Capacity: dossiq 32 req/s (broke at 40), open-klant 60, open-zaak 32.
 Limits: dossiq none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137), uWSGI listen queue full; open-zaak none.
 
 Against the previous dossiq result (fleet run 49113299215, 13 Dec, dossiq main before #9910/#9915): grade 2.9 -> 3, response time 3.8 -> 4, Apdex at 10 users 0.56 -> 0.61 (beyond noise), req/s at 10 users 32.4 -> 35.5 and at 100 users 25.7 -> 35.7 (both beyond noise), p95 at 1 user list 69 -> 54, search 57 -> 45, read 69 -> 47, create 141 -> 103 ms. The 5xx seen then (1 at 10 users, 3 at 50) did not recur: none at any level. Capacity unchanged at 32. Remaining gaps to open-klant: create at 1 user (3 stars, needs under 100 ms for 4), Apdex at 10 users, and req/s (about 0.6x open-klant at every level).
+
+## 1a2c431c (2026-12-14T03:57:45Z)
+
+Requested commit ConductionNL/openregister 1a2c431cdf2847d453befe971b2a082fb256a358 for thematiq (perf-thematiq-d1 NOTE 01:24:51Z: generic GETs re-run with memcache on). thematiq does not carry that sha; the runner measured thematiq refs/heads/main acfa25638443. Default run 49193234414, scenario generic-openapi-get (list only), runner Neoverse-N2, 4 CPUs. This time the generic read found a 2xx endpoint with data, so thematiq has figures.
+
+| component | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users |
+|---|---|---|---|---|---|
+| ConductionNL/thematiq | 5 | 5 | list 35 ms 5 | 5 | 0.97 Excellent |
+| maykinmedia/open-klant | 4 | 4 | list 155 ms 3, search 8 ms 5, read 14 ms 5, create 18 ms 5 | 4 | 0.87 Good |
+| open-zaak/open-zaak | 3 | 3 | list 214 ms 2, search 30 ms 5, read 40 ms 5, create 42 ms 5 | 3 | 0.73 Fair |
+
+| VUs | thematiq req/s | p50 / p95 ms | errors | 5xx | open-klant req/s |
+|---|---|---|---|---|---|
+| 1 | 30 | 33 / 35 | 0% | 0 | 31.5 |
+| 10 | 62.2 | 164 / 201 | 0% | 0 | 73.6 |
+| 50 | 59.9 | 784 / 1418 | 0% | 0 | 73.5 |
+| 100 | 47.5 | 1598 / 3294 | 3.51% | 0 | 72.7 |
+
+At 100 users thematiq's level drops (req/s 1st / 2nd half 62.23 / 32.83, -47%), p99 30001 ms.
+
+Capacity: thematiq below the first step (broke at 4 req/s: reached 3.6 req/s, worst p95 7007 ms, 0% errors, 13 iterations dropped); open-klant 60; open-zaak 32. Note the grade covers one list operation only, while open-klant/open-zaak are graded on list, search, read and create, so the grades are not like for like.
+
+Limits: thematiq: benchmark-conductionnl-thematiq-nextcloud OOMKilled; 10 processes killed for memory (cgroup oom_kill); 100 requests without a response at 100 VUs. open-klant: celery OOMKilled. open-zaak: none.
+
+Peak memory at 100 users (perf-thematiq-d1's question): the Nextcloud container running thematiq hit its memory limit and was OOMKilled at 100 users, which is what drops the second half of that level and the 3.51% errors; PHP sessions in Redis grew 4 -> 13733 during the load (one session per request with the app password over HTTP Basic), a likely contributor.
+
+Against the previous thematiq section (86f46594, run 49118020588): no figures then, so nothing to compare.

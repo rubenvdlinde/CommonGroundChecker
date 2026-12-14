@@ -10,3 +10,4 @@
 - 2026-12-13T23:16:18Z a67155a3 a67155a3edceae205dd3947290804d438712717a default run 49177666297 DISPATCHED (request: perf-dossiq-n1 MEASURE PLEASE 23:14:54Z dossiq, main with dossiq#9910 #9915; 5xx at 10/50 users and create at 1 user)
 - 2026-12-14T01:21:01Z a67155a3 MEASURED run 49177666297
 - 2026-12-14T01:40:25Z 1a2c431c 1a2c431cdf2847d453befe971b2a082fb256a358 default run 49193234414 DISPATCHED (request: perf-thematiq-d1 NOTE for bench 01:24:51Z, thematiq generic GETs re-run with memcache on; runner already sends OCS-APIRequest: true (k6/lib.js basicHeaders, run.ts generic GETs) and benchmark.yml asserts APCu/Redis memcache; pool cc-8)
+- 2026-12-14T03:57:45Z 1a2c431c MEASURED run 49193234414
