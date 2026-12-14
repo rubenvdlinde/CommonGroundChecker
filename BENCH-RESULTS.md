@@ -86,3 +86,26 @@ Capacity: openregister 40 req/s (broke at 50: reached 47.5, worst p95 1427 ms, 0
 Limits: openregister none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137), uWSGI listen queue full; open-zaak none.
 
 Reading (against 0fb15836, same runner type): req/s at 10 users 48.5 vs 49.5 (-2 percent), Apdex at 10 users 0.77 vs 0.79 (-0.02): both within noise, grade unchanged at 3.9. Capacity one step lower (40 vs 50) while req/s at every level stays within 5 percent of 0fb15836, so read as the coarse capacity step landing on the other side, not a regression. #15575 does not move the benchmark: expected, because the plain-read rate limits were not what bounded throughput here (no logged limit and no 429 in either run). open-klant's grade 4 -> 3.5 is its Apdex 0.85 -> 0.84 crossing the Good/Fair band edge, reference noise.
+
+## a67155a3 (2026-12-14T01:21:01Z)
+
+Requested commit ConductionNL/openregister a67155a3edceae205dd3947290804d438712717a for dossiq (perf-dossiq-n1 MEASURE PLEASE 23:14:54Z: dossiq#9910 map CSP on page, #9915 shared case-type read). The runner measured dossiq refs/heads/main 1dd368a5cb9e (dossiq does not carry the openregister sha; it develops on main, so this is the commit the request meant). Default run 49177666297 (graded). Runner Neoverse-N2, 4 CPUs.
+
+| component | grade | response time | p95 at 1 user, stars per operation | load | Apdex at 10 users |
+|---|---|---|---|---|---|
+| ConductionNL/dossiq | 3 | 4 | list 54 ms 4, search 45 ms 5, read 47 ms 5, create 103 ms 3 | 2 | 0.61 Poor |
+| maykinmedia/open-klant | 3.5 | 4 | list 186 ms 3, search 10 ms 5, read 16 ms 5, create 22 ms 5 | 3 | 0.84 Fair |
+| open-zaak/open-zaak | 2.5 | 3 | list 265 ms 2, search 31 ms 5, read 43 ms 5, create 45 ms 5 | 2 | 0.68 Poor |
+
+| VUs | dossiq req/s | p50 / p95 ms | 5xx | open-klant req/s |
+|---|---|---|---|---|
+| 1 | 17.3 | 47 / 98 | 0 | 27.9 |
+| 10 | 35.5 | 228 / 514 | 0 | 59.1 |
+| 50 | 33.3 | 1303 / 3382 | 0 | 61.7 |
+| 100 | 35.7 | 2671 / 6010 | 0 | 63 |
+
+Capacity: dossiq 32 req/s (broke at 40), open-klant 60, open-zaak 32.
+
+Limits: dossiq none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137), uWSGI listen queue full; open-zaak none.
+
+Against the previous dossiq result (fleet run 49113299215, 13 Dec, dossiq main before #9910/#9915): grade 2.9 -> 3, response time 3.8 -> 4, Apdex at 10 users 0.56 -> 0.61 (beyond noise), req/s at 10 users 32.4 -> 35.5 and at 100 users 25.7 -> 35.7 (both beyond noise), p95 at 1 user list 69 -> 54, search 57 -> 45, read 69 -> 47, create 141 -> 103 ms. The 5xx seen then (1 at 10 users, 3 at 50) did not recur: none at any level. Capacity unchanged at 32. Remaining gaps to open-klant: create at 1 user (3 stars, needs under 100 ms for 4), Apdex at 10 users, and req/s (about 0.6x open-klant at every level).
