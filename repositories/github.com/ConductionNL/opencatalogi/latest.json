@@ -8495,17 +8495,17 @@
      "response-time": 0.5,
      "error-rate": 5.5
     },
-    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 4336 ms; 0.00% of all requests failed. Measured on commit 0daa7c1, not the scanned commit.",
+    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 5128 ms; 0.00% of all requests failed.",
     "evidence": [
-     "list: p50 2492 ms, p95 4336 ms, p99 6596 ms, 4.1 req/s, 0.00% failed"
+     "list: p50 2799 ms, p95 5128 ms, p99 8324 ms, 3.3 req/s, 0.00% failed"
     ],
     "performance": {
      "schemaVersion": 1,
      "runnerVersion": "1.0.0",
      "repoUrl": "https://github.com/ConductionNL/opencatalogi",
      "ref": "development",
-     "commit": "0daa7c14835ca836ae6159f28fac4b02bb5a2cc2",
-     "measuredAt": "2026-12-09T15:16:03.102Z",
+     "commit": "20bd0f8b2a8bb3f8604099c24504fb6c0a827813",
+     "measuredAt": "2026-12-10T08:21:32.998Z",
      "notMeasured": null,
      "scenario": {
       "id": "generic-openapi-get",
@@ -8515,7 +8515,7 @@
      },
      "deployment": {
       "path": "nextcloud-app",
-      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app opencatalogi from the checkout (composer install --no-dev), enabled with occ after openregister main 30b341f57a29",
+      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app opencatalogi from the checkout (composer install --no-dev), enabled with occ after openregister main 2fa5dca7fd8c",
       "images": [
        "nextcloud:34.0.6-apache",
        "postgres:16.16-alpine"
@@ -8544,33 +8544,33 @@
       "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
       "docker": "29.1.3",
       "k6": "1.4.2",
-      "loadAverage": 1.3
+      "loadAverage": 2.1
      },
-     "startupSeconds": 107,
+     "startupSeconds": 211,
      "memory": {
-      "atRestMb": 315,
-      "underLoadMb": 1016
+      "atRestMb": 451,
+      "underLoadMb": 1002
      },
      "operations": [
       {
        "operation": "list",
        "vus": 1,
-       "requests": 172,
-       "throughput": 2.87,
+       "requests": 131,
+       "throughput": 2.18,
        "errorRate": 0,
-       "p50Ms": 348.7,
-       "p95Ms": 393.2,
-       "p99Ms": 912.7
+       "p50Ms": 451.2,
+       "p95Ms": 530.6,
+       "p99Ms": 616
       },
       {
        "operation": "list",
        "vus": 10,
-       "requests": 244,
-       "throughput": 4.07,
+       "requests": 196,
+       "throughput": 3.27,
        "errorRate": 0,
-       "p50Ms": 2491.8,
-       "p95Ms": 4335.9,
-       "p99Ms": 6596.1
+       "p50Ms": 2799.3,
+       "p95Ms": 5127.8,
+       "p99Ms": 8324.4
       }
      ]
     },

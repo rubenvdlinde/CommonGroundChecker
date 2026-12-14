@@ -8353,17 +8353,17 @@
      "response-time": 0.5,
      "error-rate": 5.5
     },
-    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 3437 ms; 0.00% of all requests failed. Measured on commit 3be71ca, not the scanned commit.",
+    "message": "Generic read (GET list endpoints from the OpenAPI file) (generic), 0 objects, 10 virtual users: list p95 5523 ms; 0.00% of all requests failed.",
     "evidence": [
-     "list: p50 2485 ms, p95 3437 ms, p99 4142 ms, 4.2 req/s, 0.00% failed"
+     "list: p50 3512 ms, p95 5523 ms, p99 6106 ms, 2.8 req/s, 0.00% failed"
     ],
     "performance": {
      "schemaVersion": 1,
      "runnerVersion": "1.0.0",
      "repoUrl": "https://github.com/ConductionNL/filinq",
      "ref": "development",
-     "commit": "3be71ca7b0ff2274e9c2295e378eb1f9b70796b4",
-     "measuredAt": "2026-12-09T14:58:43.245Z",
+     "commit": "0db22da4585ef4175db26ab7fa82d4ebcd13363e",
+     "measuredAt": "2026-12-10T09:05:54.110Z",
      "notMeasured": null,
      "scenario": {
       "id": "generic-openapi-get",
@@ -8373,7 +8373,7 @@
      },
      "deployment": {
       "path": "nextcloud-app",
-      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app filinq from the checkout (composer install --no-dev), enabled with occ after openregister main 30b341f57a29",
+      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app filinq from the checkout (composer install --no-dev), enabled with occ after openregister main 2fa5dca7fd8c",
       "images": [
        "nextcloud:34.0.6-apache",
        "postgres:16.16-alpine"
@@ -8402,33 +8402,33 @@
       "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
       "docker": "29.1.3",
       "k6": "1.4.2",
-      "loadAverage": 0.3
+      "loadAverage": 0.5
      },
-     "startupSeconds": 133,
+     "startupSeconds": 93,
      "memory": {
-      "atRestMb": 480,
-      "underLoadMb": 1195
+      "atRestMb": 494,
+      "underLoadMb": 1247
      },
      "operations": [
       {
        "operation": "list",
        "vus": 1,
-       "requests": 180,
-       "throughput": 3,
+       "requests": 159,
+       "throughput": 2.65,
        "errorRate": 0,
-       "p50Ms": 330,
-       "p95Ms": 397.6,
-       "p99Ms": 907.5
+       "p50Ms": 355.3,
+       "p95Ms": 536.7,
+       "p99Ms": 1089.1
       },
       {
        "operation": "list",
        "vus": 10,
-       "requests": 249,
-       "throughput": 4.15,
+       "requests": 169,
+       "throughput": 2.82,
        "errorRate": 0,
-       "p50Ms": 2485.3,
-       "p95Ms": 3437.3,
-       "p99Ms": 4142.1
+       "p50Ms": 3512.1,
+       "p95Ms": 5523.3,
+       "p99Ms": 6106.2
       }
      ]
     },

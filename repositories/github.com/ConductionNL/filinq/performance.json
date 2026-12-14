@@ -6,6 +6,81 @@
    "runnerVersion": "1.0.0",
    "repoUrl": "https://github.com/ConductionNL/filinq",
    "ref": "development",
+   "commit": "0db22da4585ef4175db26ab7fa82d4ebcd13363e",
+   "measuredAt": "2026-12-10T09:05:54.110Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, app filinq from the checkout (composer install --no-dev), enabled with occ after openregister main 2fa5dca7fd8c",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 0,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10
+    ]
+   },
+   "machine": {
+    "cpuModel": "AMD Ryzen 7 5800H with Radeon Graphics",
+    "cpus": 14,
+    "memoryMb": 24033,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "docker": "29.1.3",
+    "k6": "1.4.2",
+    "loadAverage": 0.5
+   },
+   "startupSeconds": 93,
+   "memory": {
+    "atRestMb": 494,
+    "underLoadMb": 1247
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 159,
+     "throughput": 2.65,
+     "errorRate": 0,
+     "p50Ms": 355.3,
+     "p95Ms": 536.7,
+     "p99Ms": 1089.1
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 169,
+     "throughput": 2.82,
+     "errorRate": 0,
+     "p50Ms": 3512.1,
+     "p95Ms": 5523.3,
+     "p99Ms": 6106.2
+    }
+   ]
+  },
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.0.0",
+   "repoUrl": "https://github.com/ConductionNL/filinq",
+   "ref": "development",
    "commit": "3be71ca7b0ff2274e9c2295e378eb1f9b70796b4",
    "measuredAt": "2026-12-09T14:58:43.245Z",
    "notMeasured": null,
