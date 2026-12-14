@@ -12,3 +12,4 @@
 - 2026-12-14T01:40:25Z 1a2c431c 1a2c431cdf2847d453befe971b2a082fb256a358 default run 49193234414 DISPATCHED (request: perf-thematiq-d1 NOTE for bench 01:24:51Z, thematiq generic GETs re-run with memcache on; runner already sends OCS-APIRequest: true (k6/lib.js basicHeaders, run.ts generic GETs) and benchmark.yml asserts APCu/Redis memcache; pool cc-8)
 - 2026-12-14T03:57:45Z 1a2c431c MEASURED run 49193234414
 - 2026-12-14T07:26:17Z bd6ad9b6 bd6ad9b618f58f74333b5660b6cb71348cf6bf9a default run 49235168859 DISPATCHED (request: coordinator MEASURE REQUEST 07:14:47Z openregister, perf-lean MEASURE PLEASE 06:19:36Z, #15606 register() container aliases shared; default path; pool cc-8)
+- 2026-12-14T08:30:05Z bd6ad9b6 MEASURED run 49235168859

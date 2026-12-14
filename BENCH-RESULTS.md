@@ -136,3 +136,26 @@ Limits: thematiq: benchmark-conductionnl-thematiq-nextcloud OOMKilled; 10 proces
 Peak memory at 100 users (perf-thematiq-d1's question): the Nextcloud container running thematiq hit its memory limit and was OOMKilled at 100 users, which is what drops the second half of that level and the 3.51% errors; PHP sessions in Redis grew 4 -> 13733 during the load (one session per request with the app password over HTTP Basic), a likely contributor.
 
 Against the previous thematiq section (86f46594, run 49118020588): no figures then, so nothing to compare.
+
+## bd6ad9b6 (2026-12-14T08:30:05Z)
+
+Commit ConductionNL/openregister bd6ad9b618f58f74333b5660b6cb71348cf6bf9a (main after #15606, perf-lean: register() container aliases shared; coordinator MEASURE REQUEST 07:14:47Z). Default run 49235168859 (graded). Runner Neoverse-N2, 4 CPUs.
+
+| component | grade | response time | load | Apdex at 10 users |
+|---|---|---|---|---|
+| ConductionNL/openregister | 3.9 | 4.8 | 3 | 0.82 Fair |
+| maykinmedia/open-klant | 4 | 4 | 4 | 0.85 Good |
+| open-zaak/open-zaak | 2.5 | 3 | 2 | 0.65 Poor |
+
+| VUs | openregister req/s | p50 / p95 ms | open-klant req/s |
+|---|---|---|---|
+| 1 | 23 | 41 / 56 | 29 |
+| 10 | 51.3 | 191 / 285 | 65.5 |
+| 50 | 47.1 | 1017 / 1800 | 66.1 |
+| 100 | 46.7 | 2175 / 3855 | 65.2 |
+
+Capacity: openregister 40 req/s (broke at 50: reached 48.4, worst p95 1252 ms, 0% errors), open-klant 60, open-zaak 24.
+
+Limits: openregister none (no OOM kill, restart, logged limit, 5xx or lost request); open-klant celery OOMKilled (exit 137); open-zaak none.
+
+Reading (against 4aec97f6, the last openregister default-path section, same runner type): req/s at 10 users 51.3 vs 48.5 (+5.8 percent, just past the 5 percent noise band), Apdex at 10 users 0.82 vs 0.77 (+0.05, beyond the 0.03 noise band). Against 0fb15836 the gains are smaller: 51.3 vs 49.5 (+3.6 percent, within noise) and 0.82 vs 0.79 (+0.03, at the edge of noise). Read: a small real improvement on the default path, with the 10-user level now the best of the four default-path runs in this file, but not enough to cross the Apdex Good band (0.85), so the grade stays at 3.9 and the load score at 3. 50 and 100 users, and capacity (40, same as 4aec97f6), are unchanged within noise.
