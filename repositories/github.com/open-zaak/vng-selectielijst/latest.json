@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-17T08:45:05.663Z",
+  "lastCheckedAt": "2026-12-17T11:03:00.750Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:45.329Z",
-  "updatedAt": "2026-12-17T08:45:05.663Z",
+  "updatedAt": "2026-12-17T11:03:00.750Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -42,11 +42,11 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-17T08-45-05-663Z",
+  "id": "2026-12-17T11-03-00-750Z",
   "repoId": "github.com/open-zaak/vng-selectielijst",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-17T08:45:05.663Z",
-  "createdAt": "2026-12-17T08:45:05.663Z",
+  "checkedAt": "2026-12-17T11:03:00.750Z",
+  "createdAt": "2026-12-17T11:03:00.750Z",
   "version": "v1.0.6",
   "checklistVersion": "2026.5",
   "scannedRef": "1.0.6",
@@ -58,7 +58,7 @@
    "Governance": 3,
    "Security": 4.9,
    "Architecture": 3,
-   "Software Quality": 4.1,
+   "Software Quality": 4.2,
    "Deployment & Operations": 3.3,
    "Sovereignty (CSF)": 0.9,
    "Standard for Public Code": 1.9,
@@ -68,7 +68,7 @@
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 3
+    "rating": 3.1
    },
    "ownership": {
     "rating": 5.5
@@ -134,7 +134,7 @@
     "rating": 3.6
    },
    "testing": {
-    "rating": 3.8
+    "rating": 4
    },
    "documentation": {
     "rating": 4.1
@@ -264,13 +264,14 @@
     "Mandatory criterion fails: Available Docker image",
     "Mandatory criterion fails: API Design Rules",
     "Mandatory criterion fails: Helm chart (Kubernetes)",
+    "Overall rating below 4",
     "No publiccode.yml was found, so there is no maintenance contract.",
     "publiccode.yml developmentStatus is not declared; Suitable needs stable",
     "publiccode.yml usedBy names no organisation; Suitable needs at least 1 (2 from checklist 2027.1)"
    ]
   },
   "issueCounts": {
-   "errors": 4,
+   "errors": 5,
    "warnings": 42
   },
   "declaredUsers": [],
@@ -300,11 +301,6 @@
      "Files analyzed: 75"
     ],
     "referenceUrl": "https://commonground.nl",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -316,11 +312,6 @@
     "message": "Component is not marked as a register; OpenAPI specification check is not required.",
     "evidence": [],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -332,11 +323,6 @@
     "message": "A LICENSE file is present (detected: \"Other\") but it could not be confirmed as an OSI-approved license. Please verify manually.",
     "evidence": [],
     "referenceUrl": "https://opensource.org/licenses",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -350,11 +336,6 @@
      "NOASSERTION"
     ],
     "referenceUrl": "https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -369,11 +350,6 @@
     "referenceUrl": "https://spdx.org/licenses/",
     "status": "pass",
     "message": "All 2 licence declarations agree (EUPL-1.2).",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -391,11 +367,6 @@
      "README.rst: VNG Realisatie"
     ],
     "referenceUrl": "https://opensource.guide/legal/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -405,6 +376,7 @@
     "description": "Rates the share of git-tracked source files that carry an SPDX-License-Identifier header in their first 30 lines, or are covered by REUSE.toml, .reuse/dep5 or a .license sidecar file. The REUSE specification asks for every file; the star bands (100% five stars, 95% four, 80% three, 50% two) are this checker's own.",
     "referenceUrl": "https://reuse.software/spec/",
     "status": "fail",
+    "starRating": 1,
     "message": "0.0% of 69 source files carry an SPDX header (1 of 5 stars). 69 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "src/manage.py",
@@ -428,13 +400,7 @@
      "src/selectielijst/api/urls.py",
      "src/selectielijst/conf/__init__.py"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
-    "requirementLevel": "recommended",
-    "starRating": 1
+    "requirementLevel": "recommended"
    },
    {
     "id": "publiccode",
@@ -445,11 +411,6 @@
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
     "countedUnder": "publiccodefile",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -491,11 +452,6 @@
      "docker-compose.yml"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476272/haven",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -524,11 +480,6 @@
      ".github/workflows/oas.yml"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests/about-github-actions",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -540,11 +491,6 @@
     "message": "No SBOM file found. Consider publishing SPDX or CycloneDX output in the repository.",
     "evidence": [],
     "referenceUrl": "https://www.cisa.gov/sbom",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -772,7 +718,7 @@
       "history": {
        "lastDocsChange": "2026-11-03T13:54:28+01:00",
        "lastCodeChange": "2026-11-03T15:02:32+01:00",
-       "windowStart": "2025-12-13"
+       "windowStart": "2025-12-17"
       }
      }
     },
@@ -851,7 +797,7 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "warn",
     "rating": 2,
-    "message": "No documentation site; the documentation is readable in the repository only. 8 of 30 links broken (27%): 32 external links checked, 0 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
+    "message": "No documentation site; the documentation is readable in the repository only. 8 of 31 links broken (26%): 32 external links checked, 0 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: No documentation site found; the documentation is readable in the repository only.",
      "Broken link: https://github.com/VNG-Realisatie/vng-referentielijsten (404)",
@@ -922,8 +868,8 @@
        },
        {
         "url": "https://travis-ci.org/open-zaak/vng-selectielijst.svg?branch=master",
-        "outcome": "unreachable",
-        "detail": "timed out"
+        "outcome": "ok",
+        "detail": "200"
        },
        {
         "url": "https://travis-ci.org/open-zaak/vng-selectielijst",
@@ -1046,12 +992,12 @@
         "detail": "404"
        }
       ],
-      "checkedAt": "2026-12-17T08:46:09.462Z"
+      "checkedAt": "2026-12-17T11:04:02.926Z"
      },
      "linkHealth": {
-      "counted": 30,
+      "counted": 31,
       "broken": 8,
-      "share": 0.26666666666666666
+      "share": 0.25806451612903225
      }
     },
     "frameworkAnswers": [
@@ -1203,11 +1149,6 @@
     "evidence": [
      "CHANGELOG.rst"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -1230,11 +1171,6 @@
      "src/selectielijst/selectielijst/tests/test_resultaat_model.py"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -1261,15 +1197,10 @@
      "Analyzer: lizard",
      "Average CCN: 2.14 (threshold: 15)",
      "Max CCN: 7.00 (threshold: 30)",
-     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-jYdsQ8/repo/src/selectielijst/utils/views.py",
+     "11      3     59      2      18 server_error@13-30@/tmp/cgchecker-repo-Dt8jsY/repo/src/selectielijst/utils/views.py",
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -1613,11 +1544,6 @@
      "Lever: unit complexity in python, about 25 lines to fix for half a star",
      "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 0.0% against 0.0%, python 0.4% against 0.4%"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended"
    },
    {
@@ -1855,11 +1781,6 @@
      "Component entanglement: ★★★★★ 0.000 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -1867,6 +1788,7 @@
     "title": "Test code ratio",
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "fail",
+    "starRating": 1,
     "message": "Test code ratio 22.9% (1 of 5 stars).",
     "evidence": [
      "Test code ratio: 22.9%",
@@ -1875,13 +1797,7 @@
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
-    "requirementLevel": "recommended",
-    "starRating": 1
+    "requirementLevel": "recommended"
    },
    {
     "id": "opensourcehealth",
@@ -2023,6 +1939,7 @@
     "title": "Size",
     "description": "Counts the lines of production code per language and estimates the effort to rebuild it. Informative, not rated.",
     "referenceUrl": "https://github.com/boyter/scc",
+    "requirementLevel": "informative",
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
@@ -2063,13 +1980,7 @@
      "SQL: 2 lines in 1 file(s)",
      "Rebuild effort, open estimate: 42 function points, 0.2 person-years (proxies: Python uses the JavaScript factor)",
      "SIG-style volume, context, not part of the 2026 rating: 0.3 person-years (proxies: HTML and SQL use the JavaScript factor)"
-    ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
-    "requirementLevel": "informative"
+    ]
    },
    {
     "id": "duplication",
@@ -2104,11 +2015,6 @@
        }
       ]
      }
-    },
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
     },
     "requirementLevel": "informative"
    },
@@ -2258,11 +2164,6 @@
       }
      }
     },
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2284,11 +2185,6 @@
      "src/selectielijst/accounts/models.py"
     ],
     "referenceUrl": "https://cheatsheetseries.owasp.org/IndexTopTen.html",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2325,11 +2221,6 @@
     "status": "warn",
     "message": "No CONTRIBUTING.md where developer.overheid.nl looks, so MISSING_CONTRIBUTING_FILE fails. Their rule looks for CONTRIBUTING.md in the root only, not in .github/ or docs/.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2341,11 +2232,6 @@
     "status": "warn",
     "message": "No CODE_OF_CONDUCT.md where developer.overheid.nl looks, so MISSING_CODE_OF_CONDUCT_FILE fails. Their rule looks for CODE_OF_CONDUCT.md in the root, .github/ or docs/.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2357,11 +2243,6 @@
     "status": "warn",
     "message": "No SECURITY.md where developer.overheid.nl looks, so MISSING_SECURITY_FILE fails. Their rule looks for SECURITY.md in the root, .github/ or docs/.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2377,11 +2258,6 @@
      "log/README.rst",
      "src/selectielijst/conf/locale/README"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2395,11 +2271,6 @@
     "evidence": [
      "LICENCE.md"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2411,11 +2282,6 @@
     "status": "warn",
     "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2427,11 +2293,6 @@
     "message": "No SUPPORT.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2443,11 +2304,6 @@
     "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2459,11 +2315,6 @@
     "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2475,11 +2326,6 @@
     "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2491,11 +2337,6 @@
     "message": "Gitleaks found no committed secrets outside tests, example data and documentation.",
     "evidence": [],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2544,11 +2385,6 @@
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476261/5-lagen-model",
     "confidence": "medium",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2560,11 +2396,6 @@
     "message": "No Helm chart (Chart.yaml) was found for this component. Add a Helm chart to the repository.",
     "evidence": [],
     "referenceUrl": "https://haven.commonground.nl",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -2762,11 +2593,6 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2793,11 +2619,6 @@
     "message": "No agent instruction file found. Add an AGENTS.md that says how to build, test and lint the code.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2809,11 +2630,6 @@
     "message": "No specifications found. Describe the behaviour in openspec/specs/<capability>/spec.md.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2825,11 +2641,6 @@
     "message": "No architecture decision records found. Record decisions as numbered files in docs/adr.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2844,11 +2655,6 @@
      "pyproject.toml: lint"
     ],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2863,11 +2669,6 @@
      "src/swagger2.0.json"
     ],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2882,11 +2683,6 @@
      "bin/check_changed_files.sh"
     ],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T16-06-13-782Z",
-     "checkedAt": "2026-12-13T16:06:13.782Z",
-     "commit": "e78d4ba9a1e7ed167fa1fa9738077ddb17745e8b"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -5701,7 +5497,7 @@
     "description": "An open and well known license makes it possible for anyone to see the source code in order to understand how it works, to use it freely and to contribute to the codebase. This enables a vendor ecosystem to emerge around the codebase. Clearly indicating the license for each file within a codebase facilitates correct reuse and attribution of parts of a codebase.",
     "status": "warn",
     "rating": 2.81,
-    "message": "46% compliant (MUST weighs 3, SHOULD 1, MAY 0). 1 met, 2 partly, 1 not met, 2 unknown of 6 requirements. MUST not met: publish-with-an-open-license.1, publish-with-an-open-license.2, publish-with-an-open-license.3. 4 measured, 0 declared.",
+    "message": "46% compliant (MUST weighs 3, SHOULD 1, MAY 0). 1 met, 2 partly, 2 not met, 1 unknown of 6 requirements. MUST not met: publish-with-an-open-license.1, publish-with-an-open-license.2, publish-with-an-open-license.3. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/publish-with-an-open-license.html",
     "sfpc": {
@@ -5777,9 +5573,15 @@
        "id": "publish-with-an-open-license.5",
        "level": "SHOULD",
        "text": "All source code files in the codebase SHOULD include a copyright notice and a license header that are machine-readable.",
-       "answerId": null,
-       "provenance": "unknown",
-       "measured": null,
+       "answerId": "not-met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "measured",
+        "evidence": [
+         "SPDX headers: 0.0% of 69 source files carry an SPDX header (1 of 5 stars). 69 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
+        ]
+       },
        "declared": null,
        "contradiction": null
       },
@@ -5832,6 +5634,15 @@
       "checkId": "sfpc-publish-with-an-open-license",
       "rationale": "Partly measured: No contributor licence agreement found.",
       "confidence": "partial"
+     },
+     {
+      "frameworkId": "sfpc",
+      "questionId": "publish-with-an-open-license.5",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "sfpc-publish-with-an-open-license",
+      "rationale": "Measured: SPDX headers: 0.0% of 69 source files carry an SPDX header (1 of 5 stars). 69 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+      "confidence": "measured"
      }
     ],
     "requirementLevel": "recommended",
@@ -6264,10 +6075,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 66,
-  "scanMode": "partial",
-  "scanModeReason": "the code did not change",
-  "toolFingerprint": "sha256:a05736de2dd3f1824987be06a2dff959",
+  "durationSeconds": 64,
+  "scanMode": "full",
+  "scanModeReason": "the checker or its tools changed",
+  "toolFingerprint": "sha256:760d8d4c15e93722cd6a49636f68968b",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

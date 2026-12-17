@@ -32,10 +32,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-17T08:37:27.109Z",
+  "lastCheckedAt": "2026-12-17T10:55:23.659Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:00:21.657Z",
-  "updatedAt": "2026-12-17T08:37:27.109Z",
+  "updatedAt": "2026-12-17T10:55:23.659Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -48,11 +48,11 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-17T08-37-27-109Z",
+  "id": "2026-12-17T10-55-23-659Z",
   "repoId": "github.com/maykinmedia/open-product",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-17T08:37:27.109Z",
-  "createdAt": "2026-12-17T08:37:27.109Z",
+  "checkedAt": "2026-12-17T10:55:23.659Z",
+  "createdAt": "2026-12-17T10:55:23.659Z",
   "version": "v1.10.0",
   "checklistVersion": "2026.5",
   "scannedRef": "1.10.0",
@@ -74,7 +74,7 @@
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 3
+    "rating": 3.1
    },
    "ownership": {
     "rating": 5.5
@@ -140,7 +140,7 @@
     "rating": 3
    },
    "testing": {
-    "rating": 5.5
+    "rating": 5
    },
    "documentation": {
     "rating": 5.4
@@ -268,6 +268,7 @@
    "reasons": [
     "Mandatory criterion fails: publiccode.yml Metadata File",
     "Mandatory criterion fails: Helm chart (Kubernetes)",
+    "Overall rating below 4",
     "No publiccode.yml was found, so there is no maintenance contract.",
     "Maintainability below 4 stars (2.79)",
     "publiccode.yml developmentStatus is not declared; Suitable needs stable",
@@ -275,7 +276,7 @@
    ]
   },
   "issueCounts": {
-   "errors": 2,
+   "errors": 3,
    "warnings": 38
   },
   "declaredUsers": [],
@@ -305,11 +306,6 @@
      "Files analyzed: 1,448"
     ],
     "referenceUrl": "https://commonground.nl",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -321,11 +317,6 @@
     "message": "Component is not marked as a register; OpenAPI specification check is not required.",
     "evidence": [],
     "referenceUrl": "https://commonground.nl/cms/view/54476259/api-designrules",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -339,11 +330,6 @@
      "LICENSE.md"
     ],
     "referenceUrl": "https://opensource.org/licenses",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -357,11 +343,6 @@
      "NOASSERTION"
     ],
     "referenceUrl": "https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -376,11 +357,6 @@
     "referenceUrl": "https://spdx.org/licenses/",
     "status": "fail",
     "message": "Licence declarations disagree: EUPL-1.2 (LICENSE.md) versus UNLICENSED (package.json).",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 1
    },
@@ -399,11 +375,6 @@
      "pyproject.toml: README.rst"
     ],
     "referenceUrl": "https://opensource.guide/legal/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -413,6 +384,7 @@
     "description": "Rates the share of git-tracked source files that carry an SPDX-License-Identifier header in their first 30 lines, or are covered by REUSE.toml, .reuse/dep5 or a .license sidecar file. The REUSE specification asks for every file; the star bands (100% five stars, 95% four, 80% three, 50% two) are this checker's own.",
     "referenceUrl": "https://reuse.software/spec/",
     "status": "fail",
+    "starRating": 1,
     "message": "0.5% of 386 source files carry an SPDX header (1 of 5 stars). 384 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
     "evidence": [
      "bin/check_celery_worker_liveness.py",
@@ -436,13 +408,7 @@
      "src/openproduct/accounts/migrations/0001_initial.py",
      "src/openproduct/accounts/migrations/0002_remove_user_filled_email_unique.py"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
-    "requirementLevel": "recommended",
-    "starRating": 1
+    "requirementLevel": "recommended"
    },
    {
     "id": "publiccode",
@@ -453,11 +419,6 @@
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/",
     "countedUnder": "publiccodefile",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -501,11 +462,6 @@
      "docker/docker-compose.observability.yaml"
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476272/haven",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -537,11 +493,6 @@
      ".github/workflows/oaf-check.yml"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests/about-github-actions",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -553,11 +504,6 @@
     "message": "No SBOM file found. Consider publishing SPDX or CycloneDX output in the repository.",
     "evidence": [],
     "referenceUrl": "https://www.cisa.gov/sbom",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -881,7 +827,7 @@
       "history": {
        "lastDocsChange": "2026-10-22T14:57:53+02:00",
        "lastCodeChange": "2026-10-22T14:57:53+02:00",
-       "windowStart": "2025-12-13"
+       "windowStart": "2025-12-17"
       }
      }
     },
@@ -1247,7 +1193,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-17T08:38:29.864Z"
+      "checkedAt": "2026-12-17T10:56:27.122Z"
      },
      "linkHealth": {
       "counted": 51,
@@ -1417,11 +1363,6 @@
      "CHANGELOG.rst",
      "docs/development/changelog.rst"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -1444,11 +1385,6 @@
      "src/openproduct/accounts/tests/test_createinitialsuperuser.py"
     ],
     "referenceUrl": "https://docs.github.com/en/actions/automating-builds-and-tests",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -1480,11 +1416,6 @@
      "Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -1827,11 +1758,6 @@
      "Lever: duplication in python, about 219 lines to fix for half a star",
      "Duplication cross-check, Simian 4.2.1 strict against the estimate: javascript 8.1% against 8.1%, python 6.3% against 6.8%"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended"
    },
    {
@@ -2069,11 +1995,6 @@
      "Component entanglement: ★★★★☆ 0.028 violation degree",
      "Thresholds 2026-11-18.2, derived from 60 benchmark repositories (scripts/open-benchmark/benchmark.json)"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2081,6 +2002,7 @@
     "title": "Test code ratio",
     "description": "Lines of test code relative to lines of production code, rated from 1 to 5 stars. A 100% test code ratio corresponds roughly to 80% coverage, so the 95/80/60/20% coverage bands become 120/100/75/25% test code.",
     "status": "pass",
+    "starRating": 4,
     "message": "Test code ratio 112.8% (4 of 5 stars).",
     "evidence": [
      "Test code ratio: 112.8%",
@@ -2089,13 +2011,7 @@
      "Bands: >=120% = 5 stars, >=100% = 4 stars, >=75% = 3 stars, >=25% = 2 stars, below 25% = 1 star (100% test code is roughly 80% coverage)"
     ],
     "referenceUrl": "https://iso25000.com/index.php/en/iso-25000-standards/iso-25010",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
-    "requirementLevel": "recommended",
-    "starRating": 5
+    "requirementLevel": "recommended"
    },
    {
     "id": "opensourcehealth",
@@ -2366,6 +2282,7 @@
     "title": "Size",
     "description": "Counts the lines of production code per language and estimates the effort to rebuild it. Informative, not rated.",
     "referenceUrl": "https://github.com/boyter/scc",
+    "requirementLevel": "informative",
     "status": "info",
     "size": {
      "tool": "scc 4.1.0",
@@ -2420,13 +2337,7 @@
      "SQL: 4 lines in 1 file(s)",
      "Rebuild effort, open estimate: 281 function points, 1.3 person-years (proxies: Python uses the JavaScript factor; CSS uses the HTML factor)",
      "SIG-style volume, context, not part of the 2026 rating: 1.9 person-years (proxies: CSS, HTML and SQL use the JavaScript factor)"
-    ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
-    "requirementLevel": "informative"
+    ]
    },
    {
     "id": "duplication",
@@ -2555,11 +2466,6 @@
        }
       ]
      }
-    },
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
     },
     "requirementLevel": "informative"
    },
@@ -2743,11 +2649,6 @@
       }
      }
     },
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -2769,11 +2670,6 @@
      "src/openproduct/accounts/admin.py"
     ],
     "referenceUrl": "https://cheatsheetseries.owasp.org/IndexTopTen.html",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2798,11 +2694,6 @@
     "evidence": [
      "CONTRIBUTING.md"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2816,11 +2707,6 @@
     "evidence": [
      "CODE_OF_CONDUCT.md"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 5
    },
@@ -2836,11 +2722,6 @@
      "docs/development/security.rst",
      "docs/support/security.rst"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -2857,11 +2738,6 @@
      "log/README.rst",
      "src/openproduct/conf/locale/README"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2875,11 +2751,6 @@
     "evidence": [
      "LICENSE.md"
     ],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2891,11 +2762,6 @@
     "status": "warn",
     "message": "No publiccode.yml where developer.overheid.nl looks, so MISSING_PUBLICCODE_FILE fails. Their rule looks for publiccode.yml or publiccode.yaml in the root. Its content is not validated.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2909,11 +2775,6 @@
      "docs/support"
     ],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 5
    },
@@ -2925,11 +2786,6 @@
     "message": "No PROJECT_GOVERNANCE.md or GOVERNANCE.md in the root, .github/ or docs/. From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2941,11 +2797,6 @@
     "message": "No DCO check found: no .github/dco.yml for the DCO app and no CI step that checks Signed-off-by. From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2957,11 +2808,6 @@
     "message": "The README shows no OpenSSF Best Practices badge (a link to bestpractices.dev/projects/<id>). From the developer.overheid.nl checklist, not checked by their scan.",
     "evidence": [],
     "referenceUrl": "https://developer.overheid.nl/kennisbank/open-source/tutorials/os-checklist",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 3
    },
@@ -2977,6 +2823,9 @@
      "generic-api-key: docker/keycloak/data/test-realm.json:802",
      "Not counted: 58 in tests, 0 in example data, 2 in documentation.",
      "generic-api-key: src/openproduct/accounts/tests/factories.py:51 (tests, not counted)",
+     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:82 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:137 (tests, not counted)",
@@ -2986,21 +2835,8 @@
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:250 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
-     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_missing_openid_scope.yaml:21 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_missing_openid_scope.yaml:58 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:82 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
      "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:137 (tests, not counted)",
@@ -3013,23 +2849,28 @@
      "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
      "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
      "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
-     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_missing_openid_scope.yaml:21 (tests, not counted)",
-     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_missing_openid_scope.yaml:58 (tests, not counted)",
      "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
      "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:21 (tests, not counted)",
      "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:58 (tests, not counted)",
      "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_client_credentials_token.yaml:67 (tests, not counted)",
-     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token.yaml:21 (tests, not counted)",
-     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token.yaml:21 (tests, not counted)",
-     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_valid_token.yaml:21 (tests, not counted)",
-     "... and 1 more"
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_expired_token.yaml:10 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:21 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:21 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:21 (tests, not counted)",
+     "jwt: src/openproduct/utils/tests/files/vcr_cassettes/TestApiOidcAuthentication/test_invalid_token.yaml:60 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
+     "jwt: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
+     "generic-api-key: src/openproduct/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "... and 5 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "recommended",
     "starRating": 1
    },
@@ -3071,11 +2912,6 @@
     ],
     "referenceUrl": "https://commonground.nl/cms/view/54476261/5-lagen-model",
     "confidence": "medium",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 3
    },
@@ -3087,11 +2923,6 @@
     "message": "No Helm chart (Chart.yaml) was found for this component. Add a Helm chart to the repository.",
     "evidence": [],
     "referenceUrl": "https://haven.commonground.nl",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "mandatory",
     "starRating": 1
    },
@@ -3104,7 +2935,7 @@
     "message": "Usage from 4 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
      "npm Open Product: not measured: HTTP 405 (2026-12-17)",
-     "Docker Hub maykinmedia/open-product: 24,948 pulls in total (2026-12-17)",
+     "Docker Hub maykinmedia/open-product: 24,957 pulls in total (2026-12-17)",
      "GitHub maykinmedia/open-product: 4 stars, 1 forks, 4 watchers (2026-12-17)",
      "GitHub commits maykinmedia/open-product: 11 contributors, 8 from the owning organisation, 0 from other organisations, 3 unknown (2026-12-17)"
     ],
@@ -3132,7 +2963,7 @@
        "figures": [
         {
          "label": "pulls in total",
-         "value": 24948
+         "value": 24957
         }
        ]
       },
@@ -3418,11 +3249,6 @@
     "status": "info",
     "message": "No publiccode.yml found, so no standards are declared.",
     "evidence": [],
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3449,11 +3275,6 @@
     "message": "No agent instruction file found. Add an AGENTS.md that says how to build, test and lint the code.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3465,11 +3286,6 @@
     "message": "No specifications found. Describe the behaviour in openspec/specs/<capability>/spec.md.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3481,11 +3297,6 @@
     "message": "No architecture decision records found. Record decisions as numbered files in docs/adr.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3504,11 +3315,6 @@
      "pyproject.toml: lint"
     ],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3520,11 +3326,6 @@
     "message": "No OpenAPI document, llms.txt or MCP configuration found.",
     "evidence": [],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -3540,11 +3341,6 @@
      "bin/check_changed_files.sh"
     ],
     "referenceUrl": "https://agents.md/",
-    "reusedFrom": {
-     "analysisId": "2026-12-13T15-58-35-829Z",
-     "checkedAt": "2026-12-13T15:58:35.829Z",
-     "commit": "783c32a153e3082f02f9cb536f341d018d197ff9"
-    },
     "requirementLevel": "informative"
    },
    {
@@ -6498,7 +6294,7 @@
     "description": "An open and well known license makes it possible for anyone to see the source code in order to understand how it works, to use it freely and to contribute to the codebase. This enables a vendor ecosystem to emerge around the codebase. Clearly indicating the license for each file within a codebase facilitates correct reuse and attribution of parts of a codebase.",
     "status": "pass",
     "rating": 5.12,
-    "message": "92% compliant (MUST weighs 3, SHOULD 1, MAY 0). 4 met, 0 partly, 0 not met, 2 unknown of 6 requirements. Every MUST is met. 4 measured, 0 declared.",
+    "message": "92% compliant (MUST weighs 3, SHOULD 1, MAY 0). 4 met, 0 partly, 1 not met, 1 unknown of 6 requirements. Every MUST is met. 5 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/publish-with-an-open-license.html",
     "sfpc": {
@@ -6574,9 +6370,15 @@
        "id": "publish-with-an-open-license.5",
        "level": "SHOULD",
        "text": "All source code files in the codebase SHOULD include a copyright notice and a license header that are machine-readable.",
-       "answerId": null,
-       "provenance": "unknown",
-       "measured": null,
+       "answerId": "not-met",
+       "provenance": "measured",
+       "measured": {
+        "answerId": "not-met",
+        "confidence": "measured",
+        "evidence": [
+         "SPDX headers: 0.5% of 386 source files carry an SPDX header (1 of 5 stars). 384 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata."
+        ]
+       },
        "declared": null,
        "contradiction": null
       },
@@ -6629,6 +6431,15 @@
       "checkId": "sfpc-publish-with-an-open-license",
       "rationale": "Partly measured: No contributor licence agreement found.",
       "confidence": "partial"
+     },
+     {
+      "frameworkId": "sfpc",
+      "questionId": "publish-with-an-open-license.5",
+      "answerId": "not-met",
+      "evidence": [],
+      "checkId": "sfpc-publish-with-an-open-license",
+      "rationale": "Measured: SPDX headers: 0.5% of 386 source files carry an SPDX header (1 of 5 stars). 384 file(s) have no SPDX-License-Identifier and are not covered by REUSE metadata.",
+      "confidence": "measured"
      }
     ],
     "requirementLevel": "recommended",
@@ -7061,10 +6872,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 64.8,
-  "scanMode": "partial",
-  "scanModeReason": "the code did not change",
-  "toolFingerprint": "sha256:a05736de2dd3f1824987be06a2dff959",
+  "durationSeconds": 65.3,
+  "scanMode": "full",
+  "scanModeReason": "the checker or its tools changed",
+  "toolFingerprint": "sha256:760d8d4c15e93722cd6a49636f68968b",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
