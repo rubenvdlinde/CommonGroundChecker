@@ -179,6 +179,14 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     source: { title: "OpenAPI Initiative, OpenAPI Specification", url: "https://spec.openapis.org/oas/" },
   },
   {
+    id: "wcag",
+    name: "WCAG",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.w3.org/TR/WCAG{version}/",
+    versions: ["20", "21", "22"],
+    source: { title: "W3C, Web Content Accessibility Guidelines", url: "https://www.w3.org/TR/WCAG22/" },
+  },
+  {
     id: "odata",
     name: "OData",
     group: "Open interface standards",

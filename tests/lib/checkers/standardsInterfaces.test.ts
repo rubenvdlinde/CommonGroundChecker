@@ -45,6 +45,7 @@ describe("open interface standards in the registry", () => {
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oauth/v1.0/")).toMatchObject({ kind: "known", version: "1.0" });
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oidc/1.0.1/")).toMatchObject({ kind: "known", version: "1.0.1" });
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/fsc/core/1.1.2/")).toMatchObject({ kind: "known", version: "1.1.2" });
+    expect(resolveSupportsId("https://www.w3.org/TR/WCAG21/")).toMatchObject({ kind: "known", version: "21" });
     const odata = "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html";
     expect(resolveSupportsId(odata)).toMatchObject({ kind: "known", version: "4.01" });
     expect(
