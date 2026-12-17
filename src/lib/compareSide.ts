@@ -16,6 +16,7 @@ import { ownerOfRepository, type RepositoryOwner } from "./repositoryOwner";
 import { componentHref } from "./routes";
 import type { ProviderService } from "./staticSite/config";
 import type { PublicCodeData } from "./types";
+import type { HistoryIndexEntry } from "./historyIndex";
 
 /** Services an organisation listed for the component in the component list. */
 export interface CompareProvider {
@@ -52,6 +53,8 @@ export interface CompareSide {
   /** The owner of the repository; null for a URL that names no repository */
   provider: RepositoryOwner | null;
   providers: CompareProvider[];
+  /** The component as the component list shows it; null when the list has no entry for it */
+  card?: HistoryIndexEntry | null;
 }
 
 export interface CompareSideInput {
@@ -70,6 +73,7 @@ export interface CompareSideInput {
   functionalities?: string[];
   functionalitiesDraft?: boolean;
   providers?: CompareProvider[];
+  card?: HistoryIndexEntry | null;
 }
 
 type Result = ComparedAnalysis["results"][number] & { evidence?: string[]; publiccode?: PublicCodeData };
@@ -122,6 +126,7 @@ export function compareSideFrom(input: CompareSideInput): CompareSide {
     performance: performanceSummaryOf(results),
     provider: ownerOfRepository(input.repoUrl),
     providers: input.providers ?? [],
+    card: input.card ?? null,
   };
 }
 
