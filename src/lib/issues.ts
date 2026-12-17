@@ -64,7 +64,7 @@ export const RATING_SUMMARY_ID = "rating-summary";
 
 /**
  * The error for an endorsement that fails on the overall rating: a rating
- * below 2.5, or no rating at all. Null when the endorsement passes, is
+ * below PASSING_RATING (4), or no rating at all. Null when the endorsement passes, is
  * missing or fails only on mandatory criteria.
  */
 export function ratingIssue(rating: number | null, endorsement: Endorsement | null | undefined): string | null {

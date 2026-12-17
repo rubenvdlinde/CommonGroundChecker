@@ -262,7 +262,7 @@ export const CG_STATES: LifecycleState[] = [
   {
     id: "suitable",
     name: "Suitable for Common Ground",
-    text: "The verdict holds: no mandatory criterion fails, the overall rating is at least 2.5, there is a valid maintenance contract, the maintainability estimate is at least 4 stars, developmentStatus is stable and at least 1 organisation is listed under usedBy in publiccode.yml. We propose 2 from checklist 2027.1.",
+    text: "The verdict holds: no mandatory criterion fails, the overall rating is at least 4, there is a valid maintenance contract, the maintainability estimate is at least 4 stars, developmentStatus is stable and at least 1 organisation is listed under usedBy in publiccode.yml. We propose 2 from checklist 2027.1.",
   },
   {
     id: "maintained",

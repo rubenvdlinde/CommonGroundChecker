@@ -508,7 +508,7 @@ export interface AspectRating {
 }
 
 export interface Endorsement {
-  /** Suitable for Common Ground: no mandatory criterion fails, the overall rating is at least 2.5, the component has a valid maintenance contract, its estimated maintainability is at least 4 stars, and publiccode.yml declares developmentStatus stable and enough organisations under usedBy */
+  /** Suitable for Common Ground: no mandatory criterion fails, the overall rating is at least 4, the component has a valid maintenance contract, its estimated maintainability is at least 4 stars, and publiccode.yml declares developmentStatus stable and enough organisations under usedBy */
   passed: boolean;
   reasons: string[];
   /** Informative notes that do not affect the verdict, such as a threshold that becomes stricter later */
