@@ -34,10 +34,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-17T10:59:46.213Z",
+  "lastCheckedAt": "2026-12-17T12:44:49.238Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:04.403Z",
-  "updatedAt": "2026-12-17T10:59:46.213Z",
+  "updatedAt": "2026-12-17T12:44:49.238Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -51,11 +51,11 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-17T10-59-46-213Z",
+  "id": "2026-12-17T12-44-49-238Z",
   "repoId": "github.com/open-formulieren/open-forms",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-17T10:59:46.213Z",
-  "createdAt": "2026-12-17T10:59:46.213Z",
+  "checkedAt": "2026-12-17T12:44:49.238Z",
+  "createdAt": "2026-12-17T12:44:49.238Z",
   "version": "vtest-oidc-refactor.2",
   "checklistVersion": "2026.5",
   "scannedRef": "4.1.0-alpha.3",
@@ -1362,7 +1362,7 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-17T11:00:52.564Z"
+      "checkedAt": "2026-12-17T12:45:55.449Z"
      },
      "linkHealth": {
       "counted": 50,
@@ -1579,12 +1579,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.77 (threshold: 15)",
      "Max CCN: 77.00 (threshold: 30)",
-     "5      2     23      0       5 catch_json_decode_errors@15-19@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/contrib/objects_api/rendering.py",
-     "11      4     56      3      12 get_error_message_parameters@120-131@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/contrib/auth_oidc/plugin.py",
-     "2      1     12      1       2 get_error_codes@133-134@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/contrib/auth_oidc/plugin.py",
-     "5      1     37      3      12 get_error_message_parameters@54-65@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/contrib/auth_oidc/views.py",
-     "6      2     37      1       6 suppress_api_errors@28-33@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/contrib/brk/validators.py",
-     "6      2     48      2       6 check_syntax_errors@43-48@/tmp/cgchecker-repo-lGkkoO/repo/src/openforms/template/validators.py"
+     "18      5    109      1      45 parse_soap_error_text@423-467@/tmp/cgchecker-repo-XeDxjT/repo/src/stuf/stuf_zds/client.py",
+     "2      1     19      2       2 render_templates@18-19@/tmp/cgchecker-repo-XeDxjT/repo/src/formio/components/soft_required_errors.py",
+     "2      1     12      2       2 _test_templates@21-22@/tmp/cgchecker-repo-XeDxjT/repo/src/formio/components/soft_required_errors.py",
+     "5      1     31      0      13 prepareErrors@15-27@/tmp/cgchecker-repo-XeDxjT/repo/src/openforms/js/components/admin/form_design/variables/prefill/PrefillConfigurationForm.js",
+     "1      2     16      0       1 variableHasErrors@274-274@/tmp/cgchecker-repo-XeDxjT/repo/src/openforms/js/components/admin/form_design/variables/utils.js",
+     "2      1      4      0       2 mockObjecttypesError@16-17@/tmp/cgchecker-repo-XeDxjT/repo/src/openforms/js/components/admin/form_design/registrations/objectsapi/mocks.js"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -3160,10 +3160,10 @@
     "status": "fail",
     "message": "Gitleaks found 12 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 646 in tests, 4 in example data, 1 in documentation; they are listed so you can check them.",
     "evidence": [
-     "private-key: docker/certs/mocks.key:4",
-     "private-key: docker/certs/openforms.key:4",
      "generic-api-key: docker/setup_configuration/data_oidc.yaml:14",
      "generic-api-key: docker/setup_configuration/data_oidc.yaml:44",
+     "private-key: docker/certs/mocks.key:4",
+     "private-key: docker/certs/openforms.key:4",
      "generic-api-key: docker/setup_configuration/data.yaml:7",
      "generic-api-key: docker/setup_configuration/data.yaml:57",
      "generic-api-key: docker/setup_configuration/data.yaml:64",
@@ -3183,6 +3183,19 @@
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_happy_flow_existing_user.yaml:257 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:82 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:137 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:139 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:182 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/DigiDMachtigenAuthContextTests/test_new_required_claims_are_backwards_compatible.yaml:182 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
@@ -3191,25 +3204,12 @@
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
      "jwt: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:257 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openforms/accounts/tests/vcr_cassettes/test_oidc/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "private-key: src/openforms/authentication/contrib/digid/tests/data/our_key.pem:1 (tests, not counted)",
-     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:82 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:137 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:139 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningBewindvoeringAuthContextTests/test_record_vestiging_restriction.yaml:182 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EIDASCompanyAuthContextTests/test_record_auth_context_for_eidas_company_and_acting_subject_with_bsn_authentication.yaml:82 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EIDASCompanyAuthContextTests/test_record_auth_context_for_eidas_company_and_acting_subject_with_bsn_authentication.yaml:113 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EIDASCompanyAuthContextTests/test_record_auth_context_for_eidas_company_and_acting_subject_with_bsn_authentication.yaml:137 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EIDASCompanyAuthContextTests/test_record_auth_context_for_eidas_company_and_acting_subject_with_bsn_authentication.yaml:139 (tests, not counted)",
-     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EIDASCompanyAuthContextTests/test_record_auth_context_for_eidas_company_and_acting_subject_with_bsn_authentication.yaml:182 (tests, not counted)",
+     "private-key: src/openforms/authentication/contrib/digid/tests/data/test.key:1 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningAuthContextTests/test_record_vestiging_restriction.yaml:82 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningAuthContextTests/test_record_vestiging_restriction.yaml:113 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningAuthContextTests/test_record_vestiging_restriction.yaml:137 (tests, not counted)",
+     "jwt: src/openforms/authentication/contrib/digid_eherkenning_oidc/tests/vcr_cassettes/test_auth_context_data/EHerkenningAuthContextTests/test_record_vestiging_restriction.yaml:139 (tests, not counted)",
      "... and 13 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -3324,7 +3324,7 @@
     "status": "info",
     "message": "Usage from 3 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "Docker Hub openformulieren/open-forms: 246,269 pulls in total (2026-12-17)",
+     "Docker Hub openformulieren/open-forms: 246,459 pulls in total (2026-12-17)",
      "GitHub open-formulieren/open-forms: 65 stars, 38 forks, 2 watchers (2026-12-17)",
      "GitHub commits open-formulieren/open-forms: 14 contributors, 8 from the owning organisation, 1 from other organisations, 5 unknown (2026-12-17)"
     ],
@@ -3341,7 +3341,7 @@
        "figures": [
         {
          "label": "pulls in total",
-         "value": 246269
+         "value": 246459
         }
        ]
       },
@@ -3484,20 +3484,20 @@
        "label": "Other bug",
        "respondDays": 5,
        "fixDays": "next-release",
-       "count": 86,
+       "count": 84,
        "response": {
-        "measured": 30,
+        "measured": 29,
         "median": 1.8,
         "worst": 31.1,
-        "breaches": 15,
+        "breaches": 16,
         "waiting": 10
        },
        "fix": {
         "measured": 32,
         "median": 8.4,
         "worst": 1080.4,
-        "breaches": 42,
-        "waiting": 52
+        "breaches": 41,
+        "waiting": 50
        }
       },
       {
@@ -3535,18 +3535,18 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 262,
+       "count": 264,
        "response": {
         "measured": 115,
         "median": 11.8,
         "worst": 1325.4,
         "breaches": 101,
-        "waiting": 43
+        "waiting": 45
        },
        "fix": null
       }
      ],
-     "openBreachCount": 61,
+     "openBreachCount": 60,
      "openBreaches": [
       {
        "title": "Wensen zonder stakeholder",
@@ -3633,13 +3633,6 @@
        "due": "2025-10-02T13:16:13.000Z"
       },
       {
-       "title": "Submissions export: complex datastructures (CSV)",
-       "url": "https://github.com/open-formulieren/open-forms/issues/2375",
-       "category": "bug",
-       "kind": "fix",
-       "due": "2025-10-02T13:16:13.000Z"
-      },
-      {
        "title": "Changing language and \"Continue\" submission does not translate labels, buttons, options etc.",
        "url": "https://github.com/open-formulieren/open-forms/issues/5836",
        "category": "bug",
@@ -3687,6 +3680,13 @@
        "category": "bug",
        "kind": "fix",
        "due": "2026-07-20T12:04:14.000Z"
+      },
+      {
+       "title": "Map single-interaction mode does not work properly",
+       "url": "https://github.com/open-formulieren/open-forms/issues/6472",
+       "category": "bug",
+       "kind": "response",
+       "due": "2026-07-27T09:56:55.000Z"
       }
      ],
      "fixesByRelease": 18,
@@ -3695,7 +3695,7 @@
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
       "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "162 of 368 issues were opened by the maintainers themselves; they have a fix term but no response term.",
+      "161 of 368 issues were opened by the maintainers themselves; they have a fix term but no response term.",
       "No issue carries a blocking label (such as blocker or critical), so every bug counts as an other bug."
      ]
     },
@@ -7531,10 +7531,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 68.9,
+  "durationSeconds": 69,
   "scanMode": "full",
   "scanModeReason": "the checker or its tools changed",
-  "toolFingerprint": "sha256:760d8d4c15e93722cd6a49636f68968b",
+  "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []

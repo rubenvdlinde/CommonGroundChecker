@@ -35,10 +35,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-17T11:01:54.916Z",
+  "lastCheckedAt": "2026-12-17T12:47:06.988Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T14:01:41.154Z",
-  "updatedAt": "2026-12-17T11:01:54.916Z",
+  "updatedAt": "2026-12-17T12:47:06.988Z",
   "basisset": true,
   "scanRef": null,
   "isRegister": false,
@@ -54,11 +54,11 @@
   "functionalitiesDraft": true
  },
  "analysis": {
-  "id": "2026-12-17T11-01-54-916Z",
+  "id": "2026-12-17T12-47-06-988Z",
   "repoId": "github.com/open-zaak/open-zaak",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-17T11:01:54.916Z",
-  "createdAt": "2026-12-17T11:01:54.916Z",
+  "checkedAt": "2026-12-17T12:47:06.988Z",
+  "createdAt": "2026-12-17T12:47:06.988Z",
   "version": "v1.31.2",
   "checklistVersion": "2026.5",
   "scannedRef": "1.31.0",
@@ -1092,8 +1092,8 @@
     "description": "The documentation is published on a site that answers, and the links in it work.",
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "rating": 4.37,
-    "message": "Documentation site answers: https://open-zaak.readthedocs.io, https://open-zaak.readthedocs.io/en/latest. 6 of 53 links broken (11%): 48 external links checked, 5 links within the repository.",
+    "rating": 4.35,
+    "message": "Documentation site answers: https://open-zaak.readthedocs.io, https://open-zaak.readthedocs.io/en/latest. 6 of 52 links broken (12%): 48 external links checked, 5 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: https://open-zaak.readthedocs.io answers (200)",
      "Documentation site: https://open-zaak.readthedocs.io/en/latest answers (200)",
@@ -1265,8 +1265,8 @@
        },
        {
         "url": "https://haven.commonground.nl",
-        "outcome": "ok",
-        "detail": "200"
+        "outcome": "unreachable",
+        "detail": "timed out"
        },
        {
         "url": "https://www.pdok.nl",
@@ -1379,12 +1379,12 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-17T11:02:56.761Z"
+      "checkedAt": "2026-12-17T12:48:05.292Z"
      },
      "linkHealth": {
-      "counted": 53,
+      "counted": 52,
       "broken": 6,
-      "share": 0.11320754716981132
+      "share": 0.11538461538461539
      }
     },
     "frameworkAnswers": [
@@ -1598,12 +1598,12 @@
      "Lizard returned non-zero exit code 1, but summary metrics were parsed.",
      "Average CCN: 2.82 (threshold: 15)",
      "Max CCN: 31.00 (threshold: 30)",
-     "1      1      7      0       1 (anonymous)@17-17@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/js/forms/error-list.js",
-     "11      2     63      1      12 ErrorList@9-20@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/js/forms/error-list.js",
-     "26     10    161      1      43 get_error_responses@107-149@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/utils/schema.py",
-     "9      5     66      3      10 _handle_errors@85-94@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/utils/serializers.py",
-     "9      1     43      2      10 azure_error_handler@51-60@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/utils/views.py",
-     "5      2     29      2       7 _publish_validation_errors@341-347@/tmp/cgchecker-repo-8IMOOj/repo/src/openzaak/components/catalogi/admin/zaaktypen.py"
+     "1      1      7      0       1 (anonymous)@17-17@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/js/forms/error-list.js",
+     "11      2     63      1      12 ErrorList@9-20@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/js/forms/error-list.js",
+     "9      1     43      2      10 azure_error_handler@51-60@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/utils/views.py",
+     "9      5     66      3      10 _handle_errors@85-94@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/utils/serializers.py",
+     "26     10    161      1      43 get_error_responses@107-149@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/utils/schema.py",
+     "7      5     70      2      17 format_serializer_errors@27-43@/tmp/cgchecker-repo-wqC2Cm/repo/src/openzaak/components/catalogi/admin/utils.py"
     ],
     "referenceUrl": "https://github.com/terryyin/lizard",
     "requirementLevel": "informative"
@@ -3058,8 +3058,8 @@
     "status": "fail",
     "message": "Gitleaks found 8 potential secrets outside tests, example data and documentation. Rotate any real credential and remove it from the repository, or allowlist false positives in .gitleaks.toml. Not counted: 43 in tests, 0 in example data, 2 in documentation; they are listed so you can check them.",
     "evidence": [
-     "private-key: docker/certs/mocks.key:4",
      "private-key: docker/certs/openzaak.key:4",
+     "private-key: docker/certs/mocks.key:4",
      "generic-api-key: docker/docker-compose.azurite.yml:31",
      "generic-api-key: docker/setup_configuration/data.yaml:76",
      "generic-api-key: docker/keycloak/data/test-realm.json:756",
@@ -3067,7 +3067,6 @@
      "generic-api-key: src/openzaak/conf/ci.py:33",
      "generic-api-key: src/openzaak/conf/dev.py:46",
      "Not counted: 43 in tests, 0 in example data, 2 in documentation.",
-     "generic-api-key: src/openzaak/accounts/tests/factories.py:80 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:78 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:80 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:113 (tests, not counted)",
@@ -3080,21 +3079,7 @@
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:182 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:250 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow.yaml:259 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
-     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
-     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:10 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:70 (tests, not counted)",
-     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:140 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/factories.py:80 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:78 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:80 (tests, not counted)",
      "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:113 (tests, not counted)",
@@ -3107,7 +3092,22 @@
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:182 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:250 (tests, not counted)",
      "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_happy_flow_existing_user.yaml:259 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:82 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:137 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:139 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:182 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:250 (tests, not counted)",
+     "jwt: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:259 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:78 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:80 (tests, not counted)",
+     "generic-api-key: src/openzaak/accounts/tests/files/vcr_cassettes/OIDCFlowTests/test_duplicate_email_unique_constraint_violated.yaml:113 (tests, not counted)",
      "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_auth_use_connection_string.yaml:70 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:10 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:70 (tests, not counted)",
+     "generic-api-key: src/openzaak/components/documenten/tests/azure/files/vcr_cassettes/AzureStorageTests/test_eio_file_path_exists.yaml:140 (tests, not counted)",
      "... and 4 more"
     ],
     "referenceUrl": "https://github.com/gitleaks/gitleaks",
@@ -3223,7 +3223,7 @@
     "message": "Usage from 4 sources. Shown for information; never rated or compared.",
     "evidence": [
      "publiccode.yml usedBy: 8 organisations named (2026-12-17)",
-     "Docker Hub openzaak/open-zaak: 696,372 pulls in total (2026-12-17)",
+     "Docker Hub openzaak/open-zaak: 696,651 pulls in total (2026-12-17)",
      "GitHub open-zaak/open-zaak: 61 stars, 45 forks, 10 watchers (2026-12-17)",
      "GitHub commits open-zaak/open-zaak: 21 contributors, 15 from the owning organisation, 2 from other organisations, 4 unknown (2026-12-17)"
     ],
@@ -3265,7 +3265,7 @@
        "figures": [
         {
          "label": "pulls in total",
-         "value": 696372
+         "value": 696651
         }
        ]
       },
@@ -3357,8 +3357,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "1.07",
-      "explanation": "74 change requests were closed (merged or not) and 69 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "1.06",
+      "explanation": "74 change requests were closed (merged or not) and 70 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -7643,10 +7643,10 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 66.1,
+  "durationSeconds": 60.3,
   "scanMode": "full",
   "scanModeReason": "the checker or its tools changed",
-  "toolFingerprint": "sha256:760d8d4c15e93722cd6a49636f68968b",
+  "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
   "inputsFingerprint": "sha256:4527668f6c5587526bb262bd100f8c2e"
  },
  "slas": []
