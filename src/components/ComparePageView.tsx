@@ -21,6 +21,7 @@ import { formatDate } from "@/lib/dates";
 import { COMPARE_PATH, providerHref } from "@/lib/routes";
 import { Panel } from "@/components/ComparePanel";
 import FeatureComparison from "@/components/FeatureComparison";
+import ComponentCard from "@/components/ComponentCard";
 import { SERVICE_LABELS } from "@/lib/staticSite/config";
 import SealPill from "@/components/SealPill";
 import SfpcPill, { sfpcPillProps } from "@/components/SfpcPill";
@@ -251,6 +252,17 @@ function SideHeading({ side }: { side: CompareSide }) {
   );
 }
 
+/** The component list's card for a side; the short heading when the list has no entry for it. */
+function SideCard({ side }: { side: CompareSide }) {
+  return side.card ? (
+    <div className="flex min-w-0">
+      <ComponentCard repository={side.card} />
+    </div>
+  ) : (
+    <SideHeading side={side} />
+  );
+}
+
 /** The raw features of publiccode.yml, not mapped to functionalities. */
 function PubliccodeFeatures({ a, b }: { a: CompareSide; b: CompareSide }) {
   if (a.features.length === 0 && b.features.length === 0) return null;
@@ -294,8 +306,8 @@ function Comparison({ a, b, functionalityNames }: { a: CompareSide; b: CompareSi
   return (
     <>
       <div className="grid gap-3 sm:grid-cols-2">
-        <SideHeading side={a} />
-        <SideHeading side={b} />
+        <SideCard side={a} />
+        <SideCard side={b} />
       </div>
 
       <FeatureComparison

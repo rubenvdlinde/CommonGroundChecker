@@ -6,6 +6,7 @@ import ComparePageView, { type CompareOption } from "@/components/ComparePageVie
 import { componentKeyText, parseComponentKey, type ComponentKey } from "@/lib/compare";
 import { compareSideFrom, type CompareProvider, type CompareSide } from "@/lib/compareSide";
 import type { ListedFunctionalities } from "@/lib/functionalities/load";
+import type { HistoryIndexEntry } from "@/lib/historyIndex";
 import type { IndexEntry, IndexFile, LatestFile } from "@/lib/staticSite/records";
 
 interface StaticCompareProps {
@@ -14,6 +15,8 @@ interface StaticCompareProps {
   /** From config/repositories.yml at build time, by owner/repo */
   listed: Record<string, ListedFunctionalities>;
   providers: Record<string, CompareProvider[]>;
+  /** The component list's cards, built at build time, by owner/repo */
+  cards?: Record<string, HistoryIndexEntry>;
 }
 
 const DATA_ROOT = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/data`;
@@ -34,6 +37,7 @@ function sideOf(entry: IndexEntry, latest: LatestFile | null, props: StaticCompa
     functionalities: props.listed[key]?.functionalities ?? entry.functionalities ?? [],
     functionalitiesDraft: props.listed[key]?.functionalitiesDraft ?? entry.functionalitiesDraft ?? false,
     providers: props.providers[key] ?? [],
+    card: props.cards?.[key] ?? null,
   });
 }
 

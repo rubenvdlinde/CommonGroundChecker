@@ -9,6 +9,8 @@ import { dataSource } from "@/lib/dataSource";
 import { IS_STATIC_SITE } from "@/lib/dataSource/mode";
 import { listedFunctionalitiesOf, loadListedFunctionalities, loadTaxonomy, type ListedFunctionalities } from "@/lib/functionalities/load";
 import { listedServicesByComponent, loadRepositoriesConfig } from "@/lib/serviceProviders";
+import { loadBasisset, type Basisset } from "@/lib/basisset";
+import { buildHistoryIndex, type HistoryIndexEntry } from "@/lib/historyIndex";
 
 export const metadata: Metadata = {
   title: "Compare | Common Ground Component Checker",
@@ -29,18 +31,47 @@ function optionsOf(repositories: RepoSummary[]): CompareOption[] {
 }
 
 async function sharedData() {
-  const [taxonomy, listed, providers] = await Promise.all([loadTaxonomy(), loadListedFunctionalities(), loadRepositoriesConfig()]);
+  const [taxonomy, listed, providers, basisset] = await Promise.all([
+    loadTaxonomy(),
+    loadListedFunctionalities(),
+    loadRepositoriesConfig(),
+    loadBasisset().catch(() => null),
+  ]);
   return {
     functionalityNames: Object.fromEntries(taxonomy.functionalities.map((item) => [item.id, item.name])),
     listed,
     providers: listedServicesByComponent(providers),
+    basisset,
   };
+}
+
+/** The component list's cards, by owner/repo. */
+function cardsOf(repositories: RepoSummary[], basisset: Basisset | null): Record<string, HistoryIndexEntry> {
+  const today = new Date().toISOString().slice(0, 10);
+  return Object.fromEntries(
+    buildHistoryIndex(repositories, { basisset, today }).map((entry) => [`${entry.owner}/${entry.name}`, entry])
+  );
+}
+
+/** The card of one component: from the listed repositories, else looked up by its name. */
+async function cardFor(key: ComponentKey, repositories: RepoSummary[], basisset: Basisset | null): Promise<HistoryIndexEntry | null> {
+  const isKey = (repository: RepoSummary) => repository.owner === key.owner && repository.name === key.repo;
+  let summary = repositories.find(isKey) ?? null;
+  if (!summary) {
+    try {
+      summary = (await dataSource().listRepositories({ q: key.repo })).find(isKey) ?? null;
+    } catch {
+      summary = null;
+    }
+  }
+  return summary ? (cardsOf([summary], basisset)[componentKeyText(key)] ?? null) : null;
 }
 
 async function serverSide(
   key: ComponentKey,
   listed: Map<string, ListedFunctionalities>,
-  providers: ReturnType<typeof listedServicesByComponent>
+  providers: ReturnType<typeof listedServicesByComponent>,
+  card: Promise<HistoryIndexEntry | null>
 ): Promise<CompareSide | null> {
   const history = await dataSource().getRepoHistory(key.owner, key.repo, 1);
   if (!history) return null;
@@ -54,6 +85,7 @@ async function serverSide(
     analysis,
     ...listedFunctionalitiesOf(listed, repository.repoUrl),
     providers: providers[componentKeyText(key)] ?? [],
+    card: await card,
   });
 }
 
@@ -73,6 +105,7 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
       functionalityNames: shared.functionalityNames,
       listed: listedByKey,
       providers: shared.providers,
+      cards: cardsOf(repositories, shared.basisset),
     };
     return (
       <Suspense
@@ -109,8 +142,8 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
       message = "Choose two different components.";
     } else {
       [a, b] = await Promise.all([
-        serverSide(keyA, shared.listed, shared.providers),
-        serverSide(keyB, shared.listed, shared.providers),
+        serverSide(keyA, shared.listed, shared.providers, cardFor(keyA, repositories, shared.basisset)),
+        serverSide(keyB, shared.listed, shared.providers, cardFor(keyB, repositories, shared.basisset)),
       ]);
       const missing = [a ? null : componentKeyText(keyA), b ? null : componentKeyText(keyB)].filter(Boolean);
       if (missing.length > 0) message = `No analysis found for ${missing.join(" and ")}.`;
