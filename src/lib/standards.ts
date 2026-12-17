@@ -179,6 +179,14 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     source: { title: "OpenAPI Initiative, OpenAPI Specification", url: "https://spec.openapis.org/oas/" },
   },
   {
+    id: "odata",
+    name: "OData",
+    group: "Open interface standards",
+    uriTemplate: "https://docs.oasis-open.org/odata/odata/v{version}/odata-v{version}-part1-protocol.html",
+    versions: ["4.0", "4.01"],
+    source: { title: "OASIS, OData", url: "https://www.odata.org/documentation/" },
+  },
+  {
     id: "nlgov-oauth",
     name: "NL GOV Assurance profile for OAuth 2.0",
     group: "Open interface standards",
@@ -241,9 +249,13 @@ function normaliseUri(value: string): string {
 }
 
 function templatePattern(template: string): RegExp {
-  const [before, after] = normaliseUri(template).split("{version}");
-  // A version starts with a digit (3.0.0) or names an edition (GraphQL's October2021).
-  return new RegExp(`^${escapeRegExp(before)}([0-9A-Za-z][0-9A-Za-z.-]*)${escapeRegExp(after ?? "")}$`);
+  // A version starts with a digit (3.0.0) or names an edition (GraphQL's October2021). A
+  // template may name the version more than once (OData's file name repeats it); every
+  // later place must hold the same version.
+  const [first, ...rest] = normaliseUri(template).split("{version}");
+  const tail = rest.map((part, index) => (index === 0 ? "" : "\\1") + escapeRegExp(part)).join("");
+  const version = rest.length > 0 ? "([0-9A-Za-z][0-9A-Za-z.-]*)" : "";
+  return new RegExp(`^${escapeRegExp(first)}${version}${tail}$`);
 }
 
 const PATTERNS = STANDARD_FAMILIES.filter((family) => family.uriTemplate).map((family) => ({
@@ -253,7 +265,7 @@ const PATTERNS = STANDARD_FAMILIES.filter((family) => family.uriTemplate).map((f
 
 /** The URI that declares `version` of a standard; null when the standard has no agreed per-version URI. */
 export function standardUri(family: StandardFamily, version: string): string | null {
-  return family.uriTemplate ? family.uriTemplate.replace("{version}", version) : null;
+  return family.uriTemplate ? family.uriTemplate.split("{version}").join(version) : null;
 }
 
 /** What one `supports` id declares. */

@@ -45,6 +45,15 @@ describe("open interface standards in the registry", () => {
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oauth/v1.0/")).toMatchObject({ kind: "known", version: "1.0" });
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oidc/1.0.1/")).toMatchObject({ kind: "known", version: "1.0.1" });
     expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/fsc/core/1.1.2/")).toMatchObject({ kind: "known", version: "1.1.2" });
+    const odata = "https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.01-part1-protocol.html";
+    expect(resolveSupportsId(odata)).toMatchObject({ kind: "known", version: "4.01" });
+    expect(
+      resolveSupportsId("https://docs.oasis-open.org/odata/odata/v4.01/odata-v4.0-part1-protocol.html")
+    ).toMatchObject({ kind: "unknown" });
+    const family = STANDARD_FAMILIES.find((candidate) => candidate.id === "odata");
+    expect(family && standardUri(family, "4.0")).toBe(
+      "https://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part1-protocol.html"
+    );
   });
 
   it("groups them and builds their URIs from the template", () => {
