@@ -79,16 +79,16 @@ const FAILED: Endorsement = { passed: false, reasons: ["Overall rating below 2.5
 const PASSED: Endorsement = { passed: true, reasons: [] };
 
 describe("ratingIssue", () => {
-  it("names a rating below 2.5 when the endorsement fails", () => {
-    expect(ratingIssue(2.1, FAILED)).toBe("Overall rating 2.1 is below 2.5");
+  it("names a rating below 4 when the endorsement fails", () => {
+    expect(ratingIssue(2.1, FAILED)).toBe("Overall rating 2.1 is below 4");
   });
 
   it("names a missing rating when the endorsement fails", () => {
     expect(ratingIssue(null, FAILED)).toBe("No overall rating");
   });
 
-  it("is null for a rating of 2.5 or more, a passing endorsement or no endorsement", () => {
-    expect(ratingIssue(2.5, { passed: false, reasons: ["Mandatory criterion fails: License"] })).toBeNull();
+  it("is null for a rating of 4 or more, a passing endorsement or no endorsement", () => {
+    expect(ratingIssue(4, { passed: false, reasons: ["Mandatory criterion fails: License"] })).toBeNull();
     expect(ratingIssue(2.1, PASSED)).toBeNull();
     expect(ratingIssue(2.1, null)).toBeNull();
     expect(ratingIssue(2.1, undefined)).toBeNull();
@@ -111,15 +111,15 @@ describe("countIssues", () => {
     ),
   };
 
-  it("counts the rating below 2.5 as an error, so errors equal the endorsement's reasons", () => {
+  it("counts the rating below 4 as an error, so errors equal the endorsement's reasons", () => {
     const endorsement = computeEndorsement(results, 2.1, config);
     expect(countIssues(results, 2.1, endorsement)).toEqual({ errors: 3, warnings: 2 });
     expect(endorsement.reasons).toHaveLength(3);
   });
 
   it("counts only the failing mandatory criteria when the rating is high enough", () => {
-    const endorsement = computeEndorsement(results, 3.4, config);
-    expect(countIssues(results, 3.4, endorsement)).toEqual({ errors: 2, warnings: 2 });
+    const endorsement = computeEndorsement(results, 4.4, config);
+    expect(countIssues(results, 4.4, endorsement)).toEqual({ errors: 2, warnings: 2 });
     expect(endorsement.reasons).toHaveLength(2);
   });
 });
@@ -188,7 +188,7 @@ describe("IssueBlocks", () => {
     expect(screen.getByRole("region", { name: /^1 warning:/i })).toBeTruthy();
   });
 
-  it("lists a rating below 2.5 first, links it to the rating summary and counts it", () => {
+  it("lists a rating below 4 first, links it to the rating summary and counts it", () => {
     render(
       <IssueBlocks
         results={[result("license", "mandatory", "fail", { title: "License file" })]}
@@ -201,7 +201,7 @@ describe("IssueBlocks", () => {
     const items = within(errors).getAllByRole("listitem");
     expect(items).toHaveLength(2);
     const ratingLink = within(items[0]).getByRole("link", {
-      name: "Overall rating 2.1 is below 2.5: go to the overall rating",
+      name: "Overall rating 2.1 is below 4: go to the overall rating",
     });
     expect(ratingLink.getAttribute("href")).toBe("#rating-summary");
     expect(ratingLink.className).toContain("min-h-[44px]");
@@ -216,7 +216,7 @@ describe("IssueBlocks", () => {
     expect(screen.queryByRole("region", { name: /warnings?:/i })).toBeNull();
   });
 
-  it("adds no rating error when the rating is 2.5 or more", () => {
+  it("adds no rating error when the rating is 4 or more", () => {
     const { container } = render(
       <IssueBlocks results={[]} rating={3.4} endorsement={{ passed: true, reasons: [] }} />
     );

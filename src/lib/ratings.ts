@@ -17,8 +17,8 @@ export { USERS_THRESHOLD_FROM };
 
 export const MIN_RATING = 0.5;
 export const MAX_RATING = 5.5;
-/** The overall rating a component needs to be suitable for Common Ground. */
-export const PASSING_RATING = 2.5;
+/** The overall rating a component needs to be suitable for Common Ground: good code, not average code (with AI-generated code an average is not enough). */
+export const PASSING_RATING = 4;
 /** The maintainability stars a component needs to be suitable for Common Ground: the level at which SIG and TÜViT certify. */
 export const PASSING_MAINTAINABILITY_STARS = 4;
 /** The maintainability rating where those stars start. */
@@ -287,7 +287,7 @@ export function computeRatings(
 
 /**
  * A component is suitable for Common Ground when no mandatory criterion fails,
- * its overall rating is at least 2.5, it has a valid maintenance contract, its
+ * its overall rating is at least 4, it has a valid maintenance contract, its
  * estimated maintainability is at least 4 stars (3.5), and its publiccode.yml
  * declares `developmentStatus: stable` and at least 1 organisation under
  * `usedBy` (2 from checklist 2027.1, our proposal; see minUsersForSuitable).

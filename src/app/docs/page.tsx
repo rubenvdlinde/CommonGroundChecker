@@ -133,11 +133,10 @@ export default function RatingGuidePage() {
           </li>
           <li>
             <strong>A component is suitable for Common Ground</strong> when every mandatory item is present, the
-            overall rating is at least 2.5, publiccode.yml declares a valid maintenance contract, and the estimated
+            overall rating is at least 4, publiccode.yml declares a valid maintenance contract, and the estimated
             maintainability is at least 4 stars (a rating of 3.5 or more). publiccode.yml must also declare
             developmentStatus stable and name at least {organisationsLabel(MIN_USERS_FOR_SUITABLE_ALV)} under usedBy. {USERS_RULE_TEXT}
-            2.5 is 3 stars, as the SIG models count 3
-            stars from 2.5. 4 stars is the level at which SIG and TÜViT certify maintainability. The checker does not
+            An overall rating of 4 asks for good code, not average code: with AI-generated code an average is not enough. 4 stars is the level at which SIG and TÜViT certify maintainability. The checker does not
             certify: certification is a manual assessment by SIG and TÜViT, and the checker only estimates whether a
             component looks ready for it. Whether adoption into Common Ground needs a SIG certificate is up to VNG as
             regievoerder. The ALV papers do not ask for one. A scan without a

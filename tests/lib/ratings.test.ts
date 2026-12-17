@@ -508,8 +508,8 @@ describe("the size aspect", () => {
 describe("computeEndorsement", () => {
   const maintainable = result("maintainability", "pass", { rating: 4.4, starRating: 4 });
 
-  it("passes without failing mandatory criteria and a rating of at least 2.5", () => {
-    expect(computeEndorsement([result("license", "pass", { requirementLevel: "mandatory" }), maintainable], 2.5, config())).toEqual({
+  it("passes without failing mandatory criteria and a rating of exactly 4", () => {
+    expect(computeEndorsement([result("license", "pass", { requirementLevel: "mandatory" }), maintainable], 4, config())).toEqual({
       passed: true,
       reasons: [],
     });
@@ -538,8 +538,12 @@ describe("computeEndorsement", () => {
     });
   });
 
-  it("does not pass with a rating below 2.5", () => {
-    expect(computeEndorsement([maintainable], 2.4, config())).toEqual({ passed: false, reasons: ["Overall rating below 2.5"] });
+  it("does not pass with a rating below 4", () => {
+    expect(computeEndorsement([maintainable], 3.99, config())).toEqual({ passed: false, reasons: ["Overall rating below 4"] });
+  });
+
+  it("does not pass with a rating of 2.5, the old threshold", () => {
+    expect(computeEndorsement([maintainable], 2.5, config())).toEqual({ passed: false, reasons: ["Overall rating below 4"] });
   });
 
   it("does not pass without a rating", () => {
@@ -549,7 +553,7 @@ describe("computeEndorsement", () => {
   it("lists every reason", () => {
     const endorsement = computeEndorsement([result("tests", "fail", { requirementLevel: "mandatory" }), maintainable], 1.2, config());
 
-    expect(endorsement.reasons).toEqual(["Mandatory criterion fails: tests", "Overall rating below 2.5"]);
+    expect(endorsement.reasons).toEqual(["Mandatory criterion fails: tests", "Overall rating below 4"]);
   });
 
   it("is suitable when the component has a valid maintenance contract", () => {
@@ -593,7 +597,7 @@ describe("computeEndorsement", () => {
   });
 
   it("passes with a mandatory criterion that warns", () => {
-    expect(computeEndorsement([result("tests", "warn", { requirementLevel: "mandatory" }), maintainable], 3, config()).passed).toBe(true);
+    expect(computeEndorsement([result("tests", "warn", { requirementLevel: "mandatory" }), maintainable], 4, config()).passed).toBe(true);
   });
 
   it("passes at a maintainability of exactly 3.5, where 4 stars start", () => {
@@ -652,7 +656,7 @@ describe("computeEndorsement", () => {
       passed: false,
       reasons: [
         "Mandatory criterion fails: Open source licence",
-        "Overall rating below 2.5",
+        "Overall rating below 4",
         "No publiccode.yml was found, so there is no maintenance contract.",
         "Maintainability below 4 stars (2.68)",
       ],

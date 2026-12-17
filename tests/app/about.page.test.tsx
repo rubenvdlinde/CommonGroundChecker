@@ -109,7 +109,7 @@ describe("about docs data", () => {
   it("states the suitable verdict and the Maintained conditions", () => {
     const text = (id: string) => CG_STATES.find((state) => state.id === id)!.text;
     expect(text("suitable")).toMatch(
-      /no mandatory criterion fails.*at least 2\.5.*valid maintenance contract.*at least 4 stars.*developmentStatus is stable and at least 1 organisation is listed under usedBy in publiccode\.yml\. We propose 2 from checklist 2027\.1\./
+      /no mandatory criterion fails.*at least 4,.*valid maintenance contract.*at least 4 stars.*developmentStatus is stable and at least 1 organisation is listed under usedBy in publiccode\.yml\. We propose 2 from checklist 2027\.1\./
     );
     expect(text("maintained")).toMatch(/^Suitable, and VNG decided to take the component into management/);
     expect(text("maintained")).toMatch(/SLA .* is agreed after the decision/);

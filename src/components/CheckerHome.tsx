@@ -666,8 +666,9 @@ export default function CheckerHome() {
         <section className="space-y-3">
           <h2 className="text-2xl font-bold text-cg-blue">Check a component</h2>
           <p className="text-gray-600 max-w-2xl">
-            Enter the URL of a public GitHub or GitLab repository. The checker tests whether the component meets the
-            Common Ground standards that Dutch municipalities use for open, reusable software.
+            Enter the URL of a public GitHub or GitLab repository. The checker weighs open source components with one
+            open measuring stick: the same criteria, tools and targets for every component. Suitable for Common Ground,
+            the standard Dutch municipalities use for open, reusable software, is one verdict on top of it.
           </p>
         </section>
 

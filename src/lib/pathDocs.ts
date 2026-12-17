@@ -74,7 +74,7 @@ export const AUDIENCES: { id: string; title: string; text: string }[] = [
 export const PATH_STEPS: string[] = [
   "Publish the component in a public repository with a publiccode.yml.",
   "The checker measures the version you released, not work in progress.",
-  "Fix every mandatory criterion and reach an overall rating of at least 2.5.",
+  "Fix every mandatory criterion and reach an overall rating of at least 4.",
   "Make the component maintainable: at least 4 stars for maintainability in the estimate.",
   "Name a maintenance contract in publiccode.yml.",
   "Mark the component stable in publiccode.yml and list at least 1 organisation that uses it under usedBy, and 2 from checklist 2027.1. The component is now suitable for Common Ground.",
@@ -149,7 +149,7 @@ export const PATH_SECTIONS: PathSection[] = [
     paragraphs: ["A component is suitable for Common Ground when all six of these hold:"],
     items: [
       "no mandatory criterion fails;",
-      "the overall rating is at least 2.5;",
+      "the overall rating is at least 4: good code, not average code, because with AI-generated code an average is not enough;",
       "the maintainability estimate is at least 4 stars, the level at which SIG and TÜViT certify;",
       "publiccode.yml names a valid maintenance contract;",
       "publiccode.yml declares developmentStatus stable;",

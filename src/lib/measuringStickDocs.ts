@@ -26,7 +26,7 @@ export interface MeasuringStickPart {
 }
 
 export const MEASURING_STICK_INTRO =
-  "The checker is one part of a measuring stick for Common Ground components. This section explains which problem the measuring stick solves, what the checker adds, and where its answer ends.";
+  "The checker weighs open source components with one open measuring stick: the same criteria, tools and targets for every component. Suitable for Common Ground is one verdict on top of it. This section explains which problem the measuring stick solves, what the checker adds, and where its answer ends.";
 
 /**
  * The measuring stick, from the problem the ALV left open to what the checker does and does not answer.

@@ -629,6 +629,9 @@ export default function AboutPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-6">
       <header className="space-y-3">
         <h1 className="text-3xl font-bold text-cg-blue">About the Common Ground Component Checker</h1>
+        <p className={TEXT}>
+          The checker weighs open source components with one open measuring stick: the same criteria, tools and targets for every component. Suitable for Common Ground is one verdict on top of it.
+        </p>
         <nav aria-label="On this page" className="text-sm">
           <ol className="grid gap-x-6 gap-y-1 sm:grid-cols-2 list-decimal pl-6">
             {ABOUT_SECTIONS.map((section) => (

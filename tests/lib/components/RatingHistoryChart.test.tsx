@@ -116,7 +116,7 @@ describe("RatingHistoryChart rendering", () => {
     expect(svg?.querySelector("title")?.textContent).toBe("Overall rating over time");
     const description = svg?.querySelector("desc")?.textContent;
     expect(description).toContain("Overall rating of 3 runs");
-    expect(description).toContain("where 2.5 or more passes");
+    expect(description).toContain("where 4 or more passes");
     expect(description).toContain("Lowest 1.9, highest 4.2, latest 4.2");
 
     const bandRects = Array.from(svg?.querySelectorAll("rect[class^='fill-'][class$='-50']") ?? []);
@@ -128,8 +128,8 @@ describe("RatingHistoryChart rendering", () => {
     expect(Number(greenBand?.getAttribute("height"))).toBe(scaleRating(4.5) - scaleRating(5.5));
 
     const passLine = svg?.querySelector("line[data-pass-line]");
-    expect(Number(passLine?.getAttribute("y1"))).toBe(scaleRating(2.5));
-    expect(Number(passLine?.getAttribute("y2"))).toBe(scaleRating(2.5));
+    expect(Number(passLine?.getAttribute("y1"))).toBe(scaleRating(4));
+    expect(Number(passLine?.getAttribute("y2"))).toBe(scaleRating(4));
 
     const links = Array.from(svg?.querySelectorAll("a") ?? []);
     expect(links.map((link) => link.getAttribute("href"))).toEqual([
