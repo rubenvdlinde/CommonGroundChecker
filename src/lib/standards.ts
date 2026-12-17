@@ -178,6 +178,30 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     versions: ["3.0.3", "3.1.0", "3.1.1"],
     source: { title: "OpenAPI Initiative, OpenAPI Specification", url: "https://spec.openapis.org/oas/" },
   },
+  {
+    id: "nlgov-oauth",
+    name: "NL GOV Assurance profile for OAuth 2.0",
+    group: "Open interface standards",
+    uriTemplate: "https://gitdocumentatie.logius.nl/publicatie/api/oauth/v{version}/",
+    versions: ["1.0"],
+    source: { title: "Logius, NL GOV Assurance profile for OAuth 2.0", url: "https://gitdocumentatie.logius.nl/publicatie/api/oauth/" },
+  },
+  {
+    id: "nlgov-oidc",
+    name: "NL GOV profile for OpenID Connect",
+    group: "Open interface standards",
+    uriTemplate: "https://gitdocumentatie.logius.nl/publicatie/api/oidc/{version}/",
+    versions: ["1.0.1"],
+    source: { title: "Logius, OpenID NLGov", url: "https://gitdocumentatie.logius.nl/publicatie/api/oidc/" },
+  },
+  {
+    id: "fsc-core",
+    name: "FSC Core (Federatieve Service Connectiviteit)",
+    group: "Open interface standards",
+    uriTemplate: "https://gitdocumentatie.logius.nl/publicatie/fsc/core/{version}/",
+    versions: ["1.0.0", "1.0.1", "1.1.0", "1.1.1", "1.1.2"],
+    source: { title: "Logius, FSC Core", url: "https://gitdocumentatie.logius.nl/publicatie/fsc/core/" },
+  },
 ];
 
 /** The aliases of the publiccode.yml standard's alias list that the reference parser accepts. */

@@ -42,6 +42,9 @@ describe("open interface standards in the registry", () => {
       kind: "unlisted-version",
     });
     expect(resolveSupportsId("https://example.org/not-a-standard/1.0")).toMatchObject({ kind: "unknown" });
+    expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oauth/v1.0/")).toMatchObject({ kind: "known", version: "1.0" });
+    expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/api/oidc/1.0.1/")).toMatchObject({ kind: "known", version: "1.0.1" });
+    expect(resolveSupportsId("https://gitdocumentatie.logius.nl/publicatie/fsc/core/1.1.2/")).toMatchObject({ kind: "known", version: "1.1.2" });
   });
 
   it("groups them and builds their URIs from the template", () => {
