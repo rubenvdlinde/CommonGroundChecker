@@ -218,6 +218,70 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     versions: ["1.0.0", "1.0.1", "1.1.0", "1.1.1", "1.1.2"],
     source: { title: "Logius, FSC Core", url: "https://gitdocumentatie.logius.nl/publicatie/fsc/core/" },
   },
+  {
+    id: "cloudevents",
+    name: "CloudEvents",
+    group: "Open interface standards",
+    uriTemplate: null,
+    versions: [],
+    source: { title: "CNCF, CloudEvents specification", url: "https://cloudevents.io/" },
+  },
+  {
+    id: "spf",
+    name: "SPF (Sender Policy Framework)",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc7208",
+    versions: ["RFC7208"],
+    source: { title: "RFC Editor, SPF (Sender Policy Framework)", url: "https://www.rfc-editor.org/rfc/rfc7208" },
+  },
+  {
+    id: "dkim",
+    name: "DKIM (DomainKeys Identified Mail)",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc6376",
+    versions: ["RFC6376"],
+    source: { title: "RFC Editor, DKIM (DomainKeys Identified Mail)", url: "https://www.rfc-editor.org/rfc/rfc6376" },
+  },
+  {
+    id: "dmarc",
+    name: "DMARC",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc7489",
+    versions: ["RFC7489"],
+    source: { title: "RFC Editor, DMARC", url: "https://www.rfc-editor.org/rfc/rfc7489" },
+  },
+  {
+    id: "hsts",
+    name: "HSTS (HTTP Strict Transport Security)",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc6797",
+    versions: ["RFC6797"],
+    source: { title: "RFC Editor, HSTS (HTTP Strict Transport Security)", url: "https://www.rfc-editor.org/rfc/rfc6797" },
+  },
+  {
+    id: "tls",
+    name: "TLS 1.3",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc8446",
+    versions: ["RFC8446"],
+    source: { title: "RFC Editor, TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446" },
+  },
+  {
+    id: "security-txt",
+    name: "security.txt",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://www.rfc-editor.org/rfc/rfc9116",
+    versions: ["RFC9116"],
+    source: { title: "RFC Editor, security.txt", url: "https://www.rfc-editor.org/rfc/rfc9116" },
+  },
+  {
+    id: "saml",
+    name: "SAML",
+    group: "Forum Standaardisatie (pas toe of leg uit)",
+    uriTemplate: "https://docs.oasis-open.org/security/saml/v{version}/",
+    versions: ["2.0"],
+    source: { title: "OASIS, SAML", url: "https://docs.oasis-open.org/security/saml/v2.0/" },
+  },
 ];
 
 /** The aliases of the publiccode.yml standard's alias list that the reference parser accepts. */
@@ -262,7 +326,8 @@ function templatePattern(template: string): RegExp {
   // later place must hold the same version.
   const [first, ...rest] = normaliseUri(template).split("{version}");
   const tail = rest.map((part, index) => (index === 0 ? "" : "\\1") + escapeRegExp(part)).join("");
-  const version = rest.length > 0 ? "([0-9A-Za-z][0-9A-Za-z.-]*)" : "";
+  // A template without {version} is one fixed address (an RFC): it matches only itself.
+  const version = rest.length > 0 ? "([0-9A-Za-z][0-9A-Za-z.-]*)" : "()";
   return new RegExp(`^${escapeRegExp(first)}${version}${tail}$`);
 }
 
@@ -288,7 +353,8 @@ export function resolveSupportsId(id: string): DeclaredStandard {
   }
   const normalised = normaliseUri(value);
   for (const { family, pattern } of PATTERNS) {
-    const version = normalised.match(pattern)?.[1];
+    const match = normalised.match(pattern);
+    const version = match ? match[1] || (family.uriTemplate?.includes("{version}") ? "" : family.versions[0]) : "";
     if (version) {
       return { kind: family.versions.includes(version) ? "known" : "unlisted-version", id: value, family, version };
     }

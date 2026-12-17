@@ -96,3 +96,13 @@ describe("checkStandards with GraphQL and AsyncAPI", () => {
     expect(result.evidence).toContain("Not in the registry: https://example.org/my-standard/1.0");
   });
 });
+
+describe("Forum Standaardisatie email, transport and identity standards", () => {
+  it("resolves the RFC and OASIS addresses and leaves CloudEvents at URI to agree", () => {
+    expect(resolveSupportsId("https://www.rfc-editor.org/rfc/rfc7489")).toMatchObject({ kind: "known", version: "RFC7489" });
+    expect(resolveSupportsId("https://www.rfc-editor.org/rfc/rfc6797")).toMatchObject({ kind: "known", version: "RFC6797" });
+    expect(resolveSupportsId("https://docs.oasis-open.org/security/saml/v2.0/")).toMatchObject({ kind: "known", version: "2.0" });
+    expect(resolveSupportsId("https://www.rfc-editor.org/rfc/rfc0001")).toMatchObject({ kind: "unknown" });
+    expect(STANDARD_FAMILIES.find((family) => family.id === "cloudevents")?.uriTemplate).toBeNull();
+  });
+});
