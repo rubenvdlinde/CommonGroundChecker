@@ -5,6 +5,84 @@
    "schemaVersion": 1,
    "runnerVersion": "1.3.0",
    "repoUrl": "https://github.com/ConductionNL/thematiq",
+   "ref": "refs/heads/main",
+   "requestedRef": "main",
+   "refReason": "requested with --ref main",
+   "runId": "50021654133",
+   "commit": "f06dbfcd2761b8251fe7838f7e1a893c8a164eed",
+   "measuredAt": "2026-12-17T09:34:31.082Z",
+   "notMeasured": "no endpoint of the generic read answered 2xx with JSON holding data (/index.php/apps/thematiq/api/v1/assistant-mark: HTTP 404, /index.php/apps/thematiq/api/v1/bell-count: HTTP 404, /index.php/apps/thematiq/api/v1/dark-logo: HTTP 404); nothing is seeded for a generic read, so the run would time errors or empty answers.",
+   "scenario": {
+    "id": "generic-openapi-get",
+    "version": "1",
+    "title": "Generic read (GET list endpoints from the OpenAPI file)",
+    "generic": true
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app thematiq from the checkout (composer install --no-dev), enabled with occ, rate limiter off",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": null,
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.3
+   },
+   "startupSeconds": 56,
+   "memory": null,
+   "operations": [],
+   "auth": "Nextcloud app password of admin, created once per run (HTTP Basic, OCS-APIRequest)"
+  },
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/thematiq",
    "ref": "main",
    "requestedRef": "1a2c431cdf2847d453befe971b2a082fb256a358",
    "refReason": "requested 1a2c431cdf2847d453befe971b2a082fb256a358, which this repository does not have (no branch, tag or commit of that name); measured instead the commit of its latest scan (main)",
