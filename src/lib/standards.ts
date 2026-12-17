@@ -32,6 +32,8 @@ export interface StandardFamily {
    * published version; recognises an implementation that gives its specification another title.
    */
   openApiResources?: string[];
+  /** The kind of interface document that implements the standard, found in a repository by its own files */
+  document?: "graphql" | "asyncapi";
   source: StandardSource;
 }
 
@@ -150,6 +152,32 @@ export const STANDARD_FAMILIES: StandardFamily[] = [
     versions: [],
     source: { title: "KOOP, DiWoo metadata standard", url: "https://standaarden.overheid.nl/diwoo/metadata" },
   },
+  {
+    id: "graphql",
+    name: "GraphQL",
+    group: "Open interface standards",
+    uriTemplate: "https://spec.graphql.org/{version}/",
+    versions: ["June2018", "October2021", "September2025"],
+    document: "graphql",
+    source: { title: "GraphQL Foundation, GraphQL specification", url: "https://spec.graphql.org/" },
+  },
+  {
+    id: "asyncapi",
+    name: "AsyncAPI",
+    group: "Open interface standards",
+    uriTemplate: "https://www.asyncapi.com/docs/reference/specification/v{version}",
+    versions: ["2.6.0", "3.0.0"],
+    document: "asyncapi",
+    source: { title: "AsyncAPI Initiative, AsyncAPI specification", url: "https://www.asyncapi.com/docs/reference/specification/latest" },
+  },
+  {
+    id: "openapi-specification",
+    name: "OpenAPI Specification",
+    group: "Open interface standards",
+    uriTemplate: "https://spec.openapis.org/oas/v{version}",
+    versions: ["3.0.3", "3.1.0", "3.1.1"],
+    source: { title: "OpenAPI Initiative, OpenAPI Specification", url: "https://spec.openapis.org/oas/" },
+  },
 ];
 
 /** The aliases of the publiccode.yml standard's alias list that the reference parser accepts. */
@@ -190,7 +218,8 @@ function normaliseUri(value: string): string {
 
 function templatePattern(template: string): RegExp {
   const [before, after] = normaliseUri(template).split("{version}");
-  return new RegExp(`^${escapeRegExp(before)}([0-9][0-9A-Za-z.-]*)${escapeRegExp(after ?? "")}$`);
+  // A version starts with a digit (3.0.0) or names an edition (GraphQL's October2021).
+  return new RegExp(`^${escapeRegExp(before)}([0-9A-Za-z][0-9A-Za-z.-]*)${escapeRegExp(after ?? "")}$`);
 }
 
 const PATTERNS = STANDARD_FAMILIES.filter((family) => family.uriTemplate).map((family) => ({
@@ -257,8 +286,8 @@ export interface FoundStandard {
   /** `info.version` of the file; for a specification matched by its paths, the implementation may number it its own way */
   version: string | null;
   file: string;
-  /** Matched by the official `info.title`, or by the standard's top-level resources */
-  method: "title" | "paths";
+  /** Matched by the official `info.title`, by the standard's top-level resources, or by the document's own kind */
+  method: "title" | "paths" | "document";
 }
 
 /**
@@ -305,6 +334,36 @@ export function matchOpenApiDocument(parsed: unknown, file: string): FoundStanda
   ).map((family) => ({ family, version, file, method: "paths" as const }));
 }
 
+/** GraphQL schema files in a repository tree: *.graphql, *.graphqls, or an introspection result named schema.json next to them. */
+export function findGraphQlFiles(tree: string[]): string[] {
+  return tree.filter((path) => /\.(graphql|graphqls)$/i.test(path));
+}
+
+/** AsyncAPI documents in a repository tree, by their conventional file name. */
+export function findAsyncApiFiles(tree: string[]): string[] {
+  return tree.filter((path) => /(^|\/)asyncapi\.(ya?ml|json)$/i.test(path));
+}
+
+function familyOfDocument(kind: "graphql" | "asyncapi"): StandardFamily | undefined {
+  return STANDARD_FAMILIES.find((family) => family.document === kind);
+}
+
+/** An AsyncAPI document found in the repository, with the version its `asyncapi` field states. */
+export function matchAsyncApiDocument(parsed: unknown, file: string): FoundStandard[] {
+  const family = familyOfDocument("asyncapi");
+  if (!family || !parsed || typeof parsed !== "object" || Array.isArray(parsed)) return [];
+  const field = (parsed as Record<string, unknown>).asyncapi;
+  if (typeof field !== "string" && typeof field !== "number") return [];
+  const version = String(field).trim() || null;
+  return [{ family, version, file, method: "document" }];
+}
+
+/** A GraphQL schema file found in the repository; GraphQL states no version in the schema. */
+export function matchGraphQlFile(file: string): FoundStandard[] {
+  const family = familyOfDocument("graphql");
+  return family ? [{ family, version: null, file, method: "document" }] : [];
+}
+
 export interface StandardsCrossCheck {
   /** Declared, and an OpenAPI file of the same standard and version is in the repository */
   declaredAndFound: Array<{ declared: DeclaredStandard; found: FoundStandard }>;
@@ -321,10 +380,12 @@ export interface StandardsCrossCheck {
 export function crossCheckStandards(declared: DeclaredStandard[], found: FoundStandard[]): StandardsCrossCheck {
   const versioned = declared.filter(
     (item): item is Extract<DeclaredStandard, { family: StandardFamily }> =>
-      (item.kind === "known" || item.kind === "unlisted-version") && (item.family.openApiTitles ?? []).length > 0
+      (item.kind === "known" || item.kind === "unlisted-version") &&
+      ((item.family.openApiTitles ?? []).length > 0 || item.family.document !== undefined)
   );
+  // A GraphQL schema states no version, so any found schema matches a declared GraphQL edition.
   const sameVersion = (item: (typeof versioned)[number], spec: FoundStandard) =>
-    spec.family.id === item.family.id && spec.version === item.version;
+    spec.family.id === item.family.id && (spec.version === item.version || (spec.version === null && item.family.document === "graphql"));
 
   const declaredAndFound = versioned.flatMap((item) => {
     const spec = found.find((candidate) => sameVersion(item, candidate));

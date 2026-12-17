@@ -49,11 +49,22 @@ Replace `{version}` in the `supports` id with one of the versions. Every URI was
 | Digikoppeling ebMS2 (Digikoppeling) | `https://gitdocumentatie.logius.nl/publicatie/dk/ebms/{version}/` | 3.3.1, 3.3.2 | [Logius, Digikoppeling](https://www.forumstandaardisatie.nl/open-standaarden/digikoppeling) |
 | Digikoppeling Grote Berichten (Digikoppeling) | `https://gitdocumentatie.logius.nl/publicatie/dk/gb/{version}/` | 3.8.1 | [Logius, Digikoppeling](https://www.forumstandaardisatie.nl/open-standaarden/digikoppeling) |
 | StUF | `http://www.egem.nl/StUF/StUF{version}` | 0301 | [VNG Realisatie, StUF 03.01](https://vng-realisatie.github.io/StUF-onderlaag/301-familie) |
+| GraphQL (Open interface standards) | `https://spec.graphql.org/{version}/` | June2018, October2021, September2025 | [GraphQL Foundation, GraphQL specification](https://spec.graphql.org/) |
+| AsyncAPI (Open interface standards) | `https://www.asyncapi.com/docs/reference/specification/v{version}` | 2.6.0, 3.0.0 | [AsyncAPI Initiative, AsyncAPI specification](https://www.asyncapi.com/docs/reference/specification/latest) |
+| OpenAPI Specification (Open interface standards) | `https://spec.openapis.org/oas/v{version}` | 3.0.3, 3.1.0, 3.1.1 | [OpenAPI Initiative, OpenAPI Specification](https://spec.openapis.org/oas/) |
 | BRP API Personen (Haal Centraal) | URI to agree | RvIG publishes one specification page for all versions. The versions are only named in the release notes. | [RvIG, BRP API Personen](https://developer.rvig.nl/brp-api/personen/specificatie/) |
 | Objects API | URI to agree | Published as git tags of the open-object repository. The API version (info.version) differs from the release tag. | [Maykin Media, Open Object](https://github.com/maykinmedia/open-object) |
 | Objecttypes API | URI to agree | Published as git tags of the objecttypes-api repository. The API version (info.version) differs from the release tag. | [Maykin Media, Objecttypes API](https://github.com/maykinmedia/objecttypes-api) |
 | DigiD | URI to agree | Logius publishes the koppelvlak specification on a page without a version in its URI. | [Logius, Koppelvlakspecificatie DigiD SAML authenticatie](https://www.logius.nl/onze-dienstverlening/toegang/digid/documentatie/koppelvlakspecificatie-digid-saml-authenticatie) |
 | eHerkenning | URI to agree | The afsprakenstelsel names its versions (for example AS1.24e) on pages without a version in their URI. | [Afsprakenstelsel Elektronische Toegangsdiensten, release informatie](https://afsprakenstelsel.etoegang.nl/Startpagina/as/release-informatie) |
+
+The open interface standards were checked at their publishers on 17 December 2026. A GraphQL edition is named by its date (October2021), an AsyncAPI or OpenAPI version by its number. The checker finds GraphQL schemas (`*.graphql`, `*.graphqls`) and AsyncAPI documents (`asyncapi.yaml`, `asyncapi.yml`, `asyncapi.json`) in the repository. An AsyncAPI document states its version in its `asyncapi` field. A GraphQL schema states none, so the checker reports it as GraphQL (no version), and any GraphQL edition you declare counts as found.
+
+```yaml
+supports:
+  - id: "https://spec.graphql.org/October2021/"
+  - id: "https://www.asyncapi.com/docs/reference/specification/v3.0.0"
+```
 
 Notes on the sources:
 

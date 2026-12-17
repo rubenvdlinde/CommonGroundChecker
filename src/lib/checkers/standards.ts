@@ -6,6 +6,10 @@ import { findOpenApiFiles } from "./openapi";
 import {
   crossCheckStandards,
   describeDeclaredStandard,
+  findAsyncApiFiles,
+  findGraphQlFiles,
+  matchAsyncApiDocument,
+  matchGraphQlFile,
   matchOpenApiDocument,
   readSupportsIds,
   resolveSupportsId,
@@ -20,7 +24,7 @@ const BASE = {
   id: "standards",
   title: "Supported standards",
   description:
-    "The standards and versions the component declares in publiccode.yml under supports, compared with the OpenAPI files in the repository. Informative: it does not count in any rating.",
+    "The standards and versions the component declares in publiccode.yml under supports, compared with the OpenAPI, AsyncAPI and GraphQL files in the repository. Informative: it does not count in any rating.",
   referenceUrl: "https://publiccodeyml.github.io/v0/schema.core.html#key-supports",
 } as const;
 
@@ -51,13 +55,21 @@ async function readFoundStandards(
   const files = [...new Set([...provided, ...findOpenApiFiles(tree)])].slice(0, MAX_OPENAPI_FILES);
 
   const found: FoundStandard[] = [];
-  for (const file of files) {
-    for (const match of matchOpenApiDocument(parseYaml(await context.provider.getFileContent(context, file)), file)) {
+  const add = (matches: FoundStandard[]) => {
+    for (const match of matches) {
       if (!found.some((other) => other.family.id === match.family.id && other.version === match.version)) {
         found.push(match);
       }
     }
+  };
+  for (const file of files) {
+    add(matchOpenApiDocument(parseYaml(await context.provider.getFileContent(context, file)), file));
   }
+  for (const file of findAsyncApiFiles(tree).slice(0, MAX_OPENAPI_FILES)) {
+    add(matchAsyncApiDocument(parseYaml(await context.provider.getFileContent(context, file)), file));
+  }
+  // A GraphQL schema states no version: one file is enough to report it, without reading it.
+  add(findGraphQlFiles(tree).slice(0, 1).flatMap(matchGraphQlFile));
   return found;
 }
 
