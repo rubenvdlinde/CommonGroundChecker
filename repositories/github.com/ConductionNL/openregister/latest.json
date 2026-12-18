@@ -59,28 +59,28 @@
   "scannedRefKind": "branch",
   "scannedCommit": "2c534f786b04c8cc64a325016173cf7f59a79359",
   "score": 88,
-  "rating": 4.8,
+  "rating": 4.5,
   "categoryRatings": {
-   "Governance": 5.5,
-   "Security": 4,
-   "Architecture": 5.5,
+   "Governance": 5,
+   "Security": 3.9,
+   "Architecture": 5,
    "Software Quality": 4.9,
-   "Deployment & Operations": 5.5,
+   "Deployment & Operations": 5.3,
    "Sovereignty (CSF)": 3.9,
    "Standard for Public Code": 3.5,
    "developer.overheid.nl": 5.5,
-   "Performance": null,
+   "Performance": 3.9,
    "AI readiness": 5.3
   },
   "aspectRatings": {
    "licensing": {
-    "rating": 5.4
+    "rating": 5
    },
    "ownership": {
-    "rating": 5.5
+    "rating": 5
    },
    "maintenance": {
-    "rating": 5.5
+    "rating": 5
    },
    "usage-and-ecosystem": {
     "rating": null
@@ -107,19 +107,19 @@
     "rating": null
    },
    "secrets": {
-    "rating": 5.5
+    "rating": 5
    },
    "secure-coding": {
     "rating": 3
    },
    "supply-chain": {
-    "rating": 4.8
+    "rating": 4.5
    },
    "api": {
-    "rating": 5.5
+    "rating": 5
    },
    "layering": {
-    "rating": 5.5
+    "rating": 5
    },
    "standards": {
     "rating": null
@@ -140,7 +140,7 @@
     "rating": 5
    },
    "testing": {
-    "rating": 5.3
+    "rating": 5
    },
    "documentation": {
     "rating": 4.7
@@ -154,7 +154,7 @@
     "expected": 3
    },
    "release-management": {
-    "rating": 5.5
+    "rating": 5
    },
    "sov-1": {
     "rating": 4.5
@@ -241,11 +241,14 @@
     "found": 1,
     "expected": 4
    },
-   "response-time": {
-    "rating": null
+   "grade": {
+    "rating": 3.9
    },
-   "error-rate": {
-    "rating": null
+   "response-time": {
+    "rating": 4.8
+   },
+   "load": {
+    "rating": 3
    },
    "resources": {
     "rating": null
@@ -8778,11 +8781,764 @@
    {
     "id": "performance",
     "title": "Performance benchmark",
-    "description": "Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1, 10, 50 and 100 virtual users, and a capacity figure. Rated on the p95 latency per operation at 10 virtual users and the share of failed requests up to that level; the heavier levels and the capacity are shown, not rated.",
+    "description": "Response time and load of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1, 10, 50 and 100 virtual users, and a capacity figure. Graded in stars on the p95 of each operation at 1 virtual user and the Apdex of every request at 10 virtual users, from the default setup only; the heavier levels and the capacity are shown, not graded.",
     "referenceUrl": "/docs/performance",
-    "status": "info",
-    "message": "Not measured: no benchmark has run for this repository yet.",
-    "evidence": [],
+    "status": "pass",
+    "rating": 3.9,
+    "starRating": 4,
+    "aspectRatings": {
+     "grade": 3.9,
+     "response-time": 4.8,
+     "load": 3
+    },
+    "message": "Grade 3.9 of 5. Scenario: OpenRegister objects API, 1000 objects. Response time 4.8 at 1 virtual user (list p95 47 ms, search p95 40 ms, read p95 42 ms, create p95 61 ms); load 3, Apdex 0.83 Fair at 10 virtual users; capacity 50 req/s, shown, not graded. Measured on commit ff73c7c, not the scanned commit.",
+    "evidence": [
+     "list at 1 virtual user: p95 47 ms, 5 stars",
+     "search at 1 virtual user: p95 40 ms, 5 stars",
+     "read at 1 virtual user: p95 42 ms, 5 stars",
+     "create at 1 virtual user: p95 61 ms, 4 stars",
+     "Load at 10 virtual users: Apdex 0.83 Fair, 3 stars",
+     "Stress at 50 virtual users, not graded: Apdex 0.18 Unacceptable",
+     "Stress at 100 virtual users, not graded: Apdex 0.03 Unacceptable",
+     "Capacity, not graded: 50 req/s, broke at 60 req/s"
+    ],
+    "performance": {
+     "schemaVersion": 1,
+     "runnerVersion": "1.3.0",
+     "repoUrl": "https://github.com/ConductionNL/openregister",
+     "ref": "refs/heads/main",
+     "requestedRef": "main",
+     "refReason": "requested with --ref main",
+     "runId": "50021654133",
+     "commit": "ff73c7c2afe0a2b90c6b95fbeab3d67ab440b165",
+     "measuredAt": "2026-12-17T09:34:29.833Z",
+     "notMeasured": null,
+     "scenario": {
+      "id": "openregister-objects",
+      "version": "1",
+      "title": "OpenRegister objects API",
+      "generic": false
+     },
+     "deployment": {
+      "path": "nextcloud-app",
+      "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app openregister from the checkout (composer install --no-dev), enabled with occ, rate limiter off; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+      "images": [
+       "nextcloud:34.0.6-apache",
+       "postgres:16.16-alpine",
+       "edoburu/pgbouncer:v1.26.1-p0",
+       "redis:7.4.9-alpine"
+      ]
+     },
+     "dataset": {
+      "objects": 1000,
+      "seed": "cgc-benchmark-1"
+     },
+     "limits": {
+      "cpus": 2,
+      "memoryMb": 2048
+     },
+     "load": {
+      "warmupSeconds": 30,
+      "durationSeconds": 60,
+      "vus": [
+       1,
+       10,
+       50,
+       100
+      ],
+      "capacity": {
+       "steps": [
+        4,
+        8,
+        12,
+        16,
+        24,
+        32,
+        40,
+        50,
+        60,
+        80,
+        100,
+        120,
+        160,
+        200,
+        240,
+        320,
+        400
+       ],
+       "stepSeconds": 30
+      }
+     },
+     "machine": {
+      "cpuModel": "Neoverse-N2",
+      "cpus": 4,
+      "memoryMb": 15941,
+      "os": "Linux 7.0.0-1020-azure",
+      "docker": "28.0.4",
+      "k6": "1.4.2",
+      "loadAverage": 0.9
+     },
+     "startupSeconds": 62,
+     "memory": {
+      "atRestMb": 518,
+      "underLoadMb": 2013
+     },
+     "operations": [
+      {
+       "operation": "list",
+       "vus": 1,
+       "requests": 342,
+       "throughput": 5.7,
+       "errorRate": 0,
+       "p50Ms": 42.2,
+       "p95Ms": 46.7,
+       "p99Ms": 52.3
+      },
+      {
+       "operation": "search",
+       "vus": 1,
+       "requests": 342,
+       "throughput": 5.7,
+       "errorRate": 0,
+       "p50Ms": 36.9,
+       "p95Ms": 40.2,
+       "p99Ms": 44.9
+      },
+      {
+       "operation": "read",
+       "vus": 1,
+       "requests": 342,
+       "throughput": 5.7,
+       "errorRate": 0,
+       "p50Ms": 38.5,
+       "p95Ms": 42,
+       "p99Ms": 47.5
+      },
+      {
+       "operation": "create",
+       "vus": 1,
+       "requests": 342,
+       "throughput": 5.7,
+       "errorRate": 0,
+       "p50Ms": 54.4,
+       "p95Ms": 60.6,
+       "p99Ms": 69
+      },
+      {
+       "operation": "list",
+       "vus": 10,
+       "requests": 779,
+       "throughput": 12.98,
+       "errorRate": 0,
+       "p50Ms": 189.6,
+       "p95Ms": 218.8,
+       "p99Ms": 258.9
+      },
+      {
+       "operation": "search",
+       "vus": 10,
+       "requests": 779,
+       "throughput": 12.98,
+       "errorRate": 0,
+       "p50Ms": 171.6,
+       "p95Ms": 201,
+       "p99Ms": 235.4
+      },
+      {
+       "operation": "read",
+       "vus": 10,
+       "requests": 779,
+       "throughput": 12.98,
+       "errorRate": 0,
+       "p50Ms": 179.6,
+       "p95Ms": 206.3,
+       "p99Ms": 235.5
+      },
+      {
+       "operation": "create",
+       "vus": 10,
+       "requests": 779,
+       "throughput": 12.98,
+       "errorRate": 0,
+       "p50Ms": 250.9,
+       "p95Ms": 300.6,
+       "p99Ms": 349.9
+      },
+      {
+       "operation": "list",
+       "vus": 50,
+       "requests": 736,
+       "throughput": 12.27,
+       "errorRate": 0,
+       "p50Ms": 964.8,
+       "p95Ms": 1847.1,
+       "p99Ms": 5874.3
+      },
+      {
+       "operation": "search",
+       "vus": 50,
+       "requests": 736,
+       "throughput": 12.27,
+       "errorRate": 0,
+       "p50Ms": 853.7,
+       "p95Ms": 1513.7,
+       "p99Ms": 1670.2
+      },
+      {
+       "operation": "read",
+       "vus": 50,
+       "requests": 736,
+       "throughput": 12.27,
+       "errorRate": 0,
+       "p50Ms": 874.9,
+       "p95Ms": 1520.1,
+       "p99Ms": 1774.9
+      },
+      {
+       "operation": "create",
+       "vus": 50,
+       "requests": 736,
+       "throughput": 12.27,
+       "errorRate": 0,
+       "p50Ms": 1212.6,
+       "p95Ms": 2186.4,
+       "p99Ms": 2413.3
+      },
+      {
+       "operation": "list",
+       "vus": 100,
+       "requests": 753,
+       "throughput": 12.55,
+       "errorRate": 0,
+       "p50Ms": 2109.4,
+       "p95Ms": 3910.5,
+       "p99Ms": 9875.2
+      },
+      {
+       "operation": "search",
+       "vus": 100,
+       "requests": 753,
+       "throughput": 12.55,
+       "errorRate": 0,
+       "p50Ms": 1790.6,
+       "p95Ms": 2639.1,
+       "p99Ms": 3076.3
+      },
+      {
+       "operation": "read",
+       "vus": 100,
+       "requests": 753,
+       "throughput": 12.55,
+       "errorRate": 0,
+       "p50Ms": 1798.9,
+       "p95Ms": 2788.6,
+       "p99Ms": 3124.8
+      },
+      {
+       "operation": "create",
+       "vus": 100,
+       "requests": 753,
+       "throughput": 12.55,
+       "errorRate": 0,
+       "p50Ms": 2514.5,
+       "p95Ms": 3790.8,
+       "p99Ms": 4168.1
+      }
+     ],
+     "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+     "sessions": {
+      "beforeLoad": 1005,
+      "afterLoad": 3904
+     },
+     "levels": [
+      {
+       "phase": "vus1",
+       "requests": 1368,
+       "throughput": 22.8,
+       "errorRate": 0,
+       "p50Ms": 40.8,
+       "p95Ms": 56.6,
+       "p99Ms": 61.6,
+       "worstOperationP95Ms": 60.6,
+       "serverErrors": 0,
+       "clientErrors": 0,
+       "noResponse": 0,
+       "apdexCounts": {
+        "satisfied": 1368,
+        "tolerating": 0,
+        "frustrated": 0
+       },
+       "stability": {
+        "firstHalf": 22.3,
+        "secondHalf": 23.3,
+        "change": 0.045,
+        "unstable": false
+       },
+       "vus": 1,
+       "k6Cpu": {
+        "meanCores": 0.02,
+        "peakCores": 0.06,
+        "hostBusy": 0.272,
+        "suspect": false
+       }
+      },
+      {
+       "phase": "vus10",
+       "requests": 3116,
+       "throughput": 51.93,
+       "errorRate": 0,
+       "p50Ms": 188.6,
+       "p95Ms": 284.3,
+       "p99Ms": 303.8,
+       "worstOperationP95Ms": 300.6,
+       "serverErrors": 0,
+       "clientErrors": 0,
+       "noResponse": 0,
+       "apdexCounts": {
+        "satisfied": 2061,
+        "tolerating": 1055,
+        "frustrated": 0
+       },
+       "stability": {
+        "firstHalf": 51.27,
+        "secondHalf": 52.6,
+        "change": 0.026,
+        "unstable": false
+       },
+       "vus": 10,
+       "k6Cpu": {
+        "meanCores": 0.03,
+        "peakCores": 0.04,
+        "hostBusy": 0.614,
+        "suspect": false
+       }
+      },
+      {
+       "phase": "vus50",
+       "requests": 2944,
+       "throughput": 49.07,
+       "errorRate": 0,
+       "p50Ms": 961.7,
+       "p95Ms": 1850.2,
+       "p99Ms": 2591.3,
+       "worstOperationP95Ms": 2186.4,
+       "serverErrors": 0,
+       "clientErrors": 0,
+       "noResponse": 0,
+       "apdexCounts": {
+        "satisfied": 15,
+        "tolerating": 1012,
+        "frustrated": 1917
+       },
+       "stability": {
+        "firstHalf": 47.93,
+        "secondHalf": 50.2,
+        "change": 0.047,
+        "unstable": false
+       },
+       "vus": 50,
+       "k6Cpu": {
+        "meanCores": 0.03,
+        "peakCores": 0.03,
+        "hostBusy": 0.613,
+        "suspect": false
+       }
+      },
+      {
+       "phase": "vus100",
+       "requests": 3012,
+       "throughput": 50.2,
+       "errorRate": 0,
+       "p50Ms": 2025.3,
+       "p95Ms": 3495.5,
+       "p99Ms": 6511.7,
+       "worstOperationP95Ms": 3910.5,
+       "serverErrors": 0,
+       "clientErrors": 0,
+       "noResponse": 0,
+       "apdexCounts": {
+        "satisfied": 1,
+        "tolerating": 157,
+        "frustrated": 2854
+       },
+       "stability": {
+        "firstHalf": 48.23,
+        "secondHalf": 52.17,
+        "change": 0.082,
+        "unstable": false
+       },
+       "vus": 100,
+       "k6Cpu": {
+        "meanCores": 0.03,
+        "peakCores": 0.04,
+        "hostBusy": 0.615,
+        "suspect": false
+       }
+      }
+     ],
+     "capacity": {
+      "reqPerSecond": 50,
+      "brokeAt": 60,
+      "broke": [
+       "p95",
+       "rate"
+      ],
+      "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+      "steps": [
+       {
+        "phase": "rate4",
+        "requests": 120,
+        "throughput": 4,
+        "errorRate": 0,
+        "p50Ms": 40.9,
+        "p95Ms": 57.5,
+        "p99Ms": 63.1,
+        "worstOperationP95Ms": 61.7,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 120,
+         "tolerating": 0,
+         "frustrated": 0
+        },
+        "stability": {
+         "firstHalf": 4,
+         "secondHalf": 4,
+         "change": 0,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.01,
+         "peakCores": 0.01,
+         "hostBusy": 0.065,
+         "suspect": false
+        },
+        "targetRate": 4,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate8",
+        "requests": 244,
+        "throughput": 8.13,
+        "errorRate": 0,
+        "p50Ms": 44.7,
+        "p95Ms": 62.5,
+        "p99Ms": 66.1,
+        "worstOperationP95Ms": 66.1,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 244,
+         "tolerating": 0,
+         "frustrated": 0
+        },
+        "stability": {
+         "firstHalf": 8,
+         "secondHalf": 8.27,
+         "change": 0.033,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.01,
+         "peakCores": 0.02,
+         "hostBusy": 0.12,
+         "suspect": false
+        },
+        "targetRate": 8,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate12",
+        "requests": 364,
+        "throughput": 12.13,
+        "errorRate": 0,
+        "p50Ms": 53.2,
+        "p95Ms": 83.2,
+        "p99Ms": 90.4,
+        "worstOperationP95Ms": 90.2,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 364,
+         "tolerating": 0,
+         "frustrated": 0
+        },
+        "stability": {
+         "firstHalf": 12,
+         "secondHalf": 12.27,
+         "change": 0.022,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.01,
+         "peakCores": 0.02,
+         "hostBusy": 0.185,
+         "suspect": false
+        },
+        "targetRate": 12,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate16",
+        "requests": 480,
+        "throughput": 16,
+        "errorRate": 0,
+        "p50Ms": 44.7,
+        "p95Ms": 61.2,
+        "p99Ms": 63.8,
+        "worstOperationP95Ms": 62.9,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 480,
+         "tolerating": 0,
+         "frustrated": 0
+        },
+        "stability": {
+         "firstHalf": 16,
+         "secondHalf": 16,
+         "change": 0,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.02,
+         "peakCores": 0.02,
+         "hostBusy": 0.212,
+         "suspect": false
+        },
+        "targetRate": 16,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate24",
+        "requests": 724,
+        "throughput": 24.13,
+        "errorRate": 0,
+        "p50Ms": 46.6,
+        "p95Ms": 65.8,
+        "p99Ms": 74.4,
+        "worstOperationP95Ms": 69,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 722,
+         "tolerating": 2,
+         "frustrated": 0
+        },
+        "stability": {
+         "firstHalf": 24,
+         "secondHalf": 24.27,
+         "change": 0.011,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.03,
+         "peakCores": 0.03,
+         "hostBusy": 0.325,
+         "suspect": false
+        },
+        "targetRate": 24,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate32",
+        "requests": 964,
+        "throughput": 32.13,
+        "errorRate": 0,
+        "p50Ms": 43.3,
+        "p95Ms": 71.1,
+        "p99Ms": 144.7,
+        "worstOperationP95Ms": 82.3,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 957,
+         "tolerating": 4,
+         "frustrated": 3
+        },
+        "stability": {
+         "firstHalf": 32,
+         "secondHalf": 32.27,
+         "change": 0.008,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.03,
+         "peakCores": 0.04,
+         "hostBusy": 0.404,
+         "suspect": false
+        },
+        "targetRate": 32,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate40",
+        "requests": 1200,
+        "throughput": 40,
+        "errorRate": 0,
+        "p50Ms": 41.9,
+        "p95Ms": 119.1,
+        "p99Ms": 227.3,
+        "worstOperationP95Ms": 143.4,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 1175,
+         "tolerating": 20,
+         "frustrated": 5
+        },
+        "stability": {
+         "firstHalf": 39.93,
+         "secondHalf": 40.07,
+         "change": 0.003,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.03,
+         "peakCores": 0.04,
+         "hostBusy": 0.475,
+         "suspect": false
+        },
+        "targetRate": 40,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate50",
+        "requests": 1500,
+        "throughput": 50,
+        "errorRate": 0,
+        "p50Ms": 100.1,
+        "p95Ms": 387.9,
+        "p99Ms": 488.5,
+        "worstOperationP95Ms": 459.4,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 984,
+         "tolerating": 509,
+         "frustrated": 7
+        },
+        "stability": {
+         "firstHalf": 49.27,
+         "secondHalf": 50.73,
+         "change": 0.03,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.04,
+         "peakCores": 0.05,
+         "hostBusy": 0.583,
+         "suspect": false
+        },
+        "targetRate": 50,
+        "droppedIterations": 0,
+        "passed": true,
+        "broke": []
+       },
+       {
+        "phase": "rate60",
+        "requests": 1568,
+        "throughput": 52.27,
+        "errorRate": 0,
+        "p50Ms": 1004.3,
+        "p95Ms": 2164.6,
+        "p99Ms": 2882,
+        "worstOperationP95Ms": 2484.5,
+        "serverErrors": 0,
+        "clientErrors": 0,
+        "noResponse": 0,
+        "apdexCounts": {
+         "satisfied": 134,
+         "tolerating": 436,
+         "frustrated": 998
+        },
+        "stability": {
+         "firstHalf": 48.93,
+         "secondHalf": 55.6,
+         "change": 0.136,
+         "unstable": false
+        },
+        "k6Cpu": {
+         "meanCores": 0.03,
+         "peakCores": 0.05,
+         "hostBusy": 0.604,
+         "suspect": false
+        },
+        "targetRate": 60,
+        "droppedIterations": 59,
+        "passed": false,
+        "broke": [
+         "p95",
+         "rate"
+        ]
+       }
+      ]
+     },
+     "runLimits": {
+      "containers": [
+       {
+        "name": "benchmark-conductionnl-openregister-nextcloud",
+        "oomKilled": false,
+        "oomKillEvents": 0,
+        "restarts": 0,
+        "status": "running",
+        "exitCode": 0,
+        "stoppedDuringLoad": false
+       },
+       {
+        "name": "benchmark-conductionnl-openregister-pgbouncer",
+        "oomKilled": false,
+        "oomKillEvents": 0,
+        "restarts": 0,
+        "status": "running",
+        "exitCode": 0,
+        "stoppedDuringLoad": false
+       },
+       {
+        "name": "benchmark-conductionnl-openregister-redis",
+        "oomKilled": false,
+        "oomKillEvents": 0,
+        "restarts": 0,
+        "status": "running",
+        "exitCode": 0,
+        "stoppedDuringLoad": false
+       },
+       {
+        "name": "benchmark-conductionnl-openregister-db",
+        "oomKilled": false,
+        "oomKillEvents": 0,
+        "restarts": 0,
+        "status": "running",
+        "exitCode": 0,
+        "stoppedDuringLoad": false
+       }
+      ],
+      "logEvents": [],
+      "causes": []
+     }
+    },
     "requirementLevel": "recommended"
    }
   ],

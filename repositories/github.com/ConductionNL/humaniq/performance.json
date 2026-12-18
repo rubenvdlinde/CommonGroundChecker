@@ -1,0 +1,987 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/humaniq",
+   "ref": "refs/heads/main",
+   "refReason": "main: ConductionNL/humaniq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development",
+   "runId": "49113299215",
+   "commit": "f7e6c4b38f6709d8ce7e8eccbe8d90cf0605ac83",
+   "measuredAt": "2026-12-13T15:03:35.648Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app humaniq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1
+   },
+   "startupSeconds": 71,
+   "memory": {
+    "atRestMb": 597,
+    "underLoadMb": 2268
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 244,
+     "throughput": 4.07,
+     "errorRate": 0,
+     "p50Ms": 60.7,
+     "p95Ms": 62.8,
+     "p99Ms": 63.6
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 244,
+     "throughput": 4.07,
+     "errorRate": 0,
+     "p50Ms": 46.7,
+     "p95Ms": 48.9,
+     "p99Ms": 49.8
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 244,
+     "throughput": 4.07,
+     "errorRate": 0,
+     "p50Ms": 54.3,
+     "p95Ms": 57,
+     "p99Ms": 57.7
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 244,
+     "throughput": 4.07,
+     "errorRate": 0,
+     "p50Ms": 83.8,
+     "p95Ms": 87.1,
+     "p99Ms": 90.2
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 618,
+     "throughput": 10.3,
+     "errorRate": 0,
+     "p50Ms": 235.6,
+     "p95Ms": 290.6,
+     "p99Ms": 300.9
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 618,
+     "throughput": 10.3,
+     "errorRate": 0,
+     "p50Ms": 185.3,
+     "p95Ms": 221.7,
+     "p99Ms": 249.2
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 618,
+     "throughput": 10.3,
+     "errorRate": 0.003236245954692557,
+     "p50Ms": 220,
+     "p95Ms": 277.2,
+     "p99Ms": 292.6
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 618,
+     "throughput": 10.3,
+     "errorRate": 0,
+     "p50Ms": 324.5,
+     "p95Ms": 384.9,
+     "p99Ms": 402.1
+    },
+    {
+     "operation": "list",
+     "vus": 50,
+     "requests": 601,
+     "throughput": 10.02,
+     "errorRate": 0,
+     "p50Ms": 1283.7,
+     "p95Ms": 2531.2,
+     "p99Ms": 6768.7
+    },
+    {
+     "operation": "search",
+     "vus": 50,
+     "requests": 601,
+     "throughput": 10.02,
+     "errorRate": 0,
+     "p50Ms": 962,
+     "p95Ms": 1600.7,
+     "p99Ms": 1782.7
+    },
+    {
+     "operation": "read",
+     "vus": 50,
+     "requests": 601,
+     "throughput": 10.02,
+     "errorRate": 0.008319467554076539,
+     "p50Ms": 1101.4,
+     "p95Ms": 1804.8,
+     "p99Ms": 2075.7
+    },
+    {
+     "operation": "create",
+     "vus": 50,
+     "requests": 601,
+     "throughput": 10.02,
+     "errorRate": 0,
+     "p50Ms": 1478.9,
+     "p95Ms": 2570.3,
+     "p99Ms": 2784.2
+    },
+    {
+     "operation": "list",
+     "vus": 100,
+     "requests": 608,
+     "throughput": 10.13,
+     "errorRate": 0,
+     "p50Ms": 2694.6,
+     "p95Ms": 6022.7,
+     "p99Ms": 9761.5
+    },
+    {
+     "operation": "search",
+     "vus": 100,
+     "requests": 608,
+     "throughput": 10.13,
+     "errorRate": 0,
+     "p50Ms": 2145.6,
+     "p95Ms": 3345.9,
+     "p99Ms": 3814.4
+    },
+    {
+     "operation": "read",
+     "vus": 100,
+     "requests": 608,
+     "throughput": 10.13,
+     "errorRate": 0,
+     "p50Ms": 2301.2,
+     "p95Ms": 3774,
+     "p99Ms": 4327.3
+    },
+    {
+     "operation": "create",
+     "vus": 100,
+     "requests": 608,
+     "throughput": 10.13,
+     "errorRate": 0,
+     "p50Ms": 3178.2,
+     "p95Ms": 4895.3,
+     "p99Ms": 5892.7
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "humaniq",
+    "schema": "Employee",
+    "searchField": "lastName",
+    "config": "lib/Settings/humaniq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "AnnouncementConfirmation",
+      "reason": "required property announcementId is a reference to another object"
+     },
+     {
+      "schema": "job-application",
+      "reason": "required property vacancyId is a reference to another object"
+     },
+     {
+      "schema": "AssetAssignment",
+      "reason": "required property assetId is a reference to another object"
+     },
+     {
+      "schema": "AttendanceRecord",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "BhvCertificering",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "CalendarSubscription",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "CompAdjustment",
+      "reason": "required property contractId is a reference to another object"
+     },
+     {
+      "schema": "CostAllocation",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "DsrRequest",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "EmployeeCompetence",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "EmploymentContract",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "CommuteArrangement",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "RecurringAllowance",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Expense",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Formatieplaats",
+      "reason": "required property orgUnitId is a reference to another object"
+     },
+     {
+      "schema": "TrainingRecord",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "HrGeneratedDocument",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Interview",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "Jaaropgaaf",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "KeyResult",
+      "reason": "required property objectiveId is a reference to another object"
+     },
+     {
+      "schema": "LeaveBalance",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "LeaveRequest",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "LeaveTransaction",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Loonbeslag",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "NonWorkingTime",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Offboarding",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "EmployeeDocumentExtraction",
+      "reason": "required property onboardingId is a reference to another object"
+     },
+     {
+      "schema": "Onboarding",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "OrgAssignment",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "DeploymentPlan",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PayrollAdjustment",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PayrollGLPost",
+      "reason": "required property payrollRunId is a reference to another object"
+     },
+     {
+      "schema": "PayrollMutationReport",
+      "reason": "required property toRunId is a reference to another object"
+     },
+     {
+      "schema": "PayrollPaymentBatch",
+      "reason": "required property payrollRunId is a reference to another object"
+     },
+     {
+      "schema": "PayrollHandoff",
+      "reason": "required property period is a pattern"
+     },
+     {
+      "schema": "PayrollHandoffMutation",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "ThirdPartyPayment",
+      "reason": "required property payeeId is a reference to another object"
+     },
+     {
+      "schema": "Payslip",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PayslipLine",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PensionFiling",
+      "reason": "required property payrollRunId is a reference to another object"
+     },
+     {
+      "schema": "PensionParticipation",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PerformanceReview",
+      "reason": "required property cycleId is a reference to another object"
+     },
+     {
+      "schema": "PersonnelDocument",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "ReceiptExtraction",
+      "reason": "required property expenseId is a reference to another object"
+     },
+     {
+      "schema": "RightToWorkCheck",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Secondment",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "ResourceBooking",
+      "reason": "required property resourceId is a reference to another object"
+     },
+     {
+      "schema": "RosterAssignment",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "ScenarioMutation",
+      "reason": "required property scenarioId is a reference to another object"
+     },
+     {
+      "schema": "Shift",
+      "reason": "required property endTime is a pattern"
+     },
+     {
+      "schema": "EmployeeRelationsCase",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "SickLeaveCase",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "Timesheet",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "VacancyPosting",
+      "reason": "required property vacancyId is a reference to another object"
+     },
+     {
+      "schema": "CandidateEvaluation",
+      "reason": "required property applicationId is a reference to another object"
+     },
+     {
+      "schema": "Referral",
+      "reason": "required property vacancyId is a reference to another object"
+     },
+     {
+      "schema": "WntDisclosure",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "WorkingPattern",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "SurveyInvitation",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "SurveyResponse",
+      "reason": "required property surveyId is a reference to another object"
+     },
+     {
+      "schema": "SurveyResponseHold",
+      "reason": "required property surveyId is a reference to another object"
+     },
+     {
+      "schema": "WageTaxRemittance",
+      "reason": "required property filingId is a reference to another object"
+     },
+     {
+      "schema": "ReservationPayout",
+      "reason": "required property basisFrom is a pattern"
+     },
+     {
+      "schema": "IkbBudget",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "IkbSpendRequest",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "BenefitEntitlement",
+      "reason": "required property employeeId is a reference to another object"
+     },
+     {
+      "schema": "PayrollOpeningBalance",
+      "reason": "required property employeeId is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 3311
+   },
+   "levels": [
+    {
+     "phase": "vus1",
+     "requests": 976,
+     "throughput": 16.27,
+     "errorRate": 0,
+     "p50Ms": 57.6,
+     "p95Ms": 85.6,
+     "p99Ms": 87.3,
+     "worstOperationP95Ms": 87.1,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 976,
+      "tolerating": 0,
+      "frustrated": 0
+     },
+     "stability": {
+      "firstHalf": 16.3,
+      "secondHalf": 16.23,
+      "change": -0.004,
+      "unstable": false
+     },
+     "vus": 1,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.05,
+      "hostBusy": 0.266,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus10",
+     "requests": 2472,
+     "throughput": 41.2,
+     "errorRate": 0.0008090614886731392,
+     "p50Ms": 228.8,
+     "p95Ms": 365.6,
+     "p99Ms": 390.8,
+     "worstOperationP95Ms": 384.9,
+     "serverErrors": 2,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 653,
+      "tolerating": 1817,
+      "frustrated": 2
+     },
+     "stability": {
+      "firstHalf": 40.97,
+      "secondHalf": 41.43,
+      "change": 0.011,
+      "unstable": false
+     },
+     "vus": 10,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.07,
+      "hostBusy": 0.691,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus50",
+     "requests": 2404,
+     "throughput": 40.07,
+     "errorRate": 0.0020798668885191347,
+     "p50Ms": 1192.8,
+     "p95Ms": 2250.5,
+     "p99Ms": 4603.6,
+     "worstOperationP95Ms": 2570.3,
+     "serverErrors": 5,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 13,
+      "tolerating": 470,
+      "frustrated": 1921
+     },
+     "stability": {
+      "firstHalf": 38.97,
+      "secondHalf": 41.17,
+      "change": 0.056,
+      "unstable": false
+     },
+     "vus": 50,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.1,
+      "hostBusy": 0.684,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus100",
+     "requests": 2432,
+     "throughput": 40.53,
+     "errorRate": 0,
+     "p50Ms": 2472.6,
+     "p95Ms": 4492.4,
+     "p99Ms": 7166.5,
+     "worstOperationP95Ms": 6022.7,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 0,
+      "tolerating": 88,
+      "frustrated": 2344
+     },
+     "stability": {
+      "firstHalf": 38.7,
+      "secondHalf": 42.37,
+      "change": 0.095,
+      "unstable": false
+     },
+     "vus": 100,
+     "k6Cpu": {
+      "meanCores": 0.02,
+      "peakCores": 0.03,
+      "hostBusy": 0.681,
+      "suspect": false
+     }
+    }
+   ],
+   "capacity": {
+    "reqPerSecond": 40,
+    "brokeAt": 50,
+    "broke": [
+     "p95",
+     "rate"
+    ],
+    "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+    "steps": [
+     {
+      "phase": "rate4",
+      "requests": 124,
+      "throughput": 4.13,
+      "errorRate": 0,
+      "p50Ms": 61.1,
+      "p95Ms": 91.3,
+      "p99Ms": 94.7,
+      "worstOperationP95Ms": 94.2,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 124,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 4,
+       "secondHalf": 4.27,
+       "change": 0.067,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.086,
+       "suspect": false
+      },
+      "targetRate": 4,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate8",
+      "requests": 244,
+      "throughput": 8.13,
+      "errorRate": 0,
+      "p50Ms": 60.5,
+      "p95Ms": 88.5,
+      "p99Ms": 89.7,
+      "worstOperationP95Ms": 89.4,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 244,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 8,
+       "secondHalf": 8.27,
+       "change": 0.033,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.148,
+       "suspect": false
+      },
+      "targetRate": 8,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate12",
+      "requests": 364,
+      "throughput": 12.13,
+      "errorRate": 0,
+      "p50Ms": 64.2,
+      "p95Ms": 91.2,
+      "p99Ms": 92.2,
+      "worstOperationP95Ms": 92,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 364,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 12,
+       "secondHalf": 12.27,
+       "change": 0.022,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.22,
+       "suspect": false
+      },
+      "targetRate": 12,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate16",
+      "requests": 484,
+      "throughput": 16.13,
+      "errorRate": 0,
+      "p50Ms": 61.2,
+      "p95Ms": 91.8,
+      "p99Ms": 94.3,
+      "worstOperationP95Ms": 94,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 484,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 16,
+       "secondHalf": 16.27,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.02,
+       "hostBusy": 0.283,
+       "suspect": false
+      },
+      "targetRate": 16,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate24",
+      "requests": 720,
+      "throughput": 24,
+      "errorRate": 0,
+      "p50Ms": 61.7,
+      "p95Ms": 92.7,
+      "p99Ms": 98.7,
+      "worstOperationP95Ms": 95.2,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 718,
+       "tolerating": 0,
+       "frustrated": 2
+      },
+      "stability": {
+       "firstHalf": 23.93,
+       "secondHalf": 24.07,
+       "change": 0.006,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.03,
+       "hostBusy": 0.424,
+       "suspect": false
+      },
+      "targetRate": 24,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate32",
+      "requests": 960,
+      "throughput": 32,
+      "errorRate": 0,
+      "p50Ms": 63.2,
+      "p95Ms": 136.6,
+      "p99Ms": 241.5,
+      "worstOperationP95Ms": 196.7,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 939,
+       "tolerating": 16,
+       "frustrated": 5
+      },
+      "stability": {
+       "firstHalf": 31.93,
+       "secondHalf": 32.07,
+       "change": 0.004,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.04,
+       "hostBusy": 0.552,
+       "suspect": false
+      },
+      "targetRate": 32,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate40",
+      "requests": 1196,
+      "throughput": 39.87,
+      "errorRate": 0,
+      "p50Ms": 387.7,
+      "p95Ms": 631,
+      "p99Ms": 714.3,
+      "worstOperationP95Ms": 698.8,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 110,
+       "tolerating": 1078,
+       "frustrated": 8
+      },
+      "stability": {
+       "firstHalf": 38.6,
+       "secondHalf": 41.13,
+       "change": 0.066,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.04,
+       "hostBusy": 0.679,
+       "suspect": false
+      },
+      "targetRate": 40,
+      "droppedIterations": 2,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate50",
+      "requests": 1264,
+      "throughput": 42.13,
+      "errorRate": 0,
+      "p50Ms": 1144.5,
+      "p95Ms": 2757,
+      "p99Ms": 3471.9,
+      "worstOperationP95Ms": 3190.2,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 91,
+       "tolerating": 275,
+       "frustrated": 898
+      },
+      "stability": {
+       "firstHalf": 39.07,
+       "secondHalf": 45.2,
+       "change": 0.157,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.04,
+       "peakCores": 0.06,
+       "hostBusy": 0.675,
+       "suspect": false
+      },
+      "targetRate": 50,
+      "droppedIterations": 60,
+      "passed": false,
+      "broke": [
+       "p95",
+       "rate"
+      ]
+     }
+    ]
+   },
+   "runLimits": {
+    "containers": [
+     {
+      "name": "benchmark-conductionnl-humaniq-nextcloud",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-humaniq-pgbouncer",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-humaniq-db",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-humaniq-redis",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     }
+    ],
+    "logEvents": [],
+    "causes": [
+     "2 5xx response(s) at 10 VUs",
+     "5 5xx response(s) at 50 VUs"
+    ]
+   }
+  }
+ ]
+}

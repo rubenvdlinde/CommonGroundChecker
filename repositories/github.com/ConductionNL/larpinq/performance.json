@@ -1,0 +1,799 @@
+{
+ "schemaVersion": 1,
+ "runs": [
+  {
+   "schemaVersion": 1,
+   "runnerVersion": "1.3.0",
+   "repoUrl": "https://github.com/ConductionNL/larpinq",
+   "ref": "refs/heads/main",
+   "refReason": "main: ConductionNL/larpinq develops on main (main-branch in ConductionNL/.github fleet-apps.json, ADR-122); its latest scan used development",
+   "runId": "49113299215",
+   "commit": "81428c7879934dd0b8e15fd6d10cff760b000a76",
+   "measuredAt": "2026-12-13T13:09:22.854Z",
+   "notMeasured": null,
+   "scenario": {
+    "id": "openregister-app-objects",
+    "version": "1",
+    "title": "OpenRegister objects API on the app's own register",
+    "generic": false
+   },
+   "deployment": {
+    "path": "nextcloud-app",
+    "detail": "nextcloud:34.0.6-apache with postgres:16.16-alpine, APCu local cache, Redis (redis:7.4.9-alpine) distributed cache and file locking, firstrunwizard disabled, PgBouncer (edoburu/pgbouncer:v1.26.1-p0) in front of Postgres, transaction pooling, max_prepared_statements 200, default_pool_size 20, OPcache 256 MB, max_accelerated_files 50000, interned strings 64 MB, app larpinq from the checkout (composer install --no-dev), enabled with occ, rate limiter off after openregister main 2fa5dca7fd8c; in effect, not tuned: Apache MPM prefork (StartServers 5, MinSpareServers 5, MaxSpareServers 10, MaxRequestWorkers 150, MaxConnectionsPerChild 0), PHP memory_limit 512M, PgBouncer pool_mode transaction, default_pool_size 20, min_pool_size 0, reserve_pool_size 0, max_client_conn 500, max_db_connections 0, max_user_connections 0, query_wait_timeout 120, Postgres max_connections 100",
+    "images": [
+     "nextcloud:34.0.6-apache",
+     "postgres:16.16-alpine",
+     "edoburu/pgbouncer:v1.26.1-p0",
+     "redis:7.4.9-alpine"
+    ]
+   },
+   "dataset": {
+    "objects": 1000,
+    "seed": "cgc-benchmark-1"
+   },
+   "limits": {
+    "cpus": 2,
+    "memoryMb": 2048
+   },
+   "load": {
+    "warmupSeconds": 30,
+    "durationSeconds": 60,
+    "vus": [
+     1,
+     10,
+     50,
+     100
+    ],
+    "capacity": {
+     "steps": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ],
+     "stepSeconds": 30
+    }
+   },
+   "machine": {
+    "cpuModel": "Neoverse-N2",
+    "cpus": 4,
+    "memoryMb": 15941,
+    "os": "Linux 7.0.0-1020-azure",
+    "docker": "28.0.4",
+    "k6": "1.4.2",
+    "loadAverage": 1.6
+   },
+   "startupSeconds": 59,
+   "memory": {
+    "atRestMb": 557,
+    "underLoadMb": 2203
+   },
+   "operations": [
+    {
+     "operation": "list",
+     "vus": 1,
+     "requests": 256,
+     "throughput": 4.27,
+     "errorRate": 0,
+     "p50Ms": 53.8,
+     "p95Ms": 64.8,
+     "p99Ms": 68.9
+    },
+    {
+     "operation": "search",
+     "vus": 1,
+     "requests": 256,
+     "throughput": 4.27,
+     "errorRate": 0,
+     "p50Ms": 44,
+     "p95Ms": 57.3,
+     "p99Ms": 60.6
+    },
+    {
+     "operation": "read",
+     "vus": 1,
+     "requests": 256,
+     "throughput": 4.27,
+     "errorRate": 0,
+     "p50Ms": 54.3,
+     "p95Ms": 66.7,
+     "p99Ms": 72.2
+    },
+    {
+     "operation": "create",
+     "vus": 1,
+     "requests": 256,
+     "throughput": 4.27,
+     "errorRate": 0,
+     "p50Ms": 75.9,
+     "p95Ms": 96.9,
+     "p99Ms": 111.8
+    },
+    {
+     "operation": "list",
+     "vus": 10,
+     "requests": 657,
+     "throughput": 10.95,
+     "errorRate": 0,
+     "p50Ms": 210.7,
+     "p95Ms": 265.4,
+     "p99Ms": 287
+    },
+    {
+     "operation": "search",
+     "vus": 10,
+     "requests": 657,
+     "throughput": 10.95,
+     "errorRate": 0,
+     "p50Ms": 178.3,
+     "p95Ms": 213,
+     "p99Ms": 252
+    },
+    {
+     "operation": "read",
+     "vus": 10,
+     "requests": 657,
+     "throughput": 10.95,
+     "errorRate": 0.0015220700152207,
+     "p50Ms": 218.3,
+     "p95Ms": 274.3,
+     "p99Ms": 290.1
+    },
+    {
+     "operation": "create",
+     "vus": 10,
+     "requests": 657,
+     "throughput": 10.95,
+     "errorRate": 0,
+     "p50Ms": 304.6,
+     "p95Ms": 370.3,
+     "p99Ms": 390.4
+    },
+    {
+     "operation": "list",
+     "vus": 50,
+     "requests": 585,
+     "throughput": 9.75,
+     "errorRate": 0,
+     "p50Ms": 1224.5,
+     "p95Ms": 2834.4,
+     "p99Ms": 6468.1
+    },
+    {
+     "operation": "search",
+     "vus": 50,
+     "requests": 585,
+     "throughput": 9.75,
+     "errorRate": 0,
+     "p50Ms": 1002.5,
+     "p95Ms": 1522.9,
+     "p99Ms": 2033.4
+    },
+    {
+     "operation": "read",
+     "vus": 50,
+     "requests": 585,
+     "throughput": 9.75,
+     "errorRate": 0.006837606837606838,
+     "p50Ms": 1238,
+     "p95Ms": 1980.4,
+     "p99Ms": 2705.6
+    },
+    {
+     "operation": "create",
+     "vus": 50,
+     "requests": 585,
+     "throughput": 9.75,
+     "errorRate": 0,
+     "p50Ms": 1660.6,
+     "p95Ms": 2523,
+     "p99Ms": 2954.4
+    },
+    {
+     "operation": "list",
+     "vus": 100,
+     "requests": 622,
+     "throughput": 10.37,
+     "errorRate": 0,
+     "p50Ms": 2564.5,
+     "p95Ms": 5314.7,
+     "p99Ms": 9370.2
+    },
+    {
+     "operation": "search",
+     "vus": 100,
+     "requests": 622,
+     "throughput": 10.37,
+     "errorRate": 0,
+     "p50Ms": 1990.2,
+     "p95Ms": 3210.3,
+     "p99Ms": 3685.7
+    },
+    {
+     "operation": "read",
+     "vus": 100,
+     "requests": 622,
+     "throughput": 10.37,
+     "errorRate": 0,
+     "p50Ms": 2379.7,
+     "p95Ms": 3772.9,
+     "p99Ms": 4071.3
+    },
+    {
+     "operation": "create",
+     "vus": 100,
+     "requests": 622,
+     "throughput": 10.37,
+     "errorRate": 0,
+     "p50Ms": 3130.2,
+     "p95Ms": 4946.3,
+     "p99Ms": 5592.2
+    }
+   ],
+   "auth": "OpenRegister JWT consumer cgc-benchmark (HS256 Bearer token, acting as admin), created once per run; setup calls use a Nextcloud app password",
+   "target": {
+    "register": "larpinq",
+    "schema": "larping_event",
+    "searchField": "name",
+    "config": "lib/Settings/larpinq_register.json",
+    "rule": "the schema of the app's main register with the most properties among those whose required properties the runner can generate (no reference to another object, no pattern) and that have a plain string property to search on; ties in the order the register lists its schemas; the next one when the app refuses a generated object",
+    "skippedSchemas": [
+     {
+      "schema": "character",
+      "reason": "required property ocName is a reference to another object"
+     },
+     {
+      "schema": "xpAward",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_character_field",
+      "reason": "required property key is a pattern"
+     },
+     {
+      "schema": "larping_faction_member",
+      "reason": "no plain string property to search on"
+     },
+     {
+      "schema": "larping_relationship",
+      "reason": "required property from is a reference to another object"
+     },
+     {
+      "schema": "larping_character_build",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_plot_part",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_help_message",
+      "reason": "required property question is a reference to another object"
+     },
+     {
+      "schema": "larping_event_message",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_attendance",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_casting_preference",
+      "reason": "required property character is a reference to another object"
+     },
+     {
+      "schema": "larping_crew_role",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_crew_assignment",
+      "reason": "required property crewRole is a reference to another object"
+     },
+     {
+      "schema": "larping_event_care_record",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_registration",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_ticket_type",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_registration_option",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_access_code",
+      "reason": "required property event is a reference to another object"
+     },
+     {
+      "schema": "larping_history_entry",
+      "reason": "required property setting is a reference to another object"
+     },
+     {
+      "schema": "larping_map_pin",
+      "reason": "required property map is a reference to another object"
+     }
+    ]
+   },
+   "sessions": {
+    "beforeLoad": 1007,
+    "afterLoad": 3372
+   },
+   "levels": [
+    {
+     "phase": "vus1",
+     "requests": 1024,
+     "throughput": 17.07,
+     "errorRate": 0,
+     "p50Ms": 54.3,
+     "p95Ms": 79.2,
+     "p99Ms": 99.9,
+     "worstOperationP95Ms": 96.9,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 1024,
+      "tolerating": 0,
+      "frustrated": 0
+     },
+     "stability": {
+      "firstHalf": 17.57,
+      "secondHalf": 16.57,
+      "change": -0.057,
+      "unstable": false
+     },
+     "vus": 1,
+     "k6Cpu": {
+      "meanCores": 0.01,
+      "peakCores": 0.02,
+      "hostBusy": 0.267,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus10",
+     "requests": 2628,
+     "throughput": 43.8,
+     "errorRate": 0.000380517503805175,
+     "p50Ms": 215.3,
+     "p95Ms": 333.5,
+     "p99Ms": 372.5,
+     "worstOperationP95Ms": 370.3,
+     "serverErrors": 1,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 910,
+      "tolerating": 1717,
+      "frustrated": 1
+     },
+     "stability": {
+      "firstHalf": 43.5,
+      "secondHalf": 44.1,
+      "change": 0.014,
+      "unstable": false
+     },
+     "vus": 10,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.08,
+      "hostBusy": 0.686,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus50",
+     "requests": 2340,
+     "throughput": 39,
+     "errorRate": 0.0017094017094017094,
+     "p50Ms": 1232.8,
+     "p95Ms": 2273.2,
+     "p99Ms": 4120.9,
+     "worstOperationP95Ms": 2834.4,
+     "serverErrors": 4,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 14,
+      "tolerating": 421,
+      "frustrated": 1905
+     },
+     "stability": {
+      "firstHalf": 36.6,
+      "secondHalf": 41.4,
+      "change": 0.131,
+      "unstable": false
+     },
+     "vus": 50,
+     "k6Cpu": {
+      "meanCores": 0.03,
+      "peakCores": 0.09,
+      "hostBusy": 0.815,
+      "suspect": false
+     }
+    },
+    {
+     "phase": "vus100",
+     "requests": 2488,
+     "throughput": 41.47,
+     "errorRate": 0,
+     "p50Ms": 2475.8,
+     "p95Ms": 4430.9,
+     "p99Ms": 6820.3,
+     "worstOperationP95Ms": 5314.7,
+     "serverErrors": 0,
+     "clientErrors": 0,
+     "noResponse": 0,
+     "apdexCounts": {
+      "satisfied": 0,
+      "tolerating": 115,
+      "frustrated": 2373
+     },
+     "stability": {
+      "firstHalf": 40.67,
+      "secondHalf": 42.27,
+      "change": 0.039,
+      "unstable": false
+     },
+     "vus": 100,
+     "k6Cpu": {
+      "meanCores": 0.02,
+      "peakCores": 0.06,
+      "hostBusy": 0.661,
+      "suspect": false
+     }
+    }
+   ],
+   "capacity": {
+    "reqPerSecond": 40,
+    "brokeAt": 50,
+    "broke": [
+     "p95",
+     "rate"
+    ],
+    "bar": "p95 of every operation under 1000 ms, under 1% errors, at least 95% of the target rate reached",
+    "steps": [
+     {
+      "phase": "rate4",
+      "requests": 124,
+      "throughput": 4.13,
+      "errorRate": 0,
+      "p50Ms": 57.9,
+      "p95Ms": 82.8,
+      "p99Ms": 88.7,
+      "worstOperationP95Ms": 86.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 124,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 4,
+       "secondHalf": 4.27,
+       "change": 0.067,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.082,
+       "suspect": false
+      },
+      "targetRate": 4,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate8",
+      "requests": 244,
+      "throughput": 8.13,
+      "errorRate": 0,
+      "p50Ms": 56.3,
+      "p95Ms": 79.2,
+      "p99Ms": 81.6,
+      "worstOperationP95Ms": 81.3,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 244,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 8,
+       "secondHalf": 8.27,
+       "change": 0.033,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.01,
+       "hostBusy": 0.139,
+       "suspect": false
+      },
+      "targetRate": 8,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate12",
+      "requests": 360,
+      "throughput": 12,
+      "errorRate": 0,
+      "p50Ms": 57.4,
+      "p95Ms": 82.1,
+      "p99Ms": 83.7,
+      "worstOperationP95Ms": 83.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 360,
+       "tolerating": 0,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 12,
+       "secondHalf": 12,
+       "change": 0,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.01,
+       "peakCores": 0.02,
+       "hostBusy": 0.201,
+       "suspect": false
+      },
+      "targetRate": 12,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate16",
+      "requests": 484,
+      "throughput": 16.13,
+      "errorRate": 0,
+      "p50Ms": 81.4,
+      "p95Ms": 154.2,
+      "p99Ms": 197.6,
+      "worstOperationP95Ms": 188.6,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 479,
+       "tolerating": 5,
+       "frustrated": 0
+      },
+      "stability": {
+       "firstHalf": 15.87,
+       "secondHalf": 16.4,
+       "change": 0.034,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.03,
+       "hostBusy": 0.392,
+       "suspect": false
+      },
+      "targetRate": 16,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate24",
+      "requests": 724,
+      "throughput": 24.13,
+      "errorRate": 0,
+      "p50Ms": 56.4,
+      "p95Ms": 85,
+      "p99Ms": 110.6,
+      "worstOperationP95Ms": 90.7,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 722,
+       "tolerating": 1,
+       "frustrated": 1
+      },
+      "stability": {
+       "firstHalf": 23.93,
+       "secondHalf": 24.33,
+       "change": 0.017,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.02,
+       "peakCores": 0.03,
+       "hostBusy": 0.39,
+       "suspect": false
+      },
+      "targetRate": 24,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate32",
+      "requests": 960,
+      "throughput": 32,
+      "errorRate": 0,
+      "p50Ms": 57,
+      "p95Ms": 97.5,
+      "p99Ms": 197.3,
+      "worstOperationP95Ms": 128.3,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 950,
+       "tolerating": 5,
+       "frustrated": 5
+      },
+      "stability": {
+       "firstHalf": 31.93,
+       "secondHalf": 32.07,
+       "change": 0.004,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.04,
+       "hostBusy": 0.509,
+       "suspect": false
+      },
+      "targetRate": 32,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate40",
+      "requests": 1204,
+      "throughput": 40.13,
+      "errorRate": 0,
+      "p50Ms": 66.2,
+      "p95Ms": 237,
+      "p99Ms": 401.2,
+      "worstOperationP95Ms": 310.5,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 1105,
+       "tolerating": 94,
+       "frustrated": 5
+      },
+      "stability": {
+       "firstHalf": 39.87,
+       "secondHalf": 40.4,
+       "change": 0.013,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.04,
+       "hostBusy": 0.655,
+       "suspect": false
+      },
+      "targetRate": 40,
+      "droppedIterations": 0,
+      "passed": true,
+      "broke": []
+     },
+     {
+      "phase": "rate50",
+      "requests": 1296,
+      "throughput": 43.2,
+      "errorRate": 0,
+      "p50Ms": 1063.5,
+      "p95Ms": 2414.8,
+      "p99Ms": 2975.2,
+      "worstOperationP95Ms": 2831.9,
+      "serverErrors": 0,
+      "clientErrors": 0,
+      "noResponse": 0,
+      "apdexCounts": {
+       "satisfied": 96,
+       "tolerating": 310,
+       "frustrated": 890
+      },
+      "stability": {
+       "firstHalf": 40,
+       "secondHalf": 46.4,
+       "change": 0.16,
+       "unstable": false
+      },
+      "k6Cpu": {
+       "meanCores": 0.03,
+       "peakCores": 0.06,
+       "hostBusy": 0.672,
+       "suspect": false
+      },
+      "targetRate": 50,
+      "droppedIterations": 52,
+      "passed": false,
+      "broke": [
+       "p95",
+       "rate"
+      ]
+     }
+    ]
+   },
+   "runLimits": {
+    "containers": [
+     {
+      "name": "benchmark-conductionnl-larpinq-nextcloud",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-larpinq-pgbouncer",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-larpinq-db",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     },
+     {
+      "name": "benchmark-conductionnl-larpinq-redis",
+      "oomKilled": false,
+      "oomKillEvents": 0,
+      "restarts": 0,
+      "status": "running",
+      "exitCode": 0,
+      "stoppedDuringLoad": false
+     }
+    ],
+    "logEvents": [],
+    "causes": [
+     "1 5xx response(s) at 10 VUs",
+     "4 5xx response(s) at 50 VUs"
+    ]
+   }
+  }
+ ]
+}
