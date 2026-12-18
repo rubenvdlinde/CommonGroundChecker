@@ -15,10 +15,10 @@ const measured = checkPerformance({ schemaVersion: 1, runs: [run()] }, { commit:
 const notMeasured = checkPerformance(null, { commit: "a".repeat(40), now: NOW });
 
 describe("performanceSummaryOf", () => {
-  it("keeps the rating, the p95 per operation at peak and the comparison key", () => {
+  it("keeps the grade, the p95 per operation at 1 user and the comparison key", () => {
     const summary = performanceSummaryOf([measured])!;
-    expect(summary.rating).toBe(4.1);
-    expect(summary.p95Ms).toEqual({ list: 100, search: 200, read: 500, create: 1000 });
+    expect(summary.rating).toBe(4.3);
+    expect(summary.p95Ms).toEqual({ list: 40, search: 80, read: 20, create: 90 });
     expect(summary.comparisonKey).toContain("zgw-zaken@1");
     expect(parsePerformanceSummary(JSON.parse(JSON.stringify(summary)))).toEqual(summary);
   });
@@ -69,6 +69,6 @@ describe("comparePerformance", () => {
   it("names no winner when the runs do not compare", () => {
     const other = { ...faster, comparisonKey: "other" };
     expect(comparePerformance(a, other).every((row) => row.winner === "not-comparable")).toBe(true);
-    expect(comparePerformance(a, null)[0]).toMatchObject({ a: 4.1, b: null, winner: "not-comparable" });
+    expect(comparePerformance(a, null)[0]).toMatchObject({ a: 4.3, b: null, winner: "not-comparable" });
   });
 });

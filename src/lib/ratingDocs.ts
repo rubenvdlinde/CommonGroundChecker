@@ -4,8 +4,9 @@ import { SFPC, SFPC_SOURCE } from "./frameworks/sfpc";
 import { SFPC_DOC_SLUG } from "./sfpc/docs";
 import { categoryWeightText } from "./criteria";
 import { DEFAULT_LIMITS } from "./performance/deployment";
-import { ERROR_RATE_ANCHORS, ERROR_RATE_WEIGHT, LATENCY_ANCHORS, RESPONSE_TIME_WEIGHT } from "./performance/rating";
-import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION, RATED_VUS } from "./performance/version";
+import { APDEX_BANDS, GRADE_SOURCES, LOAD_GRADE_VUS, RESPONSE_TIME_STARS, RESPONSE_TIME_VUS, STRESS_VUS } from "./performance/grade";
+import { APDEX_T_MS } from "./performance/matrix";
+import { DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "./performance/version";
 import {
   DEVELOPER_OVERHEID_CATEGORY,
   DEVELOPER_OVERHEID_DOC_SLUG,
@@ -678,47 +679,66 @@ export const AI_READINESS_DOC: RatingCategoryDoc = {
 /** The rating model per category, in the order the guide lists them. */
 const PERFORMANCE_SOURCES: DocSource[] = [
   { title: "Grafana k6, the load testing tool the benchmark runs", url: "https://grafana.com/docs/k6/latest/" },
-  {
-    title: "Jakob Nielsen, Response times: the 3 important limits",
-    url: "https://www.nngroup.com/articles/response-times-3-important-limits/",
-  },
+  GRADE_SOURCES.rail,
+  GRADE_SOURCES.nielsen,
+  GRADE_SOURCES.inp,
+  GRADE_SOURCES.apdex,
 ];
 
 const PERFORMANCE_COMMON = [
   `The component runs from its own deployment with ${DEFAULT_LIMITS.cpus} CPUs and ${DEFAULT_LIMITS.memoryMb} MB per service. ${DEFAULT_OBJECTS.toLocaleString("en-GB")} objects are created through its API first.`,
-  `k6 runs a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count, then ${DEFAULT_LOAD.durationSeconds} s at each of ${DEFAULT_LOAD.vus.join(", ")} virtual users. The levels above ${RATED_VUS} users and the capacity figure are shown, not rated.`,
+  `k6 runs a ${DEFAULT_LOAD.warmupSeconds} s warm-up that does not count, then ${DEFAULT_LOAD.durationSeconds} s at each of ${DEFAULT_LOAD.vus.join(", ")} virtual users. Only the default setup is graded: a run with a Nextcloud setting or a deployment variant such as the lean entry is shown beside it and never counts.`,
   "Only runs with the same scenario version, dataset, limits, load and runner version compare. A run of an earlier commit counts for 8 days, so a weekly run covers the nightly scans.",
 ];
+
+const RESPONSE_TIME_BANDS = [
+  ...RESPONSE_TIME_STARS.map((band) => `${band.maxMs} ms or less is ${band.stars} stars`),
+  `slower than ${RESPONSE_TIME_STARS[RESPONSE_TIME_STARS.length - 1].maxMs} ms is 0`,
+].join(", ");
+
+const APDEX_BAND_TEXT = APDEX_BANDS.map((band) => `${band.rating} ${band.min === 0 ? "below 0.50" : `from ${band.min.toFixed(2)}`} is ${band.stars}`).join(", ");
 
 export const PERFORMANCE_DOC: RatingCategoryDoc = {
   slug: "performance",
   title: "Performance",
-  summary: `Performance rates how fast a component answers under load, measured by a reproducible benchmark. Speed is a known problem in the Common Ground ecosystem, and a slow API slows every application built on it. The benchmark runs in a separate weekly job: it starts the component from its own deployment, creates the same dataset through its API and measures four operations with k6. Every component of a kind gets the same data, limits and load. The category counts for ${categoryWeightText("Performance")} of the overall rating, a proposal that can be changed. A component the runner cannot start is not measured: it shows the reason, and the other categories carry its overall rating. It is never counted as 0.`,
+  summary: `Performance grades how fast a component answers, measured by a reproducible benchmark. Speed is a known problem in the Common Ground ecosystem, and a slow API slows every application built on it. The benchmark runs in a separate weekly job: it starts the component from its own deployment, creates the same dataset through its API and measures the operations of its scenario with k6. Every component of a kind gets the same data, limits and load, on the same machine. The grade has two parts, response time and load, with fixed thresholds from public research and an industry standard. The category counts for ${categoryWeightText("Performance")} of the overall rating, a proposal that can be changed. A component the runner cannot start is not measured: it shows the reason, and the other categories carry its overall rating. It is never counted as 0. A benchmark that ran before the grade existed shows its figures without a grade.`,
   aspects: [
     {
-      id: "response-time",
-      title: "Response time",
-      meaning: `The p95 latency of list (paged), search, read one and create, at ${RATED_VUS} virtual users. The p95 is the time 95% of the requests stay under. Weight ${RESPONSE_TIME_WEIGHT} in the category.`,
+      id: "grade",
+      title: "Performance grade",
+      meaning: "The total: response time and load combined, from 0 to 5 stars. This is the rating of the Performance category.",
       criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}, scenario per standard API` }],
       rating: [
         ...PERFORMANCE_COMMON,
-        `Per operation: p95 of ${LATENCY_ANCHORS.map(([ms, rating]) => `${ms} ms gives ${rating}`).join(", ")}. Faster than the first is ${LATENCY_ANCHORS[0][1]}, slower than the last ${LATENCY_ANCHORS[LATENCY_ANCHORS.length - 1][1]}. In between the rating follows the logarithm of the latency.`,
-        "Why these lines: under 100 ms feels instant and 1 s is where a user loses the flow (Nielsen). Many API guidelines aim for 200 ms. The load of 10 users at once shows how the component holds up, not only how fast one request is.",
-        "The aspect is the mean of the operations.",
+        "The total is the mean of the response-time grade and the load grade, but at most the weaker of the two plus one star, so one weak part cannot hide behind a strong one.",
+        `The levels of ${STRESS_VUS.join(" and ")} virtual users and the capacity figure are shown next to the grade, not graded. The scenario the component was measured with is shown too: a component without a standard API gets a generic read of its list endpoints, which grades a list only.`,
       ],
       counted: true,
       sources: PERFORMANCE_SOURCES,
     },
     {
-      id: "error-rate",
-      title: "Error rate",
-      meaning: `The share of requests that failed, over the measured periods up to ${RATED_VUS} virtual users: a status of 400 or more, or no answer within 30 s. Weight ${ERROR_RATE_WEIGHT} in the category.`,
+      id: "response-time",
+      title: "Response time",
+      meaning: `The p95 of each operation at ${RESPONSE_TIME_VUS} virtual user, the time 95% of the requests stay under. With one user nothing waits in a queue, so it is the component's own time per request. Shown as a part of the grade.`,
+      criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}, scenario per standard API` }],
+      rating: [
+        `Per operation: ${RESPONSE_TIME_BANDS}.`,
+        "Why these lines: 50 ms is RAIL's budget for handling input, 100 ms is where a system feels instant (Miller, Card et al., Nielsen), 200 and 500 ms are the good and poor bounds of Core Web Vitals (INP), and 1 s is where a user loses the flow of thought (Nielsen).",
+        "The response-time grade is the mean of the operations' stars, at most the weakest operation plus one star.",
+      ],
+      counted: false,
+      sources: PERFORMANCE_SOURCES,
+    },
+    {
+      id: "load",
+      title: "Load",
+      meaning: `The Apdex of every request at ${LOAD_GRADE_VUS} virtual users, all operations together, with T = ${APDEX_T_MS} ms. A request is satisfied within T, tolerating within 4T and frustrated when slower or failed. Shown as a part of the grade.`,
       criteria: [{ checkId: "performance", name: "Performance benchmark", tool: `k6 ${K6_VERSION}` }],
       rating: [
-        `${ERROR_RATE_ANCHORS.map(([rate, rating]) => `${Math.round(rate * 1000) / 10}% gives ${rating}`).join(", ")}, linear in between.`,
-        "A component that answers fast but fails under load is not fast. One failed request in a thousand already costs a point.",
+        `The index is the satisfied requests plus half the tolerating ones, divided by all requests. Stars follow the Apdex specification's bands: ${APDEX_BAND_TEXT}.`,
+        `A failed request counts as frustrated whatever its time. A virtual user sends its next request at once, so ${STRESS_VUS.join(" and ")} users measure saturation of the ${DEFAULT_LIMITS.cpus}-CPU setup and are shown, not graded.`,
       ],
-      counted: true,
+      counted: false,
       sources: PERFORMANCE_SOURCES,
     },
     {

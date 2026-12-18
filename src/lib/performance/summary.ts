@@ -1,16 +1,16 @@
 import { PERFORMANCE_CHECK_ID } from "./check";
-import { ratedOperations } from "./matrix";
-import { comparisonKey, peakOperations } from "./rating";
+import { RESPONSE_TIME_VUS } from "./grade";
+import { comparisonKey } from "./rating";
 import type { BenchmarkOperation, BenchmarkRun } from "./types";
 
 /** What lists and compare show of a performance result. */
 export interface PerformanceSummary {
-  /** Rating from 0.5 to 5.5, or null when not measured */
+  /** The grade in stars (0 to 5), or null when not measured or not graded */
   rating: number | null;
   /** Why it was not measured, or null when it was */
   notMeasured: string | null;
   scenarioId: string | null;
-  /** p95 latency per operation at the level the rating reads (RATED_VUS) */
+  /** p95 latency per operation at the level the grade reads (RESPONSE_TIME_VUS) */
   p95Ms: Partial<Record<BenchmarkOperation, number>>;
   measuredAt: string | null;
   /** Runs with the same key compare like for like */
@@ -31,7 +31,7 @@ export function performanceSummaryOf(results: unknown): PerformanceSummary | nul
   const run = result.performance;
   const rated = typeof result.rating === "number";
   const p95Ms: Partial<Record<BenchmarkOperation, number>> = {};
-  if (rated && run) for (const stats of peakOperations(ratedOperations(run.operations))) p95Ms[stats.operation] = Math.round(stats.p95Ms);
+  if (rated && run) for (const stats of run.operations.filter((entry) => entry.vus === RESPONSE_TIME_VUS)) p95Ms[stats.operation] = Math.round(stats.p95Ms);
   return {
     rating: rated ? (result.rating as number) : null,
     notMeasured: rated ? null : String(result.message ?? "Not measured").replace(/^Not measured: /, ""),

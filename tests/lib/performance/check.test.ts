@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { addRun, checkPerformance, currentRun, mergePerformanceFiles, parsePerformanceFile } from "@/lib/performance/check";
 import { computeRatings, criterionRating } from "@/lib/ratings";
 import { DEFAULT_CRITERION_CONFIG_BY_CHECK_ID } from "@/lib/checkers/config";
-import { run, stats } from "./fixtures";
+import { level, run, stats } from "./fixtures";
 
 const NOW = new Date("2026-12-10T00:00:00Z");
 const COMMIT = "a".repeat(40);
@@ -17,26 +17,58 @@ describe("checkPerformance", () => {
 
   it("rates a run of the scanned commit", () => {
     const result = checkPerformance({ schemaVersion: 1, runs: [run()] }, { commit: COMMIT, now: NOW });
-    expect(result.rating).toBe(4.1);
+    expect(result.rating).toBe(4.3);
     expect(result.status).toBe("pass");
     expect(result.starRating).toBe(4);
-    expect(result.aspectRatings).toEqual({ "response-time": 3.6, "error-rate": 5.5 });
-    expect(result.message).toContain("list p95 100 ms");
+    expect(result.aspectRatings).toEqual({ grade: 4.3, "response-time": 4.5, load: 4 });
+    expect(result.message).toContain("Grade 4.3 of 5");
+    expect(result.message).toContain("list p95 40 ms");
+    expect(result.message).toContain("Apdex 0.88 Good at 10 virtual users");
     expect(result.performance?.commit).toBe(COMMIT);
   });
 
-  it("rates the level of 10 virtual users, also when heavier levels were measured", () => {
+  it("grades 1 and 10 virtual users and shows the heavier levels without grading them", () => {
     const heavy = run();
     heavy.operations.push(stats("list", 50, 5000, 0.5), stats("list", 100, 9000, 0.9));
     const result = checkPerformance({ schemaVersion: 1, runs: [heavy] }, { commit: COMMIT, now: NOW });
-    expect(result.rating).toBe(4.1);
-    expect(result.aspectRatings).toEqual({ "response-time": 3.6, "error-rate": 5.5 });
-    expect(result.message).toContain("10 virtual users");
+    expect(result.rating).toBe(4.3);
+    expect(result.aspectRatings).toEqual({ grade: 4.3, "response-time": 4.5, load: 4 });
+    expect(result.evidence).toContain("Stress at 50 virtual users, not graded: Apdex 0.25 Unacceptable");
+    expect(result.evidence).toContain("Stress at 100 virtual users, not graded: Apdex 0.13 Unacceptable");
+  });
+
+  it("names a generic scenario as such, with the operations it measured", () => {
+    const generic = run({
+      scenario: { id: "generic-openapi-get", version: "1", title: "Generic read", generic: true },
+      operations: [stats("list", 1, 40), stats("list", 10, 100)],
+    });
+    const result = checkPerformance({ schemaVersion: 1, runs: [generic] }, { commit: COMMIT, now: NOW });
+    expect(result.message).toContain("generic: no standard API, only the operations it can read (list)");
+  });
+
+  it("shows capacity without grading it", () => {
+    const capacity = { reqPerSecond: 50, brokeAt: 60, broke: ["p95" as const], bar: "bar", steps: [] };
+    const result = checkPerformance({ schemaVersion: 1, runs: [run({ capacity })] }, { commit: COMMIT, now: NOW });
+    expect(result.message).toContain("capacity 50 req/s, shown, not graded");
+    expect(result.evidence).toContain("Capacity, not graded: 50 req/s, broke at 60 req/s");
+    expect(result.rating).toBe(4.3);
+  });
+
+  it("shows a run from before the grade existed as not graded, without a crash", () => {
+    const before = run({ levels: undefined });
+    const result = checkPerformance({ schemaVersion: 1, runs: [before] }, { commit: COMMIT, now: NOW });
+    expect(result.status).toBe("info");
+    expect(result.rating).toBeUndefined();
+    expect(result.message).toMatch(/^Not graded: this benchmark ran before the grade existed/);
+    expect(result.performance).toBe(before);
+    expect(criterionRating(result)).toBeNull();
+    const noOperations = checkPerformance({ schemaVersion: 1, runs: [run({ levels: undefined, operations: [stats("list", 10, 100)] })] }, { commit: COMMIT, now: NOW });
+    expect(noOperations.message).toMatch(/^Not graded: the benchmark has no operation measured at 1 virtual user/);
   });
 
   it("keeps a run of another commit for eight days, and says so", () => {
     const other = checkPerformance({ schemaVersion: 1, runs: [run()] }, { commit: "b".repeat(40), now: NOW });
-    expect(other.rating).toBe(4.1);
+    expect(other.rating).toBe(4.3);
     expect(other.message).toContain("not the scanned commit");
     const old = checkPerformance(
       { schemaVersion: 1, runs: [run({ measuredAt: "2026-11-20T00:00:00Z" })] },
@@ -62,14 +94,19 @@ describe("checkPerformance", () => {
   });
 
   it("warns and fails on slow runs", () => {
-    const slow = (p95Ms: number, errorRate = 0) =>
+    const slow = (p95Ms: number, apdexCounts = { satisfied: 800, tolerating: 150, frustrated: 50 }) =>
       run({
-        operations: (["list", "search", "read", "create"] as const).map((operation) => ({ ...run().operations[2], operation, p95Ms, errorRate })),
+        operations: (["list", "search", "read", "create"] as const).map((operation) => stats(operation, 1, p95Ms)),
+        levels: [level(10, apdexCounts)],
       });
-    expect(checkPerformance({ schemaVersion: 1, runs: [slow(700)] }, { commit: COMMIT, now: NOW }).status).toBe("warn");
-    // Slow but without errors still warns: (0.5 x 3 + 5.5) / 4 = 1.75.
-    expect(checkPerformance({ schemaVersion: 1, runs: [slow(5000)] }, { commit: COMMIT, now: NOW }).status).toBe("warn");
-    expect(checkPerformance({ schemaVersion: 1, runs: [slow(5000, 0.2)] }, { commit: COMMIT, now: NOW }).status).toBe("fail");
+    // 1 star for response time and 4 for load: 2.5 capped at the weaker + 1 = 2, a warning.
+    const warn = checkPerformance({ schemaVersion: 1, runs: [slow(700)] }, { commit: COMMIT, now: NOW });
+    expect(warn.rating).toBe(2);
+    expect(warn.status).toBe("warn");
+    // 0 stars for response time and 1 for load: 0.5, a failure.
+    const fail = checkPerformance({ schemaVersion: 1, runs: [slow(5000, { satisfied: 0, tolerating: 0, frustrated: 100 })] }, { commit: COMMIT, now: NOW });
+    expect(fail.rating).toBe(0.5);
+    expect(fail.status).toBe("fail");
   });
 });
 
@@ -80,11 +117,11 @@ describe("the Performance category in the overall rating", () => {
   it("counts a measured benchmark with its weight", () => {
     const measured = checkPerformance({ schemaVersion: 1, runs: [run()] }, { commit: COMMIT, now: NOW });
     const ratings = computeRatings([other, measured], config);
-    expect(ratings.categoryRatings.Performance).toBe(4.1);
-    expect(ratings.aspectRatings["response-time"].rating).toBe(3.6);
-    expect(ratings.aspectRatings["error-rate"].rating).toBe(5.5);
-    // Governance 5.5 at 0.09, Performance 4.1 at 0.1
-    expect(ratings.rating).toBe(4.8);
+    expect(ratings.categoryRatings.Performance).toBe(4.3);
+    expect(ratings.aspectRatings.grade.rating).toBe(4.3);
+    expect(ratings.aspectRatings["response-time"].rating).toBe(4.5);
+    expect(ratings.aspectRatings.load.rating).toBe(4);
+    // Governance 5.5 at 0.09, Performance 4.3 at 0.1
   });
 
   it("leaves a component that is not measured out of the category, not at 0", () => {

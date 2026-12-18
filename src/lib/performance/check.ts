@@ -1,10 +1,10 @@
 import type { CheckResult } from "../types";
 import { ratingToStars } from "../stars";
-import { PASS_RATING, WARN_RATING, overallErrorRate, peakOperations, ratePerformance } from "./rating";
+import { LOAD_GRADE_VUS, RESPONSE_TIME_VUS, gradePerformance, type ApdexResult, type PerformanceGrade } from "./grade";
+import { PASS_RATING, WARN_RATING } from "./rating";
 import type { BenchmarkRun, PerformanceFile } from "./types";
-import { ratedOperations } from "./matrix";
 import { describeSetup, isDefaultSetup } from "./setup";
-import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, RATED_VUS } from "./version";
+import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS } from "./version";
 
 export const PERFORMANCE_CHECK_ID = "performance";
 
@@ -14,7 +14,7 @@ const BASE = {
   id: PERFORMANCE_CHECK_ID,
   title: "Performance benchmark",
   description:
-    `Response time and errors of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1, 10, 50 and 100 virtual users, and a capacity figure. Rated on the p95 latency per operation at ${RATED_VUS} virtual users and the share of failed requests up to that level; the heavier levels and the capacity are shown, not rated.`,
+    `Response time and load of the component's API under a reproducible load: the component started from its own deployment, a fixed dataset, fixed resource limits, 1, 10, 50 and 100 virtual users, and a capacity figure. Graded in stars on the p95 of each operation at ${RESPONSE_TIME_VUS} virtual user and the Apdex of every request at ${LOAD_GRADE_VUS} virtual users, from the default setup only; the heavier levels and the capacity are shown, not graded.`,
   referenceUrl: "/docs/performance",
 } as const;
 
@@ -83,31 +83,84 @@ export function checkPerformance(file: PerformanceFile | null | undefined, optio
     );
   }
 
-  // The rating reads the levels up to RATED_VUS; the heavier levels are shown, not rated.
-  const operations = ratedOperations(run.operations);
-  const rated = ratePerformance({ operations });
-  if (!rated) return notMeasured("the benchmark measured no operation.", run);
+  const grade = gradePerformance(run);
+  if (!grade || grade.overall === null) {
+    return {
+      ...BASE,
+      status: "info",
+      message: `Not graded: ${gradeGap(grade)}`,
+      evidence: [],
+      performance: run,
+    };
+  }
 
-  const peak = peakOperations(operations);
-  const status = rated.rating >= PASS_RATING ? "pass" : rated.rating >= WARN_RATING ? "warn" : "fail";
-  const scenario = run.scenario ? `${run.scenario.title}${run.scenario.generic ? " (generic)" : ""}` : "unknown scenario";
+  const overall = grade.overall;
+  const status = overall >= PASS_RATING ? "pass" : overall >= WARN_RATING ? "warn" : "fail";
   const commitNote = sameCommit ? "" : ` Measured on commit ${shortCommit(run.commit)}, not the scanned commit.`;
   return {
     ...BASE,
     status,
-    rating: rated.rating,
-    starRating: ratingToStars(rated.rating),
-    aspectRatings: { "response-time": rated.responseTime, "error-rate": rated.errorRate },
-    message:
-      `${scenario}, ${run.dataset?.objects ?? 0} objects, ${peak[0]?.vus ?? 0} virtual users: ` +
-      peak.map((stats) => `${stats.operation} p95 ${Math.round(stats.p95Ms)} ms`).join(", ") +
-      `; ${(overallErrorRate(operations) * 100).toFixed(2)}% of the requests up to ${RATED_VUS} virtual users failed.${commitNote}`,
-    evidence: peak.map(
-      (stats) =>
-        `${stats.operation}: p50 ${Math.round(stats.p50Ms)} ms, p95 ${Math.round(stats.p95Ms)} ms, p99 ${Math.round(stats.p99Ms)} ms, ${stats.throughput.toFixed(1)} req/s, ${(stats.errorRate * 100).toFixed(2)}% failed`
-    ),
+    rating: overall,
+    starRating: ratingToStars(overall),
+    aspectRatings: {
+      grade: overall,
+      "response-time": grade.responseTime ?? overall,
+      load: grade.load ?? overall,
+    },
+    message: `${gradeSentence(run, grade)}${commitNote}`,
+    evidence: gradeEvidence(run, grade),
     performance: run,
   };
+}
+
+/** Why a measured run has no grade: it lacks the operations at 1 user, or predates the Apdex levels. */
+function gradeGap(grade: PerformanceGrade | null): string {
+  if (!grade || grade.responseTime === null) {
+    return `the benchmark has no operation measured at ${RESPONSE_TIME_VUS} virtual user, so its figures are shown without a grade.`;
+  }
+  return `this benchmark ran before the grade existed (no Apdex at ${LOAD_GRADE_VUS} virtual users), so its figures are shown without a grade until the next benchmark.`;
+}
+
+function apdexText(result: ApdexResult | null): string {
+  return result ? `${result.index.toFixed(2)}${result.smallSample ? "*" : ""} ${result.rating}` : "no requests";
+}
+
+/** The scenario as the reader sees it: a generic read says it reads lists only. */
+export function scenarioText(run: BenchmarkRun): string {
+  if (!run.scenario) return "unknown scenario";
+  const measured = [...new Set(run.operations.map((stats) => stats.operation))].join(", ");
+  const generic = run.scenario.generic ? `, generic: no standard API, only the operations it can read (${measured})` : "";
+  return `${run.scenario.title}${generic}`;
+}
+
+/** The one-line result of a graded run. */
+function gradeSentence(run: BenchmarkRun, grade: PerformanceGrade): string {
+  const operations = Object.entries(grade.responseTimeByOperation)
+    .map(([operation, entry]) => `${operation} p95 ${Math.round(entry!.p95Ms)} ms`)
+    .join(", ");
+  const capacity = run.capacity
+    ? `; capacity ${run.capacity.reqPerSecond === null ? "none reached" : `${run.capacity.reqPerSecond} req/s`}, shown, not graded`
+    : "";
+  return (
+    `Grade ${grade.overall} of 5. Scenario: ${scenarioText(run)}, ${run.dataset?.objects ?? 0} objects. ` +
+    `Response time ${grade.responseTime} at ${RESPONSE_TIME_VUS} virtual user (${operations}); ` +
+    `load ${grade.load}, Apdex ${apdexText(grade.loadApdex)} at ${LOAD_GRADE_VUS} virtual users${capacity}.`
+  );
+}
+
+/** The graded and ungraded figures, one line each. */
+function gradeEvidence(run: BenchmarkRun, grade: PerformanceGrade): string[] {
+  const lines = Object.entries(grade.responseTimeByOperation).map(
+    ([operation, entry]) => `${operation} at ${RESPONSE_TIME_VUS} virtual user: p95 ${Math.round(entry!.p95Ms)} ms, ${entry!.stars} stars`
+  );
+  lines.push(`Load at ${LOAD_GRADE_VUS} virtual users: Apdex ${apdexText(grade.loadApdex)}, ${grade.load} stars`);
+  for (const entry of grade.stressApdex) lines.push(`Stress at ${entry.vus} virtual users, not graded: Apdex ${apdexText(entry.apdex)}`);
+  if (run.capacity) {
+    lines.push(
+      `Capacity, not graded: ${run.capacity.reqPerSecond === null ? "no step passed" : `${run.capacity.reqPerSecond} req/s`}${run.capacity.brokeAt === null ? "" : `, broke at ${run.capacity.brokeAt} req/s`}`
+    );
+  }
+  return lines;
 }
 
 /** Keeps the newest run per runner version, commit and setup, newest first, at most `keep` runs. */

@@ -1,7 +1,6 @@
 import { CATEGORY_ORDER, type CriteriaCategory } from "./criteria";
 import { CSF } from "./frameworks/csf";
 import { SFPC } from "./frameworks/sfpc";
-import { ERROR_RATE_WEIGHT, RESPONSE_TIME_WEIGHT } from "./performance/rating";
 import { DEVELOPER_OVERHEID_CATEGORY, RULE_CRITERION_IDS } from "./developerOverheid/rules";
 import { LAUNCH_CHECKLIST_CHECK_IDS } from "./checkers/launchChecklist";
 
@@ -190,16 +189,21 @@ export const ASPECT_MODEL: CategoryAspects[] = [
     category: "Performance",
     aspects: [
       {
+        id: "grade",
+        title: "Performance grade",
+        source: { type: "check-aspect", checkId: "performance", key: "grade" },
+      },
+      {
         id: "response-time",
         title: "Response time",
         source: { type: "check-aspect", checkId: "performance", key: "response-time" },
-        weight: RESPONSE_TIME_WEIGHT,
+        weight: 0,
       },
       {
-        id: "error-rate",
-        title: "Error rate",
-        source: { type: "check-aspect", checkId: "performance", key: "error-rate" },
-        weight: ERROR_RATE_WEIGHT,
+        id: "load",
+        title: "Load",
+        source: { type: "check-aspect", checkId: "performance", key: "load" },
+        weight: 0,
       },
       {
         id: "resources",

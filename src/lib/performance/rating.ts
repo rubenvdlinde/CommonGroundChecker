@@ -1,6 +1,13 @@
 import { describeNextcloudConfig } from "./nextcloudConfig";
 import type { BenchmarkOperation, BenchmarkRun, OperationStats } from "./types";
 
+/*
+ * The functions up to ratePerformance are the rating the published criterion
+ * used before the grade (grade.ts); they stay for reading older results and
+ * are no longer used for what the site publishes. comparisonKey and likeForLike
+ * below are still current.
+ */
+
 /**
  * p95 latency at the highest load (ms) and the rating it gets, fastest first.
  * Anchored on the response-time limits of Nielsen (0.1 s feels instant, 1 s

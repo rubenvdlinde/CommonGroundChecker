@@ -1427,14 +1427,30 @@ describe("runChecks", () => {
       setMandatoryScoring();
       const operations = (["list", "search", "read", "create"] as const).map((operation) => ({
         operation,
-        vus: 10,
+        vus: 1,
         requests: 600,
         throughput: 10,
         errorRate: 0,
         p50Ms: 50,
-        p95Ms: 200,
+        p95Ms: 100,
         p99Ms: 300,
       }));
+      const level10 = {
+        vus: 10,
+        phase: "vus10",
+        requests: 1000,
+        throughput: 16,
+        errorRate: 0,
+        p50Ms: 50,
+        p95Ms: 200,
+        p99Ms: 300,
+        worstOperationP95Ms: 200,
+        serverErrors: 0,
+        clientErrors: 0,
+        noResponse: 0,
+        apdexCounts: { satisfied: 1000, tolerating: 0, frustrated: 0 },
+        stability: { firstHalf: 16, secondHalf: 16, change: 0, unstable: false },
+      };
       const report = await runChecks("https://github.com/org/repo", {
         ref: "development",
         benchmarks: {
@@ -1457,14 +1473,15 @@ describe("runChecks", () => {
               startupSeconds: null,
               memory: null,
               operations,
+              levels: [level10],
             },
           ],
         },
       });
       const performance = report.results.find((result) => result.id === "performance");
-      // p95 200 ms rates 4.5 per operation; no errors rates 5.5: (4.5 x 3 + 5.5) / 4 = 4.75.
-      expect(performance?.rating).toBe(4.8);
-      expect(report.categoryRatings.Performance).toBe(4.8);
+      // p95 100 ms at 1 user is 4 stars per operation; every request within 200 ms at 10 users is an Apdex of 1, 5 stars: mean 4.5.
+      expect(performance?.rating).toBe(4.5);
+      expect(report.categoryRatings.Performance).toBe(4.5);
     });
 
     it("leaves Performance out of the rating without a benchmark", async () => {

@@ -3,7 +3,7 @@ import RatingBadge from "@/components/RatingBadge";
 import { formatDate } from "@/lib/dates";
 import { PERFORMANCE_CHECK_ID } from "@/lib/performance/check";
 import { PERFORMANCE_DOC_HREF } from "@/lib/performance/docs";
-import { latencyRating } from "@/lib/performance/rating";
+import { LOAD_GRADE_VUS, RESPONSE_TIME_VUS, STRESS_VUS, gradePerformance, responseTimeStars, type ApdexResult, type PerformanceGrade } from "@/lib/performance/grade";
 import type { BenchmarkRun, OperationStats } from "@/lib/performance/types";
 import type { CheckResult } from "@/lib/types";
 
@@ -27,8 +27,54 @@ function milliseconds(value: number): string {
   return `${Math.round(value)} ms`;
 }
 
-function OperationTable({ run }: { run: BenchmarkRun }) {
-  const peak = Math.max(...run.operations.map((stats) => stats.vus));
+function apdexText(result: ApdexResult | null): string {
+  return result ? `${result.index.toFixed(2)}${result.smallSample ? "*" : ""} ${result.rating}` : "no requests";
+}
+
+function GradeTable({ grade, run }: { grade: PerformanceGrade; run: BenchmarkRun }) {
+  const stress = grade.stressApdex.filter((entry) => entry.apdex !== null);
+  return (
+    <div className="space-y-2">
+      <div className="overflow-x-auto">
+        <table className="min-w-full text-xs">
+          <caption className="sr-only">The performance grade: response time, load and the total, in stars from 0 to 5</caption>
+          <thead>
+            <tr className="text-left text-gray-600">
+              <th scope="col" className="py-1 pr-3 font-semibold">Part</th>
+              <th scope="col" className="py-1 pr-3 font-semibold">Measured as</th>
+              <th scope="col" className="py-1 pr-3 font-semibold">Stars</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t border-gray-100">
+              <th scope="row" className="py-1 pr-3 text-left font-medium text-gray-800">Response time</th>
+              <td className="py-1 pr-3">p95 of each operation at {RESPONSE_TIME_VUS} virtual user</td>
+              <td className="py-1 pr-3">{grade.responseTime ?? "-"}</td>
+            </tr>
+            <tr className="border-t border-gray-100">
+              <th scope="row" className="py-1 pr-3 text-left font-medium text-gray-800">Load</th>
+              <td className="py-1 pr-3">
+                Apdex at {LOAD_GRADE_VUS} virtual users: {apdexText(grade.loadApdex)}
+              </td>
+              <td className="py-1 pr-3">{grade.load ?? "-"}</td>
+            </tr>
+            <tr className="border-t border-gray-100">
+              <th scope="row" className="py-1 pr-3 text-left font-semibold text-gray-900">Total</th>
+              <td className="py-1 pr-3">Mean of the two, at most the weaker plus one</td>
+              <td className="py-1 pr-3 font-semibold">{grade.overall ?? "-"}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="text-xs text-gray-700">
+        Shown, not graded: {stress.length > 0 ? stress.map((entry) => `Apdex at ${entry.vus} virtual users ${apdexText(entry.apdex)}`).join(", ") : `the levels of ${STRESS_VUS.join(" and ")} virtual users`}
+        {run.capacity ? `; capacity ${run.capacity.reqPerSecond === null ? "no step passed" : `${run.capacity.reqPerSecond} requests per second`}` : ""}.
+      </p>
+    </div>
+  );
+}
+
+function OperationTable({ run, graded }: { run: BenchmarkRun; graded: boolean }) {
   return (
     <div className="overflow-x-auto">
       <table className="min-w-full text-xs">
@@ -42,7 +88,7 @@ function OperationTable({ run }: { run: BenchmarkRun }) {
             <th scope="col" className="py-1 pr-3 font-semibold">p99</th>
             <th scope="col" className="py-1 pr-3 font-semibold">Requests per second</th>
             <th scope="col" className="py-1 pr-3 font-semibold">Failed</th>
-            <th scope="col" className="py-1 pr-3 font-semibold">Rating</th>
+            <th scope="col" className="py-1 pr-3 font-semibold">Stars</th>
           </tr>
         </thead>
         <tbody>
@@ -57,7 +103,7 @@ function OperationTable({ run }: { run: BenchmarkRun }) {
               <td className="py-1 pr-3">{milliseconds(stats.p99Ms)}</td>
               <td className="py-1 pr-3">{stats.throughput.toFixed(1)}</td>
               <td className="py-1 pr-3">{(stats.errorRate * 100).toFixed(2)}%</td>
-              <td className="py-1 pr-3">{stats.vus === peak ? latencyRating(stats.p95Ms).toFixed(1) : "Not rated"}</td>
+              <td className="py-1 pr-3">{graded && stats.vus === RESPONSE_TIME_VUS ? responseTimeStars(stats.p95Ms) : "Not graded"}</td>
             </tr>
           ))}
         </tbody>
@@ -102,6 +148,8 @@ export default function PerformanceSection({ results, rating }: { results: Check
   const result = results.find((item) => item.id === PERFORMANCE_CHECK_ID);
   const run = result?.performance;
   const measured = rating !== null && run && !run.notMeasured && run.operations.length > 0;
+  const grade = measured ? gradePerformance(run) : null;
+  const notGraded = !measured && run && !run.notMeasured && run.operations.length > 0;
   return (
     <section
       aria-labelledby="category-rating-performance"
@@ -124,12 +172,14 @@ export default function PerformanceSection({ results, rating }: { results: Check
             A component that is not measured keeps its rating from the other categories. Performance is left out, not
             counted as 0.
           </p>
+          {notGraded && <OperationTable run={run} graded={false} />}
           {run && <Conditions run={run} />}
         </>
       ) : (
         <>
           <p className="text-sm text-gray-800">{result.message}</p>
-          <OperationTable run={run} />
+          {grade && <GradeTable grade={grade} run={run} />}
+          <OperationTable run={run} graded />
           {(run.startupSeconds !== null || run.memory) && (
             <p className="text-xs text-gray-700">
               {run.startupSeconds !== null ? `Started and answering in ${run.startupSeconds} s. ` : ""}

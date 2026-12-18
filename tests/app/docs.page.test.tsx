@@ -51,7 +51,7 @@ const EXPECTED_MODEL: Record<string, string[]> = {
     "sfpc-document-codebase-maturity",
   ],
   "developer-overheid-nl": ["repository-rules", "dependency-advisories", "launch-checklist"],
-  performance: ["response-time", "error-rate", "resources"],
+  performance: ["grade", "response-time", "load", "resources"],
   "ai-readiness": ["agent-instructions", "specifications-and-decisions", "runnable-environment", "interfaces-and-tooling"],
 };
 
@@ -93,14 +93,16 @@ describe("rating docs data", () => {
     }
   });
 
-  it("only leaves layering, standards, usage, project health, size, startup and memory, dependency advisories and the launch checklist out of the rating, and only usage, dependency advisories and startup and memory are informative", () => {
+  it("only leaves layering, standards, usage, project health, size, response time and load (parts of the grade), startup and memory, dependency advisories and the launch checklist out of the rating, and only usage, dependency advisories and startup and memory are informative", () => {
     const aspects = RATING_DOCS.flatMap((category) => category.aspects);
     expect(aspects.filter((a) => !a.counted).map((a) => a.id).sort()).toEqual([
       "dependency-advisories",
       "launch-checklist",
       "layering",
+      "load",
       "project-health",
       "resources",
+      "response-time",
       "size",
       "standards",
       "usage-and-ecosystem",

@@ -159,7 +159,7 @@ describe("the load matrix in the summary", () => {
   });
 
   it("leaves the matrix sections out for runs without them", () => {
-    const markdown = referenceMarkdown("https://github.com/a/b", run(), [{ url: "https://github.com/c/d", run: run() }], [1, 10]);
+    const markdown = referenceMarkdown("https://github.com/a/b", run({ levels: undefined }), [{ url: "https://github.com/c/d", run: run({ levels: undefined }) }], [1, 10]);
     expect(markdown).not.toContain("#### Per level");
     expect(markdown).not.toContain("#### Capacity");
     expect(markdown).toContain("- a/b: not read");
@@ -237,6 +237,6 @@ describe("a lean run the lean entry does not apply to", () => {
     expect(lines.join("\n")).toContain("X-OpenRegister-Entry full (reason: event listeners).");
     expect(lines).toContain("| list | 0 | 0 | 600 | 0 | event listeners 600 |");
     const markdown = referenceMarkdown("https://github.com/ConductionNL/dossiq", run({ deploymentVariant: variant, levels: [level(10, 40)] }), [{ url: "https://github.com/c/d", run: run() }], [1]);
-    expect(markdown).toContain("| ConductionNL/dossiq (lean entry set up, not applicable: event listeners, not graded) | - | would be: 5 |");
+    expect(markdown).toContain("| ConductionNL/dossiq (lean entry set up, not applicable: event listeners, not graded) | - | would be: 4.5 |");
   });
 });

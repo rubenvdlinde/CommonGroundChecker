@@ -12,7 +12,6 @@ import {
   RESPONSE_TIME_VUS,
   STRESS_VUS,
 } from "@/lib/performance/grade";
-import { ERROR_RATE_ANCHORS, LATENCY_ANCHORS } from "@/lib/performance/rating";
 import { SCENARIOS } from "@/lib/performance/scenarios";
 import {
   CAPACITY_BAR,
@@ -23,7 +22,7 @@ import {
   K6_SUSPECT,
   STABILITY_DROP,
 } from "@/lib/performance/matrix";
-import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION, RATED_VUS } from "@/lib/performance/version";
+import { BENCHMARK_RUNNER_VERSION, BENCHMARK_VALID_DAYS, DEFAULT_LOAD, DEFAULT_OBJECTS, K6_VERSION } from "@/lib/performance/version";
 
 const LINK = "text-cg-lightblue underline hover:text-cg-blue";
 const H3 = "text-lg font-semibold text-gray-800";
@@ -31,7 +30,6 @@ const TEXT = "text-gray-700";
 
 /** The About section on performance: why, how, what counts, the limits of the method and how to run it yourself. */
 export default function AboutPerformance() {
-  const peak = RATED_VUS;
   return (
     <div className="space-y-4">
       <p className={TEXT}>
@@ -106,14 +104,17 @@ export default function AboutPerformance() {
       <div className="space-y-2">
         <h3 className={H3}>What counts</h3>
         <p className={TEXT}>
-          The p95 latency of each operation at {peak} virtual users: {LATENCY_ANCHORS.map(([ms, rating]) => `${ms} ms is ${rating}`).join(", ")}.
-          The share of failed requests: {ERROR_RATE_ANCHORS.map(([rate, rating]) => `${Math.round(rate * 1000) / 10}% is ${rating}`).join(", ")}.
-          Response time weighs three times the error rate. The levels of 50 and 100 users, the capacity, startup time and
-          memory are shown, not rated.
+          The Performance rating is the grade below: response time at {RESPONSE_TIME_VUS} virtual user and load at{" "}
+          {LOAD_GRADE_VUS} virtual users, in stars from 0 to 5, from the default setup only. A run with a Nextcloud setting
+          or the documented lean entry is shown next to it and never counts. The levels of {STRESS_VUS.join(" and ")} users,
+          the capacity, startup time and memory are shown, not graded. The page also names the scenario the component was
+          measured with. A component without a standard API gets the generic read of its list endpoints, so its grade covers
+          a list only and says so.
         </p>
         <p className={TEXT}>
           A component the runner cannot start, or that has no OpenAPI file, is not measured. The page says why, and the
-          rating leaves Performance out. It is never counted as 0, so a gap in our runner does not punish a supplier.
+          rating leaves Performance out. It is never counted as 0, so a gap in our runner does not punish a supplier. A
+          benchmark that ran before the grade existed shows its figures as not graded until the next run.
         </p>
       </div>
 
@@ -121,8 +122,8 @@ export default function AboutPerformance() {
         <h3 className={H3}>How we grade performance</h3>
         <p className={TEXT}>
           The grade uses fixed thresholds from public research and an industry standard, the same for every component.
-          It has two parts, response time and load, and the page shows both next to the total. The grade is new: until it
-          is reviewed, the rating in the overall score still follows the rule above.
+          It has two parts, response time and load, and the page shows both next to the total. The total is the Performance
+          rating in the overall score.
         </p>
         <p className={TEXT}>
           Response time is the p95 of each operation at {RESPONSE_TIME_VUS} virtual user. The p95 is the time 95% of the
