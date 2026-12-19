@@ -28,10 +28,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-18T08:59:16.691Z",
+  "lastCheckedAt": "2026-12-19T08:49:00.446Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-20T10:52:26.047Z",
-  "updatedAt": "2026-12-18T08:59:16.691Z",
+  "updatedAt": "2026-12-19T08:49:00.446Z",
   "basisset": false,
   "scanRef": null,
   "isRegister": false,
@@ -42,16 +42,16 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-18T08-59-16-691Z",
+  "id": "2026-12-19T08-49-00-446Z",
   "repoId": "github.com/digitaalgemeengoed/oa-uitrol",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-18T08:59:16.691Z",
-  "createdAt": "2026-12-18T08:59:16.691Z",
+  "checkedAt": "2026-12-19T08:49:00.446Z",
+  "createdAt": "2026-12-19T08:49:00.446Z",
   "version": null,
   "checklistVersion": "2026.5",
   "scannedRef": "main",
   "scannedRefKind": "default-branch-fallback",
-  "scannedCommit": "ee60c8c07a337c849d4a0078ae4285d9c4c83900",
+  "scannedCommit": "223ea52de525da194bc1763116fd1655419d83af",
   "score": 50,
   "rating": 2.7,
   "categoryRatings": {
@@ -137,7 +137,7 @@
     "rating": 3
    },
    "documentation": {
-    "rating": 3.7
+    "rating": 3.6
    },
    "size": {
     "rating": null
@@ -294,8 +294,8 @@
      "server/bijwerken.sh",
      "server/controleer.sh",
      "server/docker-filter.sh",
+     "server/eurooffice-aan.sh",
      "server/gemeenten.sh",
-     "server/inlog.sh",
      "Analyzer: lizard",
      "No analyzable functions were found."
     ],
@@ -400,7 +400,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-18",
+     "checkedOn": "2026-12-19",
      "files": [],
      "answers": {},
      "warnings": []
@@ -486,7 +486,7 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 3.36,
-    "message": "4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 24 documentation files.",
+    "message": "4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 25 documentation files.",
     "evidence": [
      "Installation and deployment: README.md: oa-uitrol",
      "Installation and deployment: docs/architectuur.md: Uitrol over VPS'en",
@@ -632,7 +632,7 @@
       }
      ],
      "signals": {
-      "docFiles": 24,
+      "docFiles": 25,
       "kinds": {
        "install": [
         "README.md: oa-uitrol",
@@ -678,6 +678,7 @@
        "https://office.haarlem.dev",
        "https://nldesignsystem.nl",
        "https://oa-admin",
+       "http://eurooffice",
        "https://*.sharepoint.com"
       ],
       "internalLinks": 33,
@@ -692,11 +693,11 @@
        ],
        "en": []
       },
-      "sampled": 24,
+      "sampled": 25,
       "history": {
-       "lastDocsChange": "2026-12-17T18:58:30+01:00",
-       "lastCodeChange": "2026-12-17T21:52:24+01:00",
-       "windowStart": "2025-12-18"
+       "lastDocsChange": "2026-12-17T22:14:00+01:00",
+       "lastCodeChange": "2026-12-17T22:14:00+01:00",
+       "windowStart": "2025-12-19"
       }
      }
     },
@@ -774,14 +775,15 @@
     "description": "The documentation is published on a site that answers, and the links in it work.",
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "fail",
-    "rating": 1.41,
-    "message": "Documentation site does not answer: https://digitaalgemeengoed.github.io (404). 5 of 46 links broken (11%): 13 external links checked, 33 links within the repository.",
+    "rating": 1.22,
+    "message": "Documentation site does not answer: https://digitaalgemeengoed.github.io (404). 6 of 47 links broken (13%): 14 external links checked, 33 links within the repository.",
     "evidence": [
      "Documentation site: https://digitaalgemeengoed.github.io does not answer (404)",
      "Broken link: https://office (host not found)",
      "Broken link: https://oa (host not found)",
      "Broken link: https://cloud (host not found)",
      "Broken link: https://oa-admin (host not found)",
+     "Broken link: http://eurooffice (host not found)",
      "Broken link: https://*.sharepoint.com (host not found)"
     ],
     "docs": {
@@ -873,17 +875,22 @@
         "detail": "host not found"
        },
        {
+        "url": "http://eurooffice",
+        "outcome": "broken",
+        "detail": "host not found"
+       },
+       {
         "url": "https://*.sharepoint.com",
         "outcome": "broken",
         "detail": "host not found"
        }
       ],
-      "checkedAt": "2026-12-18T09:00:14.079Z"
+      "checkedAt": "2026-12-19T08:49:58.166Z"
      },
      "linkHealth": {
-      "counted": 46,
-      "broken": 5,
-      "share": 0.10869565217391304
+      "counted": 47,
+      "broken": 6,
+      "share": 0.1276595744680851
      }
     },
     "frameworkAnswers": [
@@ -931,8 +938,8 @@
       }
      ],
      "freshness": {
-      "lastDocsChange": "2026-12-17T18:58:30+01:00",
-      "lastCodeChange": "2026-12-17T21:52:24+01:00",
+      "lastDocsChange": "2026-12-17T22:14:00+01:00",
+      "lastCodeChange": "2026-12-17T22:14:00+01:00",
       "lastRelease": null,
       "lagDays": 0
      }
@@ -1511,8 +1518,8 @@
     "status": "info",
     "message": "Usage from 2 sources. Shown for information; never rated or compared.",
     "evidence": [
-     "GitHub digitaalgemeengoed/oa-uitrol: 0 stars, 0 forks, 0 watchers (2026-12-18)",
-     "GitHub commits digitaalgemeengoed/oa-uitrol: 2 contributors, 1 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-18)"
+     "GitHub digitaalgemeengoed/oa-uitrol: 0 stars, 0 forks, 0 watchers (2026-12-19)",
+     "GitHub commits digitaalgemeengoed/oa-uitrol: 2 contributors, 1 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-19)"
     ],
     "usage": {
      "sources": [
@@ -1522,7 +1529,7 @@
        "source": "GitHub",
        "subject": "digitaalgemeengoed/oa-uitrol",
        "url": "https://github.com/digitaalgemeengoed/oa-uitrol",
-       "measuredAt": "2026-12-18",
+       "measuredAt": "2026-12-19",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -1546,7 +1553,7 @@
        "subject": "digitaalgemeengoed/oa-uitrol",
        "url": "https://github.com/digitaalgemeengoed/oa-uitrol/graphs/contributors",
        "caveat": "Authors of the commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-18",
+       "measuredAt": "2026-12-19",
        "figures": [
         {
          "label": "contributors",
@@ -1593,8 +1600,8 @@
       "id": "organizational-diversity",
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
-      "value": "2 organisations; largest 94%",
-      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (132 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is an organisation with one author, with 94% of the 132 commits whose organisation is known; 0% of the commits come from 0 of 2 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
+      "value": "2 organisations; largest 93%",
+      "explanation": "Organisations are told apart by the email domain of the commits of the last 12 months (133 commits by people, after the .mailmap) and, for a personal or hidden address, by the company on the author's public profile. The largest is an organisation with one author, with 93% of the 133 commits whose organisation is known; 0% of the commits come from 0 of 2 authors whose organisation stays unknown. Only these counts are kept, no names, addresses or companies; an organisation is named only when several authors share it.",
       "target": {
        "text": "at least 2 organisations",
        "met": true
@@ -1616,7 +1623,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": null,
-      "explanation": "Not measured: no change requests were opened by people between 2026-09-19 and 2026-12-11.",
+      "explanation": "Not measured: no change requests were opened by people between 2026-09-20 and 2026-12-12.",
       "target": {
        "text": "at most 48 hours",
        "met": null
@@ -1627,7 +1634,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-19 and 2026-12-11.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-20 and 2026-12-12.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -1647,8 +1654,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-19",
-     "to": "2026-12-18",
+     "from": "2026-09-20",
+     "to": "2026-12-19",
      "categories": [],
      "openBreachCount": 0,
      "openBreaches": [],
@@ -1662,7 +1669,7 @@
     },
     "contributorOrigin": {
      "eu": 0,
-     "nonEu": 8,
+     "nonEu": 9,
      "unknown": 124,
      "scope": "the commits of the last 12 months",
      "owner": {
@@ -1670,7 +1677,7 @@
       "location": "Netherlands",
       "region": "eu"
      },
-     "fromProfiles": 8
+     "fromProfiles": 9
     },
     "requirementLevel": "informative"
    },
@@ -3102,7 +3109,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Organizational diversity of recent commits: 2 organisations; largest 94%."
+         "Organizational diversity of recent commits: 2 organisations; largest 93%."
         ]
        },
        "declared": null,
@@ -3180,7 +3187,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-make-the-codebase-reusable-and-portable",
-      "rationale": "Partly measured: Organizational diversity of recent commits: 2 organisations; largest 94%.",
+      "rationale": "Partly measured: Organizational diversity of recent commits: 2 organisations; largest 93%.",
       "confidence": "partial"
      },
      {
@@ -3908,7 +3915,7 @@
         "answerId": "partly",
         "confidence": "partial",
         "evidence": [
-         "Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 24 documentation files."
+         "Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 25 documentation files."
         ]
        },
        "declared": null,
@@ -4028,7 +4035,7 @@
       "answerId": "partly",
       "evidence": [],
       "checkId": "sfpc-document-the-code",
-      "rationale": "Partly measured: Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 24 documentation files.",
+      "rationale": "Partly measured: Documentation: 4 of 7 kinds of documentation (57%): installation and deployment, administration and configuration, architecture and design, changelog. Missing: user guide, API reference, contributing. 25 documentation files.",
       "confidence": "partial"
      },
      {
@@ -5091,7 +5098,7 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 65.8,
+  "durationSeconds": 65.4,
   "scanMode": "full",
   "scanModeReason": "the code changed",
   "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
