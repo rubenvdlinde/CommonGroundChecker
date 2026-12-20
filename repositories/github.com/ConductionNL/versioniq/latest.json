@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-19T07:40:52.188Z",
+  "lastCheckedAt": "2026-12-20T07:50:06.078Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:58:47.423Z",
-  "updatedAt": "2026-12-19T07:40:52.188Z",
+  "updatedAt": "2026-12-20T07:50:06.078Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,11 +44,11 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-19T07-40-52-188Z",
+  "id": "2026-12-20T07-50-06-078Z",
   "repoId": "github.com/ConductionNL/versioniq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-19T07:40:52.188Z",
-  "createdAt": "2026-12-19T07:40:52.188Z",
+  "checkedAt": "2026-12-20T07:50:06.078Z",
+  "createdAt": "2026-12-20T07:50:06.078Z",
   "version": "v1.6.7",
   "checklistVersion": "2026.5",
   "scannedRef": "development",
@@ -569,7 +569,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-19",
+     "checkedOn": "2026-12-20",
      "files": [
       {
        "path": "declarations.yml",
@@ -1624,8 +1624,8 @@
     "description": "The documentation is published on a site that answers, and the links in it work.",
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
-    "rating": 5.08,
-    "message": "Documentation site answers: https://versioniq.conduction.nl. 3 of 72 links broken (4%): 38 external links checked, 38 links within the repository. 4 external links refused the checker or did not answer in time; they do not count.",
+    "rating": 5.09,
+    "message": "Documentation site answers: https://versioniq.conduction.nl. 3 of 74 links broken (4%): 38 external links checked, 38 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: https://versioniq.conduction.nl answers (200)",
      "Broken link: https://github.com/ConductionNL/nextcloud-docker-dev (404)",
@@ -1807,8 +1807,8 @@
        },
        {
         "url": "https://api.github.com/search/code?q=path:appinfo+filename:info.xml+register",
-        "outcome": "unreachable",
-        "detail": "timed out"
+        "outcome": "refused",
+        "detail": "401"
        },
        {
         "url": "https://identity.conduction.nl/screens/board?id=versioniq/VqAppVersions",
@@ -1827,13 +1827,13 @@
        },
        {
         "url": "https://api.github.com",
-        "outcome": "unreachable",
-        "detail": "timed out"
+        "outcome": "ok",
+        "detail": "200"
        },
        {
         "url": "https://api.github.com/repos/ConductionNL/openregister/releases",
-        "outcome": "unreachable",
-        "detail": "timed out"
+        "outcome": "ok",
+        "detail": "200"
        },
        {
         "url": "https://gitlab.com/api/v4",
@@ -1851,12 +1851,12 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-19T08:13:05.020Z"
+      "checkedAt": "2026-12-20T07:51:04.413Z"
      },
      "linkHealth": {
-      "counted": 72,
+      "counted": 74,
       "broken": 3,
-      "share": 0.041666666666666664
+      "share": 0.04054054054054054
      }
     },
     "frameworkAnswers": [
@@ -1880,10 +1880,9 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 5.5,
-    "message": "Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart). Last release v1.6.7 on 2026-11-12; the documentation changed after it.",
+    "message": "Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart).",
     "evidence": [
-     "Up to date: Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart).",
-     "Up to date: Last release v1.6.7 on 2026-11-12; the documentation changed after it."
+     "Up to date: Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart)."
     ],
     "docs": {
      "part": "freshness",
@@ -1896,8 +1895,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart).",
-         "Last release v1.6.7 on 2026-11-12; the documentation changed after it."
+         "Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart)."
         ]
        },
        "declared": null,
@@ -1908,10 +1906,7 @@
      "freshness": {
       "lastDocsChange": "2026-12-12T14:57:18+00:00",
       "lastCodeChange": "2026-12-12T15:07:08+00:00",
-      "lastRelease": {
-       "tag": "v1.6.7",
-       "publishedAt": "2026-11-12T20:51:37Z"
-      },
+      "lastRelease": null,
       "lagDays": 0
      }
     },
@@ -1922,7 +1917,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "docsfreshness",
-      "rationale": "Measured: Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart). Last release v1.6.7 on 2026-11-12; the documentation changed after it.",
+      "rationale": "Measured: Documentation last changed 2026-12-12, code 2026-12-12 (0 days apart).",
       "confidence": "measured"
      }
     ],
@@ -2874,7 +2869,7 @@
     "aspectRatings": {
      "vulnerabilities": 3,
      "freshness": 3.49,
-     "activity": 2.26,
+     "activity": 2.25,
      "licence": 5.5,
      "management": 5.5
     },
@@ -3008,7 +3003,7 @@
        },
        {
         "label": "> 2 years",
-        "value": "32.3%",
+        "value": "32.5%",
         "thresholds": {
          "2": "≤ 52.0%",
          "3": "≤ 26.0%",
@@ -3120,7 +3115,7 @@
     "evidence": [
      "Vulnerabilities: ★★★☆☆ 0 critical, 1 high, 2 moderate",
      "Freshness: ★★★☆☆ >1.0y 11.3%, >2.0y 6.2%, >3.5y 2.7%, >5.0y count 4",
-     "Activity: ★★☆☆☆ >1.0y 42.7%, >2.0y 32.3%, >4.0y 12.5%, >5.5y count 27",
+     "Activity: ★★☆☆☆ >1.0y 42.7%, >2.0y 32.5%, >4.0y 12.5%, >5.5y count 27",
      "Licence use: ★★★★★ 0 critical, 0 high, 0 medium, 0 low risk (18 excluded by sigrid.yaml)",
      "Management: ★★★★★ 0 unmanaged of 375 dependencies",
      "Vulnerable: npm:dompurify@3.4.17 (high)"
@@ -3998,13 +3993,13 @@
     "description": "Who uses the component and how much, per source. Informative: not rated and not compared across components.",
     "requirementLevel": "informative",
     "status": "info",
-    "message": "Usage from 5 sources, 2 not measured. Shown for information; never rated or compared.",
+    "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store versioniq: 0 ratings given (2026-12-19)",
-     "GitHub releases: 1,081 release file downloads, 186 releases with files (2026-12-19)",
-     "GitHub Container Registry conductionnl/versioniq: not measured: GitHub publishes no pull count for container images through its API (2026-12-19)",
-     "GitHub ConductionNL/versioniq: 0 stars, 1 forks, 0 watchers (2026-12-19)",
-     "GitHub commits ConductionNL/versioniq: not measured: no answer in time (2026-12-19)"
+     "Nextcloud App Store versioniq: 0 ratings given (2026-12-20)",
+     "GitHub releases: 1,091 release file downloads, 190 releases with files (2026-12-20)",
+     "GitHub Container Registry conductionnl/versioniq: not measured: GitHub publishes no pull count for container images through its API (2026-12-20)",
+     "GitHub ConductionNL/versioniq: 0 stars, 1 forks, 0 watchers (2026-12-20)",
+     "GitHub commits ConductionNL/versioniq: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-20)"
     ],
     "usage": {
      "sources": [
@@ -4015,7 +4010,7 @@
        "subject": "versioniq",
        "url": "https://apps.nextcloud.com/apps/versioniq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-19",
+       "measuredAt": "2026-12-20",
        "figures": [
         {
          "label": "ratings given",
@@ -4030,15 +4025,15 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/versioniq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-19",
+       "measuredAt": "2026-12-20",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 1081
+         "value": 1091
         },
         {
          "label": "releases with files",
-         "value": 186
+         "value": 190
         }
        ]
       },
@@ -4048,7 +4043,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/versioniq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/versioniq",
-       "measuredAt": "2026-12-19",
+       "measuredAt": "2026-12-20",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -4059,7 +4054,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/versioniq",
        "url": "https://github.com/ConductionNL/versioniq",
-       "measuredAt": "2026-12-19",
+       "measuredAt": "2026-12-20",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -4082,10 +4077,26 @@
        "source": "GitHub commits",
        "subject": "ConductionNL/versioniq",
        "url": "https://github.com/ConductionNL/versioniq/graphs/contributors",
-       "caveat": "",
-       "measuredAt": "2026-12-19",
-       "figures": [],
-       "notMeasured": "no answer in time"
+       "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
+       "measuredAt": "2026-12-20",
+       "figures": [
+        {
+         "label": "contributors",
+         "value": 3
+        },
+        {
+         "label": "from the owning organisation",
+         "value": 2
+        },
+        {
+         "label": "from other organisations",
+         "value": 1
+        },
+        {
+         "label": "unknown",
+         "value": 0
+        }
+       ]
       }
      ]
     }
@@ -4126,7 +4137,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.97",
-      "explanation": "649 change requests were closed (merged or not) and 669 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "656 change requests were closed (merged or not) and 677 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -4137,7 +4148,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-20 and 2026-12-12 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-21 and 2026-12-13 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -4148,7 +4159,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "no response",
-      "explanation": "None of the 4 latest issues opened by people between 2026-09-20 and 2026-12-12 got a comment from anyone but its author.",
+      "explanation": "None of the 4 latest issues opened by people between 2026-09-21 and 2026-12-13 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -4159,7 +4170,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "7 in 12 months",
-      "explanation": "7 final releases were published in the last 12 months, about one every 52 days, counted from the GitHub releases. The latest final release is from 2026-11-12. Besides these, 179 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "7 final releases were published in the last 12 months, about one every 52 days, counted from the GitHub releases. The latest final release is from 2026-11-12. Besides these, 183 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -4168,8 +4179,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-20",
-     "to": "2026-12-19",
+     "from": "2026-09-21",
+     "to": "2026-12-20",
      "categories": [
       {
        "category": "bug",
@@ -8678,7 +8689,7 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 1933.7,
+  "durationSeconds": 63.1,
   "scanMode": "partial",
   "scanModeReason": "the code did not change",
   "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
