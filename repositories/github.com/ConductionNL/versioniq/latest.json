@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-20T07:50:06.078Z",
+  "lastCheckedAt": "2026-12-21T08:37:05.624Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:58:47.423Z",
-  "updatedAt": "2026-12-20T07:50:06.078Z",
+  "updatedAt": "2026-12-21T08:37:05.624Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,11 +44,11 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-20T07-50-06-078Z",
+  "id": "2026-12-21T08-37-05-624Z",
   "repoId": "github.com/ConductionNL/versioniq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-20T07:50:06.078Z",
-  "createdAt": "2026-12-20T07:50:06.078Z",
+  "checkedAt": "2026-12-21T08:37:05.624Z",
+  "createdAt": "2026-12-21T08:37:05.624Z",
   "version": "v1.6.7",
   "checklistVersion": "2026.5",
   "scannedRef": "development",
@@ -569,7 +569,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-20",
+     "checkedOn": "2026-12-21",
      "files": [
       {
        "path": "declarations.yml",
@@ -1625,7 +1625,7 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 5.09,
-    "message": "Documentation site answers: https://versioniq.conduction.nl. 3 of 74 links broken (4%): 38 external links checked, 38 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
+    "message": "Documentation site answers: https://versioniq.conduction.nl. 3 of 73 links broken (4%): 38 external links checked, 38 links within the repository. 3 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: https://versioniq.conduction.nl answers (200)",
      "Broken link: https://github.com/ConductionNL/nextcloud-docker-dev (404)",
@@ -1832,8 +1832,8 @@
        },
        {
         "url": "https://api.github.com/repos/ConductionNL/openregister/releases",
-        "outcome": "ok",
-        "detail": "200"
+        "outcome": "unreachable",
+        "detail": "timed out"
        },
        {
         "url": "https://gitlab.com/api/v4",
@@ -1851,12 +1851,12 @@
         "detail": "200"
        }
       ],
-      "checkedAt": "2026-12-20T07:51:04.413Z"
+      "checkedAt": "2026-12-21T08:41:26.096Z"
      },
      "linkHealth": {
-      "counted": 74,
+      "counted": 73,
       "broken": 3,
-      "share": 0.04054054054054054
+      "share": 0.0410958904109589
      }
     },
     "frameworkAnswers": [
@@ -3830,20 +3830,25 @@
     "title": "OpenSSF Scorecard",
     "description": "Reads the repository's OpenSSF Scorecard (0 to 10) from the public Scorecard API and rates it from 1 to 5 stars. The star bands are this checker's own: 9 or higher is 5 stars, 7 or higher is 4, 5 or higher is 3, 3 or higher is 2, lower is 1. 4 or 5 stars pass, 3 warns, fewer fail.",
     "status": "warn",
-    "message": "OpenSSF Scorecard 5.6 / 10 (3 of 5 stars).",
+    "message": "OpenSSF Scorecard 5.3 / 10 (3 of 5 stars).",
     "evidence": [
-     "Score: 5.6 / 10",
-     "Scorecard date: 2026-12-16T17:23:35Z",
-     "Scored commit: 61229f271f1d3c608246098d4cbee3b52d0529d9",
-     "Code-Review: 0 / 10 - Found 0/21 approved changesets -- score normalized to 0",
+     "Score: 5.3 / 10",
+     "Scorecard date: 2026-12-21T04:37:09Z",
+     "Scored commit: 1e00fe173222c4b88ad60d635a239f2ebef6bc23",
+     "Code-Review: 0 / 10 - Found 0/8 approved changesets -- score normalized to 0",
      "Token-Permissions: 0 / 10 - detected GitHub workflow tokens with excessive permissions",
      "CII-Best-Practices: 0 / 10 - no effort to earn an OpenSSF best practices badge detected",
-     "Signed-Releases: 0 / 10 - Project has not signed or included provenance with any releases.",
-     "Fuzzing: 0 / 10 - project is not fuzzed"
+     "SAST: 0 / 10 - SAST tool is not run on all commits -- score normalized to 0",
+     "Signed-Releases: 0 / 10 - Project has not signed or included provenance with any releases."
     ],
     "referenceUrl": "https://scorecard.dev",
     "starRating": 3,
     "scorecardChecks": [
+     {
+      "name": "Code-Review",
+      "score": 0,
+      "reason": "Found 0/8 approved changesets -- score normalized to 0"
+     },
      {
       "name": "Maintained",
       "score": 10,
@@ -3855,19 +3860,9 @@
       "reason": "update tool detected"
      },
      {
-      "name": "Code-Review",
-      "score": 0,
-      "reason": "Found 0/21 approved changesets -- score normalized to 0"
-     },
-     {
       "name": "Dangerous-Workflow",
       "score": 10,
       "reason": "no dangerous workflow patterns detected"
-     },
-     {
-      "name": "Security-Policy",
-      "score": 10,
-      "reason": "security policy file detected"
      },
      {
       "name": "Token-Permissions",
@@ -3875,14 +3870,14 @@
       "reason": "detected GitHub workflow tokens with excessive permissions"
      },
      {
+      "name": "Security-Policy",
+      "score": 10,
+      "reason": "security policy file detected"
+     },
+     {
       "name": "Binary-Artifacts",
       "score": 10,
       "reason": "no binaries found in the repo"
-     },
-     {
-      "name": "License",
-      "score": 10,
-      "reason": "license file detected"
      },
      {
       "name": "CII-Best-Practices",
@@ -3890,24 +3885,14 @@
       "reason": "no effort to earn an OpenSSF best practices badge detected"
      },
      {
-      "name": "Packaging",
-      "score": 10,
-      "reason": "packaging workflow detected"
+      "name": "SAST",
+      "score": 0,
+      "reason": "SAST tool is not run on all commits -- score normalized to 0"
      },
      {
       "name": "Pinned-Dependencies",
-      "score": 4,
-      "reason": "dependency not pinned by hash detected -- score normalized to 4"
-     },
-     {
-      "name": "Signed-Releases",
-      "score": 0,
-      "reason": "Project has not signed or included provenance with any releases."
-     },
-     {
-      "name": "SAST",
-      "score": 9,
-      "reason": "SAST tool detected but not run on all commits"
+      "score": 5,
+      "reason": "dependency not pinned by hash detected -- score normalized to 5"
      },
      {
       "name": "Branch-Protection",
@@ -3915,9 +3900,19 @@
       "reason": "branch protection is not maximal on development and all release branches"
      },
      {
+      "name": "Signed-Releases",
+      "score": 0,
+      "reason": "Project has not signed or included provenance with any releases."
+     },
+     {
       "name": "Fuzzing",
       "score": 0,
       "reason": "project is not fuzzed"
+     },
+     {
+      "name": "Packaging",
+      "score": 10,
+      "reason": "packaging workflow detected"
      },
      {
       "name": "Vulnerabilities",
@@ -3925,9 +3920,14 @@
       "reason": "33 existing vulnerabilities detected"
      },
      {
+      "name": "License",
+      "score": 10,
+      "reason": "license file detected"
+     },
+     {
       "name": "CI-Tests",
-      "score": 8,
-      "reason": "18 out of 21 merged PRs checked by a CI test -- score normalized to 8"
+      "score": 10,
+      "reason": "8 out of 8 merged PRs checked by a CI test -- score normalized to 10"
      },
      {
       "name": "Contributors",
@@ -3993,13 +3993,13 @@
     "description": "Who uses the component and how much, per source. Informative: not rated and not compared across components.",
     "requirementLevel": "informative",
     "status": "info",
-    "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
+    "message": "Usage from 5 sources, 2 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store versioniq: 0 ratings given (2026-12-20)",
-     "GitHub releases: 1,091 release file downloads, 190 releases with files (2026-12-20)",
-     "GitHub Container Registry conductionnl/versioniq: not measured: GitHub publishes no pull count for container images through its API (2026-12-20)",
-     "GitHub ConductionNL/versioniq: 0 stars, 1 forks, 0 watchers (2026-12-20)",
-     "GitHub commits ConductionNL/versioniq: 3 contributors, 2 from the owning organisation, 1 from other organisations, 0 unknown (2026-12-20)"
+     "Nextcloud App Store versioniq: 0 ratings given (2026-12-21)",
+     "GitHub releases: 1,482 release file downloads, 194 releases with files (2026-12-21)",
+     "GitHub Container Registry conductionnl/versioniq: not measured: GitHub publishes no pull count for container images through its API (2026-12-21)",
+     "GitHub ConductionNL/versioniq: 0 stars, 1 forks, 0 watchers (2026-12-21)",
+     "GitHub commits ConductionNL/versioniq: not measured: no answer in time (2026-12-21)"
     ],
     "usage": {
      "sources": [
@@ -4010,7 +4010,7 @@
        "subject": "versioniq",
        "url": "https://apps.nextcloud.com/apps/versioniq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-20",
+       "measuredAt": "2026-12-21",
        "figures": [
         {
          "label": "ratings given",
@@ -4025,15 +4025,15 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/versioniq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-20",
+       "measuredAt": "2026-12-21",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 1091
+         "value": 1482
         },
         {
          "label": "releases with files",
-         "value": 190
+         "value": 194
         }
        ]
       },
@@ -4043,7 +4043,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/versioniq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/versioniq",
-       "measuredAt": "2026-12-20",
+       "measuredAt": "2026-12-21",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -4054,7 +4054,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/versioniq",
        "url": "https://github.com/ConductionNL/versioniq",
-       "measuredAt": "2026-12-20",
+       "measuredAt": "2026-12-21",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -4077,26 +4077,10 @@
        "source": "GitHub commits",
        "subject": "ConductionNL/versioniq",
        "url": "https://github.com/ConductionNL/versioniq/graphs/contributors",
-       "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-20",
-       "figures": [
-        {
-         "label": "contributors",
-         "value": 3
-        },
-        {
-         "label": "from the owning organisation",
-         "value": 2
-        },
-        {
-         "label": "from other organisations",
-         "value": 1
-        },
-        {
-         "label": "unknown",
-         "value": 0
-        }
-       ]
+       "caveat": "",
+       "measuredAt": "2026-12-21",
+       "figures": [],
+       "notMeasured": "no answer in time"
       }
      ]
     }
@@ -4137,7 +4121,7 @@
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
       "value": "0.97",
-      "explanation": "656 change requests were closed (merged or not) and 677 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "explanation": "668 change requests were closed (merged or not) and 689 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -4148,7 +4132,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-21 and 2026-12-13 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-22 and 2026-12-14 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -4159,7 +4143,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "no response",
-      "explanation": "None of the 4 latest issues opened by people between 2026-09-21 and 2026-12-13 got a comment from anyone but its author.",
+      "explanation": "None of the 4 latest issues opened by people between 2026-09-22 and 2026-12-14 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -4170,7 +4154,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "7 in 12 months",
-      "explanation": "7 final releases were published in the last 12 months, about one every 52 days, counted from the GitHub releases. The latest final release is from 2026-11-12. Besides these, 183 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "7 final releases were published in the last 12 months, about one every 52 days, counted from the GitHub releases. The latest final release is from 2026-11-12. Besides these, 187 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -4179,8 +4163,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-21",
-     "to": "2026-12-20",
+     "from": "2026-09-22",
+     "to": "2026-12-21",
      "categories": [
       {
        "category": "bug",
@@ -7117,7 +7101,7 @@
         "answerId": "not-met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/21 approved changesets -- score normalized to 0)."
+         "OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/8 approved changesets -- score normalized to 0)."
         ]
        },
        "declared": null,
@@ -7163,7 +7147,7 @@
         "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 8 / 10 (18 out of 21 merged PRs checked by a CI test -- score normalized to 8)."
+         "OpenSSF Scorecard CI-Tests: 10 / 10 (8 out of 8 merged PRs checked by a CI test -- score normalized to 10)."
         ]
        },
        "declared": null,
@@ -7231,7 +7215,7 @@
       "answerId": "not-met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Measured: OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/21 approved changesets -- score normalized to 0).",
+      "rationale": "Measured: OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/8 approved changesets -- score normalized to 0).",
       "confidence": "measured"
      },
      {
@@ -7240,7 +7224,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 8 / 10 (18 out of 21 merged PRs checked by a CI test -- score normalized to 8).",
+      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 10 / 10 (8 out of 8 merged PRs checked by a CI test -- score normalized to 10).",
       "confidence": "partial"
      },
      {
@@ -7888,7 +7872,7 @@
         "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 8 / 10 (18 out of 21 merged PRs checked by a CI test -- score normalized to 8)."
+         "OpenSSF Scorecard CI-Tests: 10 / 10 (8 out of 8 merged PRs checked by a CI test -- score normalized to 10)."
         ]
        },
        "declared": null,
@@ -8023,7 +8007,7 @@
       "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 8 / 10 (18 out of 21 merged PRs checked by a CI test -- score normalized to 8).",
+      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 10 / 10 (8 out of 8 merged PRs checked by a CI test -- score normalized to 10).",
       "confidence": "measured"
      },
      {
@@ -8689,7 +8673,7 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 63.1,
+  "durationSeconds": 261.6,
   "scanMode": "partial",
   "scanModeReason": "the code did not change",
   "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
