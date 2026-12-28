@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-27T08:21:13.643Z",
+  "lastCheckedAt": "2026-12-28T09:30:49.557Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:58:19.477Z",
-  "updatedAt": "2026-12-27T08:21:13.643Z",
+  "updatedAt": "2026-12-28T09:30:49.557Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,11 +44,11 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-27T08-21-13-643Z",
+  "id": "2026-12-28T09-30-49-557Z",
   "repoId": "github.com/ConductionNL/shillinq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-27T08:21:13.643Z",
-  "createdAt": "2026-12-27T08:21:13.643Z",
+  "checkedAt": "2026-12-28T09:30:49.557Z",
+  "createdAt": "2026-12-28T09:30:49.557Z",
   "version": "v0.5.0",
   "checklistVersion": "2026.5",
   "scannedRef": "development",
@@ -63,7 +63,7 @@
    "Software Quality": 4.5,
    "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 3.9,
-   "Standard for Public Code": 3.5,
+   "Standard for Public Code": 3.7,
    "developer.overheid.nl": 5.5,
    "Performance": null,
    "AI readiness": 4.9
@@ -195,7 +195,7 @@
     "rating": 2.8
    },
    "sfpc-require-review-of-contributions": {
-    "rating": 0.9
+    "rating": 2.1
    },
    "sfpc-document-codebase-objectives": {
     "rating": 4.3
@@ -210,7 +210,7 @@
     "rating": 2.8
    },
    "sfpc-use-continuous-integration": {
-    "rating": 4.5
+    "rating": 5
    },
    "sfpc-publish-with-an-open-license": {
     "rating": 5.1
@@ -620,7 +620,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-27",
+     "checkedOn": "2026-12-28",
      "files": [
       {
        "path": "declarations.yml",
@@ -1989,7 +1989,7 @@
         "detail": "timed out"
        }
       ],
-      "checkedAt": "2026-12-27T08:22:23.113Z"
+      "checkedAt": "2026-12-28T09:31:56.242Z"
      },
      "linkHealth": {
       "counted": 127,
@@ -3943,29 +3943,24 @@
     "title": "OpenSSF Scorecard",
     "description": "Reads the repository's OpenSSF Scorecard (0 to 10) from the public Scorecard API and rates it from 1 to 5 stars. The star bands are this checker's own: 9 or higher is 5 stars, 7 or higher is 4, 5 or higher is 3, 3 or higher is 2, lower is 1. 4 or 5 stars pass, 3 warns, fewer fail.",
     "status": "warn",
-    "message": "OpenSSF Scorecard 5.8 / 10 (3 of 5 stars).",
+    "message": "OpenSSF Scorecard 5.9 / 10 (3 of 5 stars).",
     "evidence": [
-     "Score: 5.8 / 10",
-     "Scorecard date: 2026-12-21T04:44:52Z",
-     "Scored commit: 6f4e04174fb76d6d193a996d2c8aeb43e384f98a",
-     "Code-Review: 0 / 10 - Found 0/14 approved changesets -- score normalized to 0",
+     "Score: 5.9 / 10",
+     "Scorecard date: 2026-12-28T04:49:13Z",
+     "Scored commit: e2898e9f191e64a6be252adf1c1d6fe77832e2c8",
+     "Token-Permissions: 0 / 10 - detected GitHub workflow tokens with excessive permissions",
      "CII-Best-Practices: 0 / 10 - no effort to earn an OpenSSF best practices badge detected",
-     "Signed-Releases: 0 / 10 - Project has not signed or included provenance with any releases.",
-     "Vulnerabilities: 0 / 10 - 53 existing vulnerabilities detected",
+     "Fuzzing: 0 / 10 - project is not fuzzed",
+     "Vulnerabilities: 0 / 10 - 61 existing vulnerabilities detected",
      "SAST: 0 / 10 - SAST tool is not run on all commits -- score normalized to 0"
     ],
     "referenceUrl": "https://scorecard.dev",
     "starRating": 3,
     "scorecardChecks": [
      {
-      "name": "Dependency-Update-Tool",
-      "score": 10,
-      "reason": "update tool detected"
-     },
-     {
       "name": "Code-Review",
-      "score": 0,
-      "reason": "Found 0/14 approved changesets -- score normalized to 0"
+      "score": 10,
+      "reason": "all changesets reviewed"
      },
      {
       "name": "Security-Policy",
@@ -3979,8 +3974,13 @@
      },
      {
       "name": "Token-Permissions",
+      "score": 0,
+      "reason": "detected GitHub workflow tokens with excessive permissions"
+     },
+     {
+      "name": "Dependency-Update-Tool",
       "score": 10,
-      "reason": "GitHub workflow tokens follow principle of least privilege"
+      "reason": "update tool detected"
      },
      {
       "name": "Dangerous-Workflow",
@@ -4003,29 +4003,9 @@
       "reason": "no effort to earn an OpenSSF best practices badge detected"
      },
      {
-      "name": "Signed-Releases",
+      "name": "Fuzzing",
       "score": 0,
-      "reason": "Project has not signed or included provenance with any releases."
-     },
-     {
-      "name": "Packaging",
-      "score": 10,
-      "reason": "packaging workflow detected"
-     },
-     {
-      "name": "Vulnerabilities",
-      "score": 0,
-      "reason": "53 existing vulnerabilities detected"
-     },
-     {
-      "name": "SAST",
-      "score": 0,
-      "reason": "SAST tool is not run on all commits -- score normalized to 0"
-     },
-     {
-      "name": "Branch-Protection",
-      "score": 4,
-      "reason": "branch protection is not maximal on development and all release branches"
+      "reason": "project is not fuzzed"
      },
      {
       "name": "Pinned-Dependencies",
@@ -4033,19 +4013,39 @@
       "reason": "dependency not pinned by hash detected -- score normalized to 5"
      },
      {
-      "name": "Fuzzing",
+      "name": "Vulnerabilities",
       "score": 0,
-      "reason": "project is not fuzzed"
+      "reason": "61 existing vulnerabilities detected"
+     },
+     {
+      "name": "SAST",
+      "score": 0,
+      "reason": "SAST tool is not run on all commits -- score normalized to 0"
+     },
+     {
+      "name": "Packaging",
+      "score": 10,
+      "reason": "packaging workflow detected"
+     },
+     {
+      "name": "Signed-Releases",
+      "score": 0,
+      "reason": "Project has not signed or included provenance with any releases."
+     },
+     {
+      "name": "Branch-Protection",
+      "score": 4,
+      "reason": "branch protection is not maximal on development and all release branches"
+     },
+     {
+      "name": "CI-Tests",
+      "score": 10,
+      "reason": "14 out of 14 merged PRs checked by a CI test -- score normalized to 10"
      },
      {
       "name": "Contributors",
       "score": 10,
       "reason": "project has 4 contributing companies or organizations"
-     },
-     {
-      "name": "CI-Tests",
-      "score": 6,
-      "reason": "9 out of 14 merged PRs checked by a CI test -- score normalized to 6"
      }
     ],
     "requirementLevel": "recommended"
@@ -4108,11 +4108,11 @@
     "status": "info",
     "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store shillinq: 0 ratings given (2026-12-27)",
-     "GitHub releases: 1,680 release file downloads, 500 most recent releases with files (2026-12-27)",
-     "GitHub Container Registry conductionnl/shillinq: not measured: GitHub publishes no pull count for container images through its API (2026-12-27)",
-     "GitHub ConductionNL/shillinq: 2 stars, 2 forks, 0 watchers (2026-12-27)",
-     "GitHub commits ConductionNL/shillinq: 17 contributors, 8 from the owning organisation, 1 from other organisations, 8 unknown (2026-12-27)"
+     "Nextcloud App Store shillinq: 0 ratings given (2026-12-28)",
+     "GitHub releases: 1,668 release file downloads, 500 most recent releases with files (2026-12-28)",
+     "GitHub Container Registry conductionnl/shillinq: not measured: GitHub publishes no pull count for container images through its API (2026-12-28)",
+     "GitHub ConductionNL/shillinq: 2 stars, 2 forks, 0 watchers (2026-12-28)",
+     "GitHub commits ConductionNL/shillinq: 19 contributors, 9 from the owning organisation, 1 from other organisations, 9 unknown (2026-12-28)"
     ],
     "usage": {
      "sources": [
@@ -4123,7 +4123,7 @@
        "subject": "shillinq",
        "url": "https://apps.nextcloud.com/apps/shillinq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "ratings given",
@@ -4138,11 +4138,11 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/shillinq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 1680
+         "value": 1668
         },
         {
          "label": "most recent releases with files",
@@ -4156,7 +4156,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/shillinq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/shillinq",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -4167,7 +4167,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/shillinq",
        "url": "https://github.com/ConductionNL/shillinq",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -4191,15 +4191,15 @@
        "subject": "ConductionNL/shillinq",
        "url": "https://github.com/ConductionNL/shillinq/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "contributors",
-         "value": 17
+         "value": 19
         },
         {
          "label": "from the owning organisation",
-         "value": 8
+         "value": 9
         },
         {
          "label": "from other organisations",
@@ -4207,7 +4207,7 @@
         },
         {
          "label": "unknown",
-         "value": 8
+         "value": 9
         }
        ]
       }
@@ -4228,7 +4228,7 @@
       "name": "Contributor Absence Factor",
       "referenceUrl": "https://chaoss.community/kb/metric-contributor-absence-factor/",
       "value": "1",
-      "explanation": "The fewest people who together made half of the commits on the default branch in the last 12 months, of the 100 contributors GitHub reports, among 13 human contributors. At 1 the project depends on a single person. Bots are left out; one person with several accounts or addresses counts more than once.",
+      "explanation": "The fewest people who together made half of the commits on the default branch in the last 12 months, of the 100 contributors GitHub reports, among 15 human contributors. At 1 the project depends on a single person. Bots are left out; one person with several accounts or addresses counts more than once.",
       "target": {
        "text": "at least 2 people",
        "met": false
@@ -4239,7 +4239,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": null,
-      "explanation": "Not measured: organisation unknown for most contributors (7 of 11).",
+      "explanation": "Not measured: organisation unknown for most contributors (9 of 13).",
       "target": {
        "text": "at least 2 organisations",
        "met": null
@@ -4249,8 +4249,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "0.96",
-      "explanation": "2,468 change requests were closed (merged or not) and 2,560 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "0.97",
+      "explanation": "2,757 change requests were closed (merged or not) and 2,831 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -4261,7 +4261,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-28 and 2026-12-20 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-29 and 2026-12-21 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -4272,7 +4272,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": null,
-      "explanation": "Not measured: no issues were opened by people between 2026-09-28 and 2026-12-20.",
+      "explanation": "Not measured: no issues were opened by people between 2026-09-29 and 2026-12-21.",
       "target": {
        "text": "at most 120 hours",
        "met": null
@@ -4283,7 +4283,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "10 in 12 months",
-      "explanation": "10 final releases were published in the last 12 months, about one every 37 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 740 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "10 final releases were published in the last 12 months, about one every 37 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 775 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -4292,8 +4292,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-28",
-     "to": "2026-12-27",
+     "from": "2026-09-29",
+     "to": "2026-12-28",
      "categories": [
       {
        "category": "bug",
@@ -4321,18 +4321,18 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 344,
+       "count": 340,
        "response": {
-        "measured": 119,
+        "measured": 125,
         "median": 89,
         "worst": 94,
-        "breaches": 230,
-        "waiting": 225
+        "breaches": 225,
+        "waiting": 215
        },
        "fix": null
       }
      ],
-     "openBreachCount": 8,
+     "openBreachCount": 5,
      "openBreaches": [
       {
        "title": "[OpenSpec] hours-to-humaniq",
@@ -4347,27 +4347,6 @@
        "category": "bug",
        "kind": "response",
        "due": "2026-10-05T05:47:13.000Z"
-      },
-      {
-       "title": "The booking widget cannot be embedded on another website, the iframe route is missing and the API sends no CORS headers",
-       "url": "https://github.com/ConductionNL/shillinq/issues/1692",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-10-09T22:00:00.000Z"
-      },
-      {
-       "title": "Bookable slots ignore availability rules, breaks and booking constraints, only the resource's opening hours count",
-       "url": "https://github.com/ConductionNL/shillinq/issues/1691",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-10-09T22:00:00.000Z"
-      },
-      {
-       "title": "The bulk classify actions on Unmatched Items post to a URL without the app prefix, so they likely never reach the backend",
-       "url": "https://github.com/ConductionNL/shillinq/issues/1690",
-       "category": "unclassified",
-       "kind": "response",
-       "due": "2026-10-09T22:00:00.000Z"
       },
       {
        "title": "Payment request leaf: let a consuming app raise a request without a payment.request user (larpinq event fees), and match transfers to object requests by reference",
@@ -4401,9 +4380,9 @@
      ]
     },
     "contributorOrigin": {
-     "eu": 161,
+     "eu": 106,
      "nonEu": 0,
-     "unknown": 139,
+     "unknown": 194,
      "scope": "the latest 300 commits of the last 12 months",
      "owner": {
       "name": "Conduction",
@@ -5033,7 +5012,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5080,7 +5059,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -5333,7 +5312,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5432,7 +5411,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -5519,7 +5498,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+         "106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
          "Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile."
         ],
         "maxAnswerId": "5"
@@ -5632,7 +5611,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
+      "rationale": "Partly measured: Open source: its development is public. 106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
       "confidence": "partial"
      },
      {
@@ -5724,7 +5703,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence (EUPL-1.2).",
-         "161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5797,7 +5776,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 161 of 161 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 139 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 106 of 106 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 194 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -7171,26 +7150,26 @@
     "title": "Require review of contributions",
     "description": "Peer-review of contributions is essential for source code quality, reducing security risks and operational risks. Requiring thorough review of contributions encourages a culture of making sure every contribution is of high quality, completeness and value. Source code review increases the chance of discovering and fixing potential bugs or mistakes before they are added to the codebase. Knowing that all source code was reviewed discourages a culture of blaming individuals, and encourages a culture of focusing on solutions. A policy of prompt reviews assures contributors of a guaranteed time for feedback or collaborative improvement, which increases both rate of delivery and contributor engagement.",
     "status": "fail",
-    "rating": 0.86,
-    "message": "7% compliant (MUST weighs 3, SHOULD 1, MAY 0). 0 met, 2 partly, 2 not met, 5 unknown of 9 requirements. MUST not met: require-review-of-contributions.1, require-review-of-contributions.2, require-review-of-contributions.3. 4 measured, 0 declared.",
+    "rating": 2.11,
+    "message": "32% compliant (MUST weighs 3, SHOULD 1, MAY 0). 2 met, 1 partly, 1 not met, 5 unknown of 9 requirements. MUST not met: require-review-of-contributions.2, require-review-of-contributions.3. 4 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/require-review-of-contributions.html",
     "sfpc": {
      "criterionId": "require-review-of-contributions",
-     "compliance": 0.07142857142857142,
+     "compliance": 0.32142857142857145,
      "mustsMet": false,
      "requirements": [
       {
        "id": "require-review-of-contributions.1",
        "level": "MUST",
        "text": "All contributions that are accepted or committed to release versions of the codebase MUST be reviewed by another contributor.",
-       "answerId": "not-met",
+       "answerId": "met",
        "provenance": "measured",
        "measured": {
-        "answerId": "not-met",
+        "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/14 approved changesets -- score normalized to 0)."
+         "OpenSSF Scorecard Code-Review: 10 / 10 (all changesets reviewed)."
         ]
        },
        "declared": null,
@@ -7230,13 +7209,13 @@
        "id": "require-review-of-contributions.5",
        "level": "SHOULD",
        "text": "Reviews SHOULD include running both the software and the tests of the codebase.",
-       "answerId": "partly",
+       "answerId": "met",
        "provenance": "partial",
        "measured": {
-        "answerId": "partly",
+        "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 6 / 10 (9 out of 14 merged PRs checked by a CI test -- score normalized to 6)."
+         "OpenSSF Scorecard CI-Tests: 10 / 10 (14 out of 14 merged PRs checked by a CI test -- score normalized to 10)."
         ]
        },
        "declared": null,
@@ -7301,19 +7280,19 @@
      {
       "frameworkId": "sfpc",
       "questionId": "require-review-of-contributions.1",
-      "answerId": "not-met",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Measured: OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/14 approved changesets -- score normalized to 0).",
+      "rationale": "Measured: OpenSSF Scorecard Code-Review: 10 / 10 (all changesets reviewed).",
       "confidence": "measured"
      },
      {
       "frameworkId": "sfpc",
       "questionId": "require-review-of-contributions.5",
-      "answerId": "partly",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 6 / 10 (9 out of 14 merged PRs checked by a CI test -- score normalized to 6).",
+      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 10 / 10 (14 out of 14 merged PRs checked by a CI test -- score normalized to 10).",
       "confidence": "partial"
      },
      {
@@ -7926,13 +7905,13 @@
     "title": "Use continuous integration",
     "description": "Asynchronous collaboration is enabled by developers merging their work to a shared branch frequently, verified by automated tests. The more frequent the merging and the smaller the contribution, the easier it is to resolve merge conflicts. Automated testing of all functionality provides confidence that contributions are working as intended and have not introduced errors, and allows reviewers to focus on the structure and approach of the contribution. The more focused the test, the easier it is to clearly identify and understand errors as they arise. Documenting a codebase's continuous integration workflow helps contributors understand the expectations of contributions. Continuous integration allows for an easier monitoring of the state of the codebase.",
     "status": "warn",
-    "rating": 4.5,
-    "message": "80% compliant (MUST weighs 3, SHOULD 1, MAY 0). 5 met, 2 partly, 0 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.2, use-continuous-integration.4. 7 measured, 0 declared.",
+    "rating": 5,
+    "message": "90% compliant (MUST weighs 3, SHOULD 1, MAY 0). 6 met, 1 partly, 0 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.4. 7 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/use-continuous-integration.html",
     "sfpc": {
      "criterionId": "use-continuous-integration",
-     "compliance": 0.8,
+     "compliance": 0.9,
      "mustsMet": false,
      "requirements": [
       {
@@ -7955,13 +7934,13 @@
        "id": "use-continuous-integration.2",
        "level": "MUST",
        "text": "Contributions MUST pass all automated tests before they are admitted into the codebase.",
-       "answerId": "partly",
+       "answerId": "met",
        "provenance": "measured",
        "measured": {
-        "answerId": "partly",
+        "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 6 / 10 (9 out of 14 merged PRs checked by a CI test -- score normalized to 6)."
+         "OpenSSF Scorecard CI-Tests: 10 / 10 (14 out of 14 merged PRs checked by a CI test -- score normalized to 10)."
         ]
        },
        "declared": null,
@@ -8093,10 +8072,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "use-continuous-integration.2",
-      "answerId": "partly",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 6 / 10 (9 out of 14 merged PRs checked by a CI test -- score normalized to 6).",
+      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 10 / 10 (14 out of 14 merged PRs checked by a CI test -- score normalized to 10).",
       "confidence": "measured"
      },
      {
@@ -8762,7 +8741,7 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 74.5,
+  "durationSeconds": 71.6,
   "scanMode": "partial",
   "scanModeReason": "the code did not change",
   "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",

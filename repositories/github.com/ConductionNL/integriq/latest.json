@@ -30,10 +30,10 @@
   },
   "followed": true,
   "checkIntervalHours": 24,
-  "lastCheckedAt": "2026-12-27T08:09:16.201Z",
+  "lastCheckedAt": "2026-12-28T09:17:06.801Z",
   "nextCheckAt": null,
   "createdAt": "2026-11-19T13:54:13.624Z",
-  "updatedAt": "2026-12-27T08:09:16.201Z",
+  "updatedAt": "2026-12-28T09:17:06.801Z",
   "basisset": false,
   "scanRef": "development",
   "isRegister": false,
@@ -44,11 +44,11 @@
   "functionalitiesDraft": false
  },
  "analysis": {
-  "id": "2026-12-27T08-09-16-201Z",
+  "id": "2026-12-28T09-17-06-801Z",
   "repoId": "github.com/ConductionNL/integriq",
   "scoringConfigId": null,
-  "checkedAt": "2026-12-27T08:09:16.201Z",
-  "createdAt": "2026-12-27T08:09:16.201Z",
+  "checkedAt": "2026-12-28T09:17:06.801Z",
+  "createdAt": "2026-12-28T09:17:06.801Z",
   "version": "v0.4.4",
   "checklistVersion": "2026.5",
   "scannedRef": "development",
@@ -63,7 +63,7 @@
    "Software Quality": 4.2,
    "Deployment & Operations": 5.5,
    "Sovereignty (CSF)": 3.9,
-   "Standard for Public Code": 3.6,
+   "Standard for Public Code": 3.7,
    "developer.overheid.nl": 5.5,
    "Performance": null,
    "AI readiness": 5.3
@@ -195,7 +195,7 @@
     "rating": 2.8
    },
    "sfpc-require-review-of-contributions": {
-    "rating": 0.7
+    "rating": 2.1
    },
    "sfpc-document-codebase-objectives": {
     "rating": 4.3
@@ -210,7 +210,7 @@
     "rating": 2.8
    },
    "sfpc-use-continuous-integration": {
-    "rating": 4
+    "rating": 5
    },
    "sfpc-publish-with-an-open-license": {
     "rating": 5.1
@@ -632,7 +632,7 @@
     "description": "A declarations.yml in the repository answers the questions of a framework, such as the EU Cloud Sovereignty Framework, that the checker cannot measure.",
     "referenceUrl": "https://commission.europa.eu/funding-and-tenders/find-calls-tender/tender-opportunities-department/tender-opportunities-digital-services_en#cloud-sovereignty-framework",
     "declarations": {
-     "checkedOn": "2026-12-27",
+     "checkedOn": "2026-12-28",
      "files": [
       {
        "path": "declarations.yml",
@@ -1683,7 +1683,7 @@
     "referenceUrl": "https://standard.publiccode.net/criteria/document-the-code.html",
     "status": "pass",
     "rating": 5.43,
-    "message": "Documentation site answers: https://conductionnl.github.io/integriq, https://integriq.conduction.nl. 1 of 138 links broken (1%): 31 external links checked, 108 links within the repository. 1 external links refused the checker or did not answer in time; they do not count.",
+    "message": "Documentation site answers: https://conductionnl.github.io/integriq, https://integriq.conduction.nl. 1 of 137 links broken (1%): 31 external links checked, 108 links within the repository. 2 external links refused the checker or did not answer in time; they do not count.",
     "evidence": [
      "Documentation site: https://conductionnl.github.io/integriq answers (200)",
      "Documentation site: https://integriq.conduction.nl answers (200)",
@@ -1760,8 +1760,8 @@
        },
        {
         "url": "https://codeberg.org/Conduction/integriq",
-        "outcome": "ok",
-        "detail": "200"
+        "outcome": "unreachable",
+        "detail": "timed out"
        },
        {
         "url": "https://www.conventionalcommits.org/en/v1.0.0",
@@ -1879,12 +1879,12 @@
         "detail": "404"
        }
       ],
-      "checkedAt": "2026-12-27T08:10:20.026Z"
+      "checkedAt": "2026-12-28T09:18:10.766Z"
      },
      "linkHealth": {
-      "counted": 138,
+      "counted": 137,
       "broken": 1,
-      "share": 0.007246376811594203
+      "share": 0.0072992700729927005
      }
     },
     "frameworkAnswers": [
@@ -3777,17 +3777,27 @@
     "message": "OpenSSF Scorecard 5.8 / 10 (3 of 5 stars).",
     "evidence": [
      "Score: 5.8 / 10",
-     "Scorecard date: 2026-12-21T04:41:28Z",
-     "Scored commit: 6a0387fc494ac9c0c6e9f79ddf857b683c22b30d",
-     "Code-Review: 0 / 10 - Found 0/14 approved changesets -- score normalized to 0",
+     "Scorecard date: 2026-12-28T04:48:08Z",
+     "Scored commit: 4f74f0e11197a99077f3f25dba1e968e9575d373",
+     "Token-Permissions: 0 / 10 - detected GitHub workflow tokens with excessive permissions",
      "CII-Best-Practices: 0 / 10 - no effort to earn an OpenSSF best practices badge detected",
+     "Vulnerabilities: 0 / 10 - 40 existing vulnerabilities detected",
      "Signed-Releases: 0 / 10 - Project has not signed or included provenance with any releases.",
-     "SAST: 0 / 10 - SAST tool is not run on all commits -- score normalized to 0",
-     "Fuzzing: 0 / 10 - project is not fuzzed"
+     "SAST: 0 / 10 - SAST tool is not run on all commits -- score normalized to 0"
     ],
     "referenceUrl": "https://scorecard.dev",
     "starRating": 3,
     "scorecardChecks": [
+     {
+      "name": "Code-Review",
+      "score": 9,
+      "reason": "Found 14/15 approved changesets -- score normalized to 9"
+     },
+     {
+      "name": "Dangerous-Workflow",
+      "score": 10,
+      "reason": "no dangerous workflow patterns detected"
+     },
      {
       "name": "Maintained",
       "score": 10,
@@ -3799,19 +3809,9 @@
       "reason": "update tool detected"
      },
      {
-      "name": "Code-Review",
-      "score": 0,
-      "reason": "Found 0/14 approved changesets -- score normalized to 0"
-     },
-     {
       "name": "Token-Permissions",
-      "score": 10,
-      "reason": "GitHub workflow tokens follow principle of least privilege"
-     },
-     {
-      "name": "Dangerous-Workflow",
-      "score": 10,
-      "reason": "no dangerous workflow patterns detected"
+      "score": 0,
+      "reason": "detected GitHub workflow tokens with excessive permissions"
      },
      {
       "name": "Security-Policy",
@@ -3819,14 +3819,34 @@
       "reason": "security policy file detected"
      },
      {
+      "name": "CII-Best-Practices",
+      "score": 0,
+      "reason": "no effort to earn an OpenSSF best practices badge detected"
+     },
+     {
       "name": "Binary-Artifacts",
       "score": 9,
       "reason": "binaries present in source code"
      },
      {
-      "name": "CII-Best-Practices",
+      "name": "Packaging",
+      "score": 10,
+      "reason": "packaging workflow detected"
+     },
+     {
+      "name": "Vulnerabilities",
       "score": 0,
-      "reason": "no effort to earn an OpenSSF best practices badge detected"
+      "reason": "40 existing vulnerabilities detected"
+     },
+     {
+      "name": "Branch-Protection",
+      "score": 4,
+      "reason": "branch protection is not maximal on development and all release branches"
+     },
+     {
+      "name": "License",
+      "score": 10,
+      "reason": "license file detected"
      },
      {
       "name": "Signed-Releases",
@@ -3839,9 +3859,9 @@
       "reason": "SAST tool is not run on all commits -- score normalized to 0"
      },
      {
-      "name": "Packaging",
-      "score": 10,
-      "reason": "packaging workflow detected"
+      "name": "Pinned-Dependencies",
+      "score": 5,
+      "reason": "dependency not pinned by hash detected -- score normalized to 5"
      },
      {
       "name": "Fuzzing",
@@ -3849,34 +3869,14 @@
       "reason": "project is not fuzzed"
      },
      {
-      "name": "Branch-Protection",
-      "score": 4,
-      "reason": "branch protection is not maximal on development and all release branches"
-     },
-     {
-      "name": "Pinned-Dependencies",
-      "score": 5,
-      "reason": "dependency not pinned by hash detected -- score normalized to 5"
-     },
-     {
-      "name": "Vulnerabilities",
-      "score": 0,
-      "reason": "32 existing vulnerabilities detected"
-     },
-     {
-      "name": "License",
-      "score": 10,
-      "reason": "license file detected"
+      "name": "CI-Tests",
+      "score": 8,
+      "reason": "12 out of 15 merged PRs checked by a CI test -- score normalized to 8"
      },
      {
       "name": "Contributors",
       "score": 10,
       "reason": "project has 5 contributing companies or organizations"
-     },
-     {
-      "name": "CI-Tests",
-      "score": 3,
-      "reason": "5 out of 14 merged PRs checked by a CI test -- score normalized to 3"
      }
     ],
     "requirementLevel": "recommended"
@@ -3939,11 +3939,11 @@
     "status": "info",
     "message": "Usage from 5 sources, 1 not measured. Shown for information; never rated or compared.",
     "evidence": [
-     "Nextcloud App Store integriq: 0 ratings given (2026-12-27)",
-     "GitHub releases: 1,275 release file downloads, 500 most recent releases with files (2026-12-27)",
-     "GitHub Container Registry conductionnl/integriq: not measured: GitHub publishes no pull count for container images through its API (2026-12-27)",
-     "GitHub ConductionNL/integriq: 9 stars, 6 forks, 3 watchers (2026-12-27)",
-     "GitHub commits ConductionNL/integriq: 14 contributors; organisation unknown for most (9 of 14) (2026-12-27)"
+     "Nextcloud App Store integriq: 0 ratings given (2026-12-28)",
+     "GitHub releases: 1,260 release file downloads, 499 most recent releases with files (2026-12-28)",
+     "GitHub Container Registry conductionnl/integriq: not measured: GitHub publishes no pull count for container images through its API (2026-12-28)",
+     "GitHub ConductionNL/integriq: 9 stars, 6 forks, 3 watchers (2026-12-28)",
+     "GitHub commits ConductionNL/integriq: 18 contributors, 8 from the owning organisation, 1 from other organisations, 9 unknown (2026-12-28)"
     ],
     "usage": {
      "sources": [
@@ -3954,7 +3954,7 @@
        "subject": "integriq",
        "url": "https://apps.nextcloud.com/apps/integriq",
        "caveat": "The App Store publishes no download count; installs from it download the GitHub release files, counted under GitHub releases.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "ratings given",
@@ -3969,15 +3969,15 @@
        "subject": null,
        "url": "https://github.com/ConductionNL/integriq/releases",
        "caveat": "Counts every download of a release file, including App Store installs and updates, CI jobs and mirrors.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "release file downloads",
-         "value": 1275
+         "value": 1260
         },
         {
          "label": "most recent releases with files",
-         "value": 500
+         "value": 499
         }
        ]
       },
@@ -3987,7 +3987,7 @@
        "source": "GitHub Container Registry",
        "subject": "conductionnl/integriq",
        "url": "https://github.com/orgs/conductionnl/packages/container/package/integriq",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "caveat": "Pull counts would include CI pulls.",
        "figures": [],
        "notMeasured": "GitHub publishes no pull count for container images through its API"
@@ -3998,7 +3998,7 @@
        "source": "GitHub",
        "subject": "ConductionNL/integriq",
        "url": "https://github.com/ConductionNL/integriq",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "caveat": "Stars and watchers measure attention, not use; forks include personal copies.",
        "figures": [
         {
@@ -4022,18 +4022,25 @@
        "subject": "ConductionNL/integriq",
        "url": "https://github.com/ConductionNL/integriq/graphs/contributors",
        "caveat": "Authors of the latest 1000 commits of the last 12 months, told apart by address after the repository's .mailmap. Their organisation is the domain of their address, or for a personal, hidden or noreply address the company on their public profile. The owning organisation (conduction.nl) is the most common organisation domain, the domains and names in publiccode.yml and the owner account; one person with two addresses counts twice. Bots are left out.",
-       "measuredAt": "2026-12-27",
+       "measuredAt": "2026-12-28",
        "figures": [
         {
          "label": "contributors",
-         "value": 14
+         "value": 18
         },
         {
-         "label": "with organisation unknown",
+         "label": "from the owning organisation",
+         "value": 8
+        },
+        {
+         "label": "from other organisations",
+         "value": 1
+        },
+        {
+         "label": "unknown",
          "value": 9
         }
-       ],
-       "summary": "14 contributors; organisation unknown for most (9 of 14)"
+       ]
       }
      ]
     }
@@ -4052,7 +4059,7 @@
       "name": "Contributor Absence Factor",
       "referenceUrl": "https://chaoss.community/kb/metric-contributor-absence-factor/",
       "value": "1",
-      "explanation": "The fewest people who together made half of the commits on the default branch in the last 12 months, of the 100 contributors GitHub reports, among 19 human contributors. At 1 the project depends on a single person. Bots are left out; one person with several accounts or addresses counts more than once.",
+      "explanation": "The fewest people who together made half of the commits on the default branch in the last 12 months, of the 100 contributors GitHub reports, among 20 human contributors. At 1 the project depends on a single person. Bots are left out; one person with several accounts or addresses counts more than once.",
       "target": {
        "text": "at least 2 people",
        "met": false
@@ -4063,7 +4070,7 @@
       "name": "Organizational Diversity",
       "referenceUrl": "https://chaoss.community/kb/metric-organizational-diversity/",
       "value": null,
-      "explanation": "Not measured: organisation unknown for most contributors (9 of 13).",
+      "explanation": "Not measured: organisation unknown for most contributors (9 of 15).",
       "target": {
        "text": "at least 2 organisations",
        "met": null
@@ -4073,8 +4080,8 @@
       "id": "change-request-closure-ratio",
       "name": "Change Request Closure Ratio",
       "referenceUrl": "https://chaoss.community/kb/metric-change-request-closure-ratio/",
-      "value": "0.98",
-      "explanation": "2,830 change requests were closed (merged or not) and 2,882 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
+      "value": "1.00",
+      "explanation": "2,973 change requests were closed (merged or not) and 2,986 opened in the last 90 days, bots included. Below 1 the open backlog grows; above 1 it shrinks.",
       "target": {
        "text": "at least 0.8",
        "met": true
@@ -4085,7 +4092,7 @@
       "name": "Time to First Response",
       "referenceUrl": "https://chaoss.community/kb/metric-time-to-first-response/",
       "value": "no response",
-      "explanation": "None of the 15 latest change requests opened by people between 2026-09-28 and 2026-12-20 got a comment or review from anyone but its author.",
+      "explanation": "None of the 15 latest change requests opened by people between 2026-09-29 and 2026-12-21 got a comment or review from anyone but its author.",
       "target": {
        "text": "at most 48 hours",
        "met": false
@@ -4096,7 +4103,7 @@
       "name": "Issue Response Time",
       "referenceUrl": "https://chaoss.community/kb/metric-issue-response-time/",
       "value": "no response",
-      "explanation": "None of the 3 latest issues opened by people between 2026-09-28 and 2026-12-20 got a comment from anyone but its author.",
+      "explanation": "None of the 3 latest issues opened by people between 2026-09-29 and 2026-12-21 got a comment from anyone but its author.",
       "target": {
        "text": "at most 120 hours",
        "met": false
@@ -4107,7 +4114,7 @@
       "name": "Release Frequency",
       "referenceUrl": "https://chaoss.community/kb/metric-release-frequency/",
       "value": "25 in 12 months",
-      "explanation": "25 final releases were published in the last 12 months, about one every 15 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 972 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
+      "explanation": "25 final releases were published in the last 12 months, about one every 15 days, counted from the GitHub releases. The latest final release is from 2026-09-12. Besides these, 997 pre-releases were published; they are not counted. Drafts and pre-releases are left out.",
       "target": {
        "text": "at least 4 releases in 12 months",
        "met": true
@@ -4116,8 +4123,8 @@
     ],
     "sla": {
      "notMeasured": null,
-     "from": "2026-09-28",
-     "to": "2026-12-27",
+     "from": "2026-09-29",
+     "to": "2026-12-28",
      "categories": [
       {
        "category": "bug",
@@ -4160,13 +4167,13 @@
        "label": "Unclassified",
        "respondDays": 10,
        "fixDays": null,
-       "count": 292,
+       "count": 301,
        "response": {
-        "measured": 19,
-        "median": 0.5,
+        "measured": 23,
+        "median": 0,
         "worst": 1,
         "breaches": 179,
-        "waiting": 253
+        "waiting": 261
        },
        "fix": null
       }
@@ -4320,21 +4327,20 @@
       "Measured over the open issues and the issues closed in the last 90 days, in working days (Monday to Friday, Europe/Amsterdam, without Dutch public holidays).",
       "Only the 200 most recently updated issues of each kind were read.",
       "Vulnerabilities are read from the published GitHub security advisories, from draft to publication. Their response time, unpublished advisories and Dependabot alerts need admin rights and are not measured.",
-      "23 of 325 issues were opened by the maintainers themselves; they have a fix term but no response term.",
+      "20 of 334 issues were opened by the maintainers themselves; they have a fix term but no response term.",
       "No issue carries a blocking label (such as blocker or critical), so every bug counts as an other bug."
      ]
     },
     "contributorOrigin": {
-     "eu": 183,
-     "nonEu": 1,
-     "unknown": 116,
+     "eu": 160,
+     "nonEu": 0,
+     "unknown": 131,
      "scope": "the latest 300 commits of the last 12 months",
      "owner": {
       "name": "Conduction",
       "location": "Amsterdam",
       "region": "eu"
-     },
-     "fromProfiles": 1
+     }
     },
     "requirementLevel": "informative"
    },
@@ -4970,7 +4976,7 @@
         "answerId": "4",
         "confidence": "partial",
         "evidence": [
-         "183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5017,7 +5023,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-2",
-      "rationale": "Partly measured: 183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -5254,7 +5260,7 @@
         "answerId": "3",
         "confidence": "partial",
         "evidence": [
-         "183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5353,7 +5359,7 @@
       "answerId": "3",
       "evidence": [],
       "checkId": "sov-4",
-      "rationale": "Partly measured: 183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: 160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -5440,7 +5446,7 @@
         "confidence": "partial",
         "evidence": [
          "Open source: its development is public.",
-         "183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+         "160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
          "Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile."
         ],
         "maxAnswerId": "5"
@@ -5553,7 +5559,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-5",
-      "rationale": "Partly measured: Open source: its development is public. 183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
+      "rationale": "Partly measured: Open source: its development is public. 160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months. Owner Conduction (location \"Amsterdam\") is in the EU/EEA, from the owning organisation's public profile.",
       "confidence": "partial"
      },
      {
@@ -5645,7 +5651,7 @@
         "confidence": "partial",
         "evidence": [
          "OSI-approved licence (EUPL-1.2).",
-         "183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
+         "160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months."
         ],
         "maxAnswerId": "5"
        },
@@ -5718,7 +5724,7 @@
       "answerId": "4",
       "evidence": [],
       "checkId": "sov-6",
-      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 183 of 184 commits of known origin come from the EU/EEA (99%), read from country-code email domains and, for 1 commits, from the location on the author's public profile; 116 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
+      "rationale": "Partly measured: OSI-approved licence (EUPL-1.2). 160 of 160 commits of known origin come from the EU/EEA (100%), read from country-code email domains; 131 more are of unknown origin. A domain or a profile location is a signal, not proof. Sample: the latest 300 commits of the last 12 months.",
       "confidence": "partial"
      },
      {
@@ -7075,26 +7081,26 @@
     "title": "Require review of contributions",
     "description": "Peer-review of contributions is essential for source code quality, reducing security risks and operational risks. Requiring thorough review of contributions encourages a culture of making sure every contribution is of high quality, completeness and value. Source code review increases the chance of discovering and fixing potential bugs or mistakes before they are added to the codebase. Knowing that all source code was reviewed discourages a culture of blaming individuals, and encourages a culture of focusing on solutions. A policy of prompt reviews assures contributors of a guaranteed time for feedback or collaborative improvement, which increases both rate of delivery and contributor engagement.",
     "status": "fail",
-    "rating": 0.68,
-    "message": "4% compliant (MUST weighs 3, SHOULD 1, MAY 0). 0 met, 1 partly, 3 not met, 5 unknown of 9 requirements. MUST not met: require-review-of-contributions.1, require-review-of-contributions.2, require-review-of-contributions.3. 4 measured, 0 declared.",
+    "rating": 2.11,
+    "message": "32% compliant (MUST weighs 3, SHOULD 1, MAY 0). 2 met, 1 partly, 1 not met, 5 unknown of 9 requirements. MUST not met: require-review-of-contributions.2, require-review-of-contributions.3. 4 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/require-review-of-contributions.html",
     "sfpc": {
      "criterionId": "require-review-of-contributions",
-     "compliance": 0.03571428571428571,
+     "compliance": 0.32142857142857145,
      "mustsMet": false,
      "requirements": [
       {
        "id": "require-review-of-contributions.1",
        "level": "MUST",
        "text": "All contributions that are accepted or committed to release versions of the codebase MUST be reviewed by another contributor.",
-       "answerId": "not-met",
+       "answerId": "met",
        "provenance": "measured",
        "measured": {
-        "answerId": "not-met",
+        "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/14 approved changesets -- score normalized to 0)."
+         "OpenSSF Scorecard Code-Review: 9 / 10 (Found 14/15 approved changesets -- score normalized to 9)."
         ]
        },
        "declared": null,
@@ -7134,13 +7140,13 @@
        "id": "require-review-of-contributions.5",
        "level": "SHOULD",
        "text": "Reviews SHOULD include running both the software and the tests of the codebase.",
-       "answerId": "not-met",
+       "answerId": "met",
        "provenance": "partial",
        "measured": {
-        "answerId": "not-met",
+        "answerId": "met",
         "confidence": "partial",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 3 / 10 (5 out of 14 merged PRs checked by a CI test -- score normalized to 3)."
+         "OpenSSF Scorecard CI-Tests: 8 / 10 (12 out of 15 merged PRs checked by a CI test -- score normalized to 8)."
         ]
        },
        "declared": null,
@@ -7205,19 +7211,19 @@
      {
       "frameworkId": "sfpc",
       "questionId": "require-review-of-contributions.1",
-      "answerId": "not-met",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Measured: OpenSSF Scorecard Code-Review: 0 / 10 (Found 0/14 approved changesets -- score normalized to 0).",
+      "rationale": "Measured: OpenSSF Scorecard Code-Review: 9 / 10 (Found 14/15 approved changesets -- score normalized to 9).",
       "confidence": "measured"
      },
      {
       "frameworkId": "sfpc",
       "questionId": "require-review-of-contributions.5",
-      "answerId": "not-met",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-require-review-of-contributions",
-      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 3 / 10 (5 out of 14 merged PRs checked by a CI test -- score normalized to 3).",
+      "rationale": "Partly measured: OpenSSF Scorecard CI-Tests: 8 / 10 (12 out of 15 merged PRs checked by a CI test -- score normalized to 8).",
       "confidence": "partial"
      },
      {
@@ -7830,13 +7836,13 @@
     "title": "Use continuous integration",
     "description": "Asynchronous collaboration is enabled by developers merging their work to a shared branch frequently, verified by automated tests. The more frequent the merging and the smaller the contribution, the easier it is to resolve merge conflicts. Automated testing of all functionality provides confidence that contributions are working as intended and have not introduced errors, and allows reviewers to focus on the structure and approach of the contribution. The more focused the test, the easier it is to clearly identify and understand errors as they arise. Documenting a codebase's continuous integration workflow helps contributors understand the expectations of contributions. Continuous integration allows for an easier monitoring of the state of the codebase.",
     "status": "warn",
-    "rating": 4,
-    "message": "70% compliant (MUST weighs 3, SHOULD 1, MAY 0). 5 met, 1 partly, 1 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.2, use-continuous-integration.4. 7 measured, 0 declared.",
+    "rating": 5,
+    "message": "90% compliant (MUST weighs 3, SHOULD 1, MAY 0). 6 met, 1 partly, 0 not met, 3 unknown of 10 requirements. MUST not met: use-continuous-integration.4. 7 measured, 0 declared.",
     "evidence": [],
     "referenceUrl": "https://standard.publiccode.net/criteria/use-continuous-integration.html",
     "sfpc": {
      "criterionId": "use-continuous-integration",
-     "compliance": 0.7,
+     "compliance": 0.9,
      "mustsMet": false,
      "requirements": [
       {
@@ -7859,13 +7865,13 @@
        "id": "use-continuous-integration.2",
        "level": "MUST",
        "text": "Contributions MUST pass all automated tests before they are admitted into the codebase.",
-       "answerId": "not-met",
+       "answerId": "met",
        "provenance": "measured",
        "measured": {
-        "answerId": "not-met",
+        "answerId": "met",
         "confidence": "measured",
         "evidence": [
-         "OpenSSF Scorecard CI-Tests: 3 / 10 (5 out of 14 merged PRs checked by a CI test -- score normalized to 3)."
+         "OpenSSF Scorecard CI-Tests: 8 / 10 (12 out of 15 merged PRs checked by a CI test -- score normalized to 8)."
         ]
        },
        "declared": null,
@@ -7997,10 +8003,10 @@
      {
       "frameworkId": "sfpc",
       "questionId": "use-continuous-integration.2",
-      "answerId": "not-met",
+      "answerId": "met",
       "evidence": [],
       "checkId": "sfpc-use-continuous-integration",
-      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 3 / 10 (5 out of 14 merged PRs checked by a CI test -- score normalized to 3).",
+      "rationale": "Measured: OpenSSF Scorecard CI-Tests: 8 / 10 (12 out of 15 merged PRs checked by a CI test -- score normalized to 8).",
       "confidence": "measured"
      },
      {
@@ -8651,7 +8657,7 @@
     "requirementLevel": "recommended"
    }
   ],
-  "durationSeconds": 65.6,
+  "durationSeconds": 66.1,
   "scanMode": "partial",
   "scanModeReason": "the code did not change",
   "toolFingerprint": "sha256:66bb50963281bfc02d99926882bf35b8",
